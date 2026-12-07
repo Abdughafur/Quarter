@@ -1,6 +1,12 @@
 /* login.js */
 /* Created by Abdughafur - ЧОРЯК v4.5.4B2 (Beta) */
-import { clean, qs, setInputValue } from "../utils/helpers.js";
+import {
+  clean,
+  isProfilePhotoWithinSizeLimit,
+  PROFILE_PHOTO_SIZE_ERROR,
+  qs,
+  setInputValue,
+} from "../utils/helpers.js";
 import {
   saveState,
   loadState,
@@ -221,6 +227,11 @@ async function init() {
   qs("profileAvatarInput")?.addEventListener("change", (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
+    if (!isProfilePhotoWithinSizeLimit(file)) {
+      showNotice(PROFILE_PHOTO_SIZE_ERROR, "error");
+      event.target.value = "";
+      return;
+    }
     if (!file.type.startsWith("image/")) {
       showNotice(
         "Файли интихоб кардаи шумо дар формати Акс нест. Агар ҳоло ягон акс надоред метавонед бидуни акс профили худро созед ва баъдтар дар дохили барнома акси худро дохил кунед.",

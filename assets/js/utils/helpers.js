@@ -1,6 +1,14 @@
 /* helpers.js */
+export const PROFILE_PHOTO_MAX_SIZE = 2 * 1024 * 1024;
+export const PROFILE_PHOTO_SIZE_ERROR =
+  "Андозаи акси профил набояд аз 2 МБ зиёд бошад.";
+
 export function qs(id) {
   return typeof document === "undefined" ? null : document.getElementById(id);
+}
+
+export function isProfilePhotoWithinSizeLimit(file) {
+  return Number.isFinite(file?.size) && file.size <= PROFILE_PHOTO_MAX_SIZE;
 }
 
 export function clean(value, maxLength = 48) {

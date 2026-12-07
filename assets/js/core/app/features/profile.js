@@ -1,5 +1,12 @@
 import { bindAvatarPicker } from "../../../ui/avatar-picker.js";
-import { clean, qs, setInputValue, setText } from "../../../utils/helpers.js";
+import {
+  clean,
+  isProfilePhotoWithinSizeLimit,
+  PROFILE_PHOTO_SIZE_ERROR,
+  qs,
+  setInputValue,
+  setText,
+} from "../../../utils/helpers.js";
 import { PROFILE_EDIT_SCHOOL_INPUT_IDS } from "../shared.js";
 
 export const profileFeature = {
@@ -42,6 +49,11 @@ export const profileFeature = {
     qs("profileAvatarInput")?.addEventListener("change", (event) => {
       const file = event.target.files?.[0];
       if (!file) return;
+      if (!isProfilePhotoWithinSizeLimit(file)) {
+        this.toast.show(PROFILE_PHOTO_SIZE_ERROR);
+        event.target.value = "";
+        return;
+      }
       if (!file.type.startsWith("image/")) {
         this.toast.show("Лутфан як Акс интихоб кунед.");
         return;
@@ -157,6 +169,11 @@ export const profileFeature = {
     qs("setupAvatarInput")?.addEventListener("change", (event) => {
       const file = event.target.files?.[0];
       if (!file) return;
+      if (!isProfilePhotoWithinSizeLimit(file)) {
+        this.toast.show(PROFILE_PHOTO_SIZE_ERROR);
+        event.target.value = "";
+        return;
+      }
       if (!file.type.startsWith("image/")) {
         this.toast.show("Лутфан як Акс интихоб кунед.");
         return;
