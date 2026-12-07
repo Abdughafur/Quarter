@@ -1,19 +1,61 @@
 /* app.js */
-import { loadState, saveState } from "./storage.js?v=4.5.4B2";
+import { loadState, saveState } from "./storage.js";
 import { Toast } from "../ui/toast.js";
 import {
   bindModalInteractionLock,
   hasOpenModal,
   isInsideOpenModal,
-} from "../ui/modal.js?v=4.5.4B2";
+} from "../ui/modal.js?v=4.5.5";
 import { clamp, clean, qs, setInputValue, whenReady } from "../utils/helpers.js";
 import { recoveryFeature } from "./app/features/recovery.js";
-import { profileFeature } from "./app/features/profile.js?v=4.5.4B2";
-import { calculatorFeature } from "./app/features/calculator.js?v=4.5.4B2";
-import { navigationFeature } from "./app/features/navigation.js?v=4.5.4B2";
-import { settingsFeature } from "./app/features/settings.js?v=4.5.4B2";
-import { notesFeature } from "./app/features/notes.js?v=4.5.4B2";
-import { lessonsFeature } from "./app/features/lessons.js?v=4.5.4B2";
+import { profileFeature } from "./app/features/profile.js?v=4.5.5";
+import { calculatorFeature } from "./app/features/calculator.js?v=4.5.5";
+import { navigationFeature } from "./app/features/navigation.js?v=4.5.5";
+import { settingsFeature } from "./app/features/settings.js?v=4.5.5";
+import { notesFeature } from "./app/features/notes.js?v=4.5.5";
+import { lessonsFeature } from "./app/features/lessons.js?v=4.5.5";
+import {
+  ensureEncryptionReady,
+  isPassphrasePromptCanceled,
+} from "./encryption-ui.js";
+
+function startSplashAnimation() {
+  const splash = qs("splash");
+  if (!splash) return;
+
+  const progress = splash.querySelector(".splash-progress");
+  const reducedMotion = window.matchMedia?.(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  const progressDelay = reducedMotion ? 80 : 1800;
+  const progressDuration = reducedMotion ? 160 : 1050;
+  const splashDuration = reducedMotion ? 500 : 3000;
+
+  requestAnimationFrame(() => splash.classList.add("showing"));
+  if (progress) {
+    setTimeout(() => {
+      const startedAt = performance.now();
+      const updateProgress = (now) => {
+        const value = Math.min(
+          100,
+          Math.round(((now - startedAt) / progressDuration) * 100),
+        );
+        progress.setAttribute("aria-valuenow", String(value));
+        if (value < 100) requestAnimationFrame(updateProgress);
+      };
+      requestAnimationFrame(updateProgress);
+    }, progressDelay);
+  }
+
+  setTimeout(() => {
+    progress?.setAttribute("aria-valuenow", "100");
+    splash.classList.add("fading");
+    setTimeout(() => {
+      splash.classList.add("hide");
+      splash.setAttribute("aria-hidden", "true");
+    }, 420);
+  }, splashDuration);
+}
 
 export const app = {
   ...recoveryFeature,
@@ -64,6 +106,13 @@ export const app = {
   async init() {
     if (this.initialized) return;
     this.initialized = true;
+    startSplashAnimation();
+    try {
+      await ensureEncryptionReady();
+    } catch (error) {
+      this.initialized = false;
+      throw error;
+    }
     bindModalInteractionLock();
 
     window.addEventListener("choryak-storage-warning", (event) => {
@@ -110,42 +159,6 @@ export const app = {
       this.systemThemeQuery.addEventListener("change", handleSystemThemeChange);
     } else if (this.systemThemeQuery?.addListener) {
       this.systemThemeQuery.addListener(handleSystemThemeChange);
-    }
-
-    const splash = qs("splash");
-    if (splash) {
-      const progress = splash.querySelector(".splash-progress");
-      const reducedMotion = window.matchMedia?.(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      const progressDelay = reducedMotion ? 80 : 1800;
-      const progressDuration = reducedMotion ? 160 : 1050;
-      const splashDuration = reducedMotion ? 500 : 3000;
-
-      requestAnimationFrame(() => splash.classList.add("showing"));
-      if (progress) {
-        setTimeout(() => {
-          const startedAt = performance.now();
-          const updateProgress = (now) => {
-            const value = Math.min(
-              100,
-              Math.round(((now - startedAt) / progressDuration) * 100),
-            );
-            progress.setAttribute("aria-valuenow", String(value));
-            if (value < 100) requestAnimationFrame(updateProgress);
-          };
-          requestAnimationFrame(updateProgress);
-        }, progressDelay);
-      }
-
-      setTimeout(() => {
-        progress?.setAttribute("aria-valuenow", "100");
-        splash.classList.add("fading");
-        setTimeout(() => {
-          splash.classList.add("hide");
-          splash.setAttribute("aria-hidden", "true");
-        }, 420);
-      }, splashDuration);
     }
 
     this.bind(state.info);
@@ -1276,6 +1289,13 @@ export const app = {
 
 whenReady(() => {
   void app.init().catch((error) => {
+    if (isPassphrasePromptCanceled(error)) {
+      app.toast.show(
+        "Кушодани маълумот бекор шуд. Маълумоти рамзшуда тағйир наёфт; барои идома саҳифаро аз нав кушоед ва passphrase-ро ворид кунед.",
+        9000,
+      );
+      return;
+    }
     console.error("Could not initialize the app.", error);
     app.toast.show(
       "Маълумоти барномаро кушода натавонистем. Маълумоти мавҷуда пок нашудааст; дастрасии хотираи браузерро санҷед ва саҳифаро аз нав кушоед.",

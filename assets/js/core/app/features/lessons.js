@@ -1,4 +1,5 @@
 import { escapeHtml, qs, uid } from "../../../utils/helpers.js";
+import { MAX_LESSONS } from "../../storage.js";
 
 const LESSON_DAYS = [
   { id: 1, label: "Душанбе" },
@@ -274,6 +275,17 @@ export const lessonsFeature = {
       this.toast.show(
         `Дарси «${conflict.lesson.subject || "бе ном"}» дар Мактаб ${conflict.school} аз ${conflict.lesson.start} то ${conflict.lesson.end} аллакай сабт шудааст. Вақти дигарро интихоб кунед.`,
       );
+      return;
+    }
+
+    if (
+      index === -1 &&
+      Object.values(this.lessons.schools).reduce(
+        (total, entries) => total + entries.length,
+        0,
+      ) >= MAX_LESSONS
+    ) {
+      this.toast.show(`Ҳадди аксар ${MAX_LESSONS} дарс сабт кардан мумкин аст.`);
       return;
     }
 

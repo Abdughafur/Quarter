@@ -1,4 +1,8 @@
 import { loadState } from "./storage.js";
+import {
+  ensureEncryptionReady,
+  isPassphrasePromptCanceled,
+} from "./encryption-ui.js";
 
 const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
@@ -7,6 +11,7 @@ function hasProfile(profile) {
 }
 
 async function route() {
+  await ensureEncryptionReady();
   const state = await loadState();
   const profileReady = hasProfile(state.profile);
 
@@ -39,6 +44,12 @@ window.addEventListener("choryak-storage-warning", (event) => {
 });
 
 void route().catch((error) => {
+  if (isPassphrasePromptCanceled(error)) {
+    showStorageNotice(
+      "Кушодани маълумот бекор шуд. Маълумоти рамзшуда тағйир наёфт; барои идома саҳифаро аз нав кушоед ва passphrase-ро ворид кунед.",
+    );
+    return;
+  }
   console.error("Could not check the saved profile.", error);
   showStorageNotice(
     "Маълумоти сабтшударо кушода натавонистем. Маълумот пок нашудааст; дастрасии хотираи браузерро санҷед ва саҳифаро аз нав кушоед.",

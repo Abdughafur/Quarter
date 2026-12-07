@@ -1,5 +1,5 @@
 /* sw.js */
-var APP_VERSION = "4.5.4B2";
+var APP_VERSION = "4.5.5";
 var CACHE_NAME =
   "choryak-cache-v" + APP_VERSION.toLowerCase().replace(/\./g, "-");
 
@@ -65,6 +65,8 @@ var PRECACHE = [
   "./assets/js/core/entry.js",
   "./assets/js/core/login.js",
   "./assets/js/core/backup.js",
+  "./assets/js/core/encryption.js",
+  "./assets/js/core/encryption-ui.js",
   "./assets/js/core/storage.js",
   "./assets/js/core/app/shared.js",
   "./assets/js/core/app/features/recovery.js",

@@ -3,12 +3,18 @@ import {
   inspectBackupData,
   verifyBackupIntegrity,
 } from "./storage.js";
+import {
+  decryptBackupData,
+  encryptBackupData,
+  isEncryptedBackup,
+} from "./encryption.js";
 
 const MAX_BACKUP_SIZE = 25 * 1024 * 1024;
 
-export async function downloadBackupFile() {
+export async function downloadBackupFile(passphrase) {
   const backup = await createBackupData();
-  const blob = new Blob([JSON.stringify(backup, null, 2)], {
+  const encryptedBackup = await encryptBackupData(backup, passphrase);
+  const blob = new Blob([JSON.stringify(encryptedBackup, null, 2)], {
     type: "application/json",
   });
   const url = URL.createObjectURL(blob);
@@ -33,7 +39,7 @@ function readFileAsText(file) {
   });
 }
 
-export async function readBackupFile(file) {
+export async function readBackupFile(file, requestPassphrase) {
   if (!file) throw new Error("Choose a backup JSON file first.");
   if (file.size > MAX_BACKUP_SIZE) {
     throw new Error("The backup file is too large (maximum 25 MB).");
@@ -59,6 +65,15 @@ export async function readBackupFile(file) {
   try {
     const text = (await readFileAsText(file)).replace(/^\uFEFF/, "");
     backup = JSON.parse(text);
+    if (isEncryptedBackup(backup)) {
+      if (typeof requestPassphrase !== "function") {
+        throw new Error("Enter the passphrase to restore this encrypted backup.");
+      }
+      backup = await decryptBackupData(
+        backup,
+        await requestPassphrase(),
+      );
+    }
   } catch (error) {
     if (error instanceof SyntaxError) {
       throw new Error("The selected file is not valid JSON.", { cause: error });

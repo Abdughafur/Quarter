@@ -1,5 +1,6 @@
 import { clearState, restoreBackupData } from "../../storage.js";
 import { downloadBackupFile, readBackupFile } from "../../backup.js";
+import { requestBackupPassphrase } from "../../encryption-ui.js";
 import { qs } from "../../../utils/helpers.js";
 
 export const recoveryFeature = {
@@ -133,7 +134,9 @@ export const recoveryFeature = {
       status.textContent = "Нусхаро санҷида истодаем...";
 
       try {
-        const { backup, summary } = await readBackupFile(file);
+        const { backup, summary } = await readBackupFile(file, () =>
+          requestBackupPassphrase(),
+        );
         this.pendingBackupData = backup;
         this.updateBackupRestoreButton();
         status.dataset.state = "success";
@@ -142,6 +145,11 @@ export const recoveryFeature = {
           (summary.hasProfile ? ", профил" : "") +
           (summary.hasSettings ? ", танзимот." : ".");
       } catch (error) {
+        if (error.message === "Passphrase entry was canceled.") {
+          status.textContent = "Ворид кардани нусха бекор карда шуд.";
+          status.dataset.state = "";
+          return;
+        }
         console.error("Could not read the selected backup file.", error);
         status.textContent = error.message || "Файли нусхаро хонда натавонистем.";
         status.dataset.state = "error";
@@ -183,10 +191,12 @@ export const recoveryFeature = {
 
   async downloadBackup() {
     try {
-      await downloadBackupFile();
+      const passphrase = await requestBackupPassphrase({ confirm: true });
+      await downloadBackupFile(passphrase);
       this.closeBackupExportModal();
       this.toast.show("Нусхаи эҳтиётӣ ба дастгоҳ зеркашӣ шуд.");
     } catch (error) {
+      if (error.message === "Passphrase entry was canceled.") return;
       console.error("Could not create the application backup.", error);
       this.toast.show(
         "Нусха сохта нашуд. Дастрасии хотираи браузерро санҷед ва дубора кӯшиш кунед.",

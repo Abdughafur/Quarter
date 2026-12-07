@@ -1,5 +1,5 @@
 /* login.js */
-/* Created by Abdughafur - ЧОРЯК v4.5.4B2 (Beta) */
+/* Created by Abdughafur - ЧОРЯК v4.5.5 (Beta) */
 import {
   clean,
   isProfilePhotoWithinSizeLimit,
@@ -14,8 +14,13 @@ import {
   restoreBackupData,
 } from "./storage.js";
 import { readBackupFile } from "./backup.js";
+import {
+  ensureEncryptionReady,
+  isPassphrasePromptCanceled,
+  requestBackupPassphrase,
+} from "./encryption-ui.js";
 import { bindAvatarPicker } from "../ui/avatar-picker.js";
-import { bindModalInteractionLock } from "../ui/modal.js?v=4.5.4B2";
+import { bindModalInteractionLock } from "../ui/modal.js?v=4.5.5";
 import { Toast } from "../ui/toast.js";
 
 const SCHOOL_INPUT_IDS = [
@@ -65,6 +70,7 @@ function sanitizeLettersOnly(event) {
 }
 
 async function init() {
+  await ensureEncryptionReady();
   bindModalInteractionLock();
   const profile = await loadProfile();
   setInputValue("profileNameInput", profile.name || "");
@@ -134,7 +140,9 @@ async function init() {
     restoreStatus.textContent = "Нусхаро санҷида истодаем...";
 
     try {
-      const { backup, summary } = await readBackupFile(file);
+      const { backup, summary } = await readBackupFile(file, () =>
+        requestBackupPassphrase(),
+      );
       if (!summary.hasProfile) {
         throw new Error(
           "Ин нусха профили пурра надорад. Барои ворид шудан нусхаи пурраи барномаро интихоб кунед.",
@@ -148,6 +156,10 @@ async function init() {
         (summary.hasProfile ? ", профил" : "") +
         (summary.hasSettings ? ", танзимот." : ".");
     } catch (error) {
+      if (error.message === "Passphrase entry was canceled.") {
+        restoreStatus.textContent = "Барқарорсозӣ бекор карда шуд.";
+        return;
+      }
       console.error("Could not read the selected login backup.", error);
       restoreStatus.textContent =
         error.message || "Файли нусхаро хонда натавонистем.";
@@ -329,6 +341,13 @@ async function init() {
 }
 
 void init().catch((error) => {
+  if (isPassphrasePromptCanceled(error)) {
+    new Toast().show(
+      "Кушодани маълумот бекор шуд. Маълумоти рамзшуда тағйир наёфт; барои идома саҳифаро аз нав кушоед ва passphrase-ро ворид кунед.",
+      9000,
+    );
+    return;
+  }
   console.error("Could not initialize the profile form.", error);
   new Toast().show(
     "Маълумоти профилро кушода натавонистем. Маълумоти қаблӣ пок нашудааст; хотираи браузерро санҷед ва саҳифаро аз нав кушоед.",
@@ -336,5 +355,5 @@ void init().catch((error) => {
   );
 });
 
-/* Created by Abdughafur - ЧОРЯК v4.5.4B2 (Beta) */
+/* Created by Abdughafur - ЧОРЯК v4.5.5 (Beta) */
 // Created by Abdughafur - Believe GOD

@@ -1,5 +1,12 @@
 /* storage.js */
-import { clamp, safeParseStorage, toInt, uid } from "../utils/helpers.js";
+import { clamp, toInt, uid } from "../utils/helpers.js";
+import {
+  decryptStatePayload,
+  encryptStatePayload,
+  initializeStateEncryption,
+  isEncryptedState,
+  unlockStateEncryption,
+} from "./encryption.js";
 
 const DB_NAME = "ChoryakDB";
 const DB_VERSION = 2;
@@ -9,7 +16,8 @@ const LEGACY_PREFIXES = ["chorak_v4.2", "chorak_v4.1", "chorak_v4.0"];
 const STATE_FORMAT_VERSION = 1;
 const BACKUP_FORMAT = "choryak-backup";
 const BACKUP_FORMAT_VERSION = 2;
-const MAX_LESSONS = 2000;
+export const MAX_LESSONS = 2000;
+export const MAX_NOTES = 200;
 const STORAGE_WARNING_EVENT = "choryak-storage-warning";
 const LOGOUT_CHANNEL_NAME = "choryak-storage";
 const LOGOUT_SIGNAL_KEY = "choryak:logout-event";
@@ -320,6 +328,21 @@ function mergeLessons(currentValue, incomingValue) {
     schools[school] = Array.from(byId.values());
   }
 
+  if (Object.keys(schools).length > 50) {
+    throw new Error(
+      "The merged backup exceeds the maximum of 50 lesson schedules. No data was changed.",
+    );
+  }
+  const lessonCount = Object.values(schools).reduce(
+    (total, schedule) => total + schedule.length,
+    0,
+  );
+  if (lessonCount > MAX_LESSONS) {
+    throw new Error(
+      `The merged backup exceeds the maximum of ${MAX_LESSONS} lessons. No data was changed.`,
+    );
+  }
+
   return normalizeLessons({
     selectedSchool: incoming.selectedSchool || current.selectedSchool,
     schools,
@@ -422,7 +445,7 @@ function validateBackupSections(mapped, present) {
   }
 
   if (present.has("notes")) {
-    if (!Array.isArray(mapped.notes) || mapped.notes.length > 200) {
+    if (!Array.isArray(mapped.notes) || mapped.notes.length > MAX_NOTES) {
       throw new Error("The backup contains invalid notes data.");
     }
     const noteIds = new Set();
@@ -476,6 +499,9 @@ function validateBackupSections(mapped, present) {
       {};
     if (!isPlainRecord(schools)) {
       throw new Error("The backup contains invalid lesson school data.");
+    }
+    if (Object.keys(schools).length > 50) {
+      throw new Error("The backup contains too many lesson schedules.");
     }
     let lessonCount = 0;
     for (const [school, schedule] of Object.entries(schools)) {
@@ -542,6 +568,9 @@ function validateBackupSections(mapped, present) {
           profile.school5,
           profile.schoolNumber,
         ];
+    if (schools.length > 5) {
+      throw new Error("The backup contains too many profile school numbers.");
+    }
     const schoolNumbers = new Set();
     if (
       schools.some(
@@ -850,7 +879,7 @@ export async function createBackupData() {
   const backup = {
     format: BACKUP_FORMAT,
     formatVersion: BACKUP_FORMAT_VERSION,
-    appVersion: "4.5.4B2",
+    appVersion: "4.5.5",
     exportedAt: new Date().toISOString(),
     data: await loadState(),
   };
@@ -909,9 +938,19 @@ export async function restoreBackupData(value, mode = "merge") {
     };
     const gradeById = new Map(current.grades.map((grade) => [grade.id, grade]));
     for (const grade of imported.grades) gradeById.set(grade.id, grade);
+    if (gradeById.size > 100) {
+      throw new Error(
+        "The merged backup exceeds the maximum of 100 grades. No data was changed.",
+      );
+    }
 
     const noteById = new Map(current.notes.map((note) => [note.id, note]));
     for (const note of imported.notes) noteById.set(note.id, note);
+    if (noteById.size > 200) {
+      throw new Error(
+        `The merged backup exceeds the maximum of ${MAX_NOTES} notes. No data was changed.`,
+      );
+    }
 
     result = normalizeState({
       grades: present.has("grades")
@@ -949,23 +988,49 @@ export async function restoreBackupData(value, mode = "merge") {
 }
 
 function readLegacyState() {
-  for (const prefix of LEGACY_PREFIXES) {
-    const candidate = {
-      grades: safeParseStorage(`${prefix}_grades`, null),
-      settings: safeParseStorage(`${prefix}_settings`, null),
-      pct: safeParseStorage(`${prefix}_pct`, null),
-      info: safeParseStorage(`${prefix}_info`, null),
-      profile: safeParseStorage(`${prefix}_profile`, null),
-      lessons: safeParseStorage(`${prefix}_lessons`, null),
-    };
+  let firstError = null;
 
-    const hasData = Object.values(candidate).some((value) => value != null);
-    if (hasData) {
-      return candidate;
+  for (const prefix of LEGACY_PREFIXES) {
+    const candidate = {};
+    for (const section of [
+      "grades",
+      "settings",
+      "pct",
+      "info",
+      "profile",
+      "lessons",
+    ]) {
+      const key = `${prefix}_${section}`;
+      let raw;
+      try {
+        raw = localStorage.getItem(key);
+      } catch (error) {
+        firstError ||= error;
+        candidate[section] = null;
+        continue;
+      }
+
+      if (raw == null) {
+        candidate[section] = null;
+        continue;
+      }
+      try {
+        candidate[section] = JSON.parse(raw);
+      } catch (error) {
+        firstError ||= new Error(
+          `Legacy saved data in "${key}" is not valid JSON.`,
+          { cause: error },
+        );
+        candidate[section] = null;
+      }
+    }
+
+    if (Object.values(candidate).some((value) => value != null)) {
+      return { state: candidate, error: firstError };
     }
   }
 
-  return null;
+  return { state: null, error: firstError };
 }
 
 function readFallbackState() {
@@ -985,12 +1050,33 @@ function readFallbackState() {
     error = readError;
   }
 
-  return { state: state || readLegacyState(), error };
+  if (state) return { state, error };
+
+  const legacy = readLegacyState();
+  return { state: legacy.state, error: error || legacy.error };
 }
 
 function stateTimestamp(state) {
-  const timestamp = Number(state?._savedAt);
+  const timestamp = Number(
+    isEncryptedState(state) ? state.savedAt : state?._savedAt,
+  );
   return Number.isFinite(timestamp) && timestamp > 0 ? timestamp : 0;
+}
+
+async function decodeStoredState(state) {
+  if (state?.encrypted === true) {
+    throw new Error("Saved data uses an unsupported encryption format.");
+  }
+  const decoded = isEncryptedState(state)
+    ? await decryptStatePayload(state)
+    : state;
+  if (
+    decoded != null &&
+    (typeof decoded !== "object" || Array.isArray(decoded))
+  ) {
+    throw new Error("Saved application data has an invalid format.");
+  }
+  return decoded;
 }
 
 function hasUserData(state) {
@@ -1182,21 +1268,51 @@ async function migrateStoredState(state) {
 
 export async function loadState() {
   const fallback = readFallbackState();
+  if (fallback.error) {
+    reportStorageWarning(
+      "Some saved browser data could not be read. The original data was left untouched where possible.",
+      fallback.error,
+    );
+  }
   let indexedState = null;
+  let indexedRecord = null;
   let indexedDbError = null;
+  let indexedDecodeError = null;
 
   try {
-    indexedState = await loadFromIndexedDb();
+    indexedRecord = await loadFromIndexedDb();
+    if (indexedRecord) {
+      indexedState = await decodeStoredState(indexedRecord);
+    }
   } catch (error) {
-    indexedDbError = error;
+    if (indexedRecord && isEncryptedState(indexedRecord)) {
+      indexedDecodeError = error;
+      reportStorageWarning(
+        "IndexedDB data could not be decrypted. The database was left untouched.",
+        error,
+      );
+    } else {
+      indexedDbError = error;
+      reportStorageWarning(
+        "IndexedDB could not be read. The saved database was left untouched.",
+        error,
+      );
+    }
+  }
+
+  let fallbackState = null;
+  let fallbackDecodeError = null;
+  try {
+    fallbackState = await decodeStoredState(fallback.state);
+  } catch (error) {
+    fallbackDecodeError = error;
     reportStorageWarning(
-      "IndexedDB could not be read. The saved database was left untouched.",
+      "The local backup could not be decrypted. Its original data was left untouched.",
       error,
     );
   }
 
   if (indexedState && typeof indexedState === "object") {
-    const fallbackState = fallback.state;
     const fallbackIsNewer =
       fallbackState &&
       hasUserData(fallbackState) &&
@@ -1212,18 +1328,18 @@ export async function loadState() {
     const hasOldTaskData =
       Object.prototype.hasOwnProperty.call(indexedState, "tasks") ||
       Object.prototype.hasOwnProperty.call(fallbackState || {}, "tasks");
-    if (hasOldTaskData || fallback.error) {
+    if (hasOldTaskData || fallback.error || fallbackDecodeError) {
       await migrateStoredState(normalized);
     }
     return normalized;
   }
 
-  if (fallback.state) {
-    const normalized = normalizeState(fallback.state);
-    if (indexedDbError) {
+  if (fallbackState) {
+    const normalized = normalizeState(fallbackState);
+    if (indexedDbError || indexedDecodeError) {
       reportStorageWarning(
-        "Using the local backup because IndexedDB is unavailable. The database was not overwritten.",
-        indexedDbError,
+        "Using the local backup because IndexedDB data is unavailable. The database was not overwritten.",
+        indexedDbError || indexedDecodeError,
       );
     } else {
       await migrateStoredState(normalized);
@@ -1231,7 +1347,21 @@ export async function loadState() {
     return normalized;
   }
 
-  if (indexedDbError || fallback.error) {
+  if (
+    indexedDbError ||
+    indexedDecodeError ||
+    fallback.error ||
+    fallbackDecodeError
+  ) {
+    if (
+      indexedDbError &&
+      !window.indexedDB &&
+      !fallback.error &&
+      !fallbackDecodeError &&
+      !fallback.state
+    ) {
+      return normalizeState({});
+    }
     throw new Error(
       "Saved data could not be read. Existing data was not reset; reload or restore browser storage access and try again.",
       { cause: indexedDbError || fallback.error },
@@ -1241,22 +1371,158 @@ export async function loadState() {
   return normalizeState({});
 }
 
+export async function getEncryptionBootstrapInfo() {
+  const fallback = readFallbackState();
+  const legacy = readLegacyState();
+  let indexedState = null;
+  let indexedDbError = null;
+  try {
+    indexedState = await loadFromIndexedDb();
+  } catch (error) {
+    indexedDbError = error;
+  }
+
+  const records = [indexedState, fallback.state].filter(Boolean);
+  const encryptedEnvelopes = records.filter(isEncryptedState);
+  return {
+    encryptedEnvelope: encryptedEnvelopes[0] || null,
+    encryptedEnvelopes,
+    fallbackPresent: Boolean(fallback.state),
+    indexedStatePresent: Boolean(indexedState),
+    fallbackState: fallback.state,
+    indexedState,
+    legacyState: legacy.state,
+    fallbackError: fallback.error,
+    legacyError: legacy.error,
+    indexedDbError,
+    indexedDbAvailable: Boolean(window.indexedDB),
+  };
+}
+
+async function unlockAvailableState(passphrase, status) {
+  let lastError = null;
+  for (const envelope of status.encryptedEnvelopes || []) {
+    try {
+      await unlockStateEncryption(passphrase, envelope);
+      return;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  if (lastError) throw lastError;
+  throw new Error("No encrypted application data is available to unlock.");
+}
+
+function clearLegacyStorage() {
+  const keys = [];
+  for (let index = 0; index < localStorage.length; index += 1) {
+    const key = localStorage.key(index);
+    if (key && LEGACY_PREFIXES.some((prefix) => key.startsWith(`${prefix}_`))) {
+      keys.push(key);
+    }
+  }
+  keys.forEach((key) => localStorage.removeItem(key));
+  if (
+    keys.some((key) => localStorage.getItem(key) !== null)
+  ) {
+    throw new Error("Legacy plaintext data could not be removed safely.");
+  }
+}
+
+async function initializeEncryptedStorageLocked(passphrase) {
+  const before = await getEncryptionBootstrapInfo();
+  if (before.fallbackError || before.legacyError) {
+    throw new Error(
+      "Existing browser data could not be read completely. It was left unchanged; restore a valid backup before enabling encryption.",
+      { cause: before.fallbackError || before.legacyError },
+    );
+  }
+  if (before.indexedDbError && before.indexedDbAvailable) {
+    throw new Error(
+      "The existing database could not be checked. Encryption was not enabled and data was not changed.",
+      { cause: before.indexedDbError },
+    );
+  }
+
+  if (before.encryptedEnvelope) {
+    await unlockAvailableState(passphrase, before);
+  } else {
+    await initializeStateEncryption(passphrase);
+  }
+
+  const state = await loadState();
+  const saved = await saveState(state);
+  if (before.indexedState && !saved.indexedDbSaved) {
+    throw new Error(
+      "The encrypted database copy could not be verified. Existing data was preserved; retry when browser storage is available.",
+    );
+  }
+  if (
+    (before.fallbackState || before.legacyState) &&
+    !saved.localBackupSaved
+  ) {
+    throw new Error(
+      "The encrypted local backup could not be verified. Existing data was preserved; retry when browser storage is available.",
+    );
+  }
+
+  const after = await getEncryptionBootstrapInfo();
+  if (
+    (after.fallbackState && !isEncryptedState(after.fallbackState)) ||
+    (after.indexedState && !isEncryptedState(after.indexedState)) ||
+    (before.indexedState && !after.indexedState)
+  ) {
+    throw new Error(
+      "Encryption could not be verified for every existing data copy. The original data was not removed.",
+    );
+  }
+
+  if (before.legacyState) {
+    clearLegacyStorage();
+    const afterLegacyCleanup = await getEncryptionBootstrapInfo();
+    if (afterLegacyCleanup.legacyState || afterLegacyCleanup.legacyError) {
+      throw new Error(
+        "Legacy plaintext data could not be verified as removed. Do not clear browser data; retry migration.",
+      );
+    }
+  }
+
+  return saved;
+}
+
+export function initializeEncryptedStorage(passphrase) {
+  if (typeof navigator !== "undefined" && navigator.locks?.request) {
+    return navigator.locks.request("choryak-encryption-bootstrap", () =>
+      initializeEncryptedStorageLocked(passphrase),
+    );
+  }
+  return initializeEncryptedStorageLocked(passphrase);
+}
+
+export async function verifyStatePassphrase(passphrase) {
+  const status = await getEncryptionBootstrapInfo();
+  await unlockAvailableState(passphrase, status);
+}
+
 export function saveState(state) {
   if (loggingOut) {
     return Promise.reject(new Error("Saving is disabled while user data is being cleared."));
   }
 
   const payload = storedPayload(state);
-  let localStorageError = null;
-  try {
-    localStorage.setItem(FALLBACK_STORAGE_KEY, JSON.stringify(payload));
-  } catch (error) {
-    localStorageError = error;
-  }
-
-  const operation = saveQueue.then(() =>
-    persistState(payload, localStorageError),
-  );
+  const operation = saveQueue.then(async () => {
+    const encryptedPayload = await encryptStatePayload(payload);
+    let localStorageError = null;
+    try {
+      localStorage.setItem(
+        FALLBACK_STORAGE_KEY,
+        JSON.stringify(encryptedPayload),
+      );
+    } catch (error) {
+      localStorageError = error;
+    }
+    return persistState(encryptedPayload, localStorageError);
+  });
   saveQueue = operation.catch(() => {});
   return operation;
 }
@@ -1362,6 +1628,17 @@ export async function clearState() {
   }
 
   if (errors.length) {
+    loggingOut = false;
+    logoutChannel?.postMessage({ type: "logout-failed" });
+    try {
+      localStorage.setItem(
+        LOGOUT_SIGNAL_KEY,
+        `logout-failed:${Date.now()}:${Math.random()}`,
+      );
+      localStorage.removeItem(LOGOUT_SIGNAL_KEY);
+    } catch (error) {
+      reportStorageWarning("Could not notify other tabs that logout failed.", error);
+    }
     const error = new Error(
       "Logout could not verify that all saved application data was deleted. Close other app tabs and retry.",
       { cause: errors[0] },

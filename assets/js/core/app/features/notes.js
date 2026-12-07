@@ -1,4 +1,5 @@
-import { closeInfoModal, openInfoModal } from "../../../ui/modal.js?v=4.5.4B2";
+import { closeInfoModal, openInfoModal } from "../../../ui/modal.js?v=4.5.5";
+import { MAX_NOTES } from "../../storage.js";
 import { clean, escapeHtml, qs, setInputValue, setText, uid } from "../../../utils/helpers.js";
 
 export const notesFeature = {
@@ -32,6 +33,10 @@ export const notesFeature = {
 
     if (!title && !body) {
       this.toast.show("Лутфан ёддоштро холӣ нагузоред.");
+      return;
+    }
+    if (!this.activeNoteId && this.notes.length >= MAX_NOTES) {
+      this.toast.show(`Ҳадди аксар ${MAX_NOTES} ёддошт сабт кардан мумкин аст.`);
       return;
     }
 
@@ -129,10 +134,10 @@ export const notesFeature = {
   },
 
   flushNoteAutosave() {
-    if (!this.noteAutosaveTimer) return;
+    if (!this.noteAutosaveTimer) return true;
     clearTimeout(this.noteAutosaveTimer);
     this.noteAutosaveTimer = null;
-    this.autosaveSelectedNote();
+    return this.autosaveSelectedNote();
   },
 
   autosaveSelectedNote() {
@@ -141,6 +146,12 @@ export const notesFeature = {
     if (!title && !body) return;
 
     if (this.creatingNoteInline) {
+      if (this.notes.length >= MAX_NOTES) {
+        this.toast.show(
+          `Ҳадди аксар ${MAX_NOTES} ёддошт сабт кардан мумкин аст.`,
+        );
+        return false;
+      }
       const now = Date.now();
       const created = {
         id: uid(),
@@ -155,28 +166,29 @@ export const notesFeature = {
       this.editingNoteId = created.id;
       this.creatingNoteInline = false;
       this.save();
-      return;
+      return true;
     }
 
     const note = this.notes.find((item) => item.id === this.editingNoteId);
-    if (!note) return;
+    if (!note) return false;
     const nextTitle = title || "Ёддошт";
-    if (note.title === nextTitle && note.body === body) return;
+    if (note.title === nextTitle && note.body === body) return true;
     note.title = nextTitle;
     note.body = body;
     note.updatedAt = Date.now();
     this.save();
+    return true;
   },
 
   saveSelectedNoteEdit() {
-    this.flushNoteAutosave();
+    if (this.flushNoteAutosave() === false) return;
     const title = clean(qs("noteDetailTitleInput")?.value || "");
     const body = clean(qs("noteDetailBodyInput")?.value || "", 512);
     if (!title && !body) {
       this.toast.show("Лутфан ёддоштро холӣ нагузоред.");
       return;
     }
-    this.autosaveSelectedNote();
+    if (this.autosaveSelectedNote() === false) return;
     this.editingNoteId = null;
     this.creatingNoteInline = false;
     this.renderNotes();
