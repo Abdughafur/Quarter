@@ -97,9 +97,10 @@
   bottom: max(12px, env(safe-area-inset-bottom, 0px));
   left: 12px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 5px;
   width: calc(100% - 24px);
   max-width: 100%;
   margin: 0 auto;
@@ -115,7 +116,15 @@
     transform 650ms ease 220ms;
 }
 
-.splash .splash-developer > img {
+.splash-developer-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  max-width: 100%;
+}
+
+.splash .splash-developer-info > img {
   display: block !important;
   width: 30px !important;
   min-width: 30px !important;
@@ -131,12 +140,20 @@
   object-position: center !important;
 }
 
-.splash-developer span {
+.splash-developer-info span {
   min-width: 0;
   max-width: calc(100% - 37px);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.splash-anniversary {
+  color: var(--brand, #0284c7);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
 }
 
 .splash.showing .splash-developer {
@@ -155,11 +172,14 @@
 
 @media (max-width: 360px) {
   .splash-developer {
-    gap: 6px;
     font-size: 0.74rem;
   }
 
-  .splash .splash-developer > img {
+  .splash-developer-info {
+    gap: 6px;
+  }
+
+  .splash .splash-developer-info > img {
     width: 27px !important;
     min-width: 27px !important;
     max-width: 27px !important;
@@ -169,8 +189,12 @@
     flex-basis: 27px !important;
   }
 
-  .splash-developer span {
+  .splash-developer-info span {
     max-width: calc(100% - 34px);
+  }
+
+  .splash-anniversary {
+    font-size: 0.86rem;
   }
 }
 
