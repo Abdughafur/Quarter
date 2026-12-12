@@ -1,5 +1,5 @@
 /* sw.js */
-var APP_VERSION = "4.5.4B2";
+var APP_VERSION = "4.5.5";
 var CACHE_NAME =
   "choryak-cache-v" + APP_VERSION.toLowerCase().replace(/\./g, "-");
 
@@ -287,3 +287,4 @@ self.addEventListener("fetch", function(event) {
   event.respondWith(staleWhileRevalidate(event.request, event));
 });
 // Created by Abdughafur - Believe GOD
+

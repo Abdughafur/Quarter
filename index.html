@@ -27,7 +27,7 @@
     <link rel="icon" href="assets/images/pics/logo.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/images/pics/logo.png" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="stylesheet" href="assets/css/main.css?v=4.5.4B2" />
+    <link rel="stylesheet" href="assets/css/main.css?v=4.5.5" />
   </head>
 
   <body data-theme="light">
@@ -103,8 +103,69 @@
         </div>
       </div>
       <div class="splash-developer">
-        <img src="assets/images/pics/abdughafur.webp" alt="Абдуғафур Хуҷзода" />
-        <span>Абдуғафур Хуҷзода</span>
+        <div class="splash-developer-info">
+          <img src="assets/images/pics/abdughafur.webp" alt="Абдуғафур Хуҷзода" />
+          <span>Абдуғафур Хуҷзода</span>
+        </div>
+        <div class="splash-anniversary" hidden>Чоряк 1 сол бо шумо</div>
+      </div>
+    </div>
+    <div
+      id="anniversaryModal"
+      class="modal-backdrop anniversary-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="anniversaryTitle"
+      aria-describedby="anniversaryDescription"
+      aria-hidden="true"
+    >
+      <div class="ios-modal anniversary-modal">
+        <button
+          id="anniversaryModalClose"
+          class="anniversary-modal-close"
+          type="button"
+          aria-label="Пӯшонидани равзана"
+        >
+          ×
+        </button>
+        <div class="anniversary-modal-layout">
+          <div class="anniversary-portrait">
+            <img
+              src="assets/images/pics/abdughafur.webp"
+              alt="Абдуғафур Хуҷзода"
+              width="720"
+              height="900"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="anniversary-modal-content">
+            <header class="anniversary-modal-header">
+              <h1 id="anniversaryTitle">Як сол бо Чоряк</h1>
+              <p class="anniversary-date">25 ДЕКАБР 2025 — 25 ДЕКАБР 2026</p>
+            </header>
+            <div id="anniversaryDescription" class="anniversary-copy">
+              <h2>Салом! Ман Абдуғафур ҳастам.</h2>
+              <p>Як сол пеш ман Чорякро бо як мақсад оғоз кардам: сохтани воситаи оддӣ, муфид ва боэътимод барои осон кардани ҳисобу китоби натиҷаҳои таълимӣ.</p>
+              <p>Имрӯз ин лоиҳа яксола мешавад. Ташаккур ба ҳар касе, ки дар ин роҳ ҳамроҳи Чоряк буд.</p>
+              <p>Дар ин як сол Чоряк аз як барномаи одӣ ба воситаи муфид ва боэътимод табдил ёфт, ки кори омӯзгоронро осонтар мекунад.</p>
+              <p>Ман мехоҳам Чоряк дар соли оянда боз ҳам рушд кунад. Агар шумо идея, пешниҳод ё тавсияе барои беҳтар кардани лоиҳа дошта бошед, метавонед бо ман тамос гиред. Фикру пешниҳодҳои шумо барои рушди минбаъдаи Чоряк муҳиманд.</p>
+              <p class="anniversary-slogan">Як сол. Як идея. Як қадам ба пеш.</p>
+            </div>
+            <a
+              class="anniversary-contact-btn"
+              href="https://t.me/+992928024414"
+              target="_blank"
+              rel="noopener"
+              aria-label="Тамос барои идея дар Telegram"
+            >
+              <svg viewBox="0 0 24 24" fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true">
+                <path d="M4.02291 12.1707C1.7005 11.0864 1.89448 7.72107 4.32619 6.9105L18.2946 2.25437C20.5114 1.51543 22.6207 3.62474 21.8818 5.84155L17.2256 19.8099C16.4151 22.2417 13.0497 22.4357 11.9654 20.1132L9.43725 14.6981L4.02291 12.1707ZM13.6791 19.3128C14.0404 20.087 15.1613 20.0229 15.4316 19.2125L20.0182 5.45458L11.2859 14.1868L13.6791 19.3128ZM4.92364 8.70451C4.11327 8.97488 4.04915 10.0958 4.82337 10.4571L9.94935 12.8502L18.6816 4.11798L4.92364 8.70451Z" fill="#FFFFFF"/>
+              </svg>
+              <span>Тамос барои идея</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
     <div
@@ -1610,7 +1671,7 @@
               </div>
               <div class="about">
                 <p class="about-app-name"><strong>Чоряк</strong></p>
-                <p><strong>Нусха:</strong> v4.5.4B2 (Бета)</p>
+                <p><strong>Нусха:</strong> v4.5.5 (Бета)</p>
                 <p><strong>Таҳиягар:</strong> Abdughafur (Абдуғафур)</p>
               </div>
             </div>
@@ -1622,7 +1683,7 @@
                 барои ҳамаи омӯзгорон ройгон пешниҳод мегардад.
               </p>
               <p>
-                Айни замон барнома дар нусхаи v4.5.4B2 (Бета) қарор дорад. Дар ин
+                Айни замон барнома дар нусхаи v4.5.5 (Бета) қарор дорад. Дар ин
                 нусха ба устуворӣ, функсияҳои нав ва кори барнома диққати махсус
                 дода шудааст. Системаи барнома аз ҷониби мутахассисон ва
                 корбарон санҷида шудааст. Фунскияҳои асосии барнома дуруст кор
@@ -1894,7 +1955,7 @@
         >
           &times;
         </button>
-        <span class="share-modal-kicker">Чоряк · v4.5.4B2 (Бета)</span>
+        <span class="share-modal-kicker">Чоряк · v4.5.5 (Бета)</span>
         <h3 id="shareModalTitle">Мубодилаи барнома</h3>
         <p>Рамзи QR-ро скан кунед ё пайвандро фиристед.</p>
         <div class="share-qr-frame">
@@ -2874,7 +2935,7 @@
 
     <script type="module" src="assets/js/core/entry.js"></script>
     <script type="module" src="assets/js/core/pwa.js"></script>
-    <script type="module" src="assets/js/core/app.js?v=4.5.4B2"></script>
+    <script type="module" src="assets/js/core/app.js?v=4.5.5"></script>
     <div
       id="developerPhotoLightbox"
       class="developer-photo-lightbox"

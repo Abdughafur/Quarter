@@ -181,4 +181,84 @@ export function openInfoModal(modal, pupilInput, subjectInput) {
 export function closeInfoModal(modal) {
   modal?.classList.remove("open");
 }
+
+let anniversaryModalBound = false;
+
+function isAnniversaryPeriod() {
+  const now = new Date();
+  return (
+    now.getFullYear() === 2026 &&
+    now.getMonth() === 11 &&
+    now.getDate() >= 20 &&
+    now.getDate() <= 31
+  );
+}
+
+export function initAnniversaryBadge() {
+  if (!isAnniversaryPeriod()) return;
+  document.querySelector(".splash-anniversary")?.removeAttribute("hidden");
+}
+
+export function initAnniversaryModal(delay = 0) {
+  if (anniversaryModalBound) return;
+
+  const modal = document.getElementById("anniversaryModal");
+  if (!modal) return;
+
+  if (!isAnniversaryPeriod()) return;
+
+  anniversaryModalBound = true;
+
+  let alreadyShown = false;
+  try {
+    alreadyShown = sessionStorage.getItem("quarter-anniversary-2026") === "seen";
+  } catch (error) {
+    console.warn("Anniversary modal session state is unavailable.", error);
+  }
+  if (alreadyShown) return;
+
+  const closeButton = modal.querySelector(".anniversary-modal-close");
+  let previousFocus = null;
+  let escapeHandler = null;
+
+  const close = () => {
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    if (escapeHandler) {
+      document.removeEventListener("keydown", escapeHandler, true);
+    }
+    const target = previousFocus?.isConnected ? previousFocus : document.body;
+    target.focus?.({ preventScroll: true });
+  };
+
+  closeButton?.addEventListener("click", close);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) close();
+  });
+
+  window.setTimeout(() => {
+    if (modal.classList.contains("open")) return;
+    previousFocus =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    try {
+      sessionStorage.setItem("quarter-anniversary-2026", "seen");
+    } catch (error) {
+      console.warn("Could not save anniversary modal session state.", error);
+    }
+
+    closeButton?.focus({ preventScroll: true });
+    escapeHandler = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+      }
+    };
+    document.addEventListener("keydown", escapeHandler, true);
+  }, Math.max(0, delay));
+}
 // Created by Abdughafur - Believe GOD

@@ -1,19 +1,21 @@
 /* app.js */
-import { loadState, saveState } from "./storage.js?v=4.5.4B2";
+import { loadState, saveState } from "./storage.js?v=4.5.5";
 import { Toast } from "../ui/toast.js";
 import {
   bindModalInteractionLock,
   hasOpenModal,
   isInsideOpenModal,
-} from "../ui/modal.js?v=4.5.4B2";
+  initAnniversaryBadge,
+  initAnniversaryModal,
+} from "../ui/modal.js?v=4.5.5";
 import { clamp, clean, qs, setInputValue, whenReady } from "../utils/helpers.js";
 import { recoveryFeature } from "./app/features/recovery.js";
-import { profileFeature } from "./app/features/profile.js?v=4.5.4B2";
-import { calculatorFeature } from "./app/features/calculator.js?v=4.5.4B2";
-import { navigationFeature } from "./app/features/navigation.js?v=4.5.4B2";
-import { settingsFeature } from "./app/features/settings.js?v=4.5.4B2";
-import { notesFeature } from "./app/features/notes.js?v=4.5.4B2";
-import { lessonsFeature } from "./app/features/lessons.js?v=4.5.4B2";
+import { profileFeature } from "./app/features/profile.js?v=4.5.5";
+import { calculatorFeature } from "./app/features/calculator.js?v=4.5.5";
+import { navigationFeature } from "./app/features/navigation.js?v=4.5.5";
+import { settingsFeature } from "./app/features/settings.js?v=4.5.5";
+import { notesFeature } from "./app/features/notes.js?v=4.5.5";
+import { lessonsFeature } from "./app/features/lessons.js?v=4.5.5";
 
 export const app = {
   ...recoveryFeature,
@@ -113,6 +115,8 @@ export const app = {
     }
 
     const splash = qs("splash");
+    initAnniversaryBadge();
+    let splashDuration = 700;
     if (splash) {
       const progress = splash.querySelector(".splash-progress");
       const reducedMotion = window.matchMedia?.(
@@ -120,7 +124,7 @@ export const app = {
       ).matches;
       const progressDelay = reducedMotion ? 80 : 1800;
       const progressDuration = reducedMotion ? 160 : 1050;
-      const splashDuration = reducedMotion ? 500 : 3000;
+      splashDuration = reducedMotion ? 500 : 3000;
 
       requestAnimationFrame(() => splash.classList.add("showing"));
       if (progress) {
@@ -186,6 +190,7 @@ export const app = {
 
     // initialize nav highlight and draggable behavior
     this.setupNavDrag();
+    initAnniversaryModal(splashDuration + 500);
   },
 
   setupNavDrag() {
