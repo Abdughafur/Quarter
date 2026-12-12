@@ -29,7 +29,10 @@ async function saveProfile(profile) {
   const state = await loadState();
   return saveState({
     grades: state.grades,
-    settings: state.settings,
+    settings: {
+      ...state.settings,
+      theme: window.loginSelectedTheme || state.settings.theme || "light",
+    },
     pct: state.pct,
     info: state.info,
     profile,
@@ -48,34 +51,77 @@ function bindSchoolNumberInput(id) {
   });
 }
 
+const LOGIN_DRAFT_KEY = "quarter-login-profile-draft";
+
+function readLoginDraft() {
+  try {
+    return JSON.parse(sessionStorage.getItem(LOGIN_DRAFT_KEY) || "null") || {};
+  } catch {
+    return {};
+  }
+}
+
+function writeLoginDraft(patch = {}) {
+  const draft = { ...readLoginDraft(), ...patch };
+  try {
+    sessionStorage.setItem(LOGIN_DRAFT_KEY, JSON.stringify(draft));
+  } catch (error) {
+    console.warn("Could not persist the login form draft.", error);
+  }
+  return draft;
+}
+
+function normalizeNameValue(value) {
+  const letters = String(value || "")
+    .replace(/[^\p{L}\p{M}]/gu, "")
+    .slice(0, 32);
+  if (!letters) return "";
+  return (
+    letters[0].toLocaleUpperCase("tg") +
+    letters.slice(1).toLocaleLowerCase("tg")
+  );
+}
+
 function sanitizeLettersOnly(event) {
   const input = event.target;
   if (!input) return;
-  const value = String(input.value || "")
-    .replace(/[^\p{L}\p{M}\s'\-]/gu, "")
-    .replace(/\s{2,}/g, " ")
-    .trimStart();
-  input.value = value;
+  input.value = normalizeNameValue(input.value);
+  writeLoginDraft({
+    name: qs("profileNameInput")?.value || "",
+    surname: qs("profileSurnameInput")?.value || "",
+  });
 }
 
 async function init() {
   bindModalInteractionLock();
   const profile = await loadProfile();
-  setInputValue("profileNameInput", profile.name || "");
-  setInputValue("profileSurnameInput", profile.surname || "");
+  const loginDraft = readLoginDraft();
+  setInputValue(
+    "profileNameInput",
+    normalizeNameValue(loginDraft.name || profile.name || ""),
+  );
+  setInputValue(
+    "profileSurnameInput",
+    normalizeNameValue(loginDraft.surname || profile.surname || ""),
+  );
   const schools = Array.isArray(profile.schools)
     ? profile.schools
     : [profile.school, profile.school2, profile.school3];
   SCHOOL_INPUT_IDS.forEach((id, index) => {
-    setInputValue(id, schools[index] || "");
+    setInputValue(
+      id,
+      loginDraft.schools?.[index] || schools[index] || "",
+    );
   });
 
   const avatarImg = qs("profileAvatarPreview");
   const avatarFallback = qs("profileAvatarPreviewFallback");
   const toast = new Toast();
 
-  if (profile.avatar && avatarImg) {
-    avatarImg.src = profile.avatar;
+  const draftAvatar = loginDraft.avatar || profile.avatar;
+  if (draftAvatar) profile.avatar = draftAvatar;
+  if (draftAvatar && avatarImg) {
+    avatarImg.src = draftAvatar;
     avatarImg.style.display = "block";
     if (avatarFallback) avatarFallback.style.display = "none";
   }
@@ -89,21 +135,206 @@ async function init() {
   const restoreFileInput = qs("loginRestoreFileInput");
   const restoreStatus = qs("loginRestoreStatus");
   const restoreButton = qs("confirmLoginRestore");
+  const restoreFileName = qs("loginRestoreFileName");
+  const welcome = qs("loginWelcome");
+  const themeSetup = qs("loginTheme");
+  const themeLight = qs("loginThemeLight");
+  const themeDark = qs("loginThemeDark");
+  const backupSetup = qs("loginBackup");
+  const profileNameStep = qs("loginProfileName");
+  const profileSurnameStep = qs("loginProfileSurname");
+  const profileAvatarStep = qs("loginProfileAvatar");
+  const profileSchoolStep = qs("loginProfileSchool");
+  const profileOtherSchoolStep = qs("loginProfileOtherSchool");
+  const profileSecondSchoolStep = qs("loginProfileSecondSchool");
+  const profileConfirmStep = qs("loginProfileConfirm");
+  const profileFullName = qs("loginProfileFullName");
+  const profileAvatarName = qs("loginProfileAvatarName");
+  const profileOtherSchoolName = qs("loginProfileOtherSchoolName");
+  const profileConfirmName = qs("loginProfileConfirmName");
+  const confirmAvatarImage = qs("loginConfirmAvatarImage");
+  const confirmAvatarFallback = qs("loginConfirmAvatarFallback");
+  const profileNameInput = qs("profileNameInput");
+  const profileSurnameInput = qs("profileSurnameInput");
+  const draft = readLoginDraft();
+
+  const showProfileStep = (step) => {
+    [
+      profileNameStep,
+      profileSurnameStep,
+      profileAvatarStep,
+      profileSchoolStep,
+      profileOtherSchoolStep,
+      profileSecondSchoolStep,
+      profileConfirmStep,
+    ].forEach((section) => {
+      if (section) section.hidden = section !== step;
+    });
+    if (step?.id) {
+      writeLoginDraft({ step: step.id });
+    }
+  };
+  const updateProfileFullName = () => {
+    const name = clean(profileNameInput?.value || "");
+    const surname = clean(profileSurnameInput?.value || "");
+    const fullName = [name, surname].filter(Boolean).join(" ");
+    if (profileFullName) {
+      profileFullName.textContent = fullName || "Ному насаб";
+    }
+    if (profileAvatarName) profileAvatarName.textContent = fullName || "Ному насаб";
+    if (profileOtherSchoolName) profileOtherSchoolName.textContent = fullName || "Ному насаб";
+    if (profileConfirmName) profileConfirmName.textContent = fullName || "Ному насаб";
+  };
+  const updateProfileConfirm = () => {
+    updateProfileFullName();
+    if (confirmAvatarImage) {
+      if (profile.avatar) {
+        confirmAvatarImage.src = profile.avatar;
+        confirmAvatarImage.style.display = "block";
+        if (confirmAvatarFallback) confirmAvatarFallback.style.display = "none";
+      } else {
+        confirmAvatarImage.src = "assets/images/minai/smile.webp";
+        confirmAvatarImage.style.display = "block";
+        if (confirmAvatarFallback) confirmAvatarFallback.style.display = "none";
+      }
+    }
+  };
+
+  const draftProfileStep = {
+    loginProfileName: profileNameStep,
+    loginProfileSurname: profileSurnameStep,
+    loginProfileAvatar: profileAvatarStep,
+    loginProfileSchool: profileSchoolStep,
+    loginProfileOtherSchool: profileOtherSchoolStep,
+    loginProfileSecondSchool: profileSecondSchoolStep,
+    loginProfileConfirm: profileConfirmStep,
+  }[draft.step];
+  if (draftProfileStep && !new URLSearchParams(window.location.search).has("restore")) {
+    if (welcome) welcome.hidden = true;
+    if (themeSetup) themeSetup.hidden = true;
+    if (backupSetup) backupSetup.hidden = true;
+    updateProfileFullName();
+    updateProfileConfirm();
+    showProfileStep(draftProfileStep);
+  }
+
   const closeRestoreModal = () => {
     restoreModal?.classList.remove("open");
+    if (restoreModal) restoreModal.hidden = true;
+    if (backupSetup) backupSetup.hidden = false;
     pendingBackupData = null;
   };
 
-  qs("openLoginRestoreModal")?.addEventListener("click", () => {
-    pendingBackupData = null;
-    if (restoreFileInput) restoreFileInput.value = "";
-    if (restoreButton) restoreButton.disabled = true;
-    if (restoreStatus) {
-      restoreStatus.textContent = "Файлҳои нусхаи кӯҳна ва нав дастгирӣ мешаванд.";
-      restoreStatus.dataset.state = "";
-    }
-    restoreModal?.classList.add("open");
+  qs("loginContinueButton")?.addEventListener("click", () => {
+    if (welcome) welcome.hidden = true;
+    if (themeSetup) themeSetup.hidden = false;
   });
+  qs("loginThemeBackButton")?.addEventListener("click", () => {
+    if (themeSetup) themeSetup.hidden = true;
+    if (welcome) welcome.hidden = false;
+  });
+  qs("loginThemeContinueButton")?.addEventListener("click", () => {
+    if (themeSetup) themeSetup.hidden = true;
+    if (backupSetup) backupSetup.hidden = false;
+  });
+  qs("loginBackupBackButton")?.addEventListener("click", () => {
+    if (backupSetup) backupSetup.hidden = true;
+    if (themeSetup) themeSetup.hidden = false;
+  });
+  qs("loginBackupNoButton")?.addEventListener("click", () => {
+    if (backupSetup) backupSetup.hidden = true;
+    showProfileStep(profileNameStep);
+  });
+  qs("loginBackupYesButton")?.addEventListener("click", () => {
+    if (backupSetup) backupSetup.hidden = true;
+    if (restoreModal) {
+      restoreModal.hidden = false;
+    }
+  });
+  [themeLight, themeDark].forEach((option) => {
+    option?.addEventListener("change", () => {
+      if (!option.checked) return;
+      const theme = option.value;
+      document.body.dataset.theme = theme;
+      document.querySelector(".login-theme")?.setAttribute("data-theme", theme);
+      window.loginSelectedTheme = theme;
+    });
+  });
+
+  qs("loginNameContinueButton")?.addEventListener("click", () => {
+    if (!clean(profileNameInput?.value || "")) {
+      showNotice("Лутфан номро ворид кунед.", "error");
+      profileNameInput?.focus();
+      return;
+    }
+    showProfileStep(profileSurnameStep);
+  });
+  qs("loginNameBackButton")?.addEventListener("click", () => {
+    showProfileStep(null);
+    if (backupSetup) backupSetup.hidden = false;
+  });
+  qs("loginSurnameContinueButton")?.addEventListener("click", () => {
+    if (!clean(profileSurnameInput?.value || "")) {
+      showNotice("Лутфан насабро ворид кунед.", "error");
+      profileSurnameInput?.focus();
+      return;
+    }
+    updateProfileFullName();
+    showProfileStep(profileAvatarStep);
+  });
+  qs("loginSurnameBackButton")?.addEventListener("click", () => {
+    showProfileStep(profileNameStep);
+  });
+  qs("loginAvatarSkipButton")?.addEventListener("click", () => {
+    updateProfileFullName();
+    showProfileStep(profileSchoolStep);
+  });
+  qs("loginAvatarBackButton")?.addEventListener("click", () => {
+    showProfileStep(profileSurnameStep);
+  });
+  qs("loginSchoolBackButton")?.addEventListener("click", () => {
+    showProfileStep(profileAvatarStep);
+  });
+  qs("loginConfirmBackButton")?.addEventListener("click", () => {
+    showProfileStep(profileOtherSchoolStep);
+  });
+  qs("loginSchoolContinueButton")?.addEventListener("click", () => {
+    const school = cleanSchoolNumber(qs("profileSchoolInput")?.value);
+    if (!school) {
+      showNotice("Лутфан рақами мактабро ворид кунед.", "error");
+      qs("profileSchoolInput")?.focus();
+      return;
+    }
+    updateProfileFullName();
+    showProfileStep(profileOtherSchoolStep);
+  });
+  qs("loginOtherSchoolNoButton")?.addEventListener("click", () => {
+    qs("profileSchool2Input").value = "";
+    updateProfileConfirm();
+    showProfileStep(profileConfirmStep);
+  });
+  qs("loginOtherSchoolYesButton")?.addEventListener("click", () => {
+    showProfileStep(profileSecondSchoolStep);
+  });
+  qs("loginSecondSchoolBackButton")?.addEventListener("click", () => {
+    showProfileStep(profileOtherSchoolStep);
+  });
+  qs("loginSecondSchoolContinueButton")?.addEventListener("click", () => {
+    const secondSchool = cleanSchoolNumber(qs("profileSchool2Input")?.value);
+    if (!secondSchool) {
+      showNotice("Лутфан рақами мактаби дуюмро ворид кунед.", "error");
+      qs("profileSchool2Input")?.focus();
+      return;
+    }
+    updateProfileFullName();
+    updateProfileConfirm();
+    showProfileStep(profileConfirmStep);
+  });
+  document.querySelector(".login-avatar-actions [data-avatar-picker-trigger]")?.addEventListener("click", () => {
+    qs("profileAvatarView")?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  });
+  profileNameInput?.addEventListener("input", updateProfileFullName);
+  profileSurnameInput?.addEventListener("input", updateProfileFullName);
   qs("cancelLoginRestore")?.addEventListener("click", closeRestoreModal);
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeRestoreModal();
@@ -112,11 +343,19 @@ async function init() {
     if (event.target === restoreModal) closeRestoreModal();
   });
   if (new URLSearchParams(window.location.search).get("restore") === "1") {
-    restoreModal?.classList.add("open");
+    if (restoreModal) {
+      if (welcome) welcome.hidden = true;
+      if (themeSetup) themeSetup.hidden = true;
+      if (backupSetup) backupSetup.hidden = true;
+      restoreModal.hidden = false;
+    }
   }
 
   restoreFileInput?.addEventListener("change", async (event) => {
     const file = event.target.files?.[0];
+    if (restoreFileName) {
+      restoreFileName.textContent = file?.name || "Дохил кардани нусха";
+    }
     pendingBackupData = null;
     if (restoreButton) restoreButton.disabled = true;
     if (!restoreStatus) return;
@@ -216,7 +455,16 @@ async function init() {
       sanitizeLettersOnly(event);
     });
   });
-  SCHOOL_INPUT_IDS.forEach(bindSchoolNumberInput);
+  SCHOOL_INPUT_IDS.forEach((id) => {
+    bindSchoolNumberInput(id);
+    qs(id)?.addEventListener("input", () => {
+      writeLoginDraft({
+        schools: SCHOOL_INPUT_IDS.map((schoolId) =>
+          cleanSchoolNumber(qs(schoolId)?.value),
+        ),
+      });
+    });
+  });
 
   qs("profileAvatarInput")?.addEventListener("change", (event) => {
     const file = event.target.files?.[0];
@@ -236,6 +484,9 @@ async function init() {
       }
       if (avatarFallback) avatarFallback.style.display = "none";
       profile.avatar = reader.result || "";
+      writeLoginDraft({ avatar: profile.avatar });
+      updateProfileFullName();
+      showProfileStep(profileSchoolStep);
     };
     reader.readAsDataURL(file);
   });
@@ -250,6 +501,9 @@ async function init() {
       }
       if (avatarFallback) avatarFallback.style.display = "none";
       profile.avatar = avatar;
+      writeLoginDraft({ avatar: profile.avatar });
+      updateProfileFullName();
+      showProfileStep(profileSchoolStep);
     },
   });
 
@@ -300,6 +554,9 @@ async function init() {
 
     try {
       const result = await saveProfile(updatedProfile);
+      try {
+        sessionStorage.removeItem(LOGIN_DRAFT_KEY);
+      } catch {}
       if (!result.indexedDbSaved) {
         showNotice(
           "Профил дар нусхаи маҳаллии браузер сабт шуд, аммо IndexedDB дастрас нест.",

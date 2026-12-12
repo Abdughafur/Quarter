@@ -1,36 +1,35 @@
-/* main.css - Чоряк v4.5.5 (Beta)
+/* main.css - Чоряк v4.5.4B2 (Beta)
  Copyright (c) 2026 Abdughafur. All rights reserved.
 */
 @import url("./core/reset.css");
-@import url("./core/variables.css?v=4.5.5");
-@import url("./themes/light.css?v=4.5.5");
-@import url("./themes/dark.css?v=4.5.5");
+@import url("./core/variables.css?v=4.5.4B2");
+@import url("./themes/light.css?v=4.5.4B2");
+@import url("./themes/dark.css?v=4.5.4B2");
 @import url("./themes/glass.css");
 @import url("./core/base.css");
 @import url("./core/typography.css");
 @import url("./core/animations.css");
 @import url("./layout/grid.css");
-@import url("./layout/container.css?v=4.5.5");
+@import url("./layout/container.css?v=4.5.4B2");
 @import url("./layout/header.css");
 @import url("./layout/footer.css");
-@import url("./layout/navigation.css?v=4.5.5");
+@import url("./layout/navigation.css?v=4.5.4B2");
 @import url("./components/buttons.css");
-@import url("./components/cards.css?v=4.5.5");
+@import url("./components/cards.css?v=4.5.4B2");
 @import url("./components/inputs.css");
 @import url("./components/switches.css");
-@import url("./components/modal.css?v=4.5.5");
+@import url("./components/modal.css?v=4.5.4B2");
 @import url("./components/toast.css");
-@import url("./components/charts.css?v=4.5.5");
+@import url("./components/charts.css?v=4.5.4B2");
 @import url("./components/keypad.css");
-@import url("./components/loader.css?v=4.5.5");
+@import url("./components/loader.css?v=4.5.4B2");
 @import url("./components/badges.css");
-@import url("./pages/home.css?v=4.5.5");
-@import url("./pages/calendar.css?v=4.5.5");
-@import url("./pages/lessons.css?v=4.5.5");
-@import url("./pages/percent.css?v=4.5.5");
-@import url("./pages/ai.css?v=4.5.5");
-@import url("./pages/settings.css?v=4.5.5");
-@import url("./pages/login.css");
+@import url("./pages/home.css?v=4.5.4B2");
+@import url("./pages/calendar.css?v=4.5.4B2");
+@import url("./pages/lessons.css?v=4.5.4B2");
+@import url("./pages/percent.css?v=4.5.4B2");
+@import url("./pages/ai.css?v=4.5.4B2");
+@import url("./pages/settings.css?v=4.5.4B2");
 @import url("./pages/landing.css");
 @import url("./utilities/spacing.css");
 @import url("./utilities/colors.css");

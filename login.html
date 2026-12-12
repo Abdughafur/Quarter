@@ -1,269 +1,191 @@
 <!doctype html>
 <html lang="tg">
-  <!-- Copyright 2026 - Abdughafur Khujzoda -->
-
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#0284c7" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Чоряк" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#007aff" />
     <title>Чоряк — Воридшавӣ</title>
     <link rel="icon" href="assets/images/pics/logo.png" type="image/png" />
-    <link rel="apple-touch-icon" href="assets/images/pics/logo.png" />
-    <link rel="manifest" href="manifest.json" />
-    <link rel="stylesheet" href="assets/css/main.css?v=4.5.5" />
+    <link rel="stylesheet" href="assets/css/design2/login.css?v=4.5.21B" />
   </head>
+  <body class="login-design">
+    <main class="login-welcome" id="loginWelcome">
+      <h1>Ба Чоряк<br />хуш омадед.</h1>
+      <button type="button" class="login-primary-button" id="loginContinueButton">Идома</button>
+      <img class="login-welcome-robot" src="assets/images/minai/smile.webp" alt="Роботи Чоряк" />
+    </main>
 
-  <body class="profile-page" data-theme="light">
-    <div class="profile-page-shell">
-      <aside class="profile-page-visual" aria-label="Манзараи кӯҳистон">
-        <img
-          class="profile-page-visual-image"
-          src="assets/images/pics/mountain.webp"
-          alt=""
-        />
-        <div class="profile-page-visual-overlay">
-          <span class="profile-page-visual-brand">Чоряк</span>
-          <p>Ҳисобу китобро дақиқтар ва осонтар иҷро кунед.</p>
-          <span class="profile-page-visual-caption"
-            >Барномаи ҳамроҳи омӯзгор</span
-          >
-        </div>
-      </aside>
-
-      <main class="profile-page-content">
-        <section
-          class="profile-setup-modal profile-page-modal"
-          aria-labelledby="profilePageTitle"
-        >
-          <div class="profile-setup-header">
-            <img
-              class="profile-page-logo"
-              src="assets/images/pics/logo.png"
-              alt="Нишонаи Чоряк"
-            />
-            <h1 class="profile-setup-title" id="profilePageTitle">Чоряк</h1>
-          </div>
-
-          <p class="profile-setup-welcome">
-            Ба Чоряк хуш омадед. Барои оғоз профили омӯзгории худро созед.
-          </p>
-          <div id="toast" role="status" aria-live="polite"></div>
-
-          <div class="profile-setup-form">
-            <label
-              class="profile-setup-avatar-label profile-page-avatar-label"
-              for="profileAvatarInput"
-              data-avatar-picker-trigger
-            >
-              <div
-                id="profileAvatarView"
-                class="profile-setup-avatar-preview profile-page-avatar"
-              >
-                <img id="profileAvatarPreview" src="" alt="Акс" />
-                <span id="profileAvatarPreviewFallback">Ч</span>
-              </div>
-              <div class="profile-page-avatar-copy">
-                <span class="profile-setup-upload-text">Акси профил</span>
-                <span class="profile-page-avatar-hint"
-                  >Аксро интихоб кунед ё аз галерея илова намоед.</span
-                >
-                <span class="profile-page-avatar-action"
-                  >Иваз кардани акс <span aria-hidden="true">→</span></span
-                >
-              </div>
-              <input id="profileAvatarInput" type="file" accept="image/*" />
-            </label>
-
-            <input
-              id="profileNameInput"
-              class="input-field profile-setup-input"
-              type="text"
-              placeholder="Номи шумо"
-              autocomplete="given-name"
-              inputmode="text"
-              aria-label="Номи шумо"
-            />
-            <input
-              id="profileSurnameInput"
-              class="input-field profile-setup-input"
-              type="text"
-              placeholder="Насаби шумо"
-              autocomplete="family-name"
-              inputmode="text"
-              aria-label="Насаби шумо"
-            />
-            <div class="profile-school-fields" aria-label="Рақамҳои мактаб">
-              <label class="profile-school-field profile-school-field-primary" for="profileSchoolInput">
-                <span class="profile-school-label">
-                  <strong>Мактаби асосӣ</strong>
-                  <span>Ҳатмӣ</span>
-                </span>
-                <input
-                  id="profileSchoolInput"
-                  class="input-field profile-setup-input"
-                  type="text"
-                  placeholder="Рақами мактаб"
-                  autocomplete="off"
-                  inputmode="numeric"
-                  pattern="[0-9]*"
-                  maxlength="4"
-                  aria-label="Рақами мактаби асосӣ"
-                  required
-                />
-              </label>
-              <label class="profile-school-field" for="profileSchool2Input">
-                <span class="profile-school-label">
-                  <strong>Мактаби иловагӣ</strong>
-                  <span>Ихтиёрӣ</span>
-                </span>
-                <input
-                  id="profileSchool2Input"
-                  class="input-field profile-setup-input"
-                  type="text"
-                  placeholder="Рақами мактаби дуюм"
-                  autocomplete="off"
-                  inputmode="numeric"
-                  pattern="[0-9]*"
-                  maxlength="4"
-                  aria-label="Рақами мактаби дуюм, ихтиёрӣ"
-                />
-              </label>
-              <label class="profile-school-field" for="profileSchool3Input">
-                <span class="profile-school-label">
-                  <strong>Мактаби иловагӣ</strong>
-                  <span>Ихтиёрӣ</span>
-                </span>
-                <input
-                  id="profileSchool3Input"
-                  class="input-field profile-setup-input"
-                  type="text"
-                  placeholder="Рақами мактаби сеюм"
-                  autocomplete="off"
-                  inputmode="numeric"
-                  pattern="[0-9]*"
-                  maxlength="4"
-                  aria-label="Рақами мактаби сеюм, ихтиёрӣ"
-                />
-              </label>
-              <label class="profile-school-field" for="profileSchool4Input">
-                <span class="profile-school-label">
-                  <strong>Мактаби иловагӣ</strong>
-                  <span>Ихтиёрӣ</span>
-                </span>
-                <input id="profileSchool4Input" class="input-field profile-setup-input"
-                  type="text" placeholder="Рақами мактаби чорум" autocomplete="off"
-                  inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="Рақами мактаби чорум, ихтиёрӣ" />
-              </label>
-              <label class="profile-school-field" for="profileSchool5Input">
-                <span class="profile-school-label">
-                  <strong>Мактаби иловагӣ</strong>
-                  <span>Ихтиёрӣ</span>
-                </span>
-                <input id="profileSchool5Input" class="input-field profile-setup-input"
-                  type="text" placeholder="Рақами мактаби панҷум" autocomplete="off"
-                  inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="Рақами мактаби панҷум, ихтиёрӣ" />
-              </label>
-            </div>
-
-            <label class="login-privacy-agreement" for="privacyAgreementInput">
-              <input id="privacyAgreementInput" type="checkbox" required />
-              <span
-                >Ман бо
-                <a href="privacy.html" target="_blank" rel="noopener"
-                  >сиёсати махфият</a
-                >
-                розӣ ҳастам.</span
-              >
-            </label>
-
-            <button
-              class="btn profile-setup-btn"
-              type="button"
-              id="saveProfileButton"
-            >
-              Сабт ва идома
-            </button>
-            <button id="openLoginRestoreModal" class="btn secondary login-backup-button"
-              type="button">
-              Воридшавӣ аз нусхаи эҳтиётӣ
-            </button>
-          </div>
-        </section>
-        <footer class="login-page-footer">
-          © 2026 Abdughafur Khujzoda · “Чоряк” · Ҳамаи ҳуқуқҳо ҳифз карда
-          шудаанд.
-        </footer>
-      </main>
-    </div>
-
-    <div id="loginRestoreModal" class="modal-backdrop" role="dialog" aria-modal="true"
-      aria-labelledby="loginRestoreTitle">
-      <div class="ios-modal backup-modal backup-restore-modal">
-        <div class="backup-modal-heading">
-          <span class="backup-modal-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 3 19 6v5c0 4.7-2.8 8.1-7 10-4.2-1.9-7-5.3-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-              <path d="M12 8v7m-3-3 3 3 3-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-          <div>
-            <p class="backup-modal-eyebrow">ВОРИДШАВИИ МАҲАЛЛӢ</p>
-            <h3 id="loginRestoreTitle">Воридшавӣ аз нусха</h3>
-          </div>
-        </div>
-        <p class="backup-security-warning">
-          Нусха маълумоти шахсӣ, баҳоҳо ва ёддоштҳоро дар бар гирифта метавонад.
-          Барои амният файли нусхаро ба касе нафиристед ва дар шабакаҳои иҷтимоӣ нашр накунед.
-          Файл танҳо дар ҳамин дастгоҳ хонда мешавад.
-        </p>
-        <label class="backup-file-drop" for="loginRestoreFileInput">
-          <input id="loginRestoreFileInput" type="file" accept=".json,application/json" />
-          <span class="backup-file-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5h14v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-          <span class="backup-file-copy">
-            <strong>Файли нусхаро интихоб кунед</strong>
-            <small>Нусхаи пурраи JSON · то 25 МБ</small>
-          </span>
-          <span class="backup-file-select">Интихоб</span>
+    <main class="login-theme" id="loginTheme" hidden>
+      <h1>Чорякро бо<br />кадом тарҳ<br />меписандед?</h1>
+      <div class="login-theme-options" role="radiogroup" aria-label="Тарҳи барнома">
+        <label class="login-theme-option">
+          <input id="loginThemeLight" type="radio" name="loginTheme" value="light" checked />
+          <span>Равшан</span>
         </label>
-        <p id="loginRestoreStatus" class="backup-import-status" role="status" aria-live="polite">
-          Файлҳои нусхаи кӯҳна ва нав дастгирӣ мешаванд.
-        </p>
-        <div class="modal-actions">
-          <button id="cancelLoginRestore" class="btn secondary" type="button">Бозгашт</button>
-          <button id="confirmLoginRestore" class="btn" type="button" disabled>
-            Барқарорсозӣ
-          </button>
+        <label class="login-theme-option">
+          <input id="loginThemeDark" type="radio" name="loginTheme" value="dark" />
+          <span>Торик</span>
+        </label>
+      </div>
+      <button type="button" class="login-primary-button" id="loginThemeContinueButton">Идома</button>
+      <button type="button" class="login-back-button" id="loginThemeBackButton" aria-label="Бозгашт">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <img class="login-theme-robot" src="assets/images/minai/ai.webp" alt="Роботи Чоряк" />
+    </main>
+
+    <main class="login-backup" id="loginBackup" hidden>
+      <h1>Аз маъулмоти худ <br />нусха доред?</h1>
+      <div class="login-backup-actions">
+        <button type="button" class="login-backup-no" id="loginBackupNoButton">Не</button>
+        <button type="button" class="login-backup-yes" id="loginBackupYesButton">Балe</button>
+      </div>
+      <button type="button" class="login-back-button" id="loginBackupBackButton" aria-label="Бозгашт">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <img class="login-backup-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" />
+    </main>
+
+    <main class="login-profile-step" id="loginProfileName" hidden>
+      <h1>Номи шумо<br />чист?</h1>
+      <label class="login-step-field" for="profileNameInput">
+        <input id="profileNameInput" type="text" autocomplete="given-name" maxlength="32" pattern="[\\p{L}\\s]+" placeholder="Номи шумо" />
+      </label>
+      <div class="login-step-actions">
+        <button type="button" class="login-step-back" id="loginNameBackButton" aria-label="Бозгашт">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button type="button" class="login-step-continue" id="loginNameContinueButton">Идома</button>
+      </div>
+      <img class="login-step-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" />
+    </main>
+
+    <main class="login-profile-step" id="loginProfileSurname" hidden>
+      <h1>Насаби шумо<br />чист?</h1>
+      <label class="login-step-field" for="profileSurnameInput">
+        <input id="profileSurnameInput" type="text" autocomplete="family-name" maxlength="32" pattern="[\\p{L}\\s]+" placeholder="Насаби шумо" />
+      </label>
+      <div class="login-step-actions">
+        <button type="button" class="login-step-back" id="loginSurnameBackButton" aria-label="Бозгашт">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button type="button" class="login-step-continue" id="loginSurnameContinueButton">Идома</button>
+      </div>
+      <img class="login-step-robot" src="assets/images/minai/smile.webp" alt="Роботи Чоряк" />
+    </main>
+
+    <main class="login-profile-step" id="loginProfileAvatar" hidden>
+      <h1><span id="loginProfileAvatarName">Ному насаб</span>.<br />Акси худро<br />интихоб кунед.</h1>
+      <div class="login-profile-avatar-preview" id="profileAvatarView" data-avatar-picker-trigger>
+        <img id="profileAvatarPreview" src="" alt="Акси профил" />
+        <span id="profileAvatarPreviewFallback">Ч</span>
+      </div>
+      <input id="profileAvatarInput" type="file" accept="image/*" hidden />
+      <div class="login-avatar-actions">
+        <button type="button" class="login-step-continue" data-avatar-picker-trigger>Интихоб</button>
+      </div>
+      <div class="login-step-actions">
+        <button type="button" class="login-step-back" id="loginAvatarBackButton" aria-label="Бозгашт">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button type="button" class="login-step-no" id="loginAvatarSkipButton">Лозим не</button>
+      </div>
+      <img class="login-step-robot" src="assets/images/minai/ai.webp" alt="Роботи Чоряк" />
+    </main>
+
+    <main class="login-profile-step" id="loginProfileSchool" hidden>
+      <h1><span id="loginProfileFullName">Ному насаб</span>.<br />Шумо дар<br />кадом мактаб<br />дарс медихед?</h1>
+      <label class="login-step-field" for="profileSchoolInput">
+        <input id="profileSchoolInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="№ мактаб" required />
+      </label>
+      <div class="login-school-actions">
+        <button type="button" class="login-step-back" id="loginSchoolBackButton" aria-label="Бозгашт">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button type="button" class="login-step-continue" id="loginSchoolContinueButton">Идома</button>
+      </div>
+      <img class="login-step-robot" src="assets/images/minai/hello.webp" alt="Роботи Чоряк" />
+    </main>
+
+    <main class="login-profile-step" id="loginProfileOtherSchool" hidden>
+      <h1><span id="loginProfileOtherSchoolName">Ному насаб</span>. Оё<br />дар мактабҳои<br />дигар фаъолият<br />доред?</h1>
+      <div class="login-other-school-actions">
+        <button type="button" class="login-step-no" id="loginOtherSchoolNoButton">Не</button>
+        <button type="button" class="login-step-continue" id="loginOtherSchoolYesButton">Балe</button>
+      </div>
+      <img class="login-step-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" />
+    </main>
+
+    <main class="login-profile-step" id="loginProfileSecondSchool" hidden>
+      <h1>Боз дар кадом<br />мактаб<br />фаъолият доред?</h1>
+      <label class="login-step-field" for="profileSchool2Input">
+        <input id="profileSchool2Input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="№ мактаб" />
+      </label>
+      <div class="login-school-actions">
+        <button type="button" class="login-step-back" id="loginSecondSchoolBackButton" aria-label="Бозгашт">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button type="button" class="login-step-continue" id="loginSecondSchoolContinueButton">Идома</button>
+      </div>
+      <input id="profileSchool3Input" type="hidden" />
+      <input id="profileSchool4Input" type="hidden" />
+      <input id="profileSchool5Input" type="hidden" />
+      <img class="login-step-robot" src="assets/images/minai/smile.webp" alt="Роботи Чоряк" />
+    </main>
+
+    <main class="login-profile-step" id="loginProfileConfirm" hidden>
+      <div class="login-profile-confirm-preview">
+        <div class="login-confirm-app">
+          <img src="assets/images/pics/logo.png" alt="Чоряк" />
+        </div>
+        <div class="login-confirm-avatar" id="loginConfirmAvatar">
+          <img id="loginConfirmAvatarImage" src="" alt="Акси профил" />
+          <span id="loginConfirmAvatarFallback">Ч</span>
         </div>
       </div>
-    </div>
+      <h1><span id="loginProfileConfirmName">Ному насаб</span>. Профили<br />шумо сохта шуд ба<br />сиёсати махфият<br />шавед ва ба барнома<br />дохил шавед.</h1>
+      <label class="login-confirm-agreement" for="privacyAgreementInput">
+        <input id="privacyAgreementInput" type="checkbox" />
+        <span>Ман ба сиёсати махфият розӣ ҳастам.</span>
+      </label>
+      <div class="login-confirm-actions">
+        <button type="button" class="login-step-back" id="loginConfirmBackButton" aria-label="Бозгашт">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button type="button" class="login-primary-button" id="saveProfileButton">Оғоз</button>
+      </div>
+    </main>
 
-    <div class="tiny-screen-warning" role="alert" aria-labelledby="tinyScreenTitle">
+    <main class="login-restore" id="loginRestoreModal" aria-labelledby="loginRestoreTitle" hidden>
+      <h1 id="loginRestoreTitle">Нусхаи худро<br />ворид кунед.</h1>
+      <label class="login-restore-file" for="loginRestoreFileInput">
+        <span id="loginRestoreFileName">Дохил кардани нусха</span>
+        <input id="loginRestoreFileInput" type="file" accept=".json,application/json" />
+      </label>
+      <p id="loginRestoreStatus" class="login-restore-status" role="status" aria-live="polite"></p>
+      <div class="login-restore-actions">
+        <button class="login-restore-back" id="cancelLoginRestore" type="button">Ба қафо</button>
+        <button class="login-restore-continue" id="confirmLoginRestore" type="button" disabled>Идома</button>
+      </div>
+      <img class="login-restore-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" />
+    </main>
+
+    <div class="tiny-screen-warning" role="alert" aria-label="Экрани хеле хурд">
       <div class="tiny-screen-card">
         <img class="tiny-screen-logo" src="assets/images/pics/logo.png" alt="" />
         <p class="tiny-screen-brand">Чоряк</p>
-        <h1 id="tinyScreenTitle">Экрани шумо хеле хурд аст</h1>
-        <p class="tiny-screen-message">
-          Барои истифодаи дурусти барнома экрани 280px ё калонтар лозим аст.
-        </p>
-        <p class="tiny-screen-requirement">Ҳадди ақал <strong>280px</strong></p>
+        <h1>Экрани шумо хеле хурд аст</h1>
+        <p>Барои истифодаи дурусти барнома экрани 280px ё калонтар лозим аст.</p>
+        <p>Ҳадди ақал <strong>280px</strong></p>
       </div>
     </div>
 
     <script type="module" src="assets/js/core/entry.js"></script>
     <script type="module" src="assets/js/core/pwa.js"></script>
-    <script type="module" src="assets/js/core/login.js?v=4.5.5"></script>
+    <script type="module" src="assets/js/core/login.js?v=4.5.21B"></script>
   </body>
 </html>
-
-<!-- by Abdughafur -->
-<!-- BELIEVE IN GOD -->
-<!-- Created by Abdughafur - Believe GOD -->
