@@ -194,68 +194,73 @@ function isAnniversaryPeriod() {
   );
 }
 
+function wasAnniversaryDismissed() {
+  try {
+    return localStorage.getItem("quarter-anniversary-2026-dismissed") === "true";
+  } catch (error) {
+    console.warn("Anniversary modal preference is unavailable.", error);
+    return false;
+  }
+}
+
 export function initAnniversaryBadge() {
   if (!isAnniversaryPeriod()) return;
   document.querySelector(".splash-anniversary")?.removeAttribute("hidden");
 }
 
 export function initAnniversaryModal(delay = 0) {
-  if (anniversaryModalBound) return;
+  if (anniversaryModalBound || !isAnniversaryPeriod()) return;
 
   const modal = document.getElementById("anniversaryModal");
-  if (!modal) return;
-
-  if (!isAnniversaryPeriod()) return;
+  if (!modal || wasAnniversaryDismissed()) return;
 
   anniversaryModalBound = true;
-
-  let alreadyShown = false;
-  try {
-    alreadyShown = sessionStorage.getItem("quarter-anniversary-2026") === "seen";
-  } catch (error) {
-    console.warn("Anniversary modal session state is unavailable.", error);
-  }
-  if (alreadyShown) return;
-
-  const closeButton = modal.querySelector(".anniversary-modal-close");
+  const closeButton = modal.querySelector("#anniversaryModalClose");
   let previousFocus = null;
   let escapeHandler = null;
 
-  const close = () => {
+  const close = (rememberDismissal = false) => {
     if (!modal.classList.contains("open")) return;
+
+    if (rememberDismissal) {
+      try {
+        localStorage.setItem("quarter-anniversary-2026-dismissed", "true");
+      } catch (error) {
+        console.warn("Could not save anniversary modal preference.", error);
+      }
+    }
+
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
     if (escapeHandler) {
       document.removeEventListener("keydown", escapeHandler, true);
+      escapeHandler = null;
     }
+
     const target = previousFocus?.isConnected ? previousFocus : document.body;
     target.focus?.({ preventScroll: true });
   };
 
-  closeButton?.addEventListener("click", close);
+  closeButton?.addEventListener("click", () => close(true));
   modal.addEventListener("click", (event) => {
-    if (event.target === modal) close();
+    if (event.target === modal) close(false);
   });
 
   window.setTimeout(() => {
-    if (modal.classList.contains("open")) return;
+    if (modal.classList.contains("open") || wasAnniversaryDismissed()) return;
+
     previousFocus =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
-    try {
-      sessionStorage.setItem("quarter-anniversary-2026", "seen");
-    } catch (error) {
-      console.warn("Could not save anniversary modal session state.", error);
-    }
-
     closeButton?.focus({ preventScroll: true });
+
     escapeHandler = (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        close();
+        close(false);
       }
     };
     document.addEventListener("keydown", escapeHandler, true);
