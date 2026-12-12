@@ -1143,4 +1143,210 @@ body.modal-open {
   animation: none !important;
   transform: none !important;
 }
+
+/* ---------- Avatar picker v4.6: sheet on phones, dialog on desktop ---------- */
+.avatar-picker-backdrop {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(6, 17, 28, 0.5);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+.avatar-picker-modal {
+  width: min(480px, 100%);
+  max-height: min(640px, calc(100dvh - 48px));
+  padding: 26px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.6);
+  animation: avatarPickerPop 0.32s cubic-bezier(0.22, 0.9, 0.24, 1) both;
+}
+
+@keyframes avatarPickerPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.avatar-picker-header {
+  gap: 14px;
+}
+
+.avatar-picker-kicker {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--primary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.avatar-picker-header h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.avatar-picker-header p {
+  max-width: 340px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.avatar-picker-close {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.avatar-picker-close:hover,
+.avatar-picker-close:focus-visible {
+  background: rgba(2, 132, 199, 0.12);
+  color: var(--primary);
+  transform: none;
+}
+
+.avatar-picker-meta {
+  margin: 24px 0 12px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.avatar-picker-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.avatar-option {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.avatar-option img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-option:hover,
+.avatar-option:focus-visible {
+  border-color: var(--primary);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 12px 24px -12px rgba(2, 132, 199, 0.6);
+}
+
+.avatar-gallery-btn {
+  border: 1.5px dashed rgba(2, 132, 199, 0.45);
+  background: rgba(2, 132, 199, 0.07);
+  color: var(--primary);
+  font-size: 1.5rem;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.avatar-gallery-btn:hover,
+.avatar-gallery-btn:focus-visible {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(2, 132, 199, 0.14);
+}
+
+@media (max-width: 760px) {
+  .avatar-picker-backdrop {
+    align-items: flex-end;
+    padding: 0;
+    background: rgba(6, 17, 28, 0.45);
+  }
+
+  .avatar-picker-modal {
+    position: relative;
+    width: 100%;
+    max-height: 88dvh;
+    margin: 0;
+    padding: 26px 18px calc(22px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 28px 28px 0 0;
+    animation: avatarPickerSheetUp 0.34s cubic-bezier(0.22, 0.9, 0.24, 1) both;
+  }
+
+  .avatar-picker-modal::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 40px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--muted);
+    opacity: 0.28;
+    transform: translateX(-50%);
+  }
+
+  .avatar-picker-header h3 {
+    font-size: 1.15rem;
+  }
+
+  .avatar-picker-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .avatar-picker-meta {
+    margin-top: 20px;
+  }
+}
+
+@keyframes avatarPickerSheetUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+[data-ui-kit="low"] .avatar-picker-modal {
+  animation: none !important;
+  transform: none !important;
+}
 /* Created by Abdughafur - Believe GOD */
