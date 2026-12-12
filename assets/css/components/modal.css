@@ -22,33 +22,33 @@
   z-index: 2200;
   align-items: center;
   padding:
-    max(18px, env(safe-area-inset-top))
-    18px
-    max(18px, env(safe-area-inset-bottom));
+    max(16px, env(safe-area-inset-top))
+    16px
+    max(16px, env(safe-area-inset-bottom));
 }
 
-.anniversary-modal {
+.anniversary-modal-backdrop .anniversary-modal {
   position: relative;
-  width: min(920px, 100%);
-  max-height: calc(100vh - 36px);
-  max-height: calc(100dvh - 36px);
+  display: block;
+  width: min(980px, 100%);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow: hidden;
   padding: 0;
-  border-radius: 30px;
+  border-radius: 28px;
   color: var(--text);
-  background:
-    linear-gradient(145deg, var(--card), var(--card2));
+  background: linear-gradient(145deg, var(--card), var(--card2));
 }
 
 .anniversary-modal-layout {
   display: grid;
-  grid-template-columns: minmax(260px, 38%) minmax(0, 62%);
-  min-height: min(700px, calc(100dvh - 36px));
-  max-height: calc(100dvh - 36px);
+  grid-template-columns: minmax(280px, 40%) minmax(0, 60%);
+  min-height: min(680px, calc(100dvh - 32px));
+  max-height: calc(100dvh - 32px);
 }
 
 .anniversary-portrait {
-  min-height: 520px;
+  min-height: 600px;
   overflow: hidden;
   border-right: 1px solid var(--border);
   background: var(--soft);
@@ -63,42 +63,17 @@
 }
 
 .anniversary-modal-content {
+  display: flex;
   min-width: 0;
+  flex-direction: column;
   overflow-y: auto;
-  padding: 38px 38px 30px;
+  padding: 34px 34px 28px;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
 }
 
-.anniversary-modal-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 3;
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--card) 92%, transparent);
-  color: var(--text);
-  font-size: 1.7rem;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.anniversary-modal-close:hover,
-.anniversary-modal-close:focus-visible {
-  color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 10%, var(--card));
-}
-
 .anniversary-modal-header {
-  padding-right: 44px;
+  padding-right: 0;
 }
 
 .anniversary-modal-header h1 {
@@ -121,7 +96,7 @@
 
 .anniversary-copy {
   max-width: 620px;
-  margin-top: 24px;
+  margin-top: 22px;
 }
 
 .anniversary-copy h2 {
@@ -141,7 +116,7 @@
 }
 
 .anniversary-copy .anniversary-slogan {
-  margin: 18px 0 20px;
+  margin: 18px 0 18px;
   color: var(--primary);
   font-size: clamp(1.05rem, 2.4vw, 1.25rem);
   font-weight: 950;
@@ -152,6 +127,7 @@
   display: flex;
   width: 100%;
   min-height: 54px;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   gap: 10px;
@@ -178,6 +154,35 @@
   transform: translateY(0);
 }
 
+.anniversary-modal-dismiss {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 850;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.anniversary-modal-dismiss:hover,
+.anniversary-modal-dismiss:focus-visible {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 9%, var(--card));
+}
+
+.anniversary-modal-dismiss:active {
+  transform: scale(0.99);
+}
+
 .anniversary-modal-backdrop.open .anniversary-modal {
   animation: anniversaryModalIn 240ms var(--ease) both;
 }
@@ -202,7 +207,7 @@
       0;
   }
 
-  .anniversary-modal {
+  .anniversary-modal-backdrop .anniversary-modal {
     width: 100%;
     max-height: calc(100dvh - max(8px, env(safe-area-inset-top)));
     border-radius: 28px 28px 0 0;
@@ -217,8 +222,8 @@
   }
 
   .anniversary-portrait {
-    height: clamp(190px, 29dvh, 260px);
-    min-height: 190px;
+    height: clamp(230px, 34dvh, 300px);
+    min-height: 230px;
     border-right: 0;
     border-bottom: 1px solid var(--border);
   }
@@ -229,17 +234,7 @@
 
   .anniversary-modal-content {
     overflow: visible;
-    padding: 24px 18px calc(18px + env(safe-area-inset-bottom));
-  }
-
-  .anniversary-modal-close {
-    position: fixed;
-    top: max(18px, env(safe-area-inset-top));
-    right: 14px;
-  }
-
-  .anniversary-modal-header {
-    padding-right: 52px;
+    padding: 24px 18px calc(20px + env(safe-area-inset-bottom));
   }
 
   .anniversary-modal-header h1 {
@@ -256,6 +251,10 @@
 
   .anniversary-contact-btn {
     min-height: 56px;
+  }
+
+  .anniversary-modal-dismiss {
+    min-height: 50px;
   }
 }
 
@@ -275,7 +274,8 @@
     animation-duration: 0.01ms;
   }
 
-  .anniversary-contact-btn {
+  .anniversary-contact-btn,
+  .anniversary-modal-dismiss {
     transition-duration: 0.01ms;
   }
 }
