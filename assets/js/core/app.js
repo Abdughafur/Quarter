@@ -12,7 +12,7 @@ import { clamp, clean, qs, setInputValue, whenReady } from "../utils/helpers.js"
 import { recoveryFeature } from "./app/features/recovery.js";
 import { profileFeature } from "./app/features/profile.js?v=4.5.5";
 import { calculatorFeature } from "./app/features/calculator.js?v=4.5.5";
-import { navigationFeature } from "./app/features/navigation.js?v=4.5.5";
+import { navigationFeature } from "./app/features/navigation.js?v=4.5.7";
 import { settingsFeature } from "./app/features/settings.js?v=4.5.5";
 import { notesFeature } from "./app/features/notes.js?v=4.5.5";
 import { lessonsFeature } from "./app/features/lessons.js?v=4.5.5";
@@ -122,9 +122,9 @@ export const app = {
       const reducedMotion = window.matchMedia?.(
         "(prefers-reduced-motion: reduce)",
       ).matches;
-      const progressDelay = reducedMotion ? 80 : 1800;
-      const progressDuration = reducedMotion ? 160 : 1050;
-      splashDuration = reducedMotion ? 500 : 3000;
+      const progressDelay = reducedMotion ? 80 : 250;
+      const progressDuration = reducedMotion ? 160 : 800;
+      splashDuration = reducedMotion ? 500 : 1400;
 
       requestAnimationFrame(() => splash.classList.add("showing"));
       if (progress) {
@@ -148,7 +148,7 @@ export const app = {
         setTimeout(() => {
           splash.classList.add("hide");
           splash.setAttribute("aria-hidden", "true");
-        }, 420);
+        }, 360);
       }, splashDuration);
     }
 
@@ -217,6 +217,7 @@ export const app = {
         : button;
 
     const indicator = nav.querySelector(".nav-active-indicator");
+    let activeButton = nav.querySelector(".nav-btn.active") || buttons[0];
     const updateIndicator = (button) => {
       if (!indicator || !button) return;
       if (button === moreTrigger) {
@@ -226,6 +227,20 @@ export const app = {
       indicator.style.opacity = "";
       const navRect = nav.getBoundingClientRect();
       const buttonRect = button.getBoundingClientRect();
+      if (this.isPanelLayout?.()) {
+        const paddingTop =
+          Number.parseFloat(getComputedStyle(nav).paddingTop) || 0;
+        const indicatorTop = navRect.top + nav.clientTop + paddingTop;
+        indicator.style.setProperty(
+          "--nav-indicator-y",
+          `${buttonRect.top - indicatorTop}px`,
+        );
+        indicator.style.setProperty(
+          "--nav-indicator-height",
+          `${buttonRect.height}px`,
+        );
+        return;
+      }
       const paddingLeft =
         Number.parseFloat(getComputedStyle(nav).paddingLeft) || 0;
       const indicatorOrigin = navRect.left + nav.clientLeft + paddingLeft;
@@ -241,6 +256,7 @@ export const app = {
     };
     const updatePosition = (button) => {
       const target = navigationTarget(button);
+      activeButton = target;
       allButtons.forEach((item) => {
         const selected = item === target;
         item.classList.toggle("active", selected);
@@ -605,6 +621,7 @@ export const app = {
     };
     const onPointerDown = (event) => {
       if (!canDrag()) return;
+      if (this.isPanelLayout?.()) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
       const button = event.target.closest(".nav-btn");
       if (
@@ -687,10 +704,15 @@ export const app = {
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("pointerup", onPointerUp);
     window.addEventListener("pointercancel", onPointerUp);
-    window.addEventListener("resize", () => {
-      const selected = nav.querySelector(".nav-btn.active") || buttons[0];
-      updateIndicator(selected);
-    });
+    const refreshActiveIndicator = () => {
+      const selected =
+        activeButton || nav.querySelector(".nav-btn.active") || buttons[0];
+      updateIndicator(navigationTarget(selected));
+    };
+    window.addEventListener("resize", refreshActiveIndicator);
+    window
+      .matchMedia("(min-width: 1025px)")
+      .addEventListener?.("change", refreshActiveIndicator);
   },
 
   bind(info = {}) {

@@ -1,5 +1,5 @@
 /* sw.js */
-var APP_VERSION = "4.5.21B";
+var APP_VERSION = "4.5.21J";
 var CACHE_NAME =
   "choryak-cache-v" + APP_VERSION.toLowerCase().replace(/\./g, "-");
 
@@ -11,6 +11,7 @@ var PRECACHE = [
   "./privacy.html",
   "./manifest.json",
   "./assets/images/pics/logo.png",
+  "./assets/images/pics/logo-192.png",
   "./assets/images/pics/abdughafur.webp",
   "./assets/images/pics/share-qr.svg",
   "./assets/images/avatars/01.jpeg",
@@ -56,6 +57,9 @@ var PRECACHE = [
   "./assets/css/pages/settings.css",
   "./assets/css/pages/login.css",
   "./assets/css/pages/landing.css",
+  "./assets/css/design2/calculator.css",
+  "./assets/css/design2/more.css",
+  "./assets/css/design2/login.css",
   "./assets/css/utilities/spacing.css",
   "./assets/css/utilities/colors.css",
   "./assets/css/utilities/shadows.css",
@@ -230,7 +234,13 @@ self.addEventListener("install", function(event) {
     caches
       .open(CACHE_NAME)
       .then(function(cache) {
-        return cache.addAll(PRECACHE);
+        return Promise.all(
+          PRECACHE.map(function(url) {
+            return cache.add(url).catch(function(error) {
+              console.warn("Unable to precache:", url, error);
+            });
+          })
+        );
       })
       .then(function() {
         return self.skipWaiting();

@@ -9,6 +9,10 @@ export const navigationFeature = {
     return window.matchMedia("(max-width: 520px)").matches;
   },
 
+  isPanelLayout() {
+    return window.matchMedia("(min-width: 1025px)").matches;
+  },
+
   toggleMobileMoreMenu() {
     const menu = qs("mobileMoreMenu");
     const trigger = document.querySelector(".mobile-more-trigger");
@@ -153,8 +157,14 @@ export const navigationFeature = {
         : aRect.left - bRect.left;
     });
 
-    const maxDelay = items.length > 1 ? 350 : 0;
-    tab.style.setProperty("--tab-enter-duration", `${1000 - maxDelay}ms`);
+    const isPerfectUi =
+      document.documentElement.dataset.uiKit === "perfect";
+    const animationTotal = isPerfectUi ? 520 : 1000;
+    const maxDelay = items.length > 1 ? (isPerfectUi ? 120 : 350) : 0;
+    tab.style.setProperty(
+      "--tab-enter-duration",
+      `${animationTotal - maxDelay}ms`,
+    );
     items.forEach((item, index) => {
       const delay =
         items.length > 1
@@ -174,7 +184,7 @@ export const navigationFeature = {
         });
         tab.style.removeProperty("--tab-enter-duration");
         tabAnimationTimers.delete(tab);
-      }, 1000),
+      }, isPerfectUi ? 560 : 1000),
     );
   },
 

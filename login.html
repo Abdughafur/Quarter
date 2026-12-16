@@ -6,13 +6,13 @@
     <meta name="theme-color" content="#0284c7" />
     <title>Чоряк — Воридшавӣ</title>
     <link rel="icon" href="assets/images/pics/logo.png" type="image/png" />
-    <link rel="stylesheet" href="assets/css/design2/login.css?v=4.5.21B" />
+    <link rel="stylesheet" href="assets/css/design2/login.css?v=4.5.21F" />
   </head>
   <body class="login-design">
     <main class="login-welcome" id="loginWelcome">
       <h1>Ба Чоряк<br />хуш омадед.</h1>
       <button type="button" class="login-primary-button" id="loginContinueButton">Идома</button>
-      <img class="login-welcome-robot" src="assets/images/minai/smile.webp" alt="Роботи Чоряк" />
+      <img class="login-welcome-robot" src="assets/images/minai/smile.webp" alt="Роботи Чоряк" loading="lazy" decoding="async" />
     </main>
 
     <main class="login-theme" id="loginTheme" hidden>
@@ -33,7 +33,7 @@
           <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
-      <img class="login-theme-robot" src="assets/images/minai/ai.webp" alt="Роботи Чоряк" />
+      <img class="login-theme-robot" src="assets/images/minai/ai.webp" alt="Роботи Чоряк" loading="lazy" decoding="async" />
     </main>
 
     <main class="login-backup" id="loginBackup" hidden>
@@ -47,7 +47,7 @@
           <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
-      <img class="login-backup-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" />
+      <img class="login-backup-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" loading="lazy" decoding="async" />
     </main>
 
     <main class="login-profile-step" id="loginProfileName" hidden>
@@ -61,7 +61,7 @@
         </button>
         <button type="button" class="login-step-continue" id="loginNameContinueButton">Идома</button>
       </div>
-      <img class="login-step-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" />
+      <img class="login-step-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" loading="lazy" decoding="async" />
     </main>
 
     <main class="login-profile-step" id="loginProfileSurname" hidden>
@@ -75,7 +75,7 @@
         </button>
         <button type="button" class="login-step-continue" id="loginSurnameContinueButton">Идома</button>
       </div>
-      <img class="login-step-robot" src="assets/images/minai/smile.webp" alt="Роботи Чоряк" />
+      <img class="login-step-robot" src="assets/images/minai/smile.webp" alt="Роботи Чоряк" loading="lazy" decoding="async" />
     </main>
 
     <main class="login-profile-step" id="loginProfileAvatar" hidden>
@@ -93,8 +93,9 @@
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
         <button type="button" class="login-step-no" id="loginAvatarSkipButton">Лозим не</button>
+        <button type="button" class="login-step-continue" id="loginAvatarContinueButton">Идома</button>
       </div>
-      <img class="login-step-robot" src="assets/images/minai/ai.webp" alt="Роботи Чоряк" />
+      <img class="login-step-robot" src="assets/images/minai/ai.webp" alt="Роботи Чоряк" loading="lazy" decoding="async" />
     </main>
 
     <main class="login-profile-step" id="loginProfileSchool" hidden>
@@ -108,22 +109,25 @@
         </button>
         <button type="button" class="login-step-continue" id="loginSchoolContinueButton">Идома</button>
       </div>
-      <img class="login-step-robot" src="assets/images/minai/hello.webp" alt="Роботи Чоряк" />
+      <img class="login-step-robot" src="assets/images/minai/hello.webp" alt="Роботи Чоряк" loading="lazy" decoding="async" />
     </main>
 
     <main class="login-profile-step" id="loginProfileOtherSchool" hidden>
       <h1><span id="loginProfileOtherSchoolName">Ному насаб</span>. Оё<br />дар мактабҳои<br />дигар фаъолият<br />доред?</h1>
       <div class="login-other-school-actions">
+        <button type="button" class="login-step-back" id="loginOtherSchoolBackButton" aria-label="Бозгашт">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
         <button type="button" class="login-step-no" id="loginOtherSchoolNoButton">Не</button>
         <button type="button" class="login-step-continue" id="loginOtherSchoolYesButton">Балe</button>
       </div>
-      <img class="login-step-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" />
+      <img class="login-step-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" loading="lazy" decoding="async" />
     </main>
 
     <main class="login-profile-step" id="loginProfileSecondSchool" hidden>
       <h1>Боз дар кадом<br />мактаб<br />фаъолият доред?</h1>
-      <label class="login-step-field" for="profileSchool2Input">
-        <input id="profileSchool2Input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="№ мактаб" />
+      <label class="login-step-field" for="profileAdditionalSchoolInput">
+        <input id="profileAdditionalSchoolInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="№ мактаб" />
       </label>
       <div class="login-school-actions">
         <button type="button" class="login-step-back" id="loginSecondSchoolBackButton" aria-label="Бозгашт">
@@ -131,16 +135,17 @@
         </button>
         <button type="button" class="login-step-continue" id="loginSecondSchoolContinueButton">Идома</button>
       </div>
+      <input id="profileSchool2Input" type="hidden" />
       <input id="profileSchool3Input" type="hidden" />
       <input id="profileSchool4Input" type="hidden" />
       <input id="profileSchool5Input" type="hidden" />
-      <img class="login-step-robot" src="assets/images/minai/smile.webp" alt="Роботи Чоряк" />
+      <img class="login-step-robot" src="assets/images/minai/smile.webp" alt="Роботи Чоряк" loading="lazy" decoding="async" />
     </main>
 
     <main class="login-profile-step" id="loginProfileConfirm" hidden>
       <div class="login-profile-confirm-preview">
         <div class="login-confirm-app">
-          <img src="assets/images/pics/logo.png" alt="Чоряк" />
+          <img src="assets/images/pics/logo.png" alt="Чоряк" loading="lazy" decoding="async" />
         </div>
         <div class="login-confirm-avatar" id="loginConfirmAvatar">
           <img id="loginConfirmAvatarImage" src="" alt="Акси профил" />
@@ -171,14 +176,14 @@
         <button class="login-restore-back" id="cancelLoginRestore" type="button">Ба қафо</button>
         <button class="login-restore-continue" id="confirmLoginRestore" type="button" disabled>Идома</button>
       </div>
-      <img class="login-restore-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" />
+      <img class="login-restore-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" loading="lazy" decoding="async" />
     </main>
 
     <div id="toast" role="status" aria-live="polite"></div>
 
     <div class="tiny-screen-warning" role="alert" aria-label="Экрани хеле хурд">
       <div class="tiny-screen-card">
-        <img class="tiny-screen-logo" src="assets/images/pics/logo.png" alt="" />
+        <img class="tiny-screen-logo" src="assets/images/pics/logo.png" alt="" loading="lazy" decoding="async" />
         <p class="tiny-screen-brand">Чоряк</p>
         <h1>Экрани шумо хеле хурд аст</h1>
         <p>Барои истифодаи дурусти барнома экрани 280px ё калонтар лозим аст.</p>
@@ -188,6 +193,6 @@
 
     <script type="module" src="assets/js/core/entry.js"></script>
     <script type="module" src="assets/js/core/pwa.js"></script>
-    <script type="module" src="assets/js/core/login.js?v=4.5.21B"></script>
+    <script type="module" src="assets/js/core/login.js?v=4.5.21F"></script>
   </body>
 </html>

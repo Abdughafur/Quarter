@@ -88,7 +88,7 @@
 }
 
 .splash.showing .splash-progress-fill {
-  animation: splash-progress-fill 1.05s cubic-bezier(0.22, 0.8, 0.24, 1) 1.8s forwards;
+  animation: splash-progress-fill 0.85s cubic-bezier(0.22, 0.8, 0.24, 1) 0.25s forwards;
 }
 
 .splash-developer {
