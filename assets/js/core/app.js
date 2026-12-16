@@ -1,21 +1,20 @@
 /* app.js */
-import { loadState, saveState } from "./storage.js?v=4.5.5";
+import { loadState, saveState } from "./storage.js";
 import { Toast } from "../ui/toast.js";
 import {
   bindModalInteractionLock,
   hasOpenModal,
-  isInsideOpenModal,
   initAnniversaryBadge,
   initAnniversaryModal,
-} from "../ui/modal.js?v=4.5.5";
+} from "../ui/modal.js";
 import { clamp, clean, qs, setInputValue, whenReady } from "../utils/helpers.js";
 import { recoveryFeature } from "./app/features/recovery.js";
-import { profileFeature } from "./app/features/profile.js?v=4.5.5";
-import { calculatorFeature } from "./app/features/calculator.js?v=4.5.5";
-import { navigationFeature } from "./app/features/navigation.js?v=4.5.7";
-import { settingsFeature } from "./app/features/settings.js?v=4.5.5";
-import { notesFeature } from "./app/features/notes.js?v=4.5.5";
-import { lessonsFeature } from "./app/features/lessons.js?v=4.5.5";
+import { profileFeature } from "./app/features/profile.js";
+import { calculatorFeature } from "./app/features/calculator.js";
+import { navigationFeature } from "./app/features/navigation.js";
+import { settingsFeature } from "./app/features/settings.js";
+import { notesFeature } from "./app/features/notes.js";
+import { lessonsFeature } from "./app/features/lessons.js";
 
 export const app = {
   ...recoveryFeature,
@@ -86,21 +85,6 @@ export const app = {
     this.lessons = state.lessons || {};
     this.activeNoteId = null;
 
-    document.addEventListener(
-      "pointerdown",
-      (event) => {
-        if (
-          this.settings.uiKit !== "perfect" &&
-          !event.target.closest(
-            ".theme-options, .ui-kit-options, #profileMenu, .block, .nav-btn, .mobile-more-menu, .logout-swipe-track",
-          ) &&
-          !isInsideOpenModal(event.target)
-        ) {
-          event.stopImmediatePropagation();
-        }
-      },
-      true,
-    );
     this.systemThemeQuery =
       typeof window.matchMedia === "function"
         ? window.matchMedia("(prefers-color-scheme: dark)")
@@ -609,15 +593,6 @@ export const app = {
       pendingFrame = false;
       if (!dragging) return;
       moveIndicator(currentX);
-      if (document.documentElement.dataset.uiKit === "low") {
-        const target = nearestButton(currentX)?.btn;
-        allButtons.forEach((button) => {
-          button.classList.toggle("drag-target", button === target);
-        });
-      }
-    };
-    const clearDragTargets = () => {
-      allButtons.forEach((button) => button.classList.remove("drag-target"));
     };
     const onPointerDown = (event) => {
       if (!canDrag()) return;
@@ -641,7 +616,6 @@ export const app = {
         pointerId = null;
         dragging = false;
         nav.classList.remove("is-dragging");
-        clearDragTargets();
         updatePosition(nav.querySelector(".nav-btn.active") || buttons[0]);
         return;
       }
@@ -663,7 +637,6 @@ export const app = {
       pointerId = null;
       dragging = false;
       nav.classList.remove("is-dragging");
-      clearDragTargets();
       if (!wasDragging) return;
 
       try {
@@ -927,11 +900,6 @@ export const app = {
     window.addEventListener("pagehide", () => this.flushNoteAutosave());
     this.bindSwitches();
     this.bindThemeSelector();
-    document.querySelectorAll('input[name="uiKitLevel"]').forEach((input) => {
-      input.addEventListener("change", () => {
-        if (input.checked) this.setUiKit(input.value);
-      });
-    });
   },
 
   bindThemeSelector() {

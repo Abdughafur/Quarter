@@ -1,7 +1,6 @@
 /* pwa.js */
 let deferredPrompt = null;
 let hasReloadedForUpdate = false;
-let isPwaSupported = false;
 
 function isStandaloneMode() {
   if (typeof window.matchMedia !== "function") {
@@ -57,10 +56,6 @@ function updateInstallButton() {
   button.style.display = shouldShow ? "flex" : "none";
 }
 
-export function canInstallPwa() {
-  return Boolean(deferredPrompt);
-}
-
 export async function promptInstallPwa() {
   if (deferredPrompt) {
     deferredPrompt.prompt();
@@ -85,13 +80,11 @@ export async function promptInstallPwa() {
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   deferredPrompt = event;
-  isPwaSupported = false;
   updateInstallButton();
 });
 
 window.addEventListener("appinstalled", () => {
   deferredPrompt = null;
-  isPwaSupported = true;
   updateInstallButton();
 });
 

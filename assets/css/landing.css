@@ -1,9 +1,57 @@
+/* landing.css - Чоряк public landing page (self-contained)
+   Copyright (c) 2026 Abdughafur. All rights reserved.
+*/
+
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+/* ===== Base ===== */
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    ui-rounded,
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
 /* landing.css — Apple-style landing page for Чоряк */
 
 body.landing-page {
   --ld-brand: #0284c7;
   --ld-brand-deep: #0369a1;
-  --ld-brand-light: #06b6d4;
   --ld-ink: #0b1b2b;
   --ld-muted: #5b6b87;
   --ld-line: rgba(11, 27, 43, 0.09);
@@ -40,10 +88,8 @@ body.landing-page::before {
   margin: 0;
   padding: 0;
   gap: 0;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.94);
   border-bottom: 1px solid var(--ld-line);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
 }
 
 .ld-nav-inner,
@@ -264,8 +310,7 @@ body.landing-page::before {
   position: absolute;
   inset: 12% 4% 26%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(2, 132, 199, 0.22), transparent 68%);
-  filter: blur(30px);
+  background: radial-gradient(circle, rgba(2, 132, 199, 0.2), transparent 70%);
   pointer-events: none;
 }
 
@@ -429,14 +474,11 @@ body.landing-page::before {
   padding: 9px 13px;
   border-radius: 14px;
   border: 1px solid rgba(11, 27, 43, 0.07);
-  background: rgba(255, 255, 255, 0.86);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 14px 34px -12px rgba(11, 27, 43, 0.24);
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--ld-ink);
-  animation: ldFloat 7s ease-in-out infinite;
 }
 
 .ld-chip img {
@@ -469,7 +511,6 @@ body.landing-page::before {
 .ld-chip-offline {
   right: -5%;
   bottom: 22%;
-  animation-delay: -3.4s;
 }
 
 .ld-dot {
@@ -478,16 +519,6 @@ body.landing-page::before {
   border-radius: 50%;
   background: #10b981;
   box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.16);
-}
-
-@keyframes ldFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
 }
 
 /* ---------- Statement ---------- */
@@ -606,7 +637,6 @@ body.landing-page::before {
   max-height: 130px;
   object-fit: contain;
   filter: drop-shadow(0 14px 18px rgba(2, 132, 199, 0.18));
-  animation: ldFloat 8s ease-in-out infinite;
 }
 
 /* ---------- Privacy (dark) ---------- */
@@ -684,9 +714,7 @@ body.landing-page::before {
   padding: 22px 20px;
   border-radius: 20px;
   border: 1px solid rgba(103, 232, 249, 0.16);
-  background: rgba(255, 255, 255, 0.045);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .ld-dark-list b {
@@ -1057,10 +1085,6 @@ html.ld-js .ld-reveal.is-in {
     opacity: 1;
     transform: none;
     transition: none;
-  }
-  .ld-chip,
-  .ld-card-art img {
-    animation: none;
   }
   .ld-btn,
   .ld-card {

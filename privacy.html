@@ -9,10 +9,20 @@
     <title>Чоряк — Махфият ва шартҳо</title>
 
     <link rel="icon" href="assets/images/pics/logo.png" type="image/png" />
-    <link rel="stylesheet" href="assets/css/main.css?v=4.5.9" />
 
     <style>
       :root {
+        --brand: #0284c7;
+        --primary: #0284c7;
+        --accent: #06b6d4;
+        --bg: #f2f8ff;
+        --bg2: #eaf6ff;
+        --card: rgba(255, 255, 255, 0.96);
+        --card2: rgba(255, 255, 255, 0.995);
+        --border: rgba(14, 165, 233, 0.18);
+        --soft: rgba(14, 43, 77, 0.06);
+        --text: #06273b;
+        --muted: #5b6b87;
         --privacy-brand: #0284C7;
         --privacy-accent: #38BDF8;
         --privacy-soft: rgba(2, 132, 199, 0.09);
@@ -35,8 +45,20 @@
       }
 
       body {
+        margin: 0;
         min-height: 100vh;
         padding: 24px 16px 48px;
+        color: var(--text);
+        font-family:
+          Inter,
+          ui-rounded,
+          -apple-system,
+          BlinkMacSystemFont,
+          "SF Pro Display",
+          "Segoe UI",
+          sans-serif;
+        font-weight: 700;
+        letter-spacing: -0.01em;
         background:
           radial-gradient(
             circle at 12% 0,

@@ -157,10 +157,8 @@ export const navigationFeature = {
         : aRect.left - bRect.left;
     });
 
-    const isPerfectUi =
-      document.documentElement.dataset.uiKit === "perfect";
-    const animationTotal = isPerfectUi ? 520 : 1000;
-    const maxDelay = items.length > 1 ? (isPerfectUi ? 120 : 350) : 0;
+    const animationTotal = 520;
+    const maxDelay = items.length > 1 ? 120 : 0;
     tab.style.setProperty(
       "--tab-enter-duration",
       `${animationTotal - maxDelay}ms`,
@@ -184,7 +182,7 @@ export const navigationFeature = {
         });
         tab.style.removeProperty("--tab-enter-duration");
         tabAnimationTimers.delete(tab);
-      }, isPerfectUi ? 560 : 1000),
+      }, 560),
     );
   },
 

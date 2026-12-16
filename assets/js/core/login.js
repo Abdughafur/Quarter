@@ -9,7 +9,7 @@ import {
 } from "./storage.js";
 import { readBackupFile } from "./backup.js";
 import { bindAvatarPicker } from "../ui/avatar-picker.js";
-import { bindModalInteractionLock } from "../ui/modal.js?v=4.5.5";
+import { bindModalInteractionLock } from "../ui/modal.js";
 import { Toast } from "../ui/toast.js";
 
 const SCHOOL_INPUT_IDS = [

@@ -150,42 +150,6 @@ export function gradeLabel(value) {
   return GRADE_LABELS[Math.round(Number(value) || 0)] || "—";
 }
 
-export function getBalanceAdvice(stats) {
-  if (stats.regular.length && stats.exam.length) {
-    const gap = Math.abs(stats.avgR - stats.avgE);
-    if (gap < 0.5)
-      return "Фаъолияти хонанда дар дарсҳо ва корҳои санҷишӣ якхела аст.";
-
-    return stats.avgR > stats.avgE
-      ? "Баллҳои корҳои санҷишӣ аз баллҳои дарсӣ пасттаранд — хонанда бояд ба корҳои санҷишӣ бештар аҳаммият диҳад."
-      : "Баллҳои дарсӣ аз баллҳои корҳои санҷишӣ пасттаранд — фаъолияти хонанда дар дарсҳо бояд беҳтар шавад.";
-  }
-
-  if (!stats.exam.length) {
-    return "Ҳоло баллҳои корҳои санҷишӣ нест; натиҷа танҳо аз баллҳои дарсӣ ҳисоб шудааст.";
-  }
-
-  return "Ҳоло балли дарсӣ нест; натиҷа танҳо аз баллҳои корҳои санҷишӣ ҳисоб шудааст.";
-}
-
-export function getNeededPlan(grades = []) {
-  const current = calculateStats(grades);
-
-  if (current.final >= 9.5) {
-    return "Натиҷа қариб аъло аст. Барои нигоҳ доштан 9 ё 10 гиред.";
-  }
-
-  const target = Math.min(10, Math.ceil(current.final + 0.01));
-  const plan = getGoalPlan(grades, target);
-  if (!plan.best)
-    return `Барои расидан ба <b>${target}</b> ҳоло нақшаи маҳдуд пайдо нашуд.`;
-
-  const alternatives = plan.alternatives.length
-    ? `<br>Вариантҳои дигар:<br>• ${plan.alternatives.map((item) => item.grades.join(" + ")).join("<br>• ")}`
-    : "";
-  return `Барои расидан ба <b>${target}</b>:<br>• ${plan.best.grades.join(" + ")} (${plan.best.projected.toFixed(2)})${alternatives}`;
-}
-
 export function getGoalPlan(grades = [], target = 0) {
   const cacheKey = `${Number(target)}:${grades.map((grade) => `${grade.type || "regular"}:${grade.val}`).join(",")}`;
   if (goalPlanCache.has(cacheKey)) return goalPlanCache.get(cacheKey);

@@ -1,3 +1,7 @@
+/* login.css - Чоряк onboarding and login flow (self-contained)
+   Copyright (c) 2026 Abdughafur. All rights reserved.
+*/
+
 /* design2/login.css — Чоряк login flow
    Light, Apple-like welcome and profile setup.
    Brand: #0284c7 · deep #0369a1 · accent #06b6d4
@@ -1431,5 +1435,3 @@ body.login-design[data-theme="dark"] .avatar-gallery-btn {
     box-shadow: 0 12px 24px -12px rgba(2, 132, 199, 0.6);
   }
 }
-
-/* Created by Abdughafur - Believe GOD */

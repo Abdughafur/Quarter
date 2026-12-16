@@ -48,7 +48,6 @@ export const DEFAULT_SETTINGS = Object.freeze({
   vibration: true,
   fs: true,
   diagram: true,
-  uiKit: "medium",
   minaiCalculator: true,
   minaiPercent: true,
 });
@@ -101,9 +100,6 @@ function normalizeSettings(value) {
       settings.diagram === undefined
         ? DEFAULT_SETTINGS.diagram
         : Boolean(settings.diagram),
-    uiKit: ["low", "medium", "perfect"].includes(settings.uiKit)
-      ? settings.uiKit
-      : DEFAULT_SETTINGS.uiKit,
     minaiCalculator: settings.minaiCalculator !== false,
     minaiPercent: settings.minaiPercent !== false,
   };
@@ -584,9 +580,7 @@ function validateBackupSections(mapped, present) {
           settings[field] != null && typeof settings[field] !== "boolean",
       ) ||
       (settings.theme != null &&
-        !["light", "dark", "system"].includes(settings.theme)) ||
-      (settings.uiKit != null &&
-        !["low", "medium", "perfect"].includes(settings.uiKit))
+        !["light", "dark", "system"].includes(settings.theme))
     ) {
       throw new Error("The backup contains unsupported settings values.");
     }

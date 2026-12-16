@@ -1,4 +1,4 @@
-# Quarter
+# Quarter27 (Чоряк)
 
 <p align="center">
   <img src="assets/images/pics/logo.png" alt="Quarter Logo" width="100" />
@@ -7,45 +7,103 @@
 <h3 align="center">A smarter way to manage quarterly results.</h3>
 
 <p align="center">
-  An open-source companion application designed to simplify quarterly grade calculations, manage academic records, and keep essential information organized in one place.
+  An open-source, offline-first companion app for teachers: quarterly grade calculation, class percentages, notes, weekly lessons, calendar and backup.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Status-Active-success?style=flat-square" />
-  <img src="https://img.shields.io/badge/Open%20Source-Yes-blue?style=flat-square" />
+  <img src="https://img.shields.io/badge/Branch-Quarter27-0284c7?style=flat-square" />
+  <img src="https://img.shields.io/badge/Offline-PWA-10b981?style=flat-square" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" />
 </p>
 
 ---
 
-## About
+## Pages
 
-Quarter is an academic companion application built to make quarterly result calculations and academic information management simpler, faster, and more organized.
+| File | Purpose |
+|---|---|
+| `landing.html` | Public landing page. Redirects to `index.html` when a profile exists. |
+| `login.html` | Onboarding: theme choice, backup restore, name, avatar, up to 5 schools. |
+| `index.html` | Main app with 6 tabs: calculator, percent, notes, calendar, lessons, more. |
+| `privacy.html` | Privacy and terms page (self-contained styles). |
 
-### Features
+Routing is handled by `assets/js/core/entry.js`: no profile goes to `landing.html`; an existing profile goes to `index.html`.
 
-- **Calculator** — Calculate and track quarterly academic results.
-- **Calendar** — Organize schedules and important dates.
-- **My Lessons** — Manage subjects and lesson-related information.
-- **Notes** — Capture and manage important information.
-- **AI Assistance** — Get intelligent support when needed.
+## Architecture
 
-## Open Source
+Quarter27 is a static PWA. It has no build step, no framework and no runtime dependencies.
 
-Quarter is an open-source project. Its source code is publicly available for developers to explore, learn from, and contribute to.
+### Styles
 
-Contributions, suggestions, and constructive feedback are welcome.
+| File | Used by | Contents |
+|---|---|---|
+| `assets/css/app.css` | `index.html` | Single consolidated stylesheet: tokens, light/dark themes, base, layout, components, page styles, utilities, the fixed Олӣ (perfect) interface rules, responsive nav panel, reduced-motion rules. |
+| `assets/css/landing.css` | `landing.html` | Self-contained landing page styles (reset + page styles). |
+| `assets/css/login.css` | `login.html` | Self-contained login and avatar-picker styles. |
 
-## Project Structure
+Each app stylesheet is loaded with one `<link>` request. No CSS `@import` chains are used.
+
+Design tokens live at the top of `app.css` (`:root`, `[data-theme="light"]`, `[data-theme="dark"]`). Keep new colors, radii and spacing as variables so both themes stay consistent.
+
+### JavaScript
+
+ES modules with explicit imports. There is one module instance per file.
+
+| Module | Role |
+|---|---|
+| `assets/js/core/entry.js` | Route guard (landing/login/app) and storage warning banner. |
+| `assets/js/core/app.js` | App shell: init, event delegation, actions, settings, theme, save. |
+| `assets/js/core/storage.js` | IndexedDB with localStorage fallback, backup validation, restore, migration. |
+| `assets/js/core/backup.js` | Backup file download and read. |
+| `assets/js/core/stats.js` | Grade statistics and MinAI progress insights. |
+| `assets/js/core/pwa.js` | Service worker registration, install prompt, online/offline state. |
+| `assets/js/core/login.js` | Onboarding flow, avatar, multi-school (max 5) and restore. |
+| `assets/js/core/app/features/*` | Feature modules: `calculator`, `notes`, `lessons`, `navigation`, `profile`, `recovery`, `settings`. |
+| `assets/js/ui/*` | Shared UI helpers: `chart`, `modal`, `toast`, `avatar-picker`. |
+| `assets/js/utils/helpers.js` | Small DOM and value helpers (`qs`, `clean`, `clamp`, `escapeHtml`, ...). |
+
+### Data safety
+
+- Data stays on the device. No server calls, no accounts, no analytics.
+- Storage uses IndexedDB (`assets/js/core/storage.js`) and falls back to `localStorage`.
+- Backup files are JSON with an integrity check. Restore merges or replaces data without touching the schema.
+- The existing data schema and old backups remain compatible.
+
+### Offline and PWA
+
+- `manifest.json` defines the installable app (name, icons, colors, standalone display).
+- `sw.js` precaches every page, stylesheet, script and image on install.
+- Navigation requests use network-first with cached `index.html` fallback.
+- Versioned assets (`?v=...`) use network-first with an unversioned cache fallback.
+- Other same-origin assets use stale-while-revalidate.
+- Old `choryak-cache-v*` caches are deleted on activate.
+
+When you change CSS or JS, bump the version query in the HTML files and `APP_VERSION` in `sw.js`.
+
+### Images and fonts
+
+- Images live in `assets/images/`: `pics` (icons, developer photo, landing background, QR), `avatars` (10 picker avatars), `minai` (MinAI illustrations).
+- Icons are 512px (`logo.png`) and 192px (`logo-192.png`).
+- No web fonts are downloaded. The app uses the system font stack.
+- Non-critical images use `loading="lazy" decoding="async"`.
+
+## Local development
+
+```bash
+python3 -m http.server 4173
+# or: npm start
+```
+
+Open `http://localhost:4173/`. Service workers require `localhost` or HTTPS. Use a fresh browser profile to see the landing and login pages.
+
+## Branches
 
 | Branch | Purpose |
 |---|---|
 | `main` | Stable version of Quarter |
-| `Developers` | Development and upcoming changes |
+| `Quarter27` | Lightweight premium refactor (this branch) |
 
-The `main` branch is intended to contain stable code. New features and improvements are developed separately before being considered for release.
-
-## Built By
+## Built by
 
 <p align="center">
   <img src="assets/images/pics/abdughafur.webp" alt="Abdughafur Khujzoda" width="130" />
@@ -55,26 +113,6 @@ The `main` branch is intended to contain stable code. New features and improveme
   Founder & Developer
 </p>
 
-## AI & Technology
-
-<p align="center">
-  <img src="assets/images/minai/ai.webp" alt="Quarter AI" width="130" />
-  <br />
-  <strong>AI-assisted development</strong>
-</p>
-
-AI tools may assist with development and improvements. Quarter remains an independently developed project.
-
 ## License
 
-Quarter is licensed under the **MIT License**.
-
-You are free to use, modify, and distribute the software under the terms of the license.
-
-See the [LICENSE](LICENSE) file for details.
-
----
-
-<p align="center">
-  Made with care by <strong>Abdughafur Khujzoda</strong>.
-</p>
+Quarter is licensed under the **MIT License**. See the [LICENSE](LICENSE.md) file for details.
