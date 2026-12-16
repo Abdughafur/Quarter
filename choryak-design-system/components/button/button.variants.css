@@ -1,0 +1,83 @@
+/* Choryak Design System — Button variants and sizes */
+
+.ch-button--primary {
+  --ch-button-bg: var(--ch-color-primary);
+  --ch-button-fg: var(--ch-color-primary-contrast);
+  --ch-button-border: transparent;
+  --ch-button-shadow: var(--ch-shadow-brand);
+}
+
+.ch-button--secondary {
+  --ch-button-bg: var(--ch-color-primary-soft);
+  --ch-button-fg: var(--ch-color-text);
+  --ch-button-border: var(--ch-color-border);
+  --ch-button-shadow: none;
+}
+
+.ch-button--ghost {
+  --ch-button-bg: transparent;
+  --ch-button-fg: var(--ch-color-text);
+  --ch-button-border: transparent;
+  --ch-button-shadow: none;
+}
+
+.ch-button--outline {
+  --ch-button-bg: transparent;
+  --ch-button-fg: var(--ch-color-primary);
+  --ch-button-border: var(--ch-color-primary-border);
+  --ch-button-shadow: none;
+}
+
+.ch-button--danger {
+  --ch-button-bg: var(--ch-color-danger);
+  --ch-button-fg: #ffffff;
+  --ch-button-border: transparent;
+  --ch-button-shadow: 0 12px 28px rgba(239, 68, 68, 0.22);
+}
+
+.ch-button--success {
+  --ch-button-bg: var(--ch-color-success);
+  --ch-button-fg: #ffffff;
+  --ch-button-border: transparent;
+  --ch-button-shadow: 0 12px 28px rgba(16, 185, 129, 0.2);
+}
+
+.ch-button--ghost:hover,
+.ch-button--outline:hover,
+.ch-button--secondary:hover {
+  background: var(--ch-color-surface-hover);
+  filter: none;
+}
+
+.ch-button--outline:hover {
+  background: var(--ch-color-primary-soft);
+}
+
+.ch-button--sm {
+  --ch-button-height: 2.25rem;
+  --ch-button-padding-x: var(--ch-space-3);
+  --ch-button-font-size: var(--ch-text-xs);
+}
+
+.ch-button--lg {
+  --ch-button-height: 3.25rem;
+  --ch-button-padding-x: var(--ch-space-6);
+  --ch-button-font-size: var(--ch-text-md);
+}
+
+.ch-button--icon {
+  --ch-button-padding-x: 0;
+  width: var(--ch-button-height);
+}
+
+.ch-button--block {
+  width: 100%;
+}
+
+.ch-button--pill {
+  --ch-button-radius: var(--ch-radius-pill);
+}
+
+.ch-button--rounded {
+  --ch-button-radius: var(--ch-radius-control);
+}

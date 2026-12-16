@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Checkbox</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Checkbox</h1>
+        <p class="ch-text-muted">Custom checkbox with a hidden native input, keyboard focus ring, checked, indeterminate and disabled states.</p>
+      </header>
+      <fieldset class="ch-fieldset">
+  <legend class="ch-field__label">Notifications</legend>
+  <div class="ch-checkbox-group">
+    <label class="ch-checkbox">
+      <input class="ch-checkbox__input" type="checkbox" checked />
+      <span class="ch-checkbox__box" aria-hidden="true"></span>
+      <span class="ch-checkbox__label">Grade reminders<span class="ch-checkbox__description">Show a reminder before the term ends.</span></span>
+    </label>
+    <label class="ch-checkbox">
+      <input class="ch-checkbox__input" type="checkbox" />
+      <span class="ch-checkbox__box" aria-hidden="true"></span>
+      <span class="ch-checkbox__label">Weekly summary</span>
+    </label>
+    <label class="ch-checkbox">
+      <input class="ch-checkbox__input" type="checkbox" disabled />
+      <span class="ch-checkbox__box" aria-hidden="true"></span>
+      <span class="ch-checkbox__label">Disabled option</span>
+    </label>
+  </div>
+</fieldset>
+    </main>
+  </body>
+</html>

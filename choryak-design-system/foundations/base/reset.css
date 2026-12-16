@@ -1,0 +1,35 @@
+/* Choryak Design System — reset
+   Kept small and low-specificity so host applications can override it. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:where(html) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:where(body) {
+  margin: 0;
+}
+
+:where(img, picture, video, canvas) {
+  max-width: 100%;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(button) {
+  cursor: pointer;
+}
+
+:where(table) {
+  border-collapse: collapse;
+  border-spacing: 0;
+}

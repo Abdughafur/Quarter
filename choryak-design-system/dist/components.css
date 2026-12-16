@@ -1,0 +1,4170 @@
+/*! Choryak Design System v1.0.0 — components
+ * MIT License · https://github.com/Abdughafur/Quarter
+ * Generated file. Edit the source files and run "npm run build". */
+
+/* ---- Component: button ---- */
+
+/* Choryak Design System — Button */
+
+.ch-button {
+  --ch-button-bg: var(--ch-color-primary);
+  --ch-button-fg: var(--ch-color-primary-contrast);
+  --ch-button-border: transparent;
+  --ch-button-shadow: var(--ch-shadow-brand);
+  --ch-button-height: 2.875rem;
+  --ch-button-padding-x: var(--ch-space-4);
+  --ch-button-radius: var(--ch-radius-pill);
+  --ch-button-font-size: var(--ch-text-sm);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-2);
+  min-height: var(--ch-button-height);
+  padding: 0 var(--ch-button-padding-x);
+  border: 1px solid var(--ch-button-border);
+  border-radius: var(--ch-button-radius);
+  background: var(--ch-button-bg);
+  color: var(--ch-button-fg);
+  box-shadow: var(--ch-button-shadow);
+  font-family: inherit;
+  font-size: var(--ch-button-font-size);
+  font-weight: var(--ch-weight-heavy);
+  line-height: 1;
+  letter-spacing: var(--ch-tracking-tight);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--ch-duration-fast) var(--ch-ease-standard),
+    background-color var(--ch-duration-fast) var(--ch-ease-standard),
+    border-color var(--ch-duration-fast) var(--ch-ease-standard),
+    box-shadow var(--ch-duration-fast) var(--ch-ease-standard),
+    opacity var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+.ch-button:hover {
+  filter: brightness(1.06);
+}
+
+.ch-button:active {
+  transform: scale(0.96);
+}
+
+.ch-button:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-button[disabled],
+.ch-button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}
+
+.ch-button[aria-busy="true"],
+.ch-button.is-loading {
+  color: transparent;
+  cursor: progress;
+  pointer-events: none;
+}
+
+.ch-button[aria-busy="true"]::after,
+.ch-button.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid var(--ch-button-fg);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ch-button-spin 0.7s linear infinite;
+}
+
+.ch-button svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+@keyframes ch-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Choryak Design System — Button variants and sizes */
+
+.ch-button--primary {
+  --ch-button-bg: var(--ch-color-primary);
+  --ch-button-fg: var(--ch-color-primary-contrast);
+  --ch-button-border: transparent;
+  --ch-button-shadow: var(--ch-shadow-brand);
+}
+
+.ch-button--secondary {
+  --ch-button-bg: var(--ch-color-primary-soft);
+  --ch-button-fg: var(--ch-color-text);
+  --ch-button-border: var(--ch-color-border);
+  --ch-button-shadow: none;
+}
+
+.ch-button--ghost {
+  --ch-button-bg: transparent;
+  --ch-button-fg: var(--ch-color-text);
+  --ch-button-border: transparent;
+  --ch-button-shadow: none;
+}
+
+.ch-button--outline {
+  --ch-button-bg: transparent;
+  --ch-button-fg: var(--ch-color-primary);
+  --ch-button-border: var(--ch-color-primary-border);
+  --ch-button-shadow: none;
+}
+
+.ch-button--danger {
+  --ch-button-bg: var(--ch-color-danger);
+  --ch-button-fg: #ffffff;
+  --ch-button-border: transparent;
+  --ch-button-shadow: 0 12px 28px rgba(239, 68, 68, 0.22);
+}
+
+.ch-button--success {
+  --ch-button-bg: var(--ch-color-success);
+  --ch-button-fg: #ffffff;
+  --ch-button-border: transparent;
+  --ch-button-shadow: 0 12px 28px rgba(16, 185, 129, 0.2);
+}
+
+.ch-button--ghost:hover,
+.ch-button--outline:hover,
+.ch-button--secondary:hover {
+  background: var(--ch-color-surface-hover);
+  filter: none;
+}
+
+.ch-button--outline:hover {
+  background: var(--ch-color-primary-soft);
+}
+
+.ch-button--sm {
+  --ch-button-height: 2.25rem;
+  --ch-button-padding-x: var(--ch-space-3);
+  --ch-button-font-size: var(--ch-text-xs);
+}
+
+.ch-button--lg {
+  --ch-button-height: 3.25rem;
+  --ch-button-padding-x: var(--ch-space-6);
+  --ch-button-font-size: var(--ch-text-md);
+}
+
+.ch-button--icon {
+  --ch-button-padding-x: 0;
+  width: var(--ch-button-height);
+}
+
+.ch-button--block {
+  width: 100%;
+}
+
+.ch-button--pill {
+  --ch-button-radius: var(--ch-radius-pill);
+}
+
+.ch-button--rounded {
+  --ch-button-radius: var(--ch-radius-control);
+}
+
+/* ---- Component: input ---- */
+
+/* Choryak Design System — Input */
+
+.ch-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-1-5);
+  min-width: 0;
+}
+
+.ch-field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ch-space-1-5);
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-bold);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-field__optional {
+  color: var(--ch-color-text-subtle);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-medium);
+}
+
+.ch-field__hint {
+  margin: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-field__error {
+  margin: 0;
+  color: var(--ch-color-danger);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-field__error:empty {
+  display: none;
+}
+
+.ch-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 var(--ch-space-3);
+  border: 1px solid var(--ch-color-input-border);
+  border-radius: var(--ch-radius-control);
+  color: var(--ch-color-text);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-normal);
+  outline: none;
+  transition:
+    border-color var(--ch-duration-fast) var(--ch-ease-standard),
+    box-shadow var(--ch-duration-fast) var(--ch-ease-standard),
+    background-color var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+.ch-input::placeholder {
+  color: var(--ch-color-text-muted);
+  opacity: 0.8;
+}
+
+.ch-input:hover:not(:disabled):not([aria-invalid="true"]) {
+  border-color: var(--ch-color-border-strong);
+}
+
+.ch-input:focus-visible,
+.ch-input:focus {
+  border-color: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-focus);
+}
+
+.ch-input[aria-invalid="true"] {
+  border-color: var(--ch-color-danger);
+}
+
+.ch-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 4px var(--ch-color-danger-soft);
+}
+
+.ch-input:disabled {
+  color: var(--ch-color-text-subtle);
+  background: var(--ch-color-surface-inset);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ch-input[readonly] {
+  background: var(--ch-color-surface-inset);
+}
+
+/* Choryak Design System — Input sizes */
+
+.ch-input--sm {
+  min-height: 2.25rem;
+  padding: 0 var(--ch-space-2-5);
+  border-radius: var(--ch-radius-sm);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-input--lg {
+  min-height: 3.25rem;
+  padding: 0 var(--ch-space-5);
+  border-radius: var(--ch-radius-lg);
+  font-size: var(--ch-text-md);
+}
+
+.ch-input--pill {
+  border-radius: var(--ch-radius-full);
+  padding-inline: var(--ch-space-5);
+}
+
+/* ---- Component: textarea ---- */
+
+/* Choryak Design System — Textarea */
+
+.ch-textarea {
+  width: 100%;
+  min-height: 7.5rem;
+  padding: var(--ch-space-3);
+  border: 1px solid var(--ch-color-input-border);
+  border-radius: var(--ch-radius-control);
+  color: var(--ch-color-text);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-relaxed);
+  resize: vertical;
+  outline: none;
+  transition:
+    border-color var(--ch-duration-fast) var(--ch-ease-standard),
+    box-shadow var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+.ch-textarea::placeholder {
+  color: var(--ch-color-text-muted);
+  opacity: 0.8;
+}
+
+.ch-textarea:hover:not(:disabled):not([aria-invalid="true"]) {
+  border-color: var(--ch-color-border-strong);
+}
+
+.ch-textarea:focus-visible,
+.ch-textarea:focus {
+  border-color: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-focus);
+}
+
+.ch-textarea[aria-invalid="true"] {
+  border-color: var(--ch-color-danger);
+}
+
+.ch-textarea[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 4px var(--ch-color-danger-soft);
+}
+
+.ch-textarea:disabled {
+  color: var(--ch-color-text-subtle);
+  background: var(--ch-color-surface-inset);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ch-textarea[readonly] {
+  background: var(--ch-color-surface-inset);
+}
+
+/* Choryak Design System — Textarea sizes */
+
+.ch-textarea--sm {
+  min-height: 5rem;
+  padding: var(--ch-space-2);
+  border-radius: var(--ch-radius-sm);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-textarea--lg {
+  min-height: 10rem;
+  padding: var(--ch-space-4);
+  border-radius: var(--ch-radius-lg);
+  font-size: var(--ch-text-md);
+}
+
+.ch-textarea--no-resize {
+  resize: none;
+}
+
+/* ---- Component: select ---- */
+
+/* Choryak Design System — Select */
+
+.ch-select-wrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.ch-select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 var(--ch-space-10) 0 var(--ch-space-3);
+  border: 1px solid var(--ch-color-input-border);
+  border-radius: var(--ch-radius-control);
+  color: var(--ch-color-text);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-normal);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  outline: none;
+  transition:
+    border-color var(--ch-duration-fast) var(--ch-ease-standard),
+    box-shadow var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+.ch-select-wrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--ch-space-4);
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--ch-color-text-muted);
+  border-bottom: 2px solid var(--ch-color-text-muted);
+  pointer-events: none;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.ch-select:hover:not(:disabled):not([aria-invalid="true"]) {
+  border-color: var(--ch-color-border-strong);
+}
+
+.ch-select:focus-visible,
+.ch-select:focus {
+  border-color: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-focus);
+}
+
+.ch-select[aria-invalid="true"] {
+  border-color: var(--ch-color-danger);
+}
+
+.ch-select:disabled {
+  color: var(--ch-color-text-subtle);
+  background: var(--ch-color-surface-inset);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ch-select option {
+  color: var(--ch-color-text);
+  background: var(--ch-color-surface-elevated);
+}
+
+/* Choryak Design System — Select sizes */
+
+.ch-select--sm {
+  min-height: 2.25rem;
+  padding-left: var(--ch-space-2-5);
+  border-radius: var(--ch-radius-sm);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-select--lg {
+  min-height: 3.25rem;
+  padding-left: var(--ch-space-5);
+  border-radius: var(--ch-radius-lg);
+  font-size: var(--ch-text-md);
+}
+
+/* ---- Component: checkbox ---- */
+
+/* Choryak Design System — Checkbox */
+
+.ch-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ch-space-2-5);
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-base);
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-normal);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ch-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ch-checkbox__box {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: 0.0625rem;
+  border: 1.5px solid var(--ch-color-border-strong);
+  border-radius: 0.5rem;
+  background: var(--ch-color-surface);
+  transition:
+    background-color var(--ch-duration-fast) var(--ch-ease-standard),
+    border-color var(--ch-duration-fast) var(--ch-ease-standard),
+    box-shadow var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+.ch-checkbox__box::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 0.32rem;
+  height: 0.6rem;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  opacity: 0;
+  transform: translate(-50%, -55%) rotate(45deg) scale(0.6);
+  transition:
+    opacity var(--ch-duration-fast) var(--ch-ease-standard),
+    transform var(--ch-duration-fast) var(--ch-ease-spring);
+}
+
+.ch-checkbox__input:checked + .ch-checkbox__box {
+  border-color: var(--ch-color-primary);
+  background: var(--ch-color-primary);
+}
+
+.ch-checkbox__input:checked + .ch-checkbox__box::after {
+  opacity: 1;
+  transform: translate(-50%, -55%) rotate(45deg) scale(1);
+}
+
+.ch-checkbox__input:indeterminate + .ch-checkbox__box {
+  border-color: var(--ch-color-primary);
+  background: var(--ch-color-primary);
+}
+
+.ch-checkbox__input:indeterminate + .ch-checkbox__box::after {
+  top: 50%;
+  width: 0.6rem;
+  height: 2px;
+  border: 0;
+  background: #ffffff;
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.ch-checkbox__input:focus-visible + .ch-checkbox__box {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-checkbox:hover .ch-checkbox__box {
+  border-color: var(--ch-color-primary);
+}
+
+.ch-checkbox__input:disabled + .ch-checkbox__box {
+  opacity: 0.5;
+  border-color: var(--ch-color-border);
+}
+
+.ch-checkbox:has(.ch-checkbox__input:disabled) {
+  color: var(--ch-color-text-subtle);
+  cursor: not-allowed;
+}
+
+.ch-checkbox__label {
+  min-width: 0;
+}
+
+.ch-checkbox__description {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-regular);
+}
+
+/* Choryak Design System — Checkbox sizes and groups */
+
+.ch-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-3);
+}
+
+.ch-checkbox-group--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--ch-space-4);
+}
+
+.ch-checkbox--sm {
+  gap: var(--ch-space-2);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-checkbox--sm .ch-checkbox__box {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 0.4rem;
+}
+
+.ch-checkbox--lg {
+  gap: var(--ch-space-3);
+  font-size: var(--ch-text-md);
+}
+
+.ch-checkbox--lg .ch-checkbox__box {
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 0.5625rem;
+}
+
+/* ---- Component: radio ---- */
+
+/* Choryak Design System — Radio */
+
+.ch-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ch-space-2-5);
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-base);
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-normal);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ch-radio__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ch-radio__dot {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: 0.0625rem;
+  border: 1.5px solid var(--ch-color-border-strong);
+  border-radius: 50%;
+  background: var(--ch-color-surface);
+  transition:
+    border-color var(--ch-duration-fast) var(--ch-ease-standard),
+    box-shadow var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+.ch-radio__dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--ch-color-primary);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  transition:
+    opacity var(--ch-duration-fast) var(--ch-ease-standard),
+    transform var(--ch-duration-fast) var(--ch-ease-spring);
+}
+
+.ch-radio__input:checked + .ch-radio__dot {
+  border-color: var(--ch-color-primary);
+}
+
+.ch-radio__input:checked + .ch-radio__dot::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.ch-radio__input:focus-visible + .ch-radio__dot {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-radio:hover .ch-radio__dot {
+  border-color: var(--ch-color-primary);
+}
+
+.ch-radio__input:disabled + .ch-radio__dot {
+  opacity: 0.5;
+  border-color: var(--ch-color-border);
+}
+
+.ch-radio:has(.ch-radio__input:disabled) {
+  color: var(--ch-color-text-subtle);
+  cursor: not-allowed;
+}
+
+.ch-radio__label {
+  min-width: 0;
+}
+
+.ch-radio__description {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-regular);
+}
+
+/* Choryak Design System — Radio groups and sizes */
+
+.ch-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-3);
+}
+
+.ch-radio-group--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--ch-space-4);
+}
+
+.ch-radio--sm {
+  gap: var(--ch-space-2);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-radio--sm .ch-radio__dot {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.ch-radio--lg {
+  gap: var(--ch-space-3);
+  font-size: var(--ch-text-md);
+}
+
+.ch-radio--lg .ch-radio__dot {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+.ch-radio--card {
+  align-items: center;
+  width: 100%;
+  padding: var(--ch-space-3) var(--ch-space-4);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-control);
+  background: var(--ch-color-surface);
+}
+
+.ch-radio--card:has(.ch-radio__input:checked) {
+  border-color: var(--ch-color-primary-border);
+  background: var(--ch-color-primary-soft);
+}
+
+/* ---- Component: switch ---- */
+
+/* Choryak Design System — Switch */
+
+.ch-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ch-space-3);
+  min-height: 2.125rem;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-base);
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-snug);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ch-switch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ch-switch__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 3.625rem;
+  height: 2.125rem;
+  padding: 2px;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-full);
+  background: rgba(148, 163, 184, 0.35);
+  transition:
+    background-color var(--ch-duration-moderate) var(--ch-ease-standard),
+    border-color var(--ch-duration-moderate) var(--ch-ease-standard);
+}
+
+.ch-switch__thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffff, #eef2ff);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  transition:
+    transform var(--ch-duration-moderate) var(--ch-ease-spring),
+    width var(--ch-duration-base) var(--ch-ease-standard);
+}
+
+.ch-switch__input:checked + .ch-switch__track {
+  border-color: var(--ch-color-primary);
+  background: var(--ch-color-primary);
+}
+
+.ch-switch__input:checked + .ch-switch__track .ch-switch__thumb {
+  transform: translateX(1.5rem);
+}
+
+.ch-switch:active .ch-switch__thumb {
+  width: 2.0625rem;
+}
+
+.ch-switch__input:focus-visible + .ch-switch__track {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-switch__input:disabled + .ch-switch__track {
+  opacity: 0.5;
+}
+
+.ch-switch:has(.ch-switch__input:disabled) {
+  color: var(--ch-color-text-subtle);
+  cursor: not-allowed;
+}
+
+.ch-switch__label {
+  min-width: 0;
+}
+
+.ch-switch__description {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-regular);
+}
+
+/* Choryak Design System — Switch sizes and layouts */
+
+.ch-switch--sm {
+  gap: var(--ch-space-2);
+  min-height: 1.75rem;
+  font-size: var(--ch-text-sm);
+}
+
+.ch-switch--sm .ch-switch__track {
+  width: 2.875rem;
+  height: 1.75rem;
+}
+
+.ch-switch--sm .ch-switch__thumb {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.ch-switch--sm .ch-switch__input:checked + .ch-switch__track .ch-switch__thumb {
+  transform: translateX(1.125rem);
+}
+
+.ch-switch--lg {
+  gap: var(--ch-space-3);
+  min-height: 2.5rem;
+  font-size: var(--ch-text-md);
+}
+
+.ch-switch--lg .ch-switch__track {
+  width: 4.25rem;
+  height: 2.5rem;
+}
+
+.ch-switch--lg .ch-switch__thumb {
+  width: 2.125rem;
+  height: 2.125rem;
+}
+
+.ch-switch--lg .ch-switch__input:checked + .ch-switch__track .ch-switch__thumb {
+  transform: translateX(1.75rem);
+}
+
+.ch-switch--between {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.ch-switch--reverse {
+  flex-direction: row-reverse;
+}
+
+/* ---- Component: card ---- */
+
+/* Choryak Design System — Card */
+
+.ch-card {
+  --ch-card-padding: var(--ch-space-4);
+  --ch-card-radius: var(--ch-radius-card);
+  --ch-card-bg: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  --ch-card-border: var(--ch-color-border);
+  --ch-card-shadow: var(--ch-shadow-lg), var(--ch-shadow-inset);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--ch-card-border);
+  border-radius: var(--ch-card-radius);
+  background: var(--ch-card-bg);
+  box-shadow: var(--ch-card-shadow);
+  color: var(--ch-color-text);
+}
+
+.ch-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ch-space-3);
+  padding: var(--ch-card-padding) var(--ch-card-padding) 0;
+}
+
+.ch-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-1);
+  min-width: 0;
+}
+
+.ch-card__title {
+  margin: 0;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-lg);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-card__description {
+  margin: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-card__body {
+  padding: var(--ch-card-padding);
+  min-width: 0;
+}
+
+.ch-card__header + .ch-card__body {
+  padding-top: var(--ch-space-3);
+}
+
+.ch-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ch-space-2);
+  padding: var(--ch-space-3) var(--ch-card-padding) var(--ch-card-padding);
+  border-top: 1px solid var(--ch-color-border-subtle);
+}
+
+.ch-card__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--ch-color-surface-inset);
+}
+
+.ch-card__media + .ch-card__body,
+.ch-card__media + .ch-card__header {
+  padding-top: var(--ch-card-padding);
+}
+
+/* Choryak Design System — Card variants and sizes */
+
+.ch-card--interactive {
+  transition:
+    transform var(--ch-duration-base) var(--ch-ease-standard),
+    box-shadow var(--ch-duration-base) var(--ch-ease-standard),
+    border-color var(--ch-duration-base) var(--ch-ease-standard);
+}
+
+.ch-card--interactive:hover {
+  border-color: var(--ch-color-border-strong);
+  box-shadow: var(--ch-shadow-xl);
+  transform: translateY(-2px);
+}
+
+.ch-card--interactive:focus-within {
+  border-color: var(--ch-color-primary-border);
+}
+
+.ch-card--flat {
+  --ch-card-shadow: none;
+}
+
+.ch-card--outline {
+  --ch-card-bg: transparent;
+  --ch-card-shadow: none;
+}
+
+.ch-card--brand {
+  --ch-card-border: var(--ch-color-primary-border);
+  --ch-card-bg: linear-gradient(
+    145deg,
+    var(--ch-color-primary),
+    var(--ch-color-primary-strong)
+  );
+  --ch-card-shadow: var(--ch-shadow-brand);
+  color: var(--ch-color-primary-contrast);
+}
+
+.ch-card--brand .ch-card__title,
+.ch-card--brand .ch-card__description {
+  color: var(--ch-color-primary-contrast);
+}
+
+.ch-card--brand .ch-card__description {
+  opacity: 0.82;
+}
+
+.ch-card--brand .ch-card__footer {
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+
+.ch-card--sm {
+  --ch-card-padding: var(--ch-space-3);
+  --ch-card-radius: var(--ch-radius-lg);
+}
+
+.ch-card--sm .ch-card__title {
+  font-size: var(--ch-text-md);
+}
+
+.ch-card--lg {
+  --ch-card-padding: var(--ch-space-6);
+}
+
+.ch-card--lg .ch-card__title {
+  font-size: var(--ch-text-2xl);
+}
+
+.ch-card--stretch {
+  height: 100%;
+}
+
+/* ---- Component: badge ---- */
+
+/* Choryak Design System — Badge */
+
+.ch-badge {
+  --ch-badge-bg: var(--ch-color-primary-soft);
+  --ch-badge-fg: var(--ch-color-primary-emphasis);
+  --ch-badge-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-1-5);
+  min-height: 1.5rem;
+  padding: 0.1875rem 0.625rem;
+  border: 1px solid var(--ch-badge-border);
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-badge-bg);
+  color: var(--ch-badge-fg);
+  font-family: inherit;
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-black);
+  line-height: 1.2;
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.ch-badge__dot {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Choryak Design System — Badge variants and sizes */
+
+.ch-badge--neutral {
+  --ch-badge-bg: var(--ch-color-soft);
+  --ch-badge-fg: var(--ch-color-text-muted);
+}
+
+.ch-badge--primary {
+  --ch-badge-bg: var(--ch-color-primary-soft);
+  --ch-badge-fg: var(--ch-color-primary-emphasis);
+}
+
+.ch-badge--success {
+  --ch-badge-bg: var(--ch-color-success-soft);
+  --ch-badge-fg: var(--ch-color-success-emphasis);
+}
+
+.ch-badge--warning {
+  --ch-badge-bg: var(--ch-color-warning-soft);
+  --ch-badge-fg: var(--ch-color-warning-emphasis);
+}
+
+.ch-badge--danger {
+  --ch-badge-bg: var(--ch-color-danger-soft);
+  --ch-badge-fg: var(--ch-color-danger-emphasis);
+}
+
+.ch-badge--info {
+  --ch-badge-bg: var(--ch-color-info-soft);
+  --ch-badge-fg: var(--ch-color-info-emphasis);
+}
+
+.ch-badge--outline {
+  --ch-badge-bg: transparent;
+  --ch-badge-border: currentColor;
+}
+
+.ch-badge--solid {
+  --ch-badge-bg: var(--ch-color-primary);
+  --ch-badge-fg: var(--ch-color-primary-contrast);
+}
+
+.ch-badge--sm {
+  min-height: 1.25rem;
+  padding: 0.0625rem 0.45rem;
+  font-size: 0.625rem;
+}
+
+.ch-badge--lg {
+  min-height: 1.875rem;
+  padding: 0.25rem 0.8rem;
+  font-size: var(--ch-text-xs);
+}
+
+/* ---- Component: avatar ---- */
+
+/* Choryak Design System — Avatar */
+
+.ch-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--ch-color-primary),
+    var(--ch-color-accent)
+  );
+  color: var(--ch-color-primary-contrast);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-black);
+  line-height: 1;
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.ch-avatar__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.ch-avatar__initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.ch-avatar__status {
+  position: absolute;
+  right: -0.0625rem;
+  bottom: -0.0625rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--ch-color-surface-elevated);
+  border-radius: 50%;
+  background: var(--ch-color-text-subtle);
+}
+
+.ch-avatar__status--online {
+  background: var(--ch-color-success);
+}
+
+.ch-avatar__status--busy {
+  background: var(--ch-color-danger);
+}
+
+.ch-avatar__status--away {
+  background: var(--ch-color-warning);
+}
+
+.ch-avatar__status--offline {
+  background: var(--ch-color-text-subtle);
+}
+
+/* Choryak Design System — Avatar sizes, shapes, colors and groups */
+
+.ch-avatar--xs {
+  font-size: 0.5625rem;
+}
+
+.ch-avatar--xs,
+.ch-avatar--sm {
+  --ch-avatar-size: 1.5rem;
+}
+
+.ch-avatar--sm {
+  font-size: var(--ch-text-2xs);
+}
+
+.ch-avatar--md {
+  --ch-avatar-size: 2.5rem;
+}
+
+.ch-avatar--lg {
+  --ch-avatar-size: 3.25rem;
+  font-size: var(--ch-text-md);
+}
+
+.ch-avatar--xl {
+  --ch-avatar-size: 4rem;
+  font-size: var(--ch-text-lg);
+}
+
+.ch-avatar--xs,
+.ch-avatar--sm,
+.ch-avatar--md,
+.ch-avatar--lg,
+.ch-avatar--xl {
+  width: var(--ch-avatar-size);
+  height: var(--ch-avatar-size);
+}
+
+.ch-avatar--rounded {
+  border-radius: var(--ch-radius-md);
+}
+
+.ch-avatar--neutral {
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text-muted);
+}
+
+.ch-avatar--success {
+  background: linear-gradient(135deg, var(--ch-color-success), #34d399);
+  color: #ffffff;
+}
+
+.ch-avatar--warm {
+  background: linear-gradient(135deg, var(--ch-color-danger), #fb923c);
+  color: #ffffff;
+}
+
+.ch-avatar-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ch-avatar-group .ch-avatar {
+  border: 2px solid var(--ch-color-surface-elevated);
+  margin-left: -0.625rem;
+}
+
+.ch-avatar-group .ch-avatar:first-child {
+  margin-left: 0;
+}
+
+/* ---- Component: modal ---- */
+
+/* Choryak Design System — Modal */
+
+.ch-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--ch-space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ch-color-overlay);
+  -webkit-backdrop-filter: blur(var(--ch-blur-md));
+  backdrop-filter: blur(var(--ch-blur-md));
+}
+
+.ch-modal:target,
+.ch-modal.is-open {
+  display: flex;
+  animation: ch-modal-fade var(--ch-duration-base) var(--ch-ease-standard) both;
+}
+
+.ch-modal[hidden] {
+  display: none;
+}
+
+.ch-modal__dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 30rem;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-modal);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  color: var(--ch-color-text);
+  box-shadow: var(--ch-shadow-xl);
+  animation: ch-modal-rise var(--ch-duration-moderate) var(--ch-ease-out) both;
+}
+
+.ch-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ch-space-3);
+  padding: var(--ch-space-5) var(--ch-space-5) 0;
+}
+
+.ch-modal__title {
+  margin: 0;
+  font-size: var(--ch-text-xl);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-modal__description {
+  margin: var(--ch-space-1) 0 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-modal__close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--ch-color-border);
+  border-radius: 50%;
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text);
+  font-size: 1.25rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ch-transition-fast);
+}
+
+.ch-modal__close:hover {
+  background: var(--ch-color-primary-soft);
+}
+
+.ch-modal__close:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-modal__body {
+  padding: var(--ch-space-4) var(--ch-space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-base);
+  line-height: var(--ch-leading-relaxed);
+}
+
+.ch-modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ch-space-2);
+  padding: var(--ch-space-3) var(--ch-space-5) var(--ch-space-5);
+}
+
+@media (max-width: 640px) {
+  .ch-modal {
+    padding: var(--ch-space-3);
+    padding-bottom: max(var(--ch-space-3), env(safe-area-inset-bottom));
+  }
+
+  .ch-modal__dialog {
+    max-height: 88vh;
+    max-height: 88dvh;
+  }
+}
+
+@keyframes ch-modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ch-modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Choryak Design System — Modal sizes and layouts */
+
+.ch-modal--sm .ch-modal__dialog {
+  max-width: 22rem;
+}
+
+.ch-modal--lg .ch-modal__dialog {
+  max-width: 44rem;
+}
+
+.ch-modal--xl .ch-modal__dialog {
+  max-width: 56rem;
+}
+
+.ch-modal--center {
+  align-items: center;
+}
+
+.ch-modal--sheet .ch-modal__dialog {
+  border-radius: var(--ch-radius-modal) var(--ch-radius-modal) 0 0;
+}
+
+@media (max-width: 640px) {
+  .ch-modal--center .ch-modal__dialog {
+    border-radius: var(--ch-radius-modal);
+  }
+}
+
+.ch-modal__dialog--scroll-body {
+  max-height: min(44rem, calc(100dvh - 2rem));
+}
+
+.ch-modal--flush .ch-modal__body {
+  padding-top: 0;
+}
+
+/* ---- Component: dialog ---- */
+
+/* Choryak Design System — Dialog (native <dialog>) */
+
+.ch-dialog {
+  width: 100%;
+  max-width: 30rem;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-modal);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  color: var(--ch-color-text);
+  box-shadow: var(--ch-shadow-xl);
+}
+
+.ch-dialog:not([open]) {
+  display: none;
+}
+
+.ch-dialog::backdrop {
+  background: var(--ch-color-overlay);
+  -webkit-backdrop-filter: blur(var(--ch-blur-md));
+  backdrop-filter: blur(var(--ch-blur-md));
+}
+
+.ch-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ch-space-3);
+  padding: var(--ch-space-5) var(--ch-space-5) 0;
+}
+
+.ch-dialog__title {
+  margin: 0;
+  font-size: var(--ch-text-xl);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-dialog__description {
+  margin: var(--ch-space-1) 0 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-dialog__body {
+  padding: var(--ch-space-4) var(--ch-space-5);
+  overflow-y: auto;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-base);
+  line-height: var(--ch-leading-relaxed);
+}
+
+.ch-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ch-space-2);
+  padding: var(--ch-space-3) var(--ch-space-5) var(--ch-space-5);
+}
+
+.ch-dialog__close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--ch-color-border);
+  border-radius: 50%;
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ch-dialog__close:hover {
+  background: var(--ch-color-primary-soft);
+}
+
+/* Choryak Design System — Dialog sizes */
+
+.ch-dialog--sm {
+  max-width: 22rem;
+}
+
+.ch-dialog--lg {
+  max-width: 44rem;
+}
+
+.ch-dialog--xl {
+  max-width: 56rem;
+}
+
+.ch-dialog--full {
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+}
+
+.ch-dialog--flush .ch-dialog__body {
+  padding-top: 0;
+}
+
+/* ---- Component: dropdown ---- */
+
+/* Choryak Design System — Dropdown */
+
+.ch-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.ch-dropdown__trigger {
+  list-style: none;
+  cursor: pointer;
+}
+
+.ch-dropdown__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.ch-dropdown__caret {
+  width: 0.45rem;
+  height: 0.45rem;
+  flex: none;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--ch-transition-fast);
+}
+
+.ch-dropdown[open] .ch-dropdown__caret {
+  transform: translateY(1px) rotate(-135deg);
+}
+
+.ch-dropdown__menu {
+  position: absolute;
+  top: calc(100% + var(--ch-space-1-5));
+  left: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 12.5rem;
+  max-width: min(22rem, calc(100vw - 2rem));
+  padding: var(--ch-space-1-5);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-md);
+  background: var(--ch-color-surface-elevated);
+  box-shadow: var(--ch-shadow-md);
+  animation: ch-dropdown-in var(--ch-duration-fast) var(--ch-ease-out) both;
+}
+
+.ch-dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-2);
+  width: 100%;
+  padding: var(--ch-space-2) var(--ch-space-3);
+  border: 0;
+  border-radius: var(--ch-radius-sm);
+  background: transparent;
+  color: var(--ch-color-text);
+  font-family: inherit;
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-snug);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ch-transition-fast);
+}
+
+.ch-dropdown__item:hover {
+  background: var(--ch-color-surface-hover);
+}
+
+.ch-dropdown__item:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.ch-dropdown__item[aria-disabled="true"],
+.ch-dropdown__item:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ch-dropdown__item--danger {
+  color: var(--ch-color-danger-emphasis);
+}
+
+.ch-dropdown__item--danger:hover {
+  background: var(--ch-color-danger-soft);
+}
+
+.ch-dropdown__separator {
+  height: 1px;
+  margin: var(--ch-space-1) 0;
+  border: 0;
+  background: var(--ch-color-border-subtle);
+}
+
+.ch-dropdown__label {
+  padding: var(--ch-space-1-5) var(--ch-space-3);
+  color: var(--ch-color-text-subtle);
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-black);
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+}
+
+@keyframes ch-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Choryak Design System — Dropdown positions and widths */
+
+.ch-dropdown--end .ch-dropdown__menu {
+  left: auto;
+  right: 0;
+}
+
+.ch-dropdown--up .ch-dropdown__menu {
+  top: auto;
+  bottom: calc(100% + var(--ch-space-1-5));
+}
+
+.ch-dropdown--full {
+  display: block;
+  width: 100%;
+}
+
+.ch-dropdown--full .ch-dropdown__trigger {
+  width: 100%;
+}
+
+.ch-dropdown--full .ch-dropdown__menu {
+  width: 100%;
+  max-width: none;
+}
+
+.ch-dropdown--sm .ch-dropdown__menu {
+  min-width: 10rem;
+}
+
+.ch-dropdown--lg .ch-dropdown__menu {
+  min-width: 16rem;
+}
+
+/* ---- Component: tooltip ---- */
+
+/* Choryak Design System — Tooltip (CSS-only) */
+
+[data-ch-tooltip] {
+  position: relative;
+  display: inline-flex;
+}
+
+[data-ch-tooltip]::after {
+  content: attr(data-ch-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.5rem);
+  z-index: 600;
+  width: max-content;
+  max-width: 15rem;
+  padding: var(--ch-space-1-5) var(--ch-space-2-5);
+  border-radius: var(--ch-radius-xs);
+  background: var(--ch-color-text);
+  color: var(--ch-color-bg);
+  box-shadow: var(--ch-shadow-md);
+  font-family: var(--ch-font-sans);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: 0;
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0.25rem);
+  transition:
+    opacity var(--ch-duration-fast) var(--ch-ease-standard),
+    transform var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+[data-ch-tooltip]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.0625rem);
+  z-index: 601;
+  border: 0.3125rem solid transparent;
+  border-top-color: var(--ch-color-text);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0.25rem);
+  transition:
+    opacity var(--ch-duration-fast) var(--ch-ease-standard),
+    transform var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+[data-ch-tooltip]:hover::after,
+[data-ch-tooltip]:hover::before,
+[data-ch-tooltip]:focus-visible::after,
+[data-ch-tooltip]:focus-visible::before {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Choryak Design System — Tooltip positions */
+
+[data-ch-tooltip][data-ch-tooltip-pos="bottom"]::after {
+  top: calc(100% + 0.5rem);
+  bottom: auto;
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="bottom"]::before {
+  top: calc(100% + 0.0625rem);
+  bottom: auto;
+  border-top-color: transparent;
+  border-bottom-color: var(--ch-color-text);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="bottom"]:hover::after,
+[data-ch-tooltip][data-ch-tooltip-pos="bottom"]:hover::before,
+[data-ch-tooltip][data-ch-tooltip-pos="bottom"]:focus-visible::after,
+[data-ch-tooltip][data-ch-tooltip-pos="bottom"]:focus-visible::before {
+  transform: translate(-50%, 0);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="left"]::after {
+  top: 50%;
+  right: calc(100% + 0.5rem);
+  bottom: auto;
+  left: auto;
+  transform: translate(0.25rem, -50%);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="left"]::before {
+  top: 50%;
+  right: calc(100% + 0.0625rem);
+  bottom: auto;
+  left: auto;
+  border-top-color: transparent;
+  border-left-color: var(--ch-color-text);
+  transform: translate(0.25rem, -50%);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="left"]:hover::after,
+[data-ch-tooltip][data-ch-tooltip-pos="left"]:hover::before,
+[data-ch-tooltip][data-ch-tooltip-pos="left"]:focus-visible::after,
+[data-ch-tooltip][data-ch-tooltip-pos="left"]:focus-visible::before {
+  transform: translate(0, -50%);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="right"]::after {
+  top: 50%;
+  bottom: auto;
+  left: calc(100% + 0.5rem);
+  transform: translate(-0.25rem, -50%);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="right"]::before {
+  top: 50%;
+  bottom: auto;
+  left: calc(100% + 0.0625rem);
+  border-top-color: transparent;
+  border-right-color: var(--ch-color-text);
+  transform: translate(-0.25rem, -50%);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="right"]:hover::after,
+[data-ch-tooltip][data-ch-tooltip-pos="right"]:hover::before,
+[data-ch-tooltip][data-ch-tooltip-pos="right"]:focus-visible::after,
+[data-ch-tooltip][data-ch-tooltip-pos="right"]:focus-visible::before {
+  transform: translate(0, -50%);
+}
+
+/* ---- Component: tabs ---- */
+
+/* Choryak Design System — Tabs */
+
+.ch-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-4);
+  min-width: 0;
+}
+
+.ch-tabs__list {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-1);
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--ch-space-1);
+  overflow-x: auto;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-color-surface);
+  scrollbar-width: none;
+}
+
+.ch-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+
+.ch-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-2);
+  min-height: 2.25rem;
+  padding: 0 var(--ch-space-4);
+  border: 0;
+  border-radius: var(--ch-radius-full);
+  background: transparent;
+  color: var(--ch-color-text-muted);
+  font-family: inherit;
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-heavy);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--ch-transition-fast),
+    background-color var(--ch-transition-fast),
+    box-shadow var(--ch-transition-fast);
+}
+
+.ch-tabs__tab:hover {
+  color: var(--ch-color-text);
+  background: var(--ch-color-soft);
+}
+
+.ch-tabs__tab:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-tabs__tab[aria-selected="true"],
+.ch-tabs__tab.is-active {
+  color: var(--ch-color-primary-contrast);
+  background: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-brand);
+}
+
+.ch-tabs__tab[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ch-tabs__panel {
+  min-width: 0;
+  outline: none;
+}
+
+.ch-tabs__panel[hidden] {
+  display: none;
+}
+
+.ch-tabs__panel:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 4px;
+  border-radius: var(--ch-radius-md);
+}
+
+/* Choryak Design System — Tabs variants */
+
+.ch-tabs--stretch .ch-tabs__list {
+  width: 100%;
+}
+
+.ch-tabs--stretch .ch-tabs__tab {
+  flex: 1 1 0;
+}
+
+.ch-tabs--underline .ch-tabs__list {
+  gap: var(--ch-space-4);
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ch-color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.ch-tabs--underline .ch-tabs__tab {
+  padding: 0 var(--ch-space-1) var(--ch-space-2);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ch-tabs--underline .ch-tabs__tab[aria-selected="true"],
+.ch-tabs--underline .ch-tabs__tab.is-active {
+  color: var(--ch-color-primary);
+  background: transparent;
+  box-shadow: inset 0 -2px 0 var(--ch-color-primary);
+}
+
+.ch-tabs--vertical {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--ch-space-5);
+}
+
+.ch-tabs--vertical .ch-tabs__list {
+  flex-direction: column;
+  align-items: stretch;
+  width: 12rem;
+  flex: none;
+  border-radius: var(--ch-radius-lg);
+}
+
+.ch-tabs--vertical .ch-tabs__tab {
+  justify-content: flex-start;
+  border-radius: var(--ch-radius-md);
+}
+
+.ch-tabs--sm .ch-tabs__tab {
+  min-height: 1.875rem;
+  padding: 0 var(--ch-space-3);
+  font-size: var(--ch-text-xs);
+}
+
+@media (max-width: 640px) {
+  .ch-tabs--vertical {
+    flex-direction: column;
+  }
+
+  .ch-tabs--vertical .ch-tabs__list {
+    flex-direction: row;
+    width: fit-content;
+    max-width: 100%;
+  }
+}
+
+/* ---- Component: accordion ---- */
+
+/* Choryak Design System — Accordion */
+
+.ch-accordion-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-2);
+}
+
+.ch-accordion {
+  overflow: hidden;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-lg);
+  background: var(--ch-color-surface);
+  color: var(--ch-color-text);
+}
+
+.ch-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ch-space-3);
+  padding: var(--ch-space-4);
+  list-style: none;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-base);
+  font-weight: var(--ch-weight-bold);
+  line-height: var(--ch-leading-snug);
+  cursor: pointer;
+  transition: background-color var(--ch-transition-fast);
+}
+
+.ch-accordion__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.ch-accordion__trigger:hover {
+  background: var(--ch-color-surface-hover);
+}
+
+.ch-accordion__trigger:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.ch-accordion__icon {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--ch-color-text-muted);
+  border-bottom: 2px solid var(--ch-color-text-muted);
+  transform: rotate(45deg);
+  transition: transform var(--ch-transition-moderate);
+}
+
+.ch-accordion[open] .ch-accordion__icon {
+  transform: rotate(-135deg);
+}
+
+.ch-accordion__content {
+  padding: 0 var(--ch-space-4) var(--ch-space-4);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-relaxed);
+}
+
+.ch-accordion__content > :first-child {
+  margin-top: 0;
+}
+
+.ch-accordion__content > :last-child {
+  margin-bottom: 0;
+}
+
+/* Choryak Design System — Accordion variants */
+
+.ch-accordion--flush {
+  border: 0;
+  border-bottom: 1px solid var(--ch-color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.ch-accordion--flush .ch-accordion__trigger {
+  padding-inline: 0;
+}
+
+.ch-accordion--flush .ch-accordion__content {
+  padding-inline: 0;
+}
+
+.ch-accordion--filled {
+  border-color: transparent;
+  background: var(--ch-color-primary-soft);
+}
+
+.ch-accordion--sm .ch-accordion__trigger {
+  padding: var(--ch-space-3);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-accordion--sm .ch-accordion__content {
+  padding: 0 var(--ch-space-3) var(--ch-space-3);
+  font-size: var(--ch-text-xs);
+}
+
+.ch-accordion--lg .ch-accordion__trigger {
+  padding: var(--ch-space-5);
+  font-size: var(--ch-text-lg);
+}
+
+.ch-accordion--lg .ch-accordion__content {
+  padding: 0 var(--ch-space-5) var(--ch-space-5);
+}
+
+/* ---- Component: toast ---- */
+
+/* Choryak Design System — Toast */
+
+.ch-toast-region {
+  position: fixed;
+  top: var(--ch-space-4);
+  left: 50%;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-2);
+  width: min(26rem, calc(100% - var(--ch-space-8)));
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.ch-toast {
+  --ch-toast-accent: var(--ch-color-primary);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ch-space-3);
+  width: 100%;
+  padding: var(--ch-space-3) var(--ch-space-4);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-md);
+  background: var(--ch-color-surface-elevated);
+  color: var(--ch-color-text);
+  box-shadow: var(--ch-shadow-md);
+  pointer-events: auto;
+  animation: ch-toast-in var(--ch-duration-moderate) var(--ch-ease-out) both;
+}
+
+.ch-toast[hidden] {
+  display: none;
+}
+
+.ch-toast__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--ch-toast-accent);
+  font-size: var(--ch-text-md);
+  font-weight: var(--ch-weight-black);
+  line-height: 1;
+}
+
+.ch-toast__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ch-toast__title {
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-heavy);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-toast__message {
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  line-height: var(--ch-leading-normal);
+  overflow-wrap: anywhere;
+}
+
+.ch-toast__close {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ch-color-text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ch-toast__close:hover {
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text);
+}
+
+.ch-toast__close:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+@keyframes ch-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Choryak Design System — Toast variants and positions */
+
+.ch-toast--success {
+  --ch-toast-accent: var(--ch-color-success-emphasis);
+}
+
+.ch-toast--warning {
+  --ch-toast-accent: var(--ch-color-warning-emphasis);
+}
+
+.ch-toast--danger {
+  --ch-toast-accent: var(--ch-color-danger-emphasis);
+}
+
+.ch-toast--info {
+  --ch-toast-accent: var(--ch-color-info-emphasis);
+}
+
+.ch-toast-region--bottom {
+  top: auto;
+  bottom: var(--ch-space-4);
+}
+
+.ch-toast-region--end {
+  right: var(--ch-space-4);
+  left: auto;
+  transform: none;
+}
+
+.ch-toast-region--bottom .ch-toast {
+  animation-name: ch-toast-in-up;
+}
+
+@keyframes ch-toast-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---- Component: alert ---- */
+
+/* Choryak Design System — Alert */
+
+.ch-alert {
+  --ch-alert-accent: var(--ch-color-info);
+  --ch-alert-bg: var(--ch-color-info-soft);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ch-space-3);
+  padding: var(--ch-space-3) var(--ch-space-4);
+  border: 1px solid var(--ch-color-border);
+  border-inline-start: 4px solid var(--ch-alert-accent);
+  border-radius: var(--ch-radius-md);
+  background: var(--ch-alert-bg);
+  color: var(--ch-color-text);
+}
+
+.ch-alert__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.0625rem;
+  color: var(--ch-alert-accent);
+  font-size: var(--ch-text-md);
+  font-weight: var(--ch-weight-black);
+  line-height: 1;
+}
+
+.ch-alert__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ch-alert__title {
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-heavy);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-alert__message {
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-alert__action {
+  flex: none;
+  align-self: center;
+}
+
+.ch-alert__close {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ch-color-text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ch-alert__close:hover {
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text);
+}
+
+/* Choryak Design System — Alert variants and sizes */
+
+.ch-alert--info {
+  --ch-alert-accent: var(--ch-color-info-emphasis);
+  --ch-alert-bg: var(--ch-color-info-soft);
+}
+
+.ch-alert--success {
+  --ch-alert-accent: var(--ch-color-success-emphasis);
+  --ch-alert-bg: var(--ch-color-success-soft);
+}
+
+.ch-alert--warning {
+  --ch-alert-accent: var(--ch-color-warning-emphasis);
+  --ch-alert-bg: var(--ch-color-warning-soft);
+}
+
+.ch-alert--danger {
+  --ch-alert-accent: var(--ch-color-danger-emphasis);
+  --ch-alert-bg: var(--ch-color-danger-soft);
+}
+
+.ch-alert--neutral {
+  --ch-alert-accent: var(--ch-color-text-muted);
+  --ch-alert-bg: var(--ch-color-soft);
+}
+
+.ch-alert--sm {
+  gap: var(--ch-space-2);
+  padding: var(--ch-space-2) var(--ch-space-3);
+  border-inline-start-width: 3px;
+  border-radius: var(--ch-radius-sm);
+}
+
+.ch-alert--sm .ch-alert__message {
+  font-size: var(--ch-text-xs);
+}
+
+.ch-alert--banner {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ---- Component: progress ---- */
+
+/* Choryak Design System — Progress */
+
+.ch-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-1-5);
+  width: 100%;
+  min-width: 0;
+}
+
+.ch-progress__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ch-space-2);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-bold);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-progress__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ch-progress__value {
+  flex: none;
+  color: var(--ch-color-text);
+  font-weight: var(--ch-weight-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-progress__bar {
+  position: relative;
+  width: 100%;
+  height: var(--ch-progress-height, 0.5rem);
+  overflow: hidden;
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-color-soft);
+}
+
+.ch-progress__fill {
+  display: block;
+  width: var(--ch-progress-value, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ch-progress-color, var(--ch-color-primary));
+  transition: width var(--ch-duration-moderate) var(--ch-ease-standard);
+}
+
+.ch-progress--indeterminate .ch-progress__fill {
+  width: 35%;
+  animation: ch-progress-slide 1.2s var(--ch-ease-standard) infinite;
+}
+
+@keyframes ch-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* Choryak Design System — Progress sizes and colors */
+
+.ch-progress--sm {
+  --ch-progress-height: 0.25rem;
+}
+
+.ch-progress--lg {
+  --ch-progress-height: 0.75rem;
+}
+
+.ch-progress--xl {
+  --ch-progress-height: 1rem;
+}
+
+.ch-progress--success {
+  --ch-progress-color: var(--ch-color-success);
+}
+
+.ch-progress--warning {
+  --ch-progress-color: var(--ch-color-warning);
+}
+
+.ch-progress--danger {
+  --ch-progress-color: var(--ch-color-danger);
+}
+
+.ch-progress--info {
+  --ch-progress-color: var(--ch-color-info);
+}
+
+.ch-progress--secondary {
+  --ch-progress-color: var(--ch-color-accent);
+}
+
+/* ---- Component: skeleton ---- */
+
+/* Choryak Design System — Skeleton */
+
+.ch-skeleton {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 1rem;
+  overflow: hidden;
+  border-radius: var(--ch-radius-sm);
+  background: var(--ch-color-soft);
+}
+
+.ch-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ch-color-skeleton-shine),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: ch-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes ch-skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Choryak Design System — Skeleton shapes */
+
+.ch-skeleton--text {
+  height: 0.85em;
+  margin-block: 0.2em;
+  border-radius: var(--ch-radius-xs);
+}
+
+.ch-skeleton--title {
+  width: 42%;
+  height: 1.5rem;
+  border-radius: var(--ch-radius-sm);
+}
+
+.ch-skeleton--circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+}
+
+.ch-skeleton--avatar-lg {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.ch-skeleton--button {
+  width: 7rem;
+  height: 2.875rem;
+  border-radius: var(--ch-radius-full);
+}
+
+.ch-skeleton--card {
+  height: 8rem;
+  border-radius: var(--ch-radius-card);
+}
+
+.ch-skeleton--static::after {
+  animation: none;
+}
+
+/* ---- Component: spinner ---- */
+
+/* Choryak Design System — Spinner */
+
+.ch-spinner {
+  --ch-spinner-size: 1.5rem;
+  --ch-spinner-width: 2.5px;
+  --ch-spinner-color: var(--ch-color-primary);
+  --ch-spinner-track: var(--ch-color-primary-soft);
+
+  display: inline-block;
+  flex: none;
+  width: var(--ch-spinner-size);
+  height: var(--ch-spinner-size);
+  border: var(--ch-spinner-width) solid var(--ch-spinner-track);
+  border-top-color: var(--ch-spinner-color);
+  border-radius: 50%;
+  animation: ch-spinner-rotate 0.75s linear infinite;
+  vertical-align: middle;
+}
+
+.ch-spinner-label {
+  margin-left: var(--ch-space-2);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-semibold);
+  vertical-align: middle;
+}
+
+@keyframes ch-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Choryak Design System — Spinner sizes and colors */
+
+.ch-spinner--sm {
+  --ch-spinner-size: 1rem;
+  --ch-spinner-width: 2px;
+}
+
+.ch-spinner--lg {
+  --ch-spinner-size: 2.25rem;
+  --ch-spinner-width: 3px;
+}
+
+.ch-spinner--xl {
+  --ch-spinner-size: 3rem;
+  --ch-spinner-width: 4px;
+}
+
+.ch-spinner--success {
+  --ch-spinner-color: var(--ch-color-success);
+  --ch-spinner-track: var(--ch-color-success-soft);
+}
+
+.ch-spinner--warning {
+  --ch-spinner-color: var(--ch-color-warning);
+  --ch-spinner-track: var(--ch-color-warning-soft);
+}
+
+.ch-spinner--danger {
+  --ch-spinner-color: var(--ch-color-danger);
+  --ch-spinner-track: var(--ch-color-danger-soft);
+}
+
+.ch-spinner--current {
+  --ch-spinner-color: currentColor;
+  --ch-spinner-track: transparent;
+}
+
+/* ---- Component: table ---- */
+
+/* Choryak Design System — Table */
+
+.ch-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-lg);
+  background: var(--ch-color-surface);
+  -webkit-overflow-scrolling: touch;
+}
+
+.ch-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-table caption {
+  padding: var(--ch-space-3) var(--ch-space-4);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-bold);
+  letter-spacing: var(--ch-tracking-wide);
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.ch-table th {
+  padding: var(--ch-space-3) var(--ch-space-4);
+  border-bottom: 1px solid var(--ch-color-border);
+  background: var(--ch-color-surface-inset);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-black);
+  letter-spacing: var(--ch-tracking-wide);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ch-table td {
+  padding: var(--ch-space-3) var(--ch-space-4);
+  border-bottom: 1px solid var(--ch-color-border-subtle);
+  vertical-align: middle;
+}
+
+.ch-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ch-table tbody tr:hover {
+  background: var(--ch-color-surface-hover);
+}
+
+.ch-table__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ch-table__strong {
+  font-weight: var(--ch-weight-bold);
+}
+
+.ch-table__muted {
+  color: var(--ch-color-text-muted);
+}
+
+/* Choryak Design System — Table variants and sizes */
+
+.ch-table--striped tbody tr:nth-child(even) {
+  background: var(--ch-color-soft);
+}
+
+.ch-table--compact th,
+.ch-table--compact td {
+  padding: var(--ch-space-2) var(--ch-space-3);
+}
+
+.ch-table--lg th,
+.ch-table--lg td {
+  padding: var(--ch-space-4) var(--ch-space-5);
+}
+
+.ch-table--lg {
+  font-size: var(--ch-text-base);
+}
+
+.ch-table--plain .ch-table-wrap,
+.ch-table-wrap--plain {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ch-table--sticky-head th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.ch-table--fixed {
+  table-layout: fixed;
+}
+
+/* ---- Component: pagination ---- */
+
+/* Choryak Design System — Pagination */
+
+.ch-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-2);
+  flex-wrap: wrap;
+}
+
+.ch-pagination__list {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ch-pagination__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-1);
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 var(--ch-space-2);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-sm);
+  background: var(--ch-color-surface);
+  color: var(--ch-color-text);
+  font-family: inherit;
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-bold);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ch-transition-fast),
+    border-color var(--ch-transition-fast),
+    color var(--ch-transition-fast);
+}
+
+.ch-pagination__link:hover {
+  border-color: var(--ch-color-border-strong);
+  background: var(--ch-color-surface-hover);
+  color: var(--ch-color-text);
+}
+
+.ch-pagination__link:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-pagination__link[aria-current="page"],
+.ch-pagination__link.is-active {
+  border-color: var(--ch-color-primary);
+  background: var(--ch-color-primary);
+  color: var(--ch-color-primary-contrast);
+  box-shadow: var(--ch-shadow-brand);
+}
+
+.ch-pagination__link[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.ch-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 2.25rem;
+  color: var(--ch-color-text-subtle);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-bold);
+}
+
+/* Choryak Design System — Pagination sizes */
+
+.ch-pagination--sm .ch-pagination__link {
+  min-width: 1.875rem;
+  height: 1.875rem;
+  padding: 0 var(--ch-space-1-5);
+  border-radius: var(--ch-radius-xs);
+  font-size: var(--ch-text-xs);
+}
+
+.ch-pagination--lg .ch-pagination__link {
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 var(--ch-space-3);
+  border-radius: var(--ch-radius-md);
+  font-size: var(--ch-text-base);
+}
+
+.ch-pagination--start {
+  justify-content: flex-start;
+}
+
+.ch-pagination--end {
+  justify-content: flex-end;
+}
+
+/* ---- Component: navigation ---- */
+
+/* Choryak Design System — Navigation */
+
+.ch-nav {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.ch-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-1);
+  max-width: 100%;
+  margin: 0;
+  padding: var(--ch-space-1);
+  overflow-x: auto;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-color-surface);
+  box-shadow: var(--ch-shadow-md);
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.ch-nav__list::-webkit-scrollbar {
+  display: none;
+}
+
+.ch-nav__item {
+  display: flex;
+  flex: none;
+}
+
+.ch-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-1-5);
+  min-width: 3.25rem;
+  min-height: 2.75rem;
+  padding: var(--ch-space-1-5) var(--ch-space-3);
+  border-radius: var(--ch-radius-full);
+  color: var(--ch-color-text-muted);
+  font-family: inherit;
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-heavy);
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--ch-transition-fast),
+    background-color var(--ch-transition-fast),
+    box-shadow var(--ch-transition-fast);
+}
+
+.ch-nav__link:hover {
+  color: var(--ch-color-text);
+  background: var(--ch-color-soft);
+}
+
+.ch-nav__link:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-nav__link[aria-current="page"],
+.ch-nav__link.is-active {
+  color: var(--ch-color-primary-contrast);
+  background: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-brand);
+}
+
+.ch-nav__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.ch-nav__label {
+  display: block;
+}
+
+.ch-nav__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-color-danger);
+  color: #ffffff;
+  font-size: 0.625rem;
+  font-weight: var(--ch-weight-black);
+  line-height: 1;
+}
+
+/* Choryak Design System — Navigation layouts */
+
+.ch-nav--dock {
+  position: fixed;
+  bottom: max(var(--ch-space-3), env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 900;
+  width: auto;
+  max-width: calc(100% - var(--ch-space-6));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ch-nav--dock .ch-nav__list {
+  pointer-events: auto;
+}
+
+.ch-nav--vertical {
+  justify-content: flex-start;
+}
+
+.ch-nav--vertical .ch-nav__list {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  border-radius: var(--ch-radius-lg);
+}
+
+.ch-nav--vertical .ch-nav__link {
+  justify-content: flex-start;
+  width: 100%;
+  border-radius: var(--ch-radius-md);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-nav--sm .ch-nav__link {
+  min-width: 2.5rem;
+  min-height: 2.25rem;
+  padding: var(--ch-space-1) var(--ch-space-2-5);
+  font-size: var(--ch-text-xs);
+}
+
+.ch-nav--lg .ch-nav__link {
+  min-width: 4rem;
+  min-height: 3.25rem;
+  padding: var(--ch-space-2) var(--ch-space-4);
+  font-size: var(--ch-text-xs);
+}
+
+.ch-nav--stretch .ch-nav__list {
+  width: 100%;
+}
+
+.ch-nav--stretch .ch-nav__item {
+  flex: 1 1 0;
+}
+
+.ch-nav--stretch .ch-nav__link {
+  width: 100%;
+}
+
+/* ---- Component: breadcrumb ---- */
+
+/* Choryak Design System — Breadcrumb */
+
+.ch-breadcrumb {
+  min-width: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-breadcrumb__list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ch-space-1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ch-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ch-space-1-5);
+  min-width: 0;
+}
+
+.ch-breadcrumb__item + .ch-breadcrumb__item::before {
+  content: "/";
+  color: var(--ch-color-text-subtle);
+  font-weight: var(--ch-weight-regular);
+}
+
+.ch-breadcrumb__link {
+  border-radius: var(--ch-radius-xs);
+  color: var(--ch-color-text-muted);
+  font-weight: var(--ch-weight-semibold);
+  text-decoration: none;
+  transition: color var(--ch-transition-fast);
+}
+
+.ch-breadcrumb__link:hover {
+  color: var(--ch-color-primary);
+}
+
+.ch-breadcrumb__link:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-breadcrumb__current {
+  max-width: 18rem;
+  overflow: hidden;
+  color: var(--ch-color-text);
+  font-weight: var(--ch-weight-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Component: sidebar ---- */
+
+/* Choryak Design System — Sidebar */
+
+.ch-sidebar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--ch-sidebar-width, 264px)) minmax(0, 1fr);
+  gap: var(--ch-space-6);
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.ch-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-4);
+  min-width: 0;
+  padding: var(--ch-space-4);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-card);
+  background: var(--ch-color-surface);
+  box-shadow: var(--ch-shadow-sm);
+}
+
+.ch-sidebar__header {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-3);
+  min-width: 0;
+}
+
+.ch-sidebar__title {
+  margin: 0;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-md);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-sidebar__description {
+  margin: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ch-sidebar__section-label {
+  padding: var(--ch-space-2) var(--ch-space-3) var(--ch-space-1);
+  color: var(--ch-color-text-subtle);
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-black);
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+}
+
+.ch-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-2-5);
+  padding: var(--ch-space-2-5) var(--ch-space-3);
+  border-radius: var(--ch-radius-md);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-bold);
+  line-height: var(--ch-leading-snug);
+  text-decoration: none;
+  transition:
+    color var(--ch-transition-fast),
+    background-color var(--ch-transition-fast);
+}
+
+.ch-sidebar__link:hover {
+  color: var(--ch-color-text);
+  background: var(--ch-color-soft);
+}
+
+.ch-sidebar__link:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-sidebar__link[aria-current="page"],
+.ch-sidebar__link.is-active {
+  color: var(--ch-color-primary-emphasis);
+  background: var(--ch-color-primary-soft);
+  font-weight: var(--ch-weight-heavy);
+}
+
+.ch-sidebar__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.ch-sidebar__footer {
+  margin-top: auto;
+  padding-top: var(--ch-space-3);
+  border-top: 1px solid var(--ch-color-border-subtle);
+}
+
+.ch-sidebar-main {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .ch-sidebar-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ch-space-4);
+  }
+
+  .ch-sidebar__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--ch-space-1-5);
+  }
+
+  .ch-sidebar__link {
+    padding: var(--ch-space-2) var(--ch-space-3);
+    border-radius: var(--ch-radius-full);
+  }
+}
+
+/* Choryak Design System — Sidebar variants */
+
+.ch-sidebar-layout--narrow {
+  --ch-sidebar-width: 220px;
+}
+
+.ch-sidebar-layout--wide {
+  --ch-sidebar-width: 320px;
+}
+
+.ch-sidebar-layout--right {
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--ch-sidebar-width, 264px));
+}
+
+.ch-sidebar-layout--right .ch-sidebar {
+  order: 2;
+}
+
+.ch-sidebar--sticky {
+  position: sticky;
+  top: var(--ch-space-4);
+}
+
+.ch-sidebar--compact {
+  gap: var(--ch-space-2);
+  padding: var(--ch-space-3);
+}
+
+.ch-sidebar--flat {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ch-sidebar--brand {
+  border-color: var(--ch-color-primary-border);
+  background: linear-gradient(
+    160deg,
+    var(--ch-color-primary),
+    var(--ch-color-primary-strong)
+  );
+  color: var(--ch-color-primary-contrast);
+}
+
+.ch-sidebar--brand .ch-sidebar__title,
+.ch-sidebar--brand .ch-sidebar__link,
+.ch-sidebar--brand .ch-sidebar__description,
+.ch-sidebar--brand .ch-sidebar__section-label {
+  color: var(--ch-color-primary-contrast);
+}
+
+.ch-sidebar--brand .ch-sidebar__link:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ch-sidebar--brand .ch-sidebar__link[aria-current="page"],
+.ch-sidebar--brand .ch-sidebar__link.is-active {
+  color: var(--ch-color-primary);
+  background: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .ch-sidebar-layout--right {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ch-sidebar-layout--right .ch-sidebar {
+    order: 0;
+  }
+
+  .ch-sidebar--sticky {
+    position: static;
+  }
+}
+
+/* ---- Component: navbar ---- */
+
+/* Choryak Design System — Navbar */
+
+.ch-navbar {
+  position: relative;
+  z-index: 500;
+  width: 100%;
+  border-bottom: 1px solid var(--ch-color-border);
+  background: var(--ch-color-surface);
+  color: var(--ch-color-text);
+}
+
+.ch-navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ch-space-4);
+  width: 100%;
+  max-width: var(--ch-container-width, var(--ch-container-lg));
+  min-height: 3.75rem;
+  margin-inline: auto;
+  padding-inline: var(--ch-gutter);
+}
+
+.ch-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ch-space-2);
+  min-width: 0;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-md);
+  font-weight: var(--ch-weight-black);
+  letter-spacing: var(--ch-tracking-tight);
+  text-decoration: none;
+}
+
+.ch-navbar__brand-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem;
+  background: linear-gradient(
+    135deg,
+    var(--ch-color-primary),
+    var(--ch-color-accent)
+  );
+  color: #ffffff;
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-black);
+}
+
+.ch-navbar__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ch-navbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ch-space-1-5);
+  padding: var(--ch-space-2) var(--ch-space-3);
+  border-radius: var(--ch-radius-full);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-bold);
+  line-height: var(--ch-leading-snug);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color var(--ch-transition-fast),
+    background-color var(--ch-transition-fast);
+}
+
+.ch-navbar__link:hover {
+  color: var(--ch-color-text);
+  background: var(--ch-color-soft);
+}
+
+.ch-navbar__link:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-navbar__link[aria-current="page"],
+.ch-navbar__link.is-active {
+  color: var(--ch-color-primary-emphasis);
+  background: var(--ch-color-primary-soft);
+  font-weight: var(--ch-weight-heavy);
+}
+
+.ch-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-2);
+  flex: none;
+}
+
+.ch-navbar__toggle {
+  display: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--ch-color-border);
+  border-radius: 50%;
+  background: var(--ch-color-surface);
+  color: var(--ch-color-text);
+  cursor: pointer;
+}
+
+.ch-navbar__toggle:hover {
+  background: var(--ch-color-soft);
+}
+
+.ch-navbar__toggle:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-navbar__toggle-line {
+  display: block;
+  width: 1rem;
+  height: 2px;
+  margin: 2px 0;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+@media (max-width: 768px) {
+  .ch-navbar__toggle {
+    display: inline-grid;
+  }
+
+  .ch-navbar__menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ch-space-1);
+    padding: var(--ch-space-3) var(--ch-gutter) var(--ch-space-4);
+    border-bottom: 1px solid var(--ch-color-border);
+    background: var(--ch-color-surface-elevated);
+    box-shadow: var(--ch-shadow-lg);
+  }
+
+  .ch-navbar.is-open .ch-navbar__menu,
+  .ch-navbar__menu.is-open {
+    display: flex;
+  }
+
+  .ch-navbar__link {
+    width: 100%;
+    padding: var(--ch-space-3);
+    border-radius: var(--ch-radius-md);
+    font-size: var(--ch-text-base);
+  }
+}
+
+/* Choryak Design System — Navbar variants */
+
+.ch-navbar--sticky {
+  position: sticky;
+  top: 0;
+  -webkit-backdrop-filter: blur(var(--ch-blur-md));
+  backdrop-filter: blur(var(--ch-blur-md));
+}
+
+.ch-navbar--transparent {
+  border-bottom-color: transparent;
+  background: transparent;
+}
+
+.ch-navbar--brand {
+  border-bottom-color: transparent;
+  background: linear-gradient(
+    120deg,
+    var(--ch-color-primary),
+    var(--ch-color-primary-strong)
+  );
+  color: var(--ch-color-primary-contrast);
+}
+
+.ch-navbar--brand .ch-navbar__brand,
+.ch-navbar--brand .ch-navbar__link {
+  color: var(--ch-color-primary-contrast);
+}
+
+.ch-navbar--brand .ch-navbar__link:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ch-navbar--brand .ch-navbar__link[aria-current="page"],
+.ch-navbar--brand .ch-navbar__link.is-active {
+  color: var(--ch-color-primary);
+  background: #ffffff;
+}
+
+.ch-navbar--compact .ch-navbar__inner {
+  min-height: 3rem;
+}
+
+.ch-navbar--centered .ch-navbar__menu {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 768px) {
+  .ch-navbar--centered .ch-navbar__menu {
+    position: absolute;
+    left: 0;
+    transform: none;
+  }
+}
+
+/* ---- Component: calendar ---- */
+
+/* Choryak Design System — Calendar */
+
+.ch-calendar {
+  --ch-calendar-cell: 2.375rem;
+
+  width: 100%;
+  max-width: 26rem;
+  padding: var(--ch-space-4);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-card);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  color: var(--ch-color-text);
+  box-shadow: var(--ch-shadow-md);
+}
+
+.ch-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ch-space-2);
+  margin-bottom: var(--ch-space-3);
+}
+
+.ch-calendar__title {
+  margin: 0;
+  font-size: var(--ch-text-md);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-calendar__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-1);
+}
+
+.ch-calendar__nav-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--ch-color-border);
+  border-radius: 50%;
+  background: var(--ch-color-surface);
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-md);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--ch-transition-fast);
+}
+
+.ch-calendar__nav-button:hover {
+  background: var(--ch-color-soft);
+}
+
+.ch-calendar__nav-button:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-calendar__weekdays,
+.ch-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--ch-space-1);
+}
+
+.ch-calendar__weekdays {
+  margin-bottom: var(--ch-space-1);
+}
+
+.ch-calendar__weekday {
+  display: grid;
+  place-items: center;
+  height: 1.75rem;
+  color: var(--ch-color-text-subtle);
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-heavy);
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+}
+
+.ch-calendar__day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--ch-calendar-cell);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ch-radius-full);
+  background: transparent;
+  color: var(--ch-color-text);
+  font-family: inherit;
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--ch-transition-fast),
+    color var(--ch-transition-fast),
+    box-shadow var(--ch-transition-fast);
+}
+
+.ch-calendar__day:hover {
+  background: var(--ch-color-soft);
+}
+
+.ch-calendar__day:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-calendar__day[aria-current="date"],
+.ch-calendar__day--today {
+  color: var(--ch-color-primary-emphasis);
+  box-shadow: inset 0 0 0 1.5px var(--ch-color-primary);
+  font-weight: var(--ch-weight-heavy);
+}
+
+.ch-calendar__day[aria-selected="true"],
+.ch-calendar__day--selected {
+  color: var(--ch-color-primary-contrast);
+  background: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-brand);
+  font-weight: var(--ch-weight-heavy);
+}
+
+.ch-calendar__day:disabled,
+.ch-calendar__day--outside {
+  color: var(--ch-color-text-subtle);
+  opacity: 0.45;
+}
+
+.ch-calendar__day:disabled {
+  cursor: not-allowed;
+}
+
+.ch-calendar__empty {
+  min-height: var(--ch-calendar-cell);
+}
+
+.ch-calendar__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ch-space-2);
+  margin-top: var(--ch-space-3);
+  padding-top: var(--ch-space-3);
+  border-top: 1px solid var(--ch-color-border-subtle);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+}
+
+/* Choryak Design System — Calendar variants */
+
+.ch-calendar--compact {
+  --ch-calendar-cell: 1.875rem;
+  padding: var(--ch-space-3);
+}
+
+.ch-calendar--compact .ch-calendar__day {
+  font-size: var(--ch-text-xs);
+}
+
+.ch-calendar--wide {
+  max-width: none;
+}
+
+.ch-calendar--flat {
+  box-shadow: none;
+}
+
+.ch-calendar--brand .ch-calendar__day[aria-selected="true"],
+.ch-calendar--brand .ch-calendar__day--selected {
+  background: var(--ch-color-accent);
+  box-shadow: 0 10px 22px rgba(6, 182, 212, 0.28);
+}
+
+.ch-calendar--range .ch-calendar__day--in-range {
+  background: var(--ch-color-primary-soft);
+  color: var(--ch-color-primary-emphasis);
+  border-radius: 0;
+}
+
+/* ---- Component: calendar ---- */
+
+/* Choryak Design System — Calendar */
+
+.ch-calendar {
+  --ch-calendar-cell: 2.375rem;
+
+  width: 100%;
+  max-width: 26rem;
+  padding: var(--ch-space-4);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-card);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  color: var(--ch-color-text);
+  box-shadow: var(--ch-shadow-md);
+}
+
+.ch-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ch-space-2);
+  margin-bottom: var(--ch-space-3);
+}
+
+.ch-calendar__title {
+  margin: 0;
+  font-size: var(--ch-text-md);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-calendar__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-1);
+}
+
+.ch-calendar__nav-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--ch-color-border);
+  border-radius: 50%;
+  background: var(--ch-color-surface);
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-md);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--ch-transition-fast);
+}
+
+.ch-calendar__nav-button:hover {
+  background: var(--ch-color-soft);
+}
+
+.ch-calendar__nav-button:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-calendar__weekdays,
+.ch-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--ch-space-1);
+}
+
+.ch-calendar__weekdays {
+  margin-bottom: var(--ch-space-1);
+}
+
+.ch-calendar__weekday {
+  display: grid;
+  place-items: center;
+  height: 1.75rem;
+  color: var(--ch-color-text-subtle);
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-heavy);
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+}
+
+.ch-calendar__day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--ch-calendar-cell);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ch-radius-full);
+  background: transparent;
+  color: var(--ch-color-text);
+  font-family: inherit;
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--ch-transition-fast),
+    color var(--ch-transition-fast),
+    box-shadow var(--ch-transition-fast);
+}
+
+.ch-calendar__day:hover {
+  background: var(--ch-color-soft);
+}
+
+.ch-calendar__day:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-calendar__day[aria-current="date"],
+.ch-calendar__day--today {
+  color: var(--ch-color-primary-emphasis);
+  box-shadow: inset 0 0 0 1.5px var(--ch-color-primary);
+  font-weight: var(--ch-weight-heavy);
+}
+
+.ch-calendar__day[aria-selected="true"],
+.ch-calendar__day--selected {
+  color: var(--ch-color-primary-contrast);
+  background: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-brand);
+  font-weight: var(--ch-weight-heavy);
+}
+
+.ch-calendar__day:disabled,
+.ch-calendar__day--outside {
+  color: var(--ch-color-text-subtle);
+  opacity: 0.45;
+}
+
+.ch-calendar__day:disabled {
+  cursor: not-allowed;
+}
+
+.ch-calendar__empty {
+  min-height: var(--ch-calendar-cell);
+}
+
+.ch-calendar__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ch-space-2);
+  margin-top: var(--ch-space-3);
+  padding-top: var(--ch-space-3);
+  border-top: 1px solid var(--ch-color-border-subtle);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+}
+
+/* Choryak Design System — Calendar variants */
+
+.ch-calendar--compact {
+  --ch-calendar-cell: 1.875rem;
+  padding: var(--ch-space-3);
+}
+
+.ch-calendar--compact .ch-calendar__day {
+  font-size: var(--ch-text-xs);
+}
+
+.ch-calendar--wide {
+  max-width: none;
+}
+
+.ch-calendar--flat {
+  box-shadow: none;
+}
+
+.ch-calendar--brand .ch-calendar__day[aria-selected="true"],
+.ch-calendar--brand .ch-calendar__day--selected {
+  background: var(--ch-color-accent);
+  box-shadow: 0 10px 22px rgba(6, 182, 212, 0.28);
+}
+
+.ch-calendar--range .ch-calendar__day--in-range {
+  background: var(--ch-color-primary-soft);
+  color: var(--ch-color-primary-emphasis);
+  border-radius: 0;
+}
+
+/* ---- Component: date-picker ---- */
+
+/* Choryak Design System — Date picker
+   Requires calendar component styles. */
+
+.ch-date-picker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-1-5);
+  min-width: 0;
+}
+
+.ch-date-picker__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.ch-date-picker__control .ch-input {
+  padding-right: 2.875rem;
+}
+
+.ch-date-picker__toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.375rem;
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ch-color-text-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background-color var(--ch-transition-fast),
+    color var(--ch-transition-fast);
+}
+
+.ch-date-picker__toggle:hover {
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text);
+}
+
+.ch-date-picker__toggle:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-date-picker__toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.ch-date-picker__panel {
+  position: absolute;
+  top: calc(100% + var(--ch-space-2));
+  left: 0;
+  z-index: 300;
+  display: none;
+  width: min(22rem, calc(100vw - 2rem));
+  max-width: 100%;
+  padding: var(--ch-space-2);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-card);
+  background: var(--ch-color-surface-elevated);
+  box-shadow: var(--ch-shadow-lg);
+}
+
+.ch-date-picker:focus-within .ch-date-picker__panel,
+.ch-date-picker.is-open .ch-date-picker__panel,
+.ch-date-picker__panel.is-open {
+  display: block;
+}
+
+.ch-date-picker__panel .ch-calendar {
+  max-width: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ch-date-picker__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ch-space-2);
+  padding: var(--ch-space-2) var(--ch-space-1) var(--ch-space-1);
+}
+
+/* ---- Component: empty-state ---- */
+
+/* Choryak Design System — Empty state */
+
+.ch-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-3);
+  width: 100%;
+  padding: var(--ch-space-8) var(--ch-space-4);
+  color: var(--ch-color-text-muted);
+  text-align: center;
+}
+
+.ch-empty-state__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 5rem;
+  height: 5rem;
+  overflow: hidden;
+  border-radius: var(--ch-radius-lg);
+  background: var(--ch-color-primary-soft);
+  color: var(--ch-color-primary);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.ch-empty-state__icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ch-empty-state__title {
+  margin: 0;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-lg);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-empty-state__description {
+  max-width: 32rem;
+  margin: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ch-space-2);
+  margin-top: var(--ch-space-1);
+}
+
+/* Choryak Design System — Empty state variants */
+
+.ch-empty-state--compact {
+  gap: var(--ch-space-2);
+  padding: var(--ch-space-5) var(--ch-space-3);
+}
+
+.ch-empty-state--compact .ch-empty-state__icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.25rem;
+}
+
+.ch-empty-state--compact .ch-empty-state__title {
+  font-size: var(--ch-text-md);
+}
+
+.ch-empty-state--card {
+  border: 1px dashed var(--ch-color-border-strong);
+  border-radius: var(--ch-radius-card);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+}
+
+.ch-empty-state--inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--ch-space-4);
+  text-align: left;
+}
+
+.ch-empty-state--inline .ch-empty-state__actions {
+  margin-top: 0;
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+.ch-empty-state--brand .ch-empty-state__icon {
+  background: linear-gradient(
+    135deg,
+    var(--ch-color-primary),
+    var(--ch-color-accent)
+  );
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .ch-empty-state--inline {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .ch-empty-state--inline .ch-empty-state__actions {
+    margin-left: 0;
+    justify-content: center;
+  }
+}

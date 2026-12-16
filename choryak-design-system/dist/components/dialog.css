@@ -1,0 +1,117 @@
+/*! Choryak Design System v1.0.0 — component: dialog
+ * MIT License · https://github.com/Abdughafur/Quarter
+ * Generated file. Edit the source files and run "npm run build". */
+
+/* ---- Component: dialog ---- */
+
+/* Choryak Design System — Dialog (native <dialog>) */
+
+.ch-dialog {
+  width: 100%;
+  max-width: 30rem;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-modal);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  color: var(--ch-color-text);
+  box-shadow: var(--ch-shadow-xl);
+}
+
+.ch-dialog:not([open]) {
+  display: none;
+}
+
+.ch-dialog::backdrop {
+  background: var(--ch-color-overlay);
+  -webkit-backdrop-filter: blur(var(--ch-blur-md));
+  backdrop-filter: blur(var(--ch-blur-md));
+}
+
+.ch-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ch-space-3);
+  padding: var(--ch-space-5) var(--ch-space-5) 0;
+}
+
+.ch-dialog__title {
+  margin: 0;
+  font-size: var(--ch-text-xl);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-dialog__description {
+  margin: var(--ch-space-1) 0 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-dialog__body {
+  padding: var(--ch-space-4) var(--ch-space-5);
+  overflow-y: auto;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-base);
+  line-height: var(--ch-leading-relaxed);
+}
+
+.ch-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ch-space-2);
+  padding: var(--ch-space-3) var(--ch-space-5) var(--ch-space-5);
+}
+
+.ch-dialog__close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--ch-color-border);
+  border-radius: 50%;
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ch-dialog__close:hover {
+  background: var(--ch-color-primary-soft);
+}
+
+/* Choryak Design System — Dialog sizes */
+
+.ch-dialog--sm {
+  max-width: 22rem;
+}
+
+.ch-dialog--lg {
+  max-width: 44rem;
+}
+
+.ch-dialog--xl {
+  max-width: 56rem;
+}
+
+.ch-dialog--full {
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+}
+
+.ch-dialog--flush .ch-dialog__body {
+  padding-top: 0;
+}

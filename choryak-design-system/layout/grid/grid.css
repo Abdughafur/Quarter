@@ -1,0 +1,65 @@
+/* Choryak Design System — grid layout primitive */
+
+.ch-grid {
+  display: grid;
+  gap: var(--ch-grid-gap, var(--ch-space-4));
+  grid-template-columns: repeat(
+    var(--ch-grid-columns, 1),
+    minmax(0, 1fr)
+  );
+  min-width: 0;
+}
+
+.ch-grid--2 {
+  --ch-grid-columns: 2;
+}
+
+.ch-grid--3 {
+  --ch-grid-columns: 3;
+}
+
+.ch-grid--4 {
+  --ch-grid-columns: 4;
+}
+
+.ch-grid--6 {
+  --ch-grid-columns: 6;
+}
+
+.ch-grid--auto {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--ch-grid-min, 220px)), 1fr)
+  );
+}
+
+.ch-grid--sidebar {
+  grid-template-columns: minmax(0, var(--ch-grid-aside, 260px)) minmax(0, 1fr);
+}
+
+.ch-grid--sidebar-right {
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--ch-grid-aside, 260px));
+}
+
+.ch-grid--gap-sm {
+  --ch-grid-gap: var(--ch-space-2);
+}
+
+.ch-grid--gap-lg {
+  --ch-grid-gap: var(--ch-space-6);
+}
+
+.ch-grid--align-center {
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .ch-grid--2,
+  .ch-grid--3,
+  .ch-grid--4,
+  .ch-grid--6,
+  .ch-grid--sidebar,
+  .ch-grid--sidebar-right {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

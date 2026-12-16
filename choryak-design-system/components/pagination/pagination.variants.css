@@ -1,0 +1,25 @@
+/* Choryak Design System — Pagination sizes */
+
+.ch-pagination--sm .ch-pagination__link {
+  min-width: 1.875rem;
+  height: 1.875rem;
+  padding: 0 var(--ch-space-1-5);
+  border-radius: var(--ch-radius-xs);
+  font-size: var(--ch-text-xs);
+}
+
+.ch-pagination--lg .ch-pagination__link {
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 var(--ch-space-3);
+  border-radius: var(--ch-radius-md);
+  font-size: var(--ch-text-base);
+}
+
+.ch-pagination--start {
+  justify-content: flex-start;
+}
+
+.ch-pagination--end {
+  justify-content: flex-end;
+}

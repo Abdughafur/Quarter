@@ -1,0 +1,53 @@
+/* Choryak Design System — Empty pages pattern
+   Page-level wrapper for first-run, no-results and empty sections.
+   The example composes the ch-empty-state component inside. */
+
+.ch-empty-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-4);
+  width: 100%;
+  min-height: min(60vh, 34rem);
+  padding: var(--ch-space-10) var(--ch-space-4);
+  text-align: center;
+}
+
+.ch-empty-page__eyebrow {
+  color: var(--ch-color-primary-emphasis);
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-black);
+  letter-spacing: var(--ch-tracking-wider);
+  text-transform: uppercase;
+}
+
+.ch-empty-page__title {
+  margin: 0;
+  color: var(--ch-color-text);
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-tight);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-empty-page__description {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-base);
+  line-height: var(--ch-leading-relaxed);
+}
+
+.ch-empty-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ch-space-2);
+  margin-top: var(--ch-space-2);
+}
+
+.ch-empty-page__card {
+  width: 100%;
+  max-width: 36rem;
+}

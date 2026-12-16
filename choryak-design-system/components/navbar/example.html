@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Navbar</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Navbar</h1>
+        <p class="ch-text-muted">Top navigation bar with brand, links, actions and a collapsible menu on small screens.</p>
+      </header>
+      <header class="ch-navbar">
+  <div class="ch-navbar__inner">
+    <a class="ch-navbar__brand" href="#navbar"><span class="ch-navbar__brand-mark" aria-hidden="true">Ч</span>Choryak</a>
+    <nav aria-label="Main">
+      <ul class="ch-navbar__menu" id="ch-navbar-demo-menu">
+        <li><a class="ch-navbar__link" href="#navbar" aria-current="page">Home</a></li>
+        <li><a class="ch-navbar__link" href="#navbar">Components</a></li>
+        <li><a class="ch-navbar__link" href="#navbar">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="ch-navbar__actions">
+      <a class="ch-button ch-button--sm" href="#navbar">Get started</a>
+      <button class="ch-navbar__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="ch-navbar-demo-menu">
+        <span class="ch-navbar__toggle-line"></span>
+        <span class="ch-navbar__toggle-line"></span>
+        <span class="ch-navbar__toggle-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+    </main>
+    
+  </body>
+</html>

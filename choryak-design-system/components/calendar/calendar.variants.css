@@ -1,0 +1,30 @@
+/* Choryak Design System — Calendar variants */
+
+.ch-calendar--compact {
+  --ch-calendar-cell: 1.875rem;
+  padding: var(--ch-space-3);
+}
+
+.ch-calendar--compact .ch-calendar__day {
+  font-size: var(--ch-text-xs);
+}
+
+.ch-calendar--wide {
+  max-width: none;
+}
+
+.ch-calendar--flat {
+  box-shadow: none;
+}
+
+.ch-calendar--brand .ch-calendar__day[aria-selected="true"],
+.ch-calendar--brand .ch-calendar__day--selected {
+  background: var(--ch-color-accent);
+  box-shadow: 0 10px 22px rgba(6, 182, 212, 0.28);
+}
+
+.ch-calendar--range .ch-calendar__day--in-range {
+  background: var(--ch-color-primary-soft);
+  color: var(--ch-color-primary-emphasis);
+  border-radius: 0;
+}

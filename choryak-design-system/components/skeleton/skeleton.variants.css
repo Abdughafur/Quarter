@@ -1,0 +1,40 @@
+/* Choryak Design System — Skeleton shapes */
+
+.ch-skeleton--text {
+  height: 0.85em;
+  margin-block: 0.2em;
+  border-radius: var(--ch-radius-xs);
+}
+
+.ch-skeleton--title {
+  width: 42%;
+  height: 1.5rem;
+  border-radius: var(--ch-radius-sm);
+}
+
+.ch-skeleton--circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+}
+
+.ch-skeleton--avatar-lg {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+}
+
+.ch-skeleton--button {
+  width: 7rem;
+  height: 2.875rem;
+  border-radius: var(--ch-radius-full);
+}
+
+.ch-skeleton--card {
+  height: 8rem;
+  border-radius: var(--ch-radius-card);
+}
+
+.ch-skeleton--static::after {
+  animation: none;
+}

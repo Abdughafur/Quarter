@@ -1,0 +1,93 @@
+/* Choryak Design System — Radio */
+
+.ch-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ch-space-2-5);
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-base);
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-normal);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ch-radio__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ch-radio__dot {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: 0.0625rem;
+  border: 1.5px solid var(--ch-color-border-strong);
+  border-radius: 50%;
+  background: var(--ch-color-surface);
+  transition:
+    border-color var(--ch-duration-fast) var(--ch-ease-standard),
+    box-shadow var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+.ch-radio__dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--ch-color-primary);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  transition:
+    opacity var(--ch-duration-fast) var(--ch-ease-standard),
+    transform var(--ch-duration-fast) var(--ch-ease-spring);
+}
+
+.ch-radio__input:checked + .ch-radio__dot {
+  border-color: var(--ch-color-primary);
+}
+
+.ch-radio__input:checked + .ch-radio__dot::after {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.ch-radio__input:focus-visible + .ch-radio__dot {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-radio:hover .ch-radio__dot {
+  border-color: var(--ch-color-primary);
+}
+
+.ch-radio__input:disabled + .ch-radio__dot {
+  opacity: 0.5;
+  border-color: var(--ch-color-border);
+}
+
+.ch-radio:has(.ch-radio__input:disabled) {
+  color: var(--ch-color-text-subtle);
+  cursor: not-allowed;
+}
+
+.ch-radio__label {
+  min-width: 0;
+}
+
+.ch-radio__description {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-regular);
+}

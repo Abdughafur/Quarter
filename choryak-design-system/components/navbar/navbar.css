@@ -1,0 +1,165 @@
+/* Choryak Design System — Navbar */
+
+.ch-navbar {
+  position: relative;
+  z-index: 500;
+  width: 100%;
+  border-bottom: 1px solid var(--ch-color-border);
+  background: var(--ch-color-surface);
+  color: var(--ch-color-text);
+}
+
+.ch-navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ch-space-4);
+  width: 100%;
+  max-width: var(--ch-container-width, var(--ch-container-lg));
+  min-height: 3.75rem;
+  margin-inline: auto;
+  padding-inline: var(--ch-gutter);
+}
+
+.ch-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ch-space-2);
+  min-width: 0;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-md);
+  font-weight: var(--ch-weight-black);
+  letter-spacing: var(--ch-tracking-tight);
+  text-decoration: none;
+}
+
+.ch-navbar__brand-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem;
+  background: linear-gradient(
+    135deg,
+    var(--ch-color-primary),
+    var(--ch-color-accent)
+  );
+  color: #ffffff;
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-black);
+}
+
+.ch-navbar__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ch-navbar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ch-space-1-5);
+  padding: var(--ch-space-2) var(--ch-space-3);
+  border-radius: var(--ch-radius-full);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-bold);
+  line-height: var(--ch-leading-snug);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color var(--ch-transition-fast),
+    background-color var(--ch-transition-fast);
+}
+
+.ch-navbar__link:hover {
+  color: var(--ch-color-text);
+  background: var(--ch-color-soft);
+}
+
+.ch-navbar__link:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-navbar__link[aria-current="page"],
+.ch-navbar__link.is-active {
+  color: var(--ch-color-primary-emphasis);
+  background: var(--ch-color-primary-soft);
+  font-weight: var(--ch-weight-heavy);
+}
+
+.ch-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-2);
+  flex: none;
+}
+
+.ch-navbar__toggle {
+  display: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--ch-color-border);
+  border-radius: 50%;
+  background: var(--ch-color-surface);
+  color: var(--ch-color-text);
+  cursor: pointer;
+}
+
+.ch-navbar__toggle:hover {
+  background: var(--ch-color-soft);
+}
+
+.ch-navbar__toggle:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-navbar__toggle-line {
+  display: block;
+  width: 1rem;
+  height: 2px;
+  margin: 2px 0;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+@media (max-width: 768px) {
+  .ch-navbar__toggle {
+    display: inline-grid;
+  }
+
+  .ch-navbar__menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ch-space-1);
+    padding: var(--ch-space-3) var(--ch-gutter) var(--ch-space-4);
+    border-bottom: 1px solid var(--ch-color-border);
+    background: var(--ch-color-surface-elevated);
+    box-shadow: var(--ch-shadow-lg);
+  }
+
+  .ch-navbar.is-open .ch-navbar__menu,
+  .ch-navbar__menu.is-open {
+    display: flex;
+  }
+
+  .ch-navbar__link {
+    width: 100%;
+    padding: var(--ch-space-3);
+    border-radius: var(--ch-radius-md);
+    font-size: var(--ch-text-base);
+  }
+}

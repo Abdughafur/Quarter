@@ -1,0 +1,154 @@
+/*! Choryak Design System v1.0.0 — component: toast
+ * MIT License · https://github.com/Abdughafur/Quarter
+ * Generated file. Edit the source files and run "npm run build". */
+
+/* ---- Component: toast ---- */
+
+/* Choryak Design System — Toast */
+
+.ch-toast-region {
+  position: fixed;
+  top: var(--ch-space-4);
+  left: 50%;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-2);
+  width: min(26rem, calc(100% - var(--ch-space-8)));
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.ch-toast {
+  --ch-toast-accent: var(--ch-color-primary);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ch-space-3);
+  width: 100%;
+  padding: var(--ch-space-3) var(--ch-space-4);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-md);
+  background: var(--ch-color-surface-elevated);
+  color: var(--ch-color-text);
+  box-shadow: var(--ch-shadow-md);
+  pointer-events: auto;
+  animation: ch-toast-in var(--ch-duration-moderate) var(--ch-ease-out) both;
+}
+
+.ch-toast[hidden] {
+  display: none;
+}
+
+.ch-toast__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--ch-toast-accent);
+  font-size: var(--ch-text-md);
+  font-weight: var(--ch-weight-black);
+  line-height: 1;
+}
+
+.ch-toast__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ch-toast__title {
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-heavy);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-toast__message {
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  line-height: var(--ch-leading-normal);
+  overflow-wrap: anywhere;
+}
+
+.ch-toast__close {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ch-color-text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ch-toast__close:hover {
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text);
+}
+
+.ch-toast__close:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+@keyframes ch-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Choryak Design System — Toast variants and positions */
+
+.ch-toast--success {
+  --ch-toast-accent: var(--ch-color-success-emphasis);
+}
+
+.ch-toast--warning {
+  --ch-toast-accent: var(--ch-color-warning-emphasis);
+}
+
+.ch-toast--danger {
+  --ch-toast-accent: var(--ch-color-danger-emphasis);
+}
+
+.ch-toast--info {
+  --ch-toast-accent: var(--ch-color-info-emphasis);
+}
+
+.ch-toast-region--bottom {
+  top: auto;
+  bottom: var(--ch-space-4);
+}
+
+.ch-toast-region--end {
+  right: var(--ch-space-4);
+  left: auto;
+  transform: none;
+}
+
+.ch-toast-region--bottom .ch-toast {
+  animation-name: ch-toast-in-up;
+}
+
+@keyframes ch-toast-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

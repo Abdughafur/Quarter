@@ -1,0 +1,78 @@
+/* Choryak Design System — Pagination */
+
+.ch-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-2);
+  flex-wrap: wrap;
+}
+
+.ch-pagination__list {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ch-pagination__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-1);
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 var(--ch-space-2);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-sm);
+  background: var(--ch-color-surface);
+  color: var(--ch-color-text);
+  font-family: inherit;
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-bold);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ch-transition-fast),
+    border-color var(--ch-transition-fast),
+    color var(--ch-transition-fast);
+}
+
+.ch-pagination__link:hover {
+  border-color: var(--ch-color-border-strong);
+  background: var(--ch-color-surface-hover);
+  color: var(--ch-color-text);
+}
+
+.ch-pagination__link:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-pagination__link[aria-current="page"],
+.ch-pagination__link.is-active {
+  border-color: var(--ch-color-primary);
+  background: var(--ch-color-primary);
+  color: var(--ch-color-primary-contrast);
+  box-shadow: var(--ch-shadow-brand);
+}
+
+.ch-pagination__link[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.ch-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  height: 2.25rem;
+  color: var(--ch-color-text-subtle);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-bold);
+}

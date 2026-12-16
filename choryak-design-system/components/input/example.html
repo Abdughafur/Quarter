@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Input</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Input</h1>
+        <p class="ch-text-muted">Single-line text field with label, hint, error message and native states.</p>
+      </header>
+      <div class="ch-field">
+  <label class="ch-field__label" for="ch-input-name">Full name</label>
+  <input class="ch-input" id="ch-input-name" type="text" placeholder="Abdughafur Khujzoda" />
+  <p class="ch-field__hint">Use the name shown in your documents.</p>
+</div>
+<div class="ch-field">
+  <label class="ch-field__label" for="ch-input-email">Email <span class="ch-field__optional">(optional)</span></label>
+  <input class="ch-input" id="ch-input-email" type="email" placeholder="name@example.com" />
+</div>
+<div class="ch-field">
+  <label class="ch-field__label" for="ch-input-school">School number</label>
+  <input class="ch-input" id="ch-input-school" type="text" value="12a" aria-invalid="true" aria-describedby="ch-input-school-error" />
+  <p class="ch-field__error" id="ch-input-school-error">Use digits only.</p>
+</div>
+<div class="ch-field">
+  <label class="ch-field__label" for="ch-input-disabled">Disabled</label>
+  <input class="ch-input" id="ch-input-disabled" type="text" value="Read-only value" disabled />
+</div>
+    </main>
+  </body>
+</html>

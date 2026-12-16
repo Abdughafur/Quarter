@@ -1,0 +1,127 @@
+/*! Choryak Design System v1.0.0 — component: input
+ * MIT License · https://github.com/Abdughafur/Quarter
+ * Generated file. Edit the source files and run "npm run build". */
+
+/* ---- Component: input ---- */
+
+/* Choryak Design System — Input */
+
+.ch-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-1-5);
+  min-width: 0;
+}
+
+.ch-field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ch-space-1-5);
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-bold);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-field__optional {
+  color: var(--ch-color-text-subtle);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-medium);
+}
+
+.ch-field__hint {
+  margin: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-field__error {
+  margin: 0;
+  color: var(--ch-color-danger);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-field__error:empty {
+  display: none;
+}
+
+.ch-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 var(--ch-space-3);
+  border: 1px solid var(--ch-color-input-border);
+  border-radius: var(--ch-radius-control);
+  color: var(--ch-color-text);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-normal);
+  outline: none;
+  transition:
+    border-color var(--ch-duration-fast) var(--ch-ease-standard),
+    box-shadow var(--ch-duration-fast) var(--ch-ease-standard),
+    background-color var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+.ch-input::placeholder {
+  color: var(--ch-color-text-muted);
+  opacity: 0.8;
+}
+
+.ch-input:hover:not(:disabled):not([aria-invalid="true"]) {
+  border-color: var(--ch-color-border-strong);
+}
+
+.ch-input:focus-visible,
+.ch-input:focus {
+  border-color: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-focus);
+}
+
+.ch-input[aria-invalid="true"] {
+  border-color: var(--ch-color-danger);
+}
+
+.ch-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 4px var(--ch-color-danger-soft);
+}
+
+.ch-input:disabled {
+  color: var(--ch-color-text-subtle);
+  background: var(--ch-color-surface-inset);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ch-input[readonly] {
+  background: var(--ch-color-surface-inset);
+}
+
+/* Choryak Design System — Input sizes */
+
+.ch-input--sm {
+  min-height: 2.25rem;
+  padding: 0 var(--ch-space-2-5);
+  border-radius: var(--ch-radius-sm);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-input--lg {
+  min-height: 3.25rem;
+  padding: 0 var(--ch-space-5);
+  border-radius: var(--ch-radius-lg);
+  font-size: var(--ch-text-md);
+}
+
+.ch-input--pill {
+  border-radius: var(--ch-radius-full);
+  padding-inline: var(--ch-space-5);
+}

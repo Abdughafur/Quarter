@@ -1,0 +1,2564 @@
+[
+  {
+    "name": "button",
+    "title": "Button",
+    "desc": "Pill-shaped action control with primary, secondary, ghost, outline and danger variants, three sizes, loading and disabled states.",
+    "css": "\n/* Choryak Design System — Button */\n\n.ch-button {\n  --ch-button-bg: var(--ch-color-primary);\n  --ch-button-fg: var(--ch-color-primary-contrast);\n  --ch-button-border: transparent;\n  --ch-button-shadow: var(--ch-shadow-brand);\n  --ch-button-height: 2.875rem;\n  --ch-button-padding-x: var(--ch-space-4);\n  --ch-button-radius: var(--ch-radius-pill);\n  --ch-button-font-size: var(--ch-text-sm);\n\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ch-space-2);\n  min-height: var(--ch-button-height);\n  padding: 0 var(--ch-button-padding-x);\n  border: 1px solid var(--ch-button-border);\n  border-radius: var(--ch-button-radius);\n  background: var(--ch-button-bg);\n  color: var(--ch-button-fg);\n  box-shadow: var(--ch-button-shadow);\n  font-family: inherit;\n  font-size: var(--ch-button-font-size);\n  font-weight: var(--ch-weight-heavy);\n  line-height: 1;\n  letter-spacing: var(--ch-tracking-tight);\n  text-align: center;\n  text-decoration: none;\n  white-space: nowrap;\n  vertical-align: middle;\n  cursor: pointer;\n  user-select: none;\n  -webkit-tap-highlight-color: transparent;\n  transition:\n    transform var(--ch-duration-fast) var(--ch-ease-standard),\n    background-color var(--ch-duration-fast) var(--ch-ease-standard),\n    border-color var(--ch-duration-fast) var(--ch-ease-standard),\n    box-shadow var(--ch-duration-fast) var(--ch-ease-standard),\n    opacity var(--ch-duration-fast) var(--ch-ease-standard);\n}\n\n.ch-button:hover {\n  filter: brightness(1.06);\n}\n\n.ch-button:active {\n  transform: scale(0.96);\n}\n\n.ch-button:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-button[disabled],\n.ch-button[aria-disabled=\"true\"] {\n  opacity: 0.55;\n  cursor: not-allowed;\n  filter: none;\n  transform: none;\n  box-shadow: none;\n}\n\n.ch-button[aria-busy=\"true\"],\n.ch-button.is-loading {\n  color: transparent;\n  cursor: progress;\n  pointer-events: none;\n}\n\n.ch-button[aria-busy=\"true\"]::after,\n.ch-button.is-loading::after {\n  content: \"\";\n  position: absolute;\n  width: 1.1em;\n  height: 1.1em;\n  border: 2px solid var(--ch-button-fg);\n  border-right-color: transparent;\n  border-radius: 50%;\n  animation: ch-button-spin 0.7s linear infinite;\n}\n\n.ch-button svg {\n  width: 1.15em;\n  height: 1.15em;\n  flex: none;\n}\n\n@keyframes ch-button-spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n",
+    "variants": "\n/* Choryak Design System — Button variants and sizes */\n\n.ch-button--primary {\n  --ch-button-bg: var(--ch-color-primary);\n  --ch-button-fg: var(--ch-color-primary-contrast);\n  --ch-button-border: transparent;\n  --ch-button-shadow: var(--ch-shadow-brand);\n}\n\n.ch-button--secondary {\n  --ch-button-bg: var(--ch-color-primary-soft);\n  --ch-button-fg: var(--ch-color-text);\n  --ch-button-border: var(--ch-color-border);\n  --ch-button-shadow: none;\n}\n\n.ch-button--ghost {\n  --ch-button-bg: transparent;\n  --ch-button-fg: var(--ch-color-text);\n  --ch-button-border: transparent;\n  --ch-button-shadow: none;\n}\n\n.ch-button--outline {\n  --ch-button-bg: transparent;\n  --ch-button-fg: var(--ch-color-primary);\n  --ch-button-border: var(--ch-color-primary-border);\n  --ch-button-shadow: none;\n}\n\n.ch-button--danger {\n  --ch-button-bg: var(--ch-color-danger);\n  --ch-button-fg: #ffffff;\n  --ch-button-border: transparent;\n  --ch-button-shadow: 0 12px 28px rgba(239, 68, 68, 0.22);\n}\n\n.ch-button--success {\n  --ch-button-bg: var(--ch-color-success);\n  --ch-button-fg: #ffffff;\n  --ch-button-border: transparent;\n  --ch-button-shadow: 0 12px 28px rgba(16, 185, 129, 0.2);\n}\n\n.ch-button--ghost:hover,\n.ch-button--outline:hover,\n.ch-button--secondary:hover {\n  background: var(--ch-color-surface-hover);\n  filter: none;\n}\n\n.ch-button--outline:hover {\n  background: var(--ch-color-primary-soft);\n}\n\n.ch-button--sm {\n  --ch-button-height: 2.25rem;\n  --ch-button-padding-x: var(--ch-space-3);\n  --ch-button-font-size: var(--ch-text-xs);\n}\n\n.ch-button--lg {\n  --ch-button-height: 3.25rem;\n  --ch-button-padding-x: var(--ch-space-6);\n  --ch-button-font-size: var(--ch-text-md);\n}\n\n.ch-button--icon {\n  --ch-button-padding-x: 0;\n  width: var(--ch-button-height);\n}\n\n.ch-button--block {\n  width: 100%;\n}\n\n.ch-button--pill {\n  --ch-button-radius: var(--ch-radius-pill);\n}\n\n.ch-button--rounded {\n  --ch-button-radius: var(--ch-radius-control);\n}\n",
+    "classes": [
+      [
+        ".ch-button",
+        "Base button. Works on `<button>`, `<a>` and `<input type=\"button\">`."
+      ],
+      [
+        ".ch-button--block",
+        "Full-width button."
+      ],
+      [
+        ".ch-button--icon",
+        "Square icon-only button. Add `aria-label`."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-button--primary",
+        "Brand blue fill (default look)."
+      ],
+      [
+        ".ch-button--secondary",
+        "Soft blue fill with a light border."
+      ],
+      [
+        ".ch-button--ghost",
+        "Transparent background, text color foreground."
+      ],
+      [
+        ".ch-button--outline",
+        "Transparent background with a brand border and blue text."
+      ],
+      [
+        ".ch-button--danger",
+        "Red fill for destructive actions."
+      ],
+      [
+        ".ch-button--success",
+        "Green fill for positive confirmation."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-button--sm",
+        "36px min-height, small text."
+      ],
+      [
+        "(default)",
+        "46px min-height, 0.8125rem text."
+      ],
+      [
+        ".ch-button--lg",
+        "52px min-height, 1rem text."
+      ]
+    ],
+    "states": [
+      "Default: filled, pill radius, brand shadow.",
+      "Hover: slight brightness increase (ghost, outline and secondary switch to a soft surface).",
+      "Active: scales to 0.96.",
+      "Focus-visible: 2px outline in `--ch-color-focus-ring`.",
+      "Disabled: `disabled` or `aria-disabled=\"true\"` lowers opacity and removes shadow and motion.",
+      "Loading: `aria-busy=\"true\"` or `.is-loading` hides the label and shows a spinner."
+    ],
+    "a11y": [
+      "Use `<button type=\"button\">` for actions and `<a href=\"...\">` for navigation.",
+      "Icon-only buttons must have an `aria-label`.",
+      "Do not replace the label with an icon without a text alternative.",
+      "Keep `disabled` for inactive controls; use `aria-disabled=\"true\"` when the control must stay focusable.",
+      "The loading spinner is decorative; keep the label in the DOM so screen readers can read it."
+    ],
+    "tokens": [
+      [
+        "--ch-button-bg",
+        "var(--ch-color-primary)",
+        "Background color."
+      ],
+      [
+        "--ch-button-fg",
+        "var(--ch-color-primary-contrast)",
+        "Text and icon color."
+      ],
+      [
+        "--ch-button-border",
+        "transparent",
+        "Border color."
+      ],
+      [
+        "--ch-button-shadow",
+        "var(--ch-shadow-brand)",
+        "Drop shadow."
+      ],
+      [
+        "--ch-button-height",
+        "2.875rem",
+        "Minimum height."
+      ],
+      [
+        "--ch-button-padding-x",
+        "var(--ch-space-4)",
+        "Horizontal padding."
+      ],
+      [
+        "--ch-button-radius",
+        "var(--ch-radius-pill)",
+        "Corner radius."
+      ]
+    ],
+    "css_snippet": "\n.ch-button {\n  --ch-button-radius: var(--ch-radius-control);\n  --ch-button-height: 3rem;\n  --ch-button-padding-x: var(--ch-space-5);\n}\n",
+    "notes": "Load `button.css` and `button.variants.css`, or use the merged `dist/components/button.css`. Quarter27 uses this component with its legacy `.btn` adapter rules.",
+    "example": "\n<div class=\"ch-cluster\">\n  <button class=\"ch-button\" type=\"button\">Primary</button>\n  <button class=\"ch-button ch-button--secondary\" type=\"button\">Secondary</button>\n  <button class=\"ch-button ch-button--ghost\" type=\"button\">Ghost</button>\n  <button class=\"ch-button ch-button--outline\" type=\"button\">Outline</button>\n  <button class=\"ch-button ch-button--danger\" type=\"button\">Danger</button>\n</div>\n<div class=\"ch-cluster\">\n  <button class=\"ch-button ch-button--sm\" type=\"button\">Small</button>\n  <button class=\"ch-button\" type=\"button\">Medium</button>\n  <button class=\"ch-button ch-button--lg\" type=\"button\">Large</button>\n  <button class=\"ch-button ch-button--icon\" type=\"button\" aria-label=\"Add item\">+</button>\n</div>\n<div class=\"ch-cluster\">\n  <button class=\"ch-button\" type=\"button\" disabled>Disabled</button>\n  <button class=\"ch-button\" type=\"button\" aria-busy=\"true\">Saving</button>\n  <a class=\"ch-button ch-button--secondary\" href=\"#button\">Link button</a>\n</div>\n"
+  },
+  {
+    "name": "input",
+    "title": "Input",
+    "desc": "Single-line text field with label, hint, error message and native states.",
+    "css": "\n/* Choryak Design System — Input */\n\n.ch-field {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ch-space-1-5);\n  min-width: 0;\n}\n\n.ch-field__label {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--ch-space-1-5);\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-sm);\n  font-weight: var(--ch-weight-bold);\n  line-height: var(--ch-leading-snug);\n}\n\n.ch-field__optional {\n  color: var(--ch-color-text-subtle);\n  font-size: var(--ch-text-xs);\n  font-weight: var(--ch-weight-medium);\n}\n\n.ch-field__hint {\n  margin: 0;\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-xs);\n  line-height: var(--ch-leading-normal);\n}\n\n.ch-field__error {\n  margin: 0;\n  color: var(--ch-color-danger);\n  font-size: var(--ch-text-xs);\n  font-weight: var(--ch-weight-semibold);\n  line-height: var(--ch-leading-normal);\n}\n\n.ch-field__error:empty {\n  display: none;\n}\n\n.ch-input {\n  width: 100%;\n  min-height: 2.75rem;\n  padding: 0 var(--ch-space-3);\n  border: 1px solid var(--ch-color-input-border);\n  border-radius: var(--ch-radius-control);\n  color: var(--ch-color-text);\n  background: linear-gradient(\n    180deg,\n    var(--ch-color-surface),\n    var(--ch-color-surface-2)\n  );\n  font-family: inherit;\n  font-size: 0.92rem;\n  font-weight: var(--ch-weight-semibold);\n  line-height: var(--ch-leading-normal);\n  outline: none;\n  transition:\n    border-color var(--ch-duration-fast) var(--ch-ease-standard),\n    box-shadow var(--ch-duration-fast) var(--ch-ease-standard),\n    background-color var(--ch-duration-fast) var(--ch-ease-standard);\n}\n\n.ch-input::placeholder {\n  color: var(--ch-color-text-muted);\n  opacity: 0.8;\n}\n\n.ch-input:hover:not(:disabled):not([aria-invalid=\"true\"]) {\n  border-color: var(--ch-color-border-strong);\n}\n\n.ch-input:focus-visible,\n.ch-input:focus {\n  border-color: var(--ch-color-primary);\n  box-shadow: var(--ch-shadow-focus);\n}\n\n.ch-input[aria-invalid=\"true\"] {\n  border-color: var(--ch-color-danger);\n}\n\n.ch-input[aria-invalid=\"true\"]:focus {\n  box-shadow: 0 0 0 4px var(--ch-color-danger-soft);\n}\n\n.ch-input:disabled {\n  color: var(--ch-color-text-subtle);\n  background: var(--ch-color-surface-inset);\n  cursor: not-allowed;\n  opacity: 0.7;\n}\n\n.ch-input[readonly] {\n  background: var(--ch-color-surface-inset);\n}\n",
+    "variants": "\n/* Choryak Design System — Input sizes */\n\n.ch-input--sm {\n  min-height: 2.25rem;\n  padding: 0 var(--ch-space-2-5);\n  border-radius: var(--ch-radius-sm);\n  font-size: var(--ch-text-sm);\n}\n\n.ch-input--lg {\n  min-height: 3.25rem;\n  padding: 0 var(--ch-space-5);\n  border-radius: var(--ch-radius-lg);\n  font-size: var(--ch-text-md);\n}\n\n.ch-input--pill {\n  border-radius: var(--ch-radius-full);\n  padding-inline: var(--ch-space-5);\n}\n",
+    "classes": [
+      [
+        ".ch-field",
+        "Wrapper that stacks label, control, hint and error."
+      ],
+      [
+        ".ch-field__label",
+        "Visible label linked to the control with `for` / `id`."
+      ],
+      [
+        ".ch-field__optional",
+        "Muted suffix for optional fields."
+      ],
+      [
+        ".ch-field__hint",
+        "Helper text shown below the control."
+      ],
+      [
+        ".ch-field__error",
+        "Error text. Hidden automatically when empty."
+      ],
+      [
+        ".ch-input",
+        "The text input itself."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-input--sm",
+        "36px min-height."
+      ],
+      [
+        "(default)",
+        "44px min-height."
+      ],
+      [
+        ".ch-input--lg",
+        "52px min-height, larger radius."
+      ],
+      [
+        ".ch-input--pill",
+        "Fully rounded capsule."
+      ]
+    ],
+    "states": [
+      "Default and placeholder.",
+      "Hover: stronger border.",
+      "Focus / focus-visible: brand border and soft focus ring.",
+      "Invalid: `aria-invalid=\"true\"` turns the border and ring red.",
+      "Disabled: muted surface and `not-allowed` cursor.",
+      "Read-only: inset surface."
+    ],
+    "a11y": [
+      "Always connect a visible `<label>` with `for` and `id`. Do not use placeholder as a label.",
+      "Add `aria-describedby` pointing to the hint or error element when present.",
+      "Set `aria-invalid=\"true\"` on invalid controls and show a specific error message.",
+      "Use the correct `type` and `inputmode` so mobile keyboards match the data."
+    ],
+    "tokens": [
+      [
+        "--ch-color-input-bg",
+        "theme value",
+        "Background source token."
+      ],
+      [
+        "--ch-color-input-border",
+        "theme value",
+        "Resting border color."
+      ],
+      [
+        "--ch-radius-control",
+        "1rem",
+        "Corner radius."
+      ]
+    ],
+    "css_snippet": "\n.ch-input {\n  min-height: 3rem;\n  border-radius: var(--ch-radius-lg);\n  font-weight: var(--ch-weight-medium);\n}\n",
+    "example": "\n<div class=\"ch-field\">\n  <label class=\"ch-field__label\" for=\"ch-input-name\">Full name</label>\n  <input class=\"ch-input\" id=\"ch-input-name\" type=\"text\" placeholder=\"Abdughafur Khujzoda\" />\n  <p class=\"ch-field__hint\">Use the name shown in your documents.</p>\n</div>\n<div class=\"ch-field\">\n  <label class=\"ch-field__label\" for=\"ch-input-email\">Email <span class=\"ch-field__optional\">(optional)</span></label>\n  <input class=\"ch-input\" id=\"ch-input-email\" type=\"email\" placeholder=\"name@example.com\" />\n</div>\n<div class=\"ch-field\">\n  <label class=\"ch-field__label\" for=\"ch-input-school\">School number</label>\n  <input class=\"ch-input\" id=\"ch-input-school\" type=\"text\" value=\"12a\" aria-invalid=\"true\" aria-describedby=\"ch-input-school-error\" />\n  <p class=\"ch-field__error\" id=\"ch-input-school-error\">Use digits only.</p>\n</div>\n<div class=\"ch-field\">\n  <label class=\"ch-field__label\" for=\"ch-input-disabled\">Disabled</label>\n  <input class=\"ch-input\" id=\"ch-input-disabled\" type=\"text\" value=\"Read-only value\" disabled />\n</div>\n"
+  },
+  {
+    "name": "textarea",
+    "title": "Textarea",
+    "desc": "Multi-line text field for notes, descriptions and long messages.",
+    "css": "\n/* Choryak Design System — Textarea */\n\n.ch-textarea {\n  width: 100%;\n  min-height: 7.5rem;\n  padding: var(--ch-space-3);\n  border: 1px solid var(--ch-color-input-border);\n  border-radius: var(--ch-radius-control);\n  color: var(--ch-color-text);\n  background: linear-gradient(\n    180deg,\n    var(--ch-color-surface),\n    var(--ch-color-surface-2)\n  );\n  font-family: inherit;\n  font-size: 0.92rem;\n  font-weight: var(--ch-weight-semibold);\n  line-height: var(--ch-leading-relaxed);\n  resize: vertical;\n  outline: none;\n  transition:\n    border-color var(--ch-duration-fast) var(--ch-ease-standard),\n    box-shadow var(--ch-duration-fast) var(--ch-ease-standard);\n}\n\n.ch-textarea::placeholder {\n  color: var(--ch-color-text-muted);\n  opacity: 0.8;\n}\n\n.ch-textarea:hover:not(:disabled):not([aria-invalid=\"true\"]) {\n  border-color: var(--ch-color-border-strong);\n}\n\n.ch-textarea:focus-visible,\n.ch-textarea:focus {\n  border-color: var(--ch-color-primary);\n  box-shadow: var(--ch-shadow-focus);\n}\n\n.ch-textarea[aria-invalid=\"true\"] {\n  border-color: var(--ch-color-danger);\n}\n\n.ch-textarea[aria-invalid=\"true\"]:focus {\n  box-shadow: 0 0 0 4px var(--ch-color-danger-soft);\n}\n\n.ch-textarea:disabled {\n  color: var(--ch-color-text-subtle);\n  background: var(--ch-color-surface-inset);\n  cursor: not-allowed;\n  opacity: 0.7;\n}\n\n.ch-textarea[readonly] {\n  background: var(--ch-color-surface-inset);\n}\n",
+    "variants": "\n/* Choryak Design System — Textarea sizes */\n\n.ch-textarea--sm {\n  min-height: 5rem;\n  padding: var(--ch-space-2);\n  border-radius: var(--ch-radius-sm);\n  font-size: var(--ch-text-sm);\n}\n\n.ch-textarea--lg {\n  min-height: 10rem;\n  padding: var(--ch-space-4);\n  border-radius: var(--ch-radius-lg);\n  font-size: var(--ch-text-md);\n}\n\n.ch-textarea--no-resize {\n  resize: none;\n}\n",
+    "classes": [
+      [
+        ".ch-textarea",
+        "Multi-line text control. Use it inside `.ch-field` with a label."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-textarea--sm",
+        "Small minimum height."
+      ],
+      [
+        "(default)",
+        "7.5rem minimum height."
+      ],
+      [
+        ".ch-textarea--lg",
+        "10rem minimum height."
+      ]
+    ],
+    "states": [
+      "Default, hover and focus states mirror the input component.",
+      "Invalid via `aria-invalid=\"true\"`.",
+      "Disabled and read-only use an inset surface."
+    ],
+    "responsive": "The textarea fills the available width and only changes its height with `resize: vertical`.",
+    "a11y": [
+      "Connect a visible `<label>` with `for` and `id`.",
+      "Do not disable vertical resizing unless the layout requires it.",
+      "Add `aria-describedby` for hints and errors."
+    ],
+    "tokens": [
+      [
+        "--ch-radius-control",
+        "1rem",
+        "Corner radius."
+      ],
+      [
+        "--ch-color-input-border",
+        "theme value",
+        "Resting border color."
+      ]
+    ],
+    "example": "\n<div class=\"ch-field\">\n  <label class=\"ch-field__label\" for=\"ch-textarea-note\">Lesson note</label>\n  <textarea class=\"ch-textarea\" id=\"ch-textarea-note\" placeholder=\"Write a short note about the lesson...\"></textarea>\n  <p class=\"ch-field__hint\">Use at least 10 characters for a useful note.</p>\n</div>\n<div class=\"ch-field\">\n  <label class=\"ch-field__label\" for=\"ch-textarea-small\">Small textarea</label>\n  <textarea class=\"ch-textarea ch-textarea--sm\" id=\"ch-textarea-small\">Short message</textarea>\n</div>\n<div class=\"ch-field\">\n  <label class=\"ch-field__label\" for=\"ch-textarea-disabled\">Disabled</label>\n  <textarea class=\"ch-textarea\" id=\"ch-textarea-disabled\" disabled>This field is locked.</textarea>\n</div>\n"
+  },
+  {
+    "name": "select",
+    "title": "Select",
+    "desc": "Native select control styled to match the input component, with a custom chevron.",
+    "css": "\n/* Choryak Design System — Select */\n\n.ch-select-wrap {\n  position: relative;\n  display: block;\n  min-width: 0;\n}\n\n.ch-select {\n  width: 100%;\n  min-height: 2.75rem;\n  padding: 0 var(--ch-space-10) 0 var(--ch-space-3);\n  border: 1px solid var(--ch-color-input-border);\n  border-radius: var(--ch-radius-control);\n  color: var(--ch-color-text);\n  background: linear-gradient(\n    180deg,\n    var(--ch-color-surface),\n    var(--ch-color-surface-2)\n  );\n  font-family: inherit;\n  font-size: 0.92rem;\n  font-weight: var(--ch-weight-semibold);\n  line-height: var(--ch-leading-normal);\n  appearance: none;\n  -webkit-appearance: none;\n  cursor: pointer;\n  outline: none;\n  transition:\n    border-color var(--ch-duration-fast) var(--ch-ease-standard),\n    box-shadow var(--ch-duration-fast) var(--ch-ease-standard);\n}\n\n.ch-select-wrap::after {\n  content: \"\";\n  position: absolute;\n  top: 50%;\n  right: var(--ch-space-4);\n  width: 0.5rem;\n  height: 0.5rem;\n  border-right: 2px solid var(--ch-color-text-muted);\n  border-bottom: 2px solid var(--ch-color-text-muted);\n  pointer-events: none;\n  transform: translateY(-70%) rotate(45deg);\n}\n\n.ch-select:hover:not(:disabled):not([aria-invalid=\"true\"]) {\n  border-color: var(--ch-color-border-strong);\n}\n\n.ch-select:focus-visible,\n.ch-select:focus {\n  border-color: var(--ch-color-primary);\n  box-shadow: var(--ch-shadow-focus);\n}\n\n.ch-select[aria-invalid=\"true\"] {\n  border-color: var(--ch-color-danger);\n}\n\n.ch-select:disabled {\n  color: var(--ch-color-text-subtle);\n  background: var(--ch-color-surface-inset);\n  cursor: not-allowed;\n  opacity: 0.7;\n}\n\n.ch-select option {\n  color: var(--ch-color-text);\n  background: var(--ch-color-surface-elevated);\n}\n",
+    "variants": "\n/* Choryak Design System — Select sizes */\n\n.ch-select--sm {\n  min-height: 2.25rem;\n  padding-left: var(--ch-space-2-5);\n  border-radius: var(--ch-radius-sm);\n  font-size: var(--ch-text-sm);\n}\n\n.ch-select--lg {\n  min-height: 3.25rem;\n  padding-left: var(--ch-space-5);\n  border-radius: var(--ch-radius-lg);\n  font-size: var(--ch-text-md);\n}\n",
+    "classes": [
+      [
+        ".ch-select-wrap",
+        "Positioning wrapper that draws the chevron."
+      ],
+      [
+        ".ch-select",
+        "The native `<select>` element."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-select--sm",
+        "36px min-height."
+      ],
+      [
+        "(default)",
+        "44px min-height."
+      ],
+      [
+        ".ch-select--lg",
+        "52px min-height."
+      ]
+    ],
+    "states": [
+      "Default, hover and focus states match the input component.",
+      "Invalid via `aria-invalid=\"true\"`.",
+      "Disabled uses an inset surface."
+    ],
+    "responsive": "The select fills its container width. On small screens keep labels above the control.",
+    "a11y": [
+      "Use a real `<select>` with a `<label>` so native keyboard and mobile pickers work.",
+      "Place the first option as a placeholder (`value=\"\"`) when no value is selected yet.",
+      "Use `aria-invalid` and `aria-describedby` for validation messages."
+    ],
+    "tokens": [
+      [
+        "--ch-radius-control",
+        "1rem",
+        "Corner radius."
+      ],
+      [
+        "--ch-space-10",
+        "2.5rem",
+        "Right padding reserved for the chevron."
+      ]
+    ],
+    "example": "\n<div class=\"ch-field\">\n  <label class=\"ch-field__label\" for=\"ch-select-school\">School</label>\n  <div class=\"ch-select-wrap\">\n    <select class=\"ch-select\" id=\"ch-select-school\">\n      <option value=\"\">Choose a school</option>\n      <option value=\"7\">School 7</option>\n      <option value=\"12\" selected>School 12</option>\n    </select>\n  </div>\n  <p class=\"ch-field__hint\">You can change this later in Settings.</p>\n</div>\n<div class=\"ch-field\">\n  <label class=\"ch-field__label\" for=\"ch-select-size\">Small select</label>\n  <div class=\"ch-select-wrap\">\n    <select class=\"ch-select ch-select--sm\" id=\"ch-select-size\">\n      <option>Term 1</option>\n      <option>Term 2</option>\n    </select>\n  </div>\n</div>\n<div class=\"ch-field\">\n  <label class=\"ch-field__label\" for=\"ch-select-disabled\">Disabled</label>\n  <div class=\"ch-select-wrap\">\n    <select class=\"ch-select\" id=\"ch-select-disabled\" disabled>\n      <option>Locked option</option>\n    </select>\n  </div>\n</div>\n"
+  },
+  {
+    "name": "checkbox",
+    "title": "Checkbox",
+    "desc": "Custom checkbox with a hidden native input, keyboard focus ring, checked, indeterminate and disabled states.",
+    "css": "\n/* Choryak Design System — Checkbox */\n\n.ch-checkbox {\n  position: relative;\n  display: inline-flex;\n  align-items: flex-start;\n  gap: var(--ch-space-2-5);\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-base);\n  font-weight: var(--ch-weight-semibold);\n  line-height: var(--ch-leading-normal);\n  cursor: pointer;\n  user-select: none;\n}\n\n.ch-checkbox__input {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: 0;\n  opacity: 0;\n  pointer-events: none;\n}\n\n.ch-checkbox__box {\n  position: relative;\n  flex: 0 0 auto;\n  width: 1.375rem;\n  height: 1.375rem;\n  margin-top: 0.0625rem;\n  border: 1.5px solid var(--ch-color-border-strong);\n  border-radius: 0.5rem;\n  background: var(--ch-color-surface);\n  transition:\n    background-color var(--ch-duration-fast) var(--ch-ease-standard),\n    border-color var(--ch-duration-fast) var(--ch-ease-standard),\n    box-shadow var(--ch-duration-fast) var(--ch-ease-standard);\n}\n\n.ch-checkbox__box::after {\n  content: \"\";\n  position: absolute;\n  top: 45%;\n  left: 50%;\n  width: 0.32rem;\n  height: 0.6rem;\n  border-right: 2px solid #ffffff;\n  border-bottom: 2px solid #ffffff;\n  opacity: 0;\n  transform: translate(-50%, -55%) rotate(45deg) scale(0.6);\n  transition:\n    opacity var(--ch-duration-fast) var(--ch-ease-standard),\n    transform var(--ch-duration-fast) var(--ch-ease-spring);\n}\n\n.ch-checkbox__input:checked + .ch-checkbox__box {\n  border-color: var(--ch-color-primary);\n  background: var(--ch-color-primary);\n}\n\n.ch-checkbox__input:checked + .ch-checkbox__box::after {\n  opacity: 1;\n  transform: translate(-50%, -55%) rotate(45deg) scale(1);\n}\n\n.ch-checkbox__input:indeterminate + .ch-checkbox__box {\n  border-color: var(--ch-color-primary);\n  background: var(--ch-color-primary);\n}\n\n.ch-checkbox__input:indeterminate + .ch-checkbox__box::after {\n  top: 50%;\n  width: 0.6rem;\n  height: 2px;\n  border: 0;\n  background: #ffffff;\n  opacity: 1;\n  transform: translate(-50%, -50%) rotate(0deg);\n}\n\n.ch-checkbox__input:focus-visible + .ch-checkbox__box {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-checkbox:hover .ch-checkbox__box {\n  border-color: var(--ch-color-primary);\n}\n\n.ch-checkbox__input:disabled + .ch-checkbox__box {\n  opacity: 0.5;\n  border-color: var(--ch-color-border);\n}\n\n.ch-checkbox:has(.ch-checkbox__input:disabled) {\n  color: var(--ch-color-text-subtle);\n  cursor: not-allowed;\n}\n\n.ch-checkbox__label {\n  min-width: 0;\n}\n\n.ch-checkbox__description {\n  display: block;\n  margin-top: 0.125rem;\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-xs);\n  font-weight: var(--ch-weight-regular);\n}\n",
+    "variants": "\n/* Choryak Design System — Checkbox sizes and groups */\n\n.ch-checkbox-group {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ch-space-3);\n}\n\n.ch-checkbox-group--inline {\n  flex-direction: row;\n  flex-wrap: wrap;\n  gap: var(--ch-space-4);\n}\n\n.ch-checkbox--sm {\n  gap: var(--ch-space-2);\n  font-size: var(--ch-text-sm);\n}\n\n.ch-checkbox--sm .ch-checkbox__box {\n  width: 1.125rem;\n  height: 1.125rem;\n  border-radius: 0.4rem;\n}\n\n.ch-checkbox--lg {\n  gap: var(--ch-space-3);\n  font-size: var(--ch-text-md);\n}\n\n.ch-checkbox--lg .ch-checkbox__box {\n  width: 1.625rem;\n  height: 1.625rem;\n  border-radius: 0.5625rem;\n}\n",
+    "classes": [
+      [
+        ".ch-checkbox",
+        "Label wrapper. Clicking the label toggles the input."
+      ],
+      [
+        ".ch-checkbox__input",
+        "Native checkbox, visually hidden but focusable."
+      ],
+      [
+        ".ch-checkbox__box",
+        "Painted box. Decorative, hidden from assistive tech."
+      ],
+      [
+        ".ch-checkbox__label",
+        "Text label."
+      ],
+      [
+        ".ch-checkbox__description",
+        "Optional muted secondary text."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-checkbox-group",
+        "Vertical list of checkboxes."
+      ],
+      [
+        ".ch-checkbox-group--inline",
+        "Wrapping horizontal list."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-checkbox--sm",
+        "Smaller box and text."
+      ],
+      [
+        "(default)",
+        "22px box."
+      ],
+      [
+        ".ch-checkbox--lg",
+        "26px box."
+      ]
+    ],
+    "states": [
+      "Unchecked, checked and indeterminate (`input.indeterminate = true`).",
+      "Hover: brand border on the box.",
+      "Focus-visible: outline on the painted box.",
+      "Disabled: reduced opacity, muted label and `not-allowed` cursor."
+    ],
+    "a11y": [
+      "Keep the native checkbox in the DOM. Never remove it.",
+      "Wrap the input and label text in one `<label>` so the hit area is large.",
+      "Do not use a checkbox for an action that takes effect immediately; use `ch-switch` instead.",
+      "Add `aria-describedby` when you render `.ch-checkbox__description`."
+    ],
+    "tokens": [
+      [
+        "--ch-color-primary",
+        "theme value",
+        "Checked fill color."
+      ],
+      [
+        "--ch-radius-sm",
+        "0.75rem",
+        "Related radius token."
+      ]
+    ],
+    "css_snippet": "\n.ch-checkbox__box {\n  width: 1.5rem;\n  height: 1.5rem;\n  border-radius: 0.55rem;\n}\n",
+    "notes": "The `:has()` rule for the disabled label is progressive enhancement. Older browsers still show the dimmed box and block the input.",
+    "example": "\n<fieldset class=\"ch-fieldset\">\n  <legend class=\"ch-field__label\">Notifications</legend>\n  <div class=\"ch-checkbox-group\">\n    <label class=\"ch-checkbox\">\n      <input class=\"ch-checkbox__input\" type=\"checkbox\" checked />\n      <span class=\"ch-checkbox__box\" aria-hidden=\"true\"></span>\n      <span class=\"ch-checkbox__label\">Grade reminders<span class=\"ch-checkbox__description\">Show a reminder before the term ends.</span></span>\n    </label>\n    <label class=\"ch-checkbox\">\n      <input class=\"ch-checkbox__input\" type=\"checkbox\" />\n      <span class=\"ch-checkbox__box\" aria-hidden=\"true\"></span>\n      <span class=\"ch-checkbox__label\">Weekly summary</span>\n    </label>\n    <label class=\"ch-checkbox\">\n      <input class=\"ch-checkbox__input\" type=\"checkbox\" disabled />\n      <span class=\"ch-checkbox__box\" aria-hidden=\"true\"></span>\n      <span class=\"ch-checkbox__label\">Disabled option</span>\n    </label>\n  </div>\n</fieldset>\n"
+  },
+  {
+    "name": "radio",
+    "title": "Radio",
+    "desc": "Custom radio button that keeps the native input for keyboard and screen-reader support.",
+    "css": "\n/* Choryak Design System — Radio */\n\n.ch-radio {\n  position: relative;\n  display: inline-flex;\n  align-items: flex-start;\n  gap: var(--ch-space-2-5);\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-base);\n  font-weight: var(--ch-weight-semibold);\n  line-height: var(--ch-leading-normal);\n  cursor: pointer;\n  user-select: none;\n}\n\n.ch-radio__input {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: 0;\n  opacity: 0;\n  pointer-events: none;\n}\n\n.ch-radio__dot {\n  position: relative;\n  flex: 0 0 auto;\n  width: 1.375rem;\n  height: 1.375rem;\n  margin-top: 0.0625rem;\n  border: 1.5px solid var(--ch-color-border-strong);\n  border-radius: 50%;\n  background: var(--ch-color-surface);\n  transition:\n    border-color var(--ch-duration-fast) var(--ch-ease-standard),\n    box-shadow var(--ch-duration-fast) var(--ch-ease-standard);\n}\n\n.ch-radio__dot::after {\n  content: \"\";\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 0.625rem;\n  height: 0.625rem;\n  border-radius: 50%;\n  background: var(--ch-color-primary);\n  opacity: 0;\n  transform: translate(-50%, -50%) scale(0.4);\n  transition:\n    opacity var(--ch-duration-fast) var(--ch-ease-standard),\n    transform var(--ch-duration-fast) var(--ch-ease-spring);\n}\n\n.ch-radio__input:checked + .ch-radio__dot {\n  border-color: var(--ch-color-primary);\n}\n\n.ch-radio__input:checked + .ch-radio__dot::after {\n  opacity: 1;\n  transform: translate(-50%, -50%) scale(1);\n}\n\n.ch-radio__input:focus-visible + .ch-radio__dot {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-radio:hover .ch-radio__dot {\n  border-color: var(--ch-color-primary);\n}\n\n.ch-radio__input:disabled + .ch-radio__dot {\n  opacity: 0.5;\n  border-color: var(--ch-color-border);\n}\n\n.ch-radio:has(.ch-radio__input:disabled) {\n  color: var(--ch-color-text-subtle);\n  cursor: not-allowed;\n}\n\n.ch-radio__label {\n  min-width: 0;\n}\n\n.ch-radio__description {\n  display: block;\n  margin-top: 0.125rem;\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-xs);\n  font-weight: var(--ch-weight-regular);\n}\n",
+    "variants": "\n/* Choryak Design System — Radio groups and sizes */\n\n.ch-radio-group {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ch-space-3);\n}\n\n.ch-radio-group--inline {\n  flex-direction: row;\n  flex-wrap: wrap;\n  gap: var(--ch-space-4);\n}\n\n.ch-radio--sm {\n  gap: var(--ch-space-2);\n  font-size: var(--ch-text-sm);\n}\n\n.ch-radio--sm .ch-radio__dot {\n  width: 1.125rem;\n  height: 1.125rem;\n}\n\n.ch-radio--lg {\n  gap: var(--ch-space-3);\n  font-size: var(--ch-text-md);\n}\n\n.ch-radio--lg .ch-radio__dot {\n  width: 1.625rem;\n  height: 1.625rem;\n}\n\n.ch-radio--card {\n  align-items: center;\n  width: 100%;\n  padding: var(--ch-space-3) var(--ch-space-4);\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-control);\n  background: var(--ch-color-surface);\n}\n\n.ch-radio--card:has(.ch-radio__input:checked) {\n  border-color: var(--ch-color-primary-border);\n  background: var(--ch-color-primary-soft);\n}\n",
+    "classes": [
+      [
+        ".ch-radio",
+        "Label wrapper for one option."
+      ],
+      [
+        ".ch-radio__input",
+        "Native radio input, visually hidden."
+      ],
+      [
+        ".ch-radio__dot",
+        "Painted circle, decorative."
+      ],
+      [
+        ".ch-radio__label",
+        "Option text."
+      ],
+      [
+        ".ch-radio__description",
+        "Optional muted secondary text."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-radio-group",
+        "Vertical radio list."
+      ],
+      [
+        ".ch-radio-group--inline",
+        "Wrapping horizontal list."
+      ],
+      [
+        ".ch-radio--card",
+        "Full-width card style option."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-radio--sm",
+        "Smaller dot and text."
+      ],
+      [
+        "(default)",
+        "22px dot."
+      ],
+      [
+        ".ch-radio--lg",
+        "26px dot."
+      ]
+    ],
+    "states": [
+      "Unchecked and checked.",
+      "Hover: brand border on the dot.",
+      "Focus-visible: outline on the painted dot.",
+      "Disabled: reduced opacity and muted label."
+    ],
+    "a11y": [
+      "Give every radio in one group the same `name` attribute.",
+      "Wrap the group in `<fieldset>` with a `<legend>` for its question.",
+      "Lay out options in one column or a simple row; keep labels short.",
+      "Keep the native input so arrow keys move between options."
+    ],
+    "tokens": [
+      [
+        "--ch-color-primary",
+        "theme value",
+        "Selected dot color."
+      ],
+      [
+        "--ch-radius-control",
+        "1rem",
+        "Radius for card style options."
+      ]
+    ],
+    "example": "\n<fieldset class=\"ch-fieldset\">\n  <legend class=\"ch-field__label\">Theme</legend>\n  <div class=\"ch-radio-group\">\n    <label class=\"ch-radio ch-radio--card\">\n      <input class=\"ch-radio__input\" type=\"radio\" name=\"ch-radio-theme\" value=\"light\" checked />\n      <span class=\"ch-radio__dot\" aria-hidden=\"true\"></span>\n      <span class=\"ch-radio__label\">Light<span class=\"ch-radio__description\">Bright surface for daytime work.</span></span>\n    </label>\n    <label class=\"ch-radio ch-radio--card\">\n      <input class=\"ch-radio__input\" type=\"radio\" name=\"ch-radio-theme\" value=\"dark\" />\n      <span class=\"ch-radio__dot\" aria-hidden=\"true\"></span>\n      <span class=\"ch-radio__label\">Dark<span class=\"ch-radio__description\">Low-light surface for evening work.</span></span>\n    </label>\n    <label class=\"ch-radio ch-radio--card\">\n      <input class=\"ch-radio__input\" type=\"radio\" name=\"ch-radio-theme\" value=\"system\" disabled />\n      <span class=\"ch-radio__dot\" aria-hidden=\"true\"></span>\n      <span class=\"ch-radio__label\">System (disabled)</span>\n    </label>\n  </div>\n</fieldset>\n"
+  },
+  {
+    "name": "switch",
+    "title": "Switch",
+    "desc": "Instant on/off toggle for settings. The checked state turns the track brand blue.",
+    "css": "\n/* Choryak Design System — Switch */\n\n.ch-switch {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: var(--ch-space-3);\n  min-height: 2.125rem;\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-base);\n  font-weight: var(--ch-weight-semibold);\n  line-height: var(--ch-leading-snug);\n  cursor: pointer;\n  user-select: none;\n}\n\n.ch-switch__input {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  margin: 0;\n  opacity: 0;\n  pointer-events: none;\n}\n\n.ch-switch__track {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  flex: 0 0 auto;\n  width: 3.625rem;\n  height: 2.125rem;\n  padding: 2px;\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-full);\n  background: rgba(148, 163, 184, 0.35);\n  transition:\n    background-color var(--ch-duration-moderate) var(--ch-ease-standard),\n    border-color var(--ch-duration-moderate) var(--ch-ease-standard);\n}\n\n.ch-switch__thumb {\n  width: 1.75rem;\n  height: 1.75rem;\n  border-radius: 50%;\n  background: linear-gradient(145deg, #ffffff, #eef2ff);\n  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);\n  transition:\n    transform var(--ch-duration-moderate) var(--ch-ease-spring),\n    width var(--ch-duration-base) var(--ch-ease-standard);\n}\n\n.ch-switch__input:checked + .ch-switch__track {\n  border-color: var(--ch-color-primary);\n  background: var(--ch-color-primary);\n}\n\n.ch-switch__input:checked + .ch-switch__track .ch-switch__thumb {\n  transform: translateX(1.5rem);\n}\n\n.ch-switch:active .ch-switch__thumb {\n  width: 2.0625rem;\n}\n\n.ch-switch__input:focus-visible + .ch-switch__track {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-switch__input:disabled + .ch-switch__track {\n  opacity: 0.5;\n}\n\n.ch-switch:has(.ch-switch__input:disabled) {\n  color: var(--ch-color-text-subtle);\n  cursor: not-allowed;\n}\n\n.ch-switch__label {\n  min-width: 0;\n}\n\n.ch-switch__description {\n  display: block;\n  margin-top: 0.125rem;\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-xs);\n  font-weight: var(--ch-weight-regular);\n}\n",
+    "variants": "\n/* Choryak Design System — Switch sizes and layouts */\n\n.ch-switch--sm {\n  gap: var(--ch-space-2);\n  min-height: 1.75rem;\n  font-size: var(--ch-text-sm);\n}\n\n.ch-switch--sm .ch-switch__track {\n  width: 2.875rem;\n  height: 1.75rem;\n}\n\n.ch-switch--sm .ch-switch__thumb {\n  width: 1.375rem;\n  height: 1.375rem;\n}\n\n.ch-switch--sm .ch-switch__input:checked + .ch-switch__track .ch-switch__thumb {\n  transform: translateX(1.125rem);\n}\n\n.ch-switch--lg {\n  gap: var(--ch-space-3);\n  min-height: 2.5rem;\n  font-size: var(--ch-text-md);\n}\n\n.ch-switch--lg .ch-switch__track {\n  width: 4.25rem;\n  height: 2.5rem;\n}\n\n.ch-switch--lg .ch-switch__thumb {\n  width: 2.125rem;\n  height: 2.125rem;\n}\n\n.ch-switch--lg .ch-switch__input:checked + .ch-switch__track .ch-switch__thumb {\n  transform: translateX(1.75rem);\n}\n\n.ch-switch--between {\n  width: 100%;\n  justify-content: space-between;\n}\n\n.ch-switch--reverse {\n  flex-direction: row-reverse;\n}\n",
+    "classes": [
+      [
+        ".ch-switch",
+        "Label wrapper for the toggle and its label."
+      ],
+      [
+        ".ch-switch__input",
+        "Native checkbox with `role=\"switch\"`, visually hidden."
+      ],
+      [
+        ".ch-switch__track",
+        "Painted capsule."
+      ],
+      [
+        ".ch-switch__thumb",
+        "Painted thumb inside the capsule."
+      ],
+      [
+        ".ch-switch__label",
+        "Visible label text."
+      ],
+      [
+        ".ch-switch__description",
+        "Optional helper text."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-switch--between",
+        "Label on the left, toggle on the right; fills the row."
+      ],
+      [
+        ".ch-switch--reverse",
+        "Toggle before the label."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-switch--sm",
+        "46 x 28px track."
+      ],
+      [
+        "(default)",
+        "58 x 34px track."
+      ],
+      [
+        ".ch-switch--lg",
+        "68 x 40px track."
+      ]
+    ],
+    "states": [
+      "Off and on (`:checked`).",
+      "Active: the thumb stretches while pressed.",
+      "Focus-visible: outline around the track.",
+      "Disabled: dimmed track and muted label."
+    ],
+    "a11y": [
+      "Use `<input type=\"checkbox\" role=\"switch\">` inside the label.",
+      "Give the switch a visible label; avoid icon-only switches.",
+      "Changes take effect immediately. If a change needs saving, use a checkbox or button instead.",
+      "The thumb and track are decorative; do not put content inside them."
+    ],
+    "tokens": [
+      [
+        "--ch-color-primary",
+        "theme value",
+        "On-state track color."
+      ],
+      [
+        "--ch-radius-full",
+        "999px",
+        "Capsule radius."
+      ]
+    ],
+    "notes": "Quarter27's legacy switch CSS styles bare `input[type=\"checkbox\"]`. The design system switch is scoped to `.ch-switch` and does not touch global inputs.",
+    "example": "\n<div class=\"ch-stack ch-stack--sm\">\n  <label class=\"ch-switch\">\n    <input class=\"ch-switch__input\" type=\"checkbox\" role=\"switch\" checked />\n    <span class=\"ch-switch__track\" aria-hidden=\"true\"><span class=\"ch-switch__thumb\"></span></span>\n    <span class=\"ch-switch__label\">Sound effects</span>\n  </label>\n  <label class=\"ch-switch\">\n    <input class=\"ch-switch__input\" type=\"checkbox\" role=\"switch\" />\n    <span class=\"ch-switch__track\" aria-hidden=\"true\"><span class=\"ch-switch__thumb\"></span></span>\n    <span class=\"ch-switch__label\">Vibration</span>\n  </label>\n  <label class=\"ch-switch ch-switch--sm\">\n    <input class=\"ch-switch__input\" type=\"checkbox\" role=\"switch\" checked />\n    <span class=\"ch-switch__track\" aria-hidden=\"true\"><span class=\"ch-switch__thumb\"></span></span>\n    <span class=\"ch-switch__label\">Small switch</span>\n  </label>\n  <label class=\"ch-switch ch-switch--between\">\n    <span class=\"ch-switch__label\">Full row layout<span class=\"ch-switch__description\">Label on the left, control on the right.</span></span>\n    <input class=\"ch-switch__input\" type=\"checkbox\" role=\"switch\" checked />\n    <span class=\"ch-switch__track\" aria-hidden=\"true\"><span class=\"ch-switch__thumb\"></span></span>\n  </label>\n  <label class=\"ch-switch\">\n    <input class=\"ch-switch__input\" type=\"checkbox\" role=\"switch\" disabled />\n    <span class=\"ch-switch__track\" aria-hidden=\"true\"><span class=\"ch-switch__thumb\"></span></span>\n    <span class=\"ch-switch__label\">Disabled</span>\n  </label>\n</div>\n"
+  },
+  {
+    "name": "card",
+    "title": "Card",
+    "desc": "Rounded surface for one group of related content. Supports header, body, footer, media and interactive states.",
+    "css": "\n/* Choryak Design System — Card */\n\n.ch-card {\n  --ch-card-padding: var(--ch-space-4);\n  --ch-card-radius: var(--ch-radius-card);\n  --ch-card-bg: linear-gradient(\n    180deg,\n    var(--ch-color-surface),\n    var(--ch-color-surface-2)\n  );\n  --ch-card-border: var(--ch-color-border);\n  --ch-card-shadow: var(--ch-shadow-lg), var(--ch-shadow-inset);\n\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  min-width: 0;\n  overflow: hidden;\n  border: 1px solid var(--ch-card-border);\n  border-radius: var(--ch-card-radius);\n  background: var(--ch-card-bg);\n  box-shadow: var(--ch-card-shadow);\n  color: var(--ch-color-text);\n}\n\n.ch-card__header {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: var(--ch-space-3);\n  padding: var(--ch-card-padding) var(--ch-card-padding) 0;\n}\n\n.ch-card__heading {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ch-space-1);\n  min-width: 0;\n}\n\n.ch-card__title {\n  margin: 0;\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-lg);\n  font-weight: var(--ch-weight-black);\n  line-height: var(--ch-leading-snug);\n  letter-spacing: var(--ch-tracking-tight);\n}\n\n.ch-card__description {\n  margin: 0;\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-sm);\n  line-height: var(--ch-leading-normal);\n}\n\n.ch-card__body {\n  padding: var(--ch-card-padding);\n  min-width: 0;\n}\n\n.ch-card__header + .ch-card__body {\n  padding-top: var(--ch-space-3);\n}\n\n.ch-card__footer {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: var(--ch-space-2);\n  padding: var(--ch-space-3) var(--ch-card-padding) var(--ch-card-padding);\n  border-top: 1px solid var(--ch-color-border-subtle);\n}\n\n.ch-card__media {\n  display: block;\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  object-fit: cover;\n  background: var(--ch-color-surface-inset);\n}\n\n.ch-card__media + .ch-card__body,\n.ch-card__media + .ch-card__header {\n  padding-top: var(--ch-card-padding);\n}\n",
+    "variants": "\n/* Choryak Design System — Card variants and sizes */\n\n.ch-card--interactive {\n  transition:\n    transform var(--ch-duration-base) var(--ch-ease-standard),\n    box-shadow var(--ch-duration-base) var(--ch-ease-standard),\n    border-color var(--ch-duration-base) var(--ch-ease-standard);\n}\n\n.ch-card--interactive:hover {\n  border-color: var(--ch-color-border-strong);\n  box-shadow: var(--ch-shadow-xl);\n  transform: translateY(-2px);\n}\n\n.ch-card--interactive:focus-within {\n  border-color: var(--ch-color-primary-border);\n}\n\n.ch-card--flat {\n  --ch-card-shadow: none;\n}\n\n.ch-card--outline {\n  --ch-card-bg: transparent;\n  --ch-card-shadow: none;\n}\n\n.ch-card--brand {\n  --ch-card-border: var(--ch-color-primary-border);\n  --ch-card-bg: linear-gradient(\n    145deg,\n    var(--ch-color-primary),\n    var(--ch-color-primary-strong)\n  );\n  --ch-card-shadow: var(--ch-shadow-brand);\n  color: var(--ch-color-primary-contrast);\n}\n\n.ch-card--brand .ch-card__title,\n.ch-card--brand .ch-card__description {\n  color: var(--ch-color-primary-contrast);\n}\n\n.ch-card--brand .ch-card__description {\n  opacity: 0.82;\n}\n\n.ch-card--brand .ch-card__footer {\n  border-top-color: rgba(255, 255, 255, 0.18);\n}\n\n.ch-card--sm {\n  --ch-card-padding: var(--ch-space-3);\n  --ch-card-radius: var(--ch-radius-lg);\n}\n\n.ch-card--sm .ch-card__title {\n  font-size: var(--ch-text-md);\n}\n\n.ch-card--lg {\n  --ch-card-padding: var(--ch-space-6);\n}\n\n.ch-card--lg .ch-card__title {\n  font-size: var(--ch-text-2xl);\n}\n\n.ch-card--stretch {\n  height: 100%;\n}\n",
+    "classes": [
+      [
+        ".ch-card",
+        "Base card surface."
+      ],
+      [
+        ".ch-card__header",
+        "Top row with title group and optional action."
+      ],
+      [
+        ".ch-card__heading",
+        "Column that stacks title and description."
+      ],
+      [
+        ".ch-card__title",
+        "Card heading, usually an `<h3>`."
+      ],
+      [
+        ".ch-card__description",
+        "Short muted supporting text."
+      ],
+      [
+        ".ch-card__body",
+        "Main content area."
+      ],
+      [
+        ".ch-card__footer",
+        "Bottom action row with a subtle top border."
+      ],
+      [
+        ".ch-card__media",
+        "Full-width image or media at the top of the card."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-card--interactive",
+        "Lifts slightly on hover; use when the whole card is clickable."
+      ],
+      [
+        ".ch-card--flat",
+        "No shadow."
+      ],
+      [
+        ".ch-card--outline",
+        "Transparent fill with a border."
+      ],
+      [
+        ".ch-card--brand",
+        "Brand-blue gradient with white text."
+      ],
+      [
+        ".ch-card--stretch",
+        "Fills the height of a grid cell."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-card--sm",
+        "Tight padding and smaller title."
+      ],
+      [
+        "(default)",
+        "16px padding, 26px radius."
+      ],
+      [
+        ".ch-card--lg",
+        "24px padding and larger title."
+      ]
+    ],
+    "states": [
+      "Default: gradient surface, border and soft shadow.",
+      "Interactive hover: stronger border, larger shadow, 2px lift.",
+      "Focus-within: brand border when a child control has focus.",
+      "Brand variant: inverted content colors."
+    ],
+    "responsive": "Cards fill their grid column. Use inside `.ch-grid--auto` for responsive card grids.",
+    "a11y": [
+      "Use a real heading for `.ch-card__title` so the page outline stays correct.",
+      "When the whole card is a link, wrap the title in the link and stretch it with CSS; do not nest interactive controls inside another button.",
+      "Images need meaningful `alt` text, or `alt=\"\"` when decorative."
+    ],
+    "tokens": [
+      [
+        "--ch-card-padding",
+        "var(--ch-space-4)",
+        "Inner spacing."
+      ],
+      [
+        "--ch-card-radius",
+        "var(--ch-radius-card)",
+        "Corner radius."
+      ],
+      [
+        "--ch-card-bg",
+        "gradient surface",
+        "Background."
+      ],
+      [
+        "--ch-card-border",
+        "var(--ch-color-border)",
+        "Border color."
+      ],
+      [
+        "--ch-card-shadow",
+        "var(--ch-shadow-lg)",
+        "Shadow."
+      ]
+    ],
+    "css_snippet": "\n.ch-card {\n  --ch-card-radius: var(--ch-radius-modal);\n  --ch-card-padding: var(--ch-space-5);\n  --ch-card-border: var(--ch-color-primary-border);\n}\n",
+    "notes": "Quarter27 uses `.ch-card` on its legacy `.card` elements. Its page stylesheet sets the final padding and blur to keep the existing look.",
+    "example": "\n<article class=\"ch-card\">\n  <header class=\"ch-card__header\">\n    <div class=\"ch-card__heading\">\n      <h2 class=\"ch-card__title\">Quarter result</h2>\n      <p class=\"ch-card__description\">Average of all entered grades.</p>\n    </div>\n    <span class=\"ch-badge ch-badge--success\">Ready</span>\n  </header>\n  <div class=\"ch-card__body\">\n    <p class=\"ch-text-3xl ch-font-black\">4.62</p>\n  </div>\n  <footer class=\"ch-card__footer\">\n    <button class=\"ch-button ch-button--sm\" type=\"button\">Open details</button>\n    <button class=\"ch-button ch-button--sm ch-button--ghost\" type=\"button\">Dismiss</button>\n  </footer>\n</article>\n<div class=\"ch-grid ch-grid--auto\">\n  <div class=\"ch-card ch-card--interactive ch-card--sm\">\n    <div class=\"ch-card__body\">Interactive small card</div>\n  </div>\n  <div class=\"ch-card ch-card--outline ch-card--sm\">\n    <div class=\"ch-card__body\">Outline card</div>\n  </div>\n  <div class=\"ch-card ch-card--brand ch-card--sm\">\n    <div class=\"ch-card__body\">Brand card</div>\n  </div>\n</div>\n"
+  },
+  {
+    "name": "badge",
+    "title": "Badge",
+    "desc": "Compact status label with soft semantic colors, optional dot and solid style.",
+    "css": "\n/* Choryak Design System — Badge */\n\n.ch-badge {\n  --ch-badge-bg: var(--ch-color-primary-soft);\n  --ch-badge-fg: var(--ch-color-primary-emphasis);\n  --ch-badge-border: transparent;\n\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ch-space-1-5);\n  min-height: 1.5rem;\n  padding: 0.1875rem 0.625rem;\n  border: 1px solid var(--ch-badge-border);\n  border-radius: var(--ch-radius-full);\n  background: var(--ch-badge-bg);\n  color: var(--ch-badge-fg);\n  font-family: inherit;\n  font-size: var(--ch-text-2xs);\n  font-weight: var(--ch-weight-black);\n  line-height: 1.2;\n  letter-spacing: var(--ch-tracking-wide);\n  text-transform: uppercase;\n  white-space: nowrap;\n  vertical-align: middle;\n}\n\n.ch-badge__dot {\n  width: 0.4375rem;\n  height: 0.4375rem;\n  flex: none;\n  border-radius: 50%;\n  background: currentColor;\n}\n",
+    "variants": "\n/* Choryak Design System — Badge variants and sizes */\n\n.ch-badge--neutral {\n  --ch-badge-bg: var(--ch-color-soft);\n  --ch-badge-fg: var(--ch-color-text-muted);\n}\n\n.ch-badge--primary {\n  --ch-badge-bg: var(--ch-color-primary-soft);\n  --ch-badge-fg: var(--ch-color-primary-emphasis);\n}\n\n.ch-badge--success {\n  --ch-badge-bg: var(--ch-color-success-soft);\n  --ch-badge-fg: var(--ch-color-success-emphasis);\n}\n\n.ch-badge--warning {\n  --ch-badge-bg: var(--ch-color-warning-soft);\n  --ch-badge-fg: var(--ch-color-warning-emphasis);\n}\n\n.ch-badge--danger {\n  --ch-badge-bg: var(--ch-color-danger-soft);\n  --ch-badge-fg: var(--ch-color-danger-emphasis);\n}\n\n.ch-badge--info {\n  --ch-badge-bg: var(--ch-color-info-soft);\n  --ch-badge-fg: var(--ch-color-info-emphasis);\n}\n\n.ch-badge--outline {\n  --ch-badge-bg: transparent;\n  --ch-badge-border: currentColor;\n}\n\n.ch-badge--solid {\n  --ch-badge-bg: var(--ch-color-primary);\n  --ch-badge-fg: var(--ch-color-primary-contrast);\n}\n\n.ch-badge--sm {\n  min-height: 1.25rem;\n  padding: 0.0625rem 0.45rem;\n  font-size: 0.625rem;\n}\n\n.ch-badge--lg {\n  min-height: 1.875rem;\n  padding: 0.25rem 0.8rem;\n  font-size: var(--ch-text-xs);\n}\n",
+    "classes": [
+      [
+        ".ch-badge",
+        "Base badge; default look is soft primary."
+      ],
+      [
+        ".ch-badge__dot",
+        "Small status dot that inherits the badge text color."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-badge--neutral",
+        "Neutral gray-blue."
+      ],
+      [
+        ".ch-badge--primary",
+        "Brand blue (default)."
+      ],
+      [
+        ".ch-badge--success",
+        "Green, for completed or positive states."
+      ],
+      [
+        ".ch-badge--warning",
+        "Amber, for pending states."
+      ],
+      [
+        ".ch-badge--danger",
+        "Red, for errors or overdue states."
+      ],
+      [
+        ".ch-badge--info",
+        "Light blue, for information."
+      ],
+      [
+        ".ch-badge--outline",
+        "Transparent background with a colored border."
+      ],
+      [
+        ".ch-badge--solid",
+        "Solid brand fill with white text."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-badge--sm",
+        "20px min-height."
+      ],
+      [
+        "(default)",
+        "24px min-height."
+      ],
+      [
+        ".ch-badge--lg",
+        "30px min-height."
+      ]
+    ],
+    "states": [
+      "Static element. Use `aria-live=\"polite\"` on a parent when a badge changes on its own.",
+      "The dot inherits `currentColor`, so it always matches the variant."
+    ],
+    "a11y": [
+      "Text inside a badge is real text and is read by screen readers.",
+      "Do not use color alone to communicate status. Include a word such as \"Done\" or \"Late\".",
+      "Avoid making badges the only label of an interactive control."
+    ],
+    "tokens": [
+      [
+        "--ch-badge-bg",
+        "var(--ch-color-primary-soft)",
+        "Background color per variant."
+      ],
+      [
+        "--ch-badge-fg",
+        "var(--ch-color-primary-emphasis)",
+        "Text color per variant."
+      ],
+      [
+        "--ch-badge-border",
+        "transparent",
+        "Border color."
+      ]
+    ],
+    "example": "\n<div class=\"ch-cluster\">\n  <span class=\"ch-badge\">Primary</span>\n  <span class=\"ch-badge ch-badge--neutral\">Neutral</span>\n  <span class=\"ch-badge ch-badge--success\"><span class=\"ch-badge__dot\"></span>Done</span>\n  <span class=\"ch-badge ch-badge--warning\">Pending</span>\n  <span class=\"ch-badge ch-badge--danger\">Late</span>\n  <span class=\"ch-badge ch-badge--info\">Info</span>\n</div>\n<div class=\"ch-cluster\">\n  <span class=\"ch-badge ch-badge--outline\">Outline</span>\n  <span class=\"ch-badge ch-badge--solid\">Solid</span>\n  <span class=\"ch-badge ch-badge--sm\">Small</span>\n  <span class=\"ch-badge ch-badge--lg\">Large</span>\n</div>\n"
+  },
+  {
+    "name": "avatar",
+    "title": "Avatar",
+    "desc": "Circular profile image or initials with optional presence status and overlapping groups.",
+    "css": "\n/* Choryak Design System — Avatar */\n\n.ch-avatar {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  flex: none;\n  width: 2.5rem;\n  height: 2.5rem;\n  border-radius: 50%;\n  background: linear-gradient(\n    135deg,\n    var(--ch-color-primary),\n    var(--ch-color-accent)\n  );\n  color: var(--ch-color-primary-contrast);\n  font-size: var(--ch-text-sm);\n  font-weight: var(--ch-weight-black);\n  line-height: 1;\n  letter-spacing: var(--ch-tracking-wide);\n  text-transform: uppercase;\n  vertical-align: middle;\n  user-select: none;\n}\n\n.ch-avatar__image {\n  display: block;\n  width: 100%;\n  height: 100%;\n  border-radius: inherit;\n  object-fit: cover;\n}\n\n.ch-avatar__initials {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  height: 100%;\n  border-radius: inherit;\n}\n\n.ch-avatar__status {\n  position: absolute;\n  right: -0.0625rem;\n  bottom: -0.0625rem;\n  width: 0.75rem;\n  height: 0.75rem;\n  border: 2px solid var(--ch-color-surface-elevated);\n  border-radius: 50%;\n  background: var(--ch-color-text-subtle);\n}\n\n.ch-avatar__status--online {\n  background: var(--ch-color-success);\n}\n\n.ch-avatar__status--busy {\n  background: var(--ch-color-danger);\n}\n\n.ch-avatar__status--away {\n  background: var(--ch-color-warning);\n}\n\n.ch-avatar__status--offline {\n  background: var(--ch-color-text-subtle);\n}\n",
+    "variants": "\n/* Choryak Design System — Avatar sizes, shapes, colors and groups */\n\n.ch-avatar--xs {\n  font-size: 0.5625rem;\n}\n\n.ch-avatar--xs,\n.ch-avatar--sm {\n  --ch-avatar-size: 1.5rem;\n}\n\n.ch-avatar--sm {\n  font-size: var(--ch-text-2xs);\n}\n\n.ch-avatar--md {\n  --ch-avatar-size: 2.5rem;\n}\n\n.ch-avatar--lg {\n  --ch-avatar-size: 3.25rem;\n  font-size: var(--ch-text-md);\n}\n\n.ch-avatar--xl {\n  --ch-avatar-size: 4rem;\n  font-size: var(--ch-text-lg);\n}\n\n.ch-avatar--xs,\n.ch-avatar--sm,\n.ch-avatar--md,\n.ch-avatar--lg,\n.ch-avatar--xl {\n  width: var(--ch-avatar-size);\n  height: var(--ch-avatar-size);\n}\n\n.ch-avatar--rounded {\n  border-radius: var(--ch-radius-md);\n}\n\n.ch-avatar--neutral {\n  background: var(--ch-color-soft);\n  color: var(--ch-color-text-muted);\n}\n\n.ch-avatar--success {\n  background: linear-gradient(135deg, var(--ch-color-success), #34d399);\n  color: #ffffff;\n}\n\n.ch-avatar--warm {\n  background: linear-gradient(135deg, var(--ch-color-danger), #fb923c);\n  color: #ffffff;\n}\n\n.ch-avatar-group {\n  display: inline-flex;\n  align-items: center;\n}\n\n.ch-avatar-group .ch-avatar {\n  border: 2px solid var(--ch-color-surface-elevated);\n  margin-left: -0.625rem;\n}\n\n.ch-avatar-group .ch-avatar:first-child {\n  margin-left: 0;\n}\n",
+    "classes": [
+      [
+        ".ch-avatar",
+        "Base avatar container. Shows initials when no image is present."
+      ],
+      [
+        ".ch-avatar__image",
+        "Profile image that fills the avatar."
+      ],
+      [
+        ".ch-avatar__initials",
+        "Initials layer, uppercase."
+      ],
+      [
+        ".ch-avatar__status",
+        "Optional presence dot at the bottom right."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-avatar--neutral",
+        "Muted gray surface."
+      ],
+      [
+        ".ch-avatar--success",
+        "Green gradient."
+      ],
+      [
+        ".ch-avatar--warm",
+        "Red-orange gradient."
+      ],
+      [
+        ".ch-avatar--rounded",
+        "Rounded square instead of a circle."
+      ],
+      [
+        ".ch-avatar__status--online",
+        "Green presence dot."
+      ],
+      [
+        ".ch-avatar__status--busy",
+        "Red presence dot."
+      ],
+      [
+        ".ch-avatar__status--away",
+        "Amber presence dot."
+      ],
+      [
+        ".ch-avatar__status--offline",
+        "Muted presence dot."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-avatar--xs",
+        "24px."
+      ],
+      [
+        ".ch-avatar--sm",
+        "24px with smaller type."
+      ],
+      [
+        "(default)",
+        "40px."
+      ],
+      [
+        ".ch-avatar--md",
+        "40px explicit."
+      ],
+      [
+        ".ch-avatar--lg",
+        "52px."
+      ],
+      [
+        ".ch-avatar--xl",
+        "64px."
+      ]
+    ],
+    "states": [
+      "Image loaded: `.ch-avatar__image` covers the avatar.",
+      "No image: initials show on the gradient background.",
+      "Presence: combine `.ch-avatar__status` with a modifier.",
+      "Group: `.ch-avatar-group` overlaps avatars by 10px."
+    ],
+    "a11y": [
+      "Give `<img>` a meaningful `alt` (the person's name) or `alt=\"\"` when the name is adjacent text.",
+      "Mark the initials layer with `aria-hidden=\"true\"` when the image has the same name in `alt`.",
+      "Status dots are visual only. Add a visually hidden label such as \"Online\" when the status matters."
+    ],
+    "tokens": [
+      [
+        "--ch-color-primary",
+        "theme value",
+        "Gradient start."
+      ],
+      [
+        "--ch-color-accent",
+        "theme value",
+        "Gradient end."
+      ]
+    ],
+    "example": "\n<div class=\"ch-cluster ch-cluster--lg\">\n  <span class=\"ch-avatar ch-avatar--xs\" aria-hidden=\"true\">Ч</span>\n  <span class=\"ch-avatar ch-avatar--sm\" aria-hidden=\"true\">АҲ</span>\n  <span class=\"ch-avatar\" aria-hidden=\"true\">БС<span class=\"ch-avatar__status ch-avatar__status--online\"></span></span>\n  <span class=\"ch-avatar ch-avatar--lg ch-avatar--neutral\" aria-hidden=\"true\">12</span>\n  <span class=\"ch-avatar ch-avatar--xl ch-avatar--warm\" aria-hidden=\"true\">Ч</span>\n  <span class=\"ch-avatar ch-avatar--lg ch-avatar--rounded ch-avatar--success\" aria-hidden=\"true\">7</span>\n</div>\n<div class=\"ch-avatar-group\">\n  <span class=\"ch-avatar ch-avatar--sm\" aria-hidden=\"true\">А</span>\n  <span class=\"ch-avatar ch-avatar--sm ch-avatar--neutral\" aria-hidden=\"true\">Б</span>\n  <span class=\"ch-avatar ch-avatar--sm ch-avatar--warm\" aria-hidden=\"true\">В</span>\n  <span class=\"ch-avatar ch-avatar--sm ch-avatar--success\" aria-hidden=\"true\">Г</span>\n</div>\n"
+  },
+  {
+    "name": "modal",
+    "title": "Modal",
+    "desc": "Overlay dialog with header, scrollable body and footer actions. Opens with `:target` or the `.is-open` class; JavaScript toggles the state.",
+    "css": "\n/* Choryak Design System — Modal */\n\n.ch-modal {\n  position: fixed;\n  inset: 0;\n  z-index: 2000;\n  display: none;\n  align-items: flex-end;\n  justify-content: center;\n  padding: var(--ch-space-4);\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  background: var(--ch-color-overlay);\n  -webkit-backdrop-filter: blur(var(--ch-blur-md));\n  backdrop-filter: blur(var(--ch-blur-md));\n}\n\n.ch-modal:target,\n.ch-modal.is-open {\n  display: flex;\n  animation: ch-modal-fade var(--ch-duration-base) var(--ch-ease-standard) both;\n}\n\n.ch-modal[hidden] {\n  display: none;\n}\n\n.ch-modal__dialog {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  max-width: 30rem;\n  max-height: calc(100vh - 2rem);\n  max-height: calc(100dvh - 2rem);\n  margin: auto;\n  overflow: hidden;\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-modal);\n  background: linear-gradient(\n    180deg,\n    var(--ch-color-surface),\n    var(--ch-color-surface-2)\n  );\n  color: var(--ch-color-text);\n  box-shadow: var(--ch-shadow-xl);\n  animation: ch-modal-rise var(--ch-duration-moderate) var(--ch-ease-out) both;\n}\n\n.ch-modal__header {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: var(--ch-space-3);\n  padding: var(--ch-space-5) var(--ch-space-5) 0;\n}\n\n.ch-modal__title {\n  margin: 0;\n  font-size: var(--ch-text-xl);\n  font-weight: var(--ch-weight-black);\n  line-height: var(--ch-leading-snug);\n  letter-spacing: var(--ch-tracking-tight);\n}\n\n.ch-modal__description {\n  margin: var(--ch-space-1) 0 0;\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-sm);\n  line-height: var(--ch-leading-normal);\n}\n\n.ch-modal__close {\n  display: inline-grid;\n  place-items: center;\n  flex: none;\n  width: 2.25rem;\n  height: 2.25rem;\n  padding: 0;\n  border: 1px solid var(--ch-color-border);\n  border-radius: 50%;\n  background: var(--ch-color-soft);\n  color: var(--ch-color-text);\n  font-size: 1.25rem;\n  line-height: 1;\n  text-decoration: none;\n  cursor: pointer;\n  transition: background-color var(--ch-transition-fast);\n}\n\n.ch-modal__close:hover {\n  background: var(--ch-color-primary-soft);\n}\n\n.ch-modal__close:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-modal__body {\n  padding: var(--ch-space-4) var(--ch-space-5);\n  overflow-y: auto;\n  overscroll-behavior: contain;\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-base);\n  line-height: var(--ch-leading-relaxed);\n}\n\n.ch-modal__footer {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: var(--ch-space-2);\n  padding: var(--ch-space-3) var(--ch-space-5) var(--ch-space-5);\n}\n\n@media (max-width: 640px) {\n  .ch-modal {\n    padding: var(--ch-space-3);\n    padding-bottom: max(var(--ch-space-3), env(safe-area-inset-bottom));\n  }\n\n  .ch-modal__dialog {\n    max-height: 88vh;\n    max-height: 88dvh;\n  }\n}\n\n@keyframes ch-modal-fade {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n\n@keyframes ch-modal-rise {\n  from {\n    opacity: 0;\n    transform: translateY(14px) scale(0.98);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0) scale(1);\n  }\n}\n",
+    "variants": "\n/* Choryak Design System — Modal sizes and layouts */\n\n.ch-modal--sm .ch-modal__dialog {\n  max-width: 22rem;\n}\n\n.ch-modal--lg .ch-modal__dialog {\n  max-width: 44rem;\n}\n\n.ch-modal--xl .ch-modal__dialog {\n  max-width: 56rem;\n}\n\n.ch-modal--center {\n  align-items: center;\n}\n\n.ch-modal--sheet .ch-modal__dialog {\n  border-radius: var(--ch-radius-modal) var(--ch-radius-modal) 0 0;\n}\n\n@media (max-width: 640px) {\n  .ch-modal--center .ch-modal__dialog {\n    border-radius: var(--ch-radius-modal);\n  }\n}\n\n.ch-modal__dialog--scroll-body {\n  max-height: min(44rem, calc(100dvh - 2rem));\n}\n\n.ch-modal--flush .ch-modal__body {\n  padding-top: 0;\n}\n",
+    "classes": [
+      [
+        ".ch-modal",
+        "Fixed overlay. Add `id` and open it with `:target` or `.is-open`."
+      ],
+      [
+        ".ch-modal__dialog",
+        "Dialog surface inside the overlay."
+      ],
+      [
+        ".ch-modal__header",
+        "Title row with close control."
+      ],
+      [
+        ".ch-modal__title",
+        "Dialog heading, linked by `aria-labelledby`."
+      ],
+      [
+        ".ch-modal__description",
+        "Optional supporting line under the title."
+      ],
+      [
+        ".ch-modal__close",
+        "Close control. Use a `<button>` or an `<a href=\"#!\">`."
+      ],
+      [
+        ".ch-modal__body",
+        "Scrollable content area."
+      ],
+      [
+        ".ch-modal__footer",
+        "Action row aligned to the end."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-modal--sm",
+        "22rem max width."
+      ],
+      [
+        "(default)",
+        "30rem max width."
+      ],
+      [
+        ".ch-modal--lg",
+        "44rem max width."
+      ],
+      [
+        ".ch-modal--xl",
+        "56rem max width."
+      ],
+      [
+        ".ch-modal--center",
+        "Centered vertically on all screens."
+      ],
+      [
+        ".ch-modal--sheet",
+        "Bottom sheet corners on mobile."
+      ]
+    ],
+    "states": [
+      "Closed: no `:target` and no `.is-open`; the overlay is `display: none`.",
+      "Open: add the `is-open` class or link to the modal `id` (`:target`).",
+      "Hidden: the `hidden` attribute always hides the overlay.",
+      "Animation: fade overlay and rise dialog; disabled by reduced-motion rules."
+    ],
+    "responsive": "On screens up to 640px the dialog sits at the bottom edge with safe-area padding; on larger screens it centers vertically.",
+    "a11y": [
+      "Set `role=\"dialog\"` and `aria-modal=\"true\"` on the overlay, and link the title with `aria-labelledby`.",
+      "Move focus into the dialog when it opens, trap focus inside, and return focus to the trigger on close.",
+      "Close on Escape and on overlay click. The CSS does not implement focus management; add a small script or use the native `ch-dialog`.",
+      "Use the `hidden` attribute or `.is-open`; do not rely on animation alone."
+    ],
+    "tokens": [
+      [
+        "--ch-radius-modal",
+        "1.75rem",
+        "Dialog corner radius."
+      ],
+      [
+        "--ch-color-overlay",
+        "theme value",
+        "Backdrop color."
+      ],
+      [
+        "--ch-blur-md",
+        "16px",
+        "Backdrop blur radius."
+      ],
+      [
+        "--ch-shadow-xl",
+        "theme value",
+        "Dialog shadow."
+      ]
+    ],
+    "notes": "This example opens with `:target` only, so it works without JavaScript. Click Open, then click × or the backdrop link to close. For full keyboard support, prefer `ch-dialog` or add focus trapping.",
+    "example": "\n<div class=\"ch-cluster\">\n  <a class=\"ch-button\" href=\"#ch-modal-demo\">Open modal</a>\n  <a class=\"ch-button ch-button--ghost\" href=\"#!\">Close any modal (target reset)</a>\n</div>\n<div class=\"ch-modal\" id=\"ch-modal-demo\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"ch-modal-demo-title\">\n  <div class=\"ch-modal__dialog\">\n    <div class=\"ch-modal__header\">\n      <div>\n        <h2 class=\"ch-modal__title\" id=\"ch-modal-demo-title\">Delete note?</h2>\n        <p class=\"ch-modal__description\">This action cannot be undone.</p>\n      </div>\n      <a class=\"ch-modal__close\" href=\"#!\" aria-label=\"Close dialog\">×</a>\n    </div>\n    <div class=\"ch-modal__body\">\n      <p>The note will be removed from this device. Export a backup first if you need a copy.</p>\n    </div>\n    <div class=\"ch-modal__footer\">\n      <a class=\"ch-button ch-button--secondary\" href=\"#!\">Cancel</a>\n      <a class=\"ch-button ch-button--danger\" href=\"#!\">Delete note</a>\n    </div>\n  </div>\n</div>\n"
+  },
+  {
+    "name": "dialog",
+    "title": "Dialog",
+    "desc": "Native `<dialog>` element with a styled backdrop. Use `showModal()` for built-in focus trapping and Escape handling.",
+    "css": "\n/* Choryak Design System — Dialog (native <dialog>) */\n\n.ch-dialog {\n  width: 100%;\n  max-width: 30rem;\n  max-height: calc(100vh - 2rem);\n  max-height: calc(100dvh - 2rem);\n  padding: 0;\n  overflow: hidden;\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-modal);\n  background: linear-gradient(\n    180deg,\n    var(--ch-color-surface),\n    var(--ch-color-surface-2)\n  );\n  color: var(--ch-color-text);\n  box-shadow: var(--ch-shadow-xl);\n}\n\n.ch-dialog:not([open]) {\n  display: none;\n}\n\n.ch-dialog::backdrop {\n  background: var(--ch-color-overlay);\n  -webkit-backdrop-filter: blur(var(--ch-blur-md));\n  backdrop-filter: blur(var(--ch-blur-md));\n}\n\n.ch-dialog__header {\n  display: flex;\n  align-items: flex-start;\n  justify-content: space-between;\n  gap: var(--ch-space-3);\n  padding: var(--ch-space-5) var(--ch-space-5) 0;\n}\n\n.ch-dialog__title {\n  margin: 0;\n  font-size: var(--ch-text-xl);\n  font-weight: var(--ch-weight-black);\n  line-height: var(--ch-leading-snug);\n  letter-spacing: var(--ch-tracking-tight);\n}\n\n.ch-dialog__description {\n  margin: var(--ch-space-1) 0 0;\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-sm);\n  line-height: var(--ch-leading-normal);\n}\n\n.ch-dialog__body {\n  padding: var(--ch-space-4) var(--ch-space-5);\n  overflow-y: auto;\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-base);\n  line-height: var(--ch-leading-relaxed);\n}\n\n.ch-dialog__footer {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: var(--ch-space-2);\n  padding: var(--ch-space-3) var(--ch-space-5) var(--ch-space-5);\n}\n\n.ch-dialog__close {\n  display: inline-grid;\n  place-items: center;\n  flex: none;\n  width: 2.25rem;\n  height: 2.25rem;\n  padding: 0;\n  border: 1px solid var(--ch-color-border);\n  border-radius: 50%;\n  background: var(--ch-color-soft);\n  color: var(--ch-color-text);\n  font-size: 1.25rem;\n  line-height: 1;\n  cursor: pointer;\n}\n\n.ch-dialog__close:hover {\n  background: var(--ch-color-primary-soft);\n}\n",
+    "variants": "\n/* Choryak Design System — Dialog sizes */\n\n.ch-dialog--sm {\n  max-width: 22rem;\n}\n\n.ch-dialog--lg {\n  max-width: 44rem;\n}\n\n.ch-dialog--xl {\n  max-width: 56rem;\n}\n\n.ch-dialog--full {\n  max-width: calc(100vw - 1.5rem);\n  max-height: calc(100dvh - 1.5rem);\n}\n\n.ch-dialog--flush .ch-dialog__body {\n  padding-top: 0;\n}\n",
+    "classes": [
+      [
+        ".ch-dialog",
+        "Native `<dialog>` element. Open with `showModal()` or the `open` attribute."
+      ],
+      [
+        ".ch-dialog__header",
+        "Title row."
+      ],
+      [
+        ".ch-dialog__title",
+        "Dialog heading."
+      ],
+      [
+        ".ch-dialog__description",
+        "Muted supporting text."
+      ],
+      [
+        ".ch-dialog__body",
+        "Main content."
+      ],
+      [
+        ".ch-dialog__footer",
+        "Action row."
+      ],
+      [
+        ".ch-dialog__close",
+        "Optional close button in the header."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-dialog--sm",
+        "22rem max width."
+      ],
+      [
+        "(default)",
+        "30rem max width."
+      ],
+      [
+        ".ch-dialog--lg",
+        "44rem max width."
+      ],
+      [
+        ".ch-dialog--xl",
+        "56rem max width."
+      ],
+      [
+        ".ch-dialog--full",
+        "Nearly full-screen dialog."
+      ]
+    ],
+    "states": [
+      "Closed: no `open` attribute, `display: none`.",
+      "Open (modal): `dialog.showModal()` shows the dialog over `::backdrop` and traps focus.",
+      "Open (non-modal): the `open` attribute shows it in the page flow, as in the example.",
+      "Backdrop: overlay color plus blur from the theme."
+    ],
+    "responsive": "The dialog fills the viewport width up to its max width. Its height is limited to the viewport minus 2rem with internal scrolling.",
+    "a11y": [
+      "Call `dialog.showModal()` from a trigger button. The browser handles focus trapping, Escape and inert background content.",
+      "Label the dialog with `aria-labelledby` pointing at `.ch-dialog__title` and optionally `aria-describedby`.",
+      "Close buttons inside a `<form method=\"dialog\">` close the dialog without JavaScript.",
+      "Return focus to the trigger after close (`dialog.returnValue` helps identify the chosen action)."
+    ],
+    "tokens": [
+      [
+        "--ch-radius-modal",
+        "1.75rem",
+        "Corner radius."
+      ],
+      [
+        "--ch-color-overlay",
+        "theme value",
+        "Backdrop color."
+      ]
+    ],
+    "example": "\n<dialog class=\"ch-dialog\" open aria-labelledby=\"ch-dialog-demo-title\">\n  <div class=\"ch-dialog__header\">\n    <div>\n      <h2 class=\"ch-dialog__title\" id=\"ch-dialog-demo-title\">Restore backup</h2>\n      <p class=\"ch-dialog__description\">Choose how to apply the saved data.</p>\n    </div>\n    <form method=\"dialog\">\n      <button class=\"ch-dialog__close\" aria-label=\"Close dialog\">×</button>\n    </form>\n  </div>\n  <div class=\"ch-dialog__body\">\n    <p>Merge keeps current records and adds missing ones. Replace removes current records first.</p>\n  </div>\n  <form method=\"dialog\" class=\"ch-dialog__footer\">\n    <button class=\"ch-button ch-button--secondary\" value=\"cancel\">Cancel</button>\n    <button class=\"ch-button ch-button--secondary\" value=\"merge\">Merge</button>\n    <button class=\"ch-button ch-button--danger\" value=\"replace\">Replace</button>\n  </form>\n</dialog>\n"
+  },
+  {
+    "name": "dropdown",
+    "title": "Dropdown",
+    "desc": "Disclosure menu built on native `<details>` and `<summary>`. No JavaScript is needed to open or close it.",
+    "css": "\n/* Choryak Design System — Dropdown */\n\n.ch-dropdown {\n  position: relative;\n  display: inline-block;\n}\n\n.ch-dropdown__trigger {\n  list-style: none;\n  cursor: pointer;\n}\n\n.ch-dropdown__trigger::-webkit-details-marker {\n  display: none;\n}\n\n.ch-dropdown__caret {\n  width: 0.45rem;\n  height: 0.45rem;\n  flex: none;\n  border-right: 2px solid currentColor;\n  border-bottom: 2px solid currentColor;\n  transform: translateY(-2px) rotate(45deg);\n  transition: transform var(--ch-transition-fast);\n}\n\n.ch-dropdown[open] .ch-dropdown__caret {\n  transform: translateY(1px) rotate(-135deg);\n}\n\n.ch-dropdown__menu {\n  position: absolute;\n  top: calc(100% + var(--ch-space-1-5));\n  left: 0;\n  z-index: 200;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 12.5rem;\n  max-width: min(22rem, calc(100vw - 2rem));\n  padding: var(--ch-space-1-5);\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-md);\n  background: var(--ch-color-surface-elevated);\n  box-shadow: var(--ch-shadow-md);\n  animation: ch-dropdown-in var(--ch-duration-fast) var(--ch-ease-out) both;\n}\n\n.ch-dropdown__item {\n  display: flex;\n  align-items: center;\n  gap: var(--ch-space-2);\n  width: 100%;\n  padding: var(--ch-space-2) var(--ch-space-3);\n  border: 0;\n  border-radius: var(--ch-radius-sm);\n  background: transparent;\n  color: var(--ch-color-text);\n  font-family: inherit;\n  font-size: var(--ch-text-sm);\n  font-weight: var(--ch-weight-semibold);\n  line-height: var(--ch-leading-snug);\n  text-align: left;\n  text-decoration: none;\n  cursor: pointer;\n  transition: background-color var(--ch-transition-fast);\n}\n\n.ch-dropdown__item:hover {\n  background: var(--ch-color-surface-hover);\n}\n\n.ch-dropdown__item:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: -2px;\n}\n\n.ch-dropdown__item[aria-disabled=\"true\"],\n.ch-dropdown__item:disabled {\n  opacity: 0.5;\n  pointer-events: none;\n}\n\n.ch-dropdown__item--danger {\n  color: var(--ch-color-danger-emphasis);\n}\n\n.ch-dropdown__item--danger:hover {\n  background: var(--ch-color-danger-soft);\n}\n\n.ch-dropdown__separator {\n  height: 1px;\n  margin: var(--ch-space-1) 0;\n  border: 0;\n  background: var(--ch-color-border-subtle);\n}\n\n.ch-dropdown__label {\n  padding: var(--ch-space-1-5) var(--ch-space-3);\n  color: var(--ch-color-text-subtle);\n  font-size: var(--ch-text-2xs);\n  font-weight: var(--ch-weight-black);\n  letter-spacing: var(--ch-tracking-wide);\n  text-transform: uppercase;\n}\n\n@keyframes ch-dropdown-in {\n  from {\n    opacity: 0;\n    transform: translateY(-4px);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n",
+    "variants": "\n/* Choryak Design System — Dropdown positions and widths */\n\n.ch-dropdown--end .ch-dropdown__menu {\n  left: auto;\n  right: 0;\n}\n\n.ch-dropdown--up .ch-dropdown__menu {\n  top: auto;\n  bottom: calc(100% + var(--ch-space-1-5));\n}\n\n.ch-dropdown--full {\n  display: block;\n  width: 100%;\n}\n\n.ch-dropdown--full .ch-dropdown__trigger {\n  width: 100%;\n}\n\n.ch-dropdown--full .ch-dropdown__menu {\n  width: 100%;\n  max-width: none;\n}\n\n.ch-dropdown--sm .ch-dropdown__menu {\n  min-width: 10rem;\n}\n\n.ch-dropdown--lg .ch-dropdown__menu {\n  min-width: 16rem;\n}\n",
+    "classes": [
+      [
+        ".ch-dropdown",
+        "`<details>` wrapper."
+      ],
+      [
+        ".ch-dropdown__trigger",
+        "`<summary>` trigger. Combine with `.ch-button` styles."
+      ],
+      [
+        ".ch-dropdown__caret",
+        "Chevron icon that rotates when open."
+      ],
+      [
+        ".ch-dropdown__menu",
+        "Floating menu panel."
+      ],
+      [
+        ".ch-dropdown__item",
+        "Menu link or button. Use `<a>` or `<button type=\"button\">`."
+      ],
+      [
+        ".ch-dropdown__label",
+        "Group label inside the menu."
+      ],
+      [
+        ".ch-dropdown__separator",
+        "Horizontal divider between groups."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-dropdown--end",
+        "Align the menu to the right edge."
+      ],
+      [
+        ".ch-dropdown--up",
+        "Open the menu above the trigger."
+      ],
+      [
+        ".ch-dropdown--full",
+        "Trigger and menu fill the container width."
+      ],
+      [
+        ".ch-dropdown--sm",
+        "10rem minimum menu width."
+      ],
+      [
+        ".ch-dropdown--lg",
+        "16rem minimum menu width."
+      ]
+    ],
+    "states": [
+      "Closed: `<details>` without `open`; the menu is not rendered.",
+      "Open: native `open` attribute; caret rotates and menu fades in.",
+      "Item hover: soft surface highlight.",
+      "Item focus-visible: inner outline.",
+      "Item disabled: `aria-disabled=\"true\"` or `disabled`.",
+      "Danger item: red text and red hover background."
+    ],
+    "responsive": "The menu width is capped to the viewport width with `calc(100vw - 2rem)`. Add `.ch-dropdown--end` for triggers near the right edge.",
+    "a11y": [
+      "Native `<details>` gives keyboard open/close with Enter and Space for free.",
+      "Use `<button type=\"button\">` for actions and `<a href=\"...\">` for navigation.",
+      "Close the menu after an item action by removing the `open` attribute in your script.",
+      "For a select-like menu, set `role=\"menu\"` and `role=\"menuitem\"` and add arrow-key handling; for simple link lists, native semantics are enough."
+    ],
+    "tokens": [
+      [
+        "--ch-radius-md",
+        "1rem",
+        "Menu radius."
+      ],
+      [
+        "--ch-color-surface-elevated",
+        "theme value",
+        "Menu background."
+      ]
+    ],
+    "example": "\n<div class=\"ch-cluster ch-cluster--lg\">\n  <details class=\"ch-dropdown\">\n    <summary class=\"ch-dropdown__trigger ch-button ch-button--secondary\">\n      Actions <span class=\"ch-dropdown__caret\" aria-hidden=\"true\"></span>\n    </summary>\n    <div class=\"ch-dropdown__menu\">\n      <span class=\"ch-dropdown__label\">Note</span>\n      <button class=\"ch-dropdown__item\" type=\"button\">Open note</button>\n      <button class=\"ch-dropdown__item\" type=\"button\">Duplicate note</button>\n      <hr class=\"ch-dropdown__separator\" />\n      <button class=\"ch-dropdown__item ch-dropdown__item--danger\" type=\"button\">Delete note</button>\n    </div>\n  </details>\n  <details class=\"ch-dropdown ch-dropdown--end\">\n    <summary class=\"ch-dropdown__trigger ch-button ch-button--outline\">\n      Align end <span class=\"ch-dropdown__caret\" aria-hidden=\"true\"></span>\n    </summary>\n    <div class=\"ch-dropdown__menu\">\n      <a class=\"ch-dropdown__item\" href=\"#dropdown\">Profile</a>\n      <a class=\"ch-dropdown__item\" href=\"#dropdown\">Settings</a>\n      <button class=\"ch-dropdown__item\" type=\"button\" aria-disabled=\"true\">Disabled item</button>\n    </div>\n  </details>\n</div>\n"
+  },
+  {
+    "name": "tooltip",
+    "title": "Tooltip",
+    "desc": "CSS-only hint bubble driven by a `data-ch-tooltip` attribute. Shows on hover and keyboard focus.",
+    "css": "\n/* Choryak Design System — Tooltip (CSS-only) */\n\n[data-ch-tooltip] {\n  position: relative;\n  display: inline-flex;\n}\n\n[data-ch-tooltip]::after {\n  content: attr(data-ch-tooltip);\n  position: absolute;\n  left: 50%;\n  bottom: calc(100% + 0.5rem);\n  z-index: 600;\n  width: max-content;\n  max-width: 15rem;\n  padding: var(--ch-space-1-5) var(--ch-space-2-5);\n  border-radius: var(--ch-radius-xs);\n  background: var(--ch-color-text);\n  color: var(--ch-color-bg);\n  box-shadow: var(--ch-shadow-md);\n  font-family: var(--ch-font-sans);\n  font-size: var(--ch-text-xs);\n  font-weight: var(--ch-weight-semibold);\n  line-height: var(--ch-leading-snug);\n  letter-spacing: 0;\n  text-align: center;\n  white-space: normal;\n  opacity: 0;\n  pointer-events: none;\n  transform: translate(-50%, 0.25rem);\n  transition:\n    opacity var(--ch-duration-fast) var(--ch-ease-standard),\n    transform var(--ch-duration-fast) var(--ch-ease-standard);\n}\n\n[data-ch-tooltip]::before {\n  content: \"\";\n  position: absolute;\n  left: 50%;\n  bottom: calc(100% + 0.0625rem);\n  z-index: 601;\n  border: 0.3125rem solid transparent;\n  border-top-color: var(--ch-color-text);\n  opacity: 0;\n  pointer-events: none;\n  transform: translate(-50%, 0.25rem);\n  transition:\n    opacity var(--ch-duration-fast) var(--ch-ease-standard),\n    transform var(--ch-duration-fast) var(--ch-ease-standard);\n}\n\n[data-ch-tooltip]:hover::after,\n[data-ch-tooltip]:hover::before,\n[data-ch-tooltip]:focus-visible::after,\n[data-ch-tooltip]:focus-visible::before {\n  opacity: 1;\n  transform: translate(-50%, 0);\n}\n",
+    "variants": "\n/* Choryak Design System — Tooltip positions */\n\n[data-ch-tooltip][data-ch-tooltip-pos=\"bottom\"]::after {\n  top: calc(100% + 0.5rem);\n  bottom: auto;\n}\n\n[data-ch-tooltip][data-ch-tooltip-pos=\"bottom\"]::before {\n  top: calc(100% + 0.0625rem);\n  bottom: auto;\n  border-top-color: transparent;\n  border-bottom-color: var(--ch-color-text);\n}\n\n[data-ch-tooltip][data-ch-tooltip-pos=\"bottom\"]:hover::after,\n[data-ch-tooltip][data-ch-tooltip-pos=\"bottom\"]:hover::before,\n[data-ch-tooltip][data-ch-tooltip-pos=\"bottom\"]:focus-visible::after,\n[data-ch-tooltip][data-ch-tooltip-pos=\"bottom\"]:focus-visible::before {\n  transform: translate(-50%, 0);\n}\n\n[data-ch-tooltip][data-ch-tooltip-pos=\"left\"]::after {\n  top: 50%;\n  right: calc(100% + 0.5rem);\n  bottom: auto;\n  left: auto;\n  transform: translate(0.25rem, -50%);\n}\n\n[data-ch-tooltip][data-ch-tooltip-pos=\"left\"]::before {\n  top: 50%;\n  right: calc(100% + 0.0625rem);\n  bottom: auto;\n  left: auto;\n  border-top-color: transparent;\n  border-left-color: var(--ch-color-text);\n  transform: translate(0.25rem, -50%);\n}\n\n[data-ch-tooltip][data-ch-tooltip-pos=\"left\"]:hover::after,\n[data-ch-tooltip][data-ch-tooltip-pos=\"left\"]:hover::before,\n[data-ch-tooltip][data-ch-tooltip-pos=\"left\"]:focus-visible::after,\n[data-ch-tooltip][data-ch-tooltip-pos=\"left\"]:focus-visible::before {\n  transform: translate(0, -50%);\n}\n\n[data-ch-tooltip][data-ch-tooltip-pos=\"right\"]::after {\n  top: 50%;\n  bottom: auto;\n  left: calc(100% + 0.5rem);\n  transform: translate(-0.25rem, -50%);\n}\n\n[data-ch-tooltip][data-ch-tooltip-pos=\"right\"]::before {\n  top: 50%;\n  bottom: auto;\n  left: calc(100% + 0.0625rem);\n  border-top-color: transparent;\n  border-right-color: var(--ch-color-text);\n  transform: translate(-0.25rem, -50%);\n}\n\n[data-ch-tooltip][data-ch-tooltip-pos=\"right\"]:hover::after,\n[data-ch-tooltip][data-ch-tooltip-pos=\"right\"]:hover::before,\n[data-ch-tooltip][data-ch-tooltip-pos=\"right\"]:focus-visible::after,\n[data-ch-tooltip][data-ch-tooltip-pos=\"right\"]:focus-visible::before {\n  transform: translate(0, -50%);\n}\n",
+    "classes": [
+      [
+        "[data-ch-tooltip]",
+        "Trigger attribute. Its value is the tooltip text."
+      ],
+      [
+        "[data-ch-tooltip-pos]",
+        "Optional position: `top` (default), `bottom`, `left`, `right`."
+      ]
+    ],
+    "variant_docs": [
+      [
+        "data-ch-tooltip-pos=\"top\"",
+        "Bubble above the trigger (default)."
+      ],
+      [
+        "data-ch-tooltip-pos=\"bottom\"",
+        "Bubble below the trigger."
+      ],
+      [
+        "data-ch-tooltip-pos=\"left\"",
+        "Bubble to the left."
+      ],
+      [
+        "data-ch-tooltip-pos=\"right\"",
+        "Bubble to the right."
+      ]
+    ],
+    "states": [
+      "Hidden by default.",
+      "Visible on pointer hover and on keyboard `:focus-visible`.",
+      "No JavaScript state; the attribute holds the text."
+    ],
+    "responsive": "Tooltips appear on hover and focus. Touch devices do not have hover, so keep the same information available in the visible label or a help text.",
+    "a11y": [
+      "CSS-generated tooltip text is not reliably announced by screen readers. Add `aria-label` or `aria-describedby` with the same text.",
+      "Trigger tooltips from focusable elements only. Do not attach them to plain text or icons without a control.",
+      "Keep tooltip text short and do not put links or buttons inside it."
+    ],
+    "tokens": [
+      [
+        "--ch-radius-xs",
+        "0.5rem",
+        "Bubble radius."
+      ],
+      [
+        "--ch-color-text",
+        "theme value",
+        "Bubble background."
+      ],
+      [
+        "--ch-color-bg",
+        "theme value",
+        "Bubble text color."
+      ]
+    ],
+    "example": "\n<div class=\"ch-cluster ch-cluster--lg\" style=\"padding-top: 3rem; padding-bottom: 3rem\">\n  <button class=\"ch-button ch-button--secondary\" type=\"button\" data-ch-tooltip=\"Top tooltip\" aria-label=\"Top tooltip\">Top</button>\n  <button class=\"ch-button ch-button--secondary\" type=\"button\" data-ch-tooltip=\"Bottom tooltip\" data-ch-tooltip-pos=\"bottom\" aria-label=\"Bottom tooltip\">Bottom</button>\n  <button class=\"ch-button ch-button--secondary\" type=\"button\" data-ch-tooltip=\"Left tooltip\" data-ch-tooltip-pos=\"left\" aria-label=\"Left tooltip\">Left</button>\n  <button class=\"ch-button ch-button--secondary\" type=\"button\" data-ch-tooltip=\"Right tooltip\" data-ch-tooltip-pos=\"right\" aria-label=\"Right tooltip\">Right</button>\n</div>\n"
+  },
+  {
+    "name": "tabs",
+    "title": "Tabs",
+    "desc": "Pill tab list with panels. A small script switches `aria-selected`, `tabindex` and hidden panels with standard ARIA patterns.",
+    "css": "\n/* Choryak Design System — Tabs */\n\n.ch-tabs {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ch-space-4);\n  min-width: 0;\n}\n\n.ch-tabs__list {\n  display: flex;\n  align-items: center;\n  gap: var(--ch-space-1);\n  width: fit-content;\n  max-width: 100%;\n  padding: var(--ch-space-1);\n  overflow-x: auto;\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-full);\n  background: var(--ch-color-surface);\n  scrollbar-width: none;\n}\n\n.ch-tabs__list::-webkit-scrollbar {\n  display: none;\n}\n\n.ch-tabs__tab {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ch-space-2);\n  min-height: 2.25rem;\n  padding: 0 var(--ch-space-4);\n  border: 0;\n  border-radius: var(--ch-radius-full);\n  background: transparent;\n  color: var(--ch-color-text-muted);\n  font-family: inherit;\n  font-size: var(--ch-text-sm);\n  font-weight: var(--ch-weight-heavy);\n  line-height: 1;\n  white-space: nowrap;\n  cursor: pointer;\n  transition:\n    color var(--ch-transition-fast),\n    background-color var(--ch-transition-fast),\n    box-shadow var(--ch-transition-fast);\n}\n\n.ch-tabs__tab:hover {\n  color: var(--ch-color-text);\n  background: var(--ch-color-soft);\n}\n\n.ch-tabs__tab:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-tabs__tab[aria-selected=\"true\"],\n.ch-tabs__tab.is-active {\n  color: var(--ch-color-primary-contrast);\n  background: var(--ch-color-primary);\n  box-shadow: var(--ch-shadow-brand);\n}\n\n.ch-tabs__tab[disabled] {\n  opacity: 0.5;\n  cursor: not-allowed;\n}\n\n.ch-tabs__panel {\n  min-width: 0;\n  outline: none;\n}\n\n.ch-tabs__panel[hidden] {\n  display: none;\n}\n\n.ch-tabs__panel:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 4px;\n  border-radius: var(--ch-radius-md);\n}\n",
+    "variants": "\n/* Choryak Design System — Tabs variants */\n\n.ch-tabs--stretch .ch-tabs__list {\n  width: 100%;\n}\n\n.ch-tabs--stretch .ch-tabs__tab {\n  flex: 1 1 0;\n}\n\n.ch-tabs--underline .ch-tabs__list {\n  gap: var(--ch-space-4);\n  padding: 0;\n  border: 0;\n  border-bottom: 1px solid var(--ch-color-border);\n  border-radius: 0;\n  background: transparent;\n}\n\n.ch-tabs--underline .ch-tabs__tab {\n  padding: 0 var(--ch-space-1) var(--ch-space-2);\n  border-radius: 0;\n  background: transparent;\n  box-shadow: none;\n}\n\n.ch-tabs--underline .ch-tabs__tab[aria-selected=\"true\"],\n.ch-tabs--underline .ch-tabs__tab.is-active {\n  color: var(--ch-color-primary);\n  background: transparent;\n  box-shadow: inset 0 -2px 0 var(--ch-color-primary);\n}\n\n.ch-tabs--vertical {\n  flex-direction: row;\n  align-items: flex-start;\n  gap: var(--ch-space-5);\n}\n\n.ch-tabs--vertical .ch-tabs__list {\n  flex-direction: column;\n  align-items: stretch;\n  width: 12rem;\n  flex: none;\n  border-radius: var(--ch-radius-lg);\n}\n\n.ch-tabs--vertical .ch-tabs__tab {\n  justify-content: flex-start;\n  border-radius: var(--ch-radius-md);\n}\n\n.ch-tabs--sm .ch-tabs__tab {\n  min-height: 1.875rem;\n  padding: 0 var(--ch-space-3);\n  font-size: var(--ch-text-xs);\n}\n\n@media (max-width: 640px) {\n  .ch-tabs--vertical {\n    flex-direction: column;\n  }\n\n  .ch-tabs--vertical .ch-tabs__list {\n    flex-direction: row;\n    width: fit-content;\n    max-width: 100%;\n  }\n}\n",
+    "classes": [
+      [
+        ".ch-tabs",
+        "Root wrapper."
+      ],
+      [
+        ".ch-tabs__list",
+        "Tab list with `role=\"tablist\"`."
+      ],
+      [
+        ".ch-tabs__tab",
+        "Tab button with `role=\"tab\"`."
+      ],
+      [
+        ".ch-tabs__panel",
+        "Panel with `role=\"tabpanel\"`."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-tabs--stretch",
+        "Tabs share the full width equally."
+      ],
+      [
+        ".ch-tabs--underline",
+        "Underline style instead of pills."
+      ],
+      [
+        ".ch-tabs--vertical",
+        "Tab list on the left, panel on the right."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-tabs--sm",
+        "Smaller tab height and text."
+      ],
+      [
+        "(default)",
+        "36px tab height."
+      ]
+    ],
+    "states": [
+      "Selected: `aria-selected=\"true\"` (or `.is-active`) turns the tab brand blue.",
+      "Hover: soft background and stronger text.",
+      "Focus-visible: outline around the tab or panel.",
+      "Disabled: `disabled` lowers opacity.",
+      "Hidden panel: the `hidden` attribute."
+    ],
+    "responsive": "The tab list scrolls horizontally when it is wider than the screen. Vertical tabs stack on screens up to 640px.",
+    "a11y": [
+      "Use the full ARIA tabs pattern: `role=\"tablist\"`, `role=\"tab\"`, `aria-selected`, `aria-controls`, `role=\"tabpanel\"`, `aria-labelledby`.",
+      "Keep only the active tab in the tab order (`tabindex=\"0\"`) and give the others `tabindex=\"-1\"`.",
+      "Support Arrow Left, Arrow Right, Home and End to move between tabs.",
+      "Name each tab. Icon-only tabs need `aria-label`."
+    ],
+    "tokens": [
+      [
+        "--ch-color-primary",
+        "theme value",
+        "Selected tab background."
+      ],
+      [
+        "--ch-radius-full",
+        "999px",
+        "Pill radius."
+      ]
+    ],
+    "notes": "The CSS only styles the states. Use the example script below as a starting point for switching tabs.",
+    "example_script": "\n<script>\n  document.querySelectorAll(\".ch-tabs\").forEach(function (root) {\n    var tabs = Array.from(root.querySelectorAll('[role=\"tab\"]'));\n    function select(tab) {\n      tabs.forEach(function (item) {\n        var active = item === tab;\n        item.setAttribute(\"aria-selected\", String(active));\n        item.tabIndex = active ? 0 : -1;\n        var panel = document.getElementById(item.getAttribute(\"aria-controls\"));\n        if (panel) panel.hidden = !active;\n      });\n      tab.focus();\n    }\n    tabs.forEach(function (tab, index) {\n      tab.addEventListener(\"click\", function () { select(tab); });\n      tab.addEventListener(\"keydown\", function (event) {\n        var next = null;\n        if (event.key === \"ArrowRight\" || event.key === \"ArrowDown\") next = tabs[(index + 1) % tabs.length];\n        if (event.key === \"ArrowLeft\" || event.key === \"ArrowUp\") next = tabs[(index - 1 + tabs.length) % tabs.length];\n        if (event.key === \"Home\") next = tabs[0];\n        if (event.key === \"End\") next = tabs[tabs.length - 1];\n        if (next) { event.preventDefault(); select(next); }\n      });\n    });\n  });\n</script>\n",
+    "example": "\n<div class=\"ch-tabs\" data-ch-tabs>\n  <div class=\"ch-tabs__list\" role=\"tablist\" aria-label=\"Result views\">\n    <button class=\"ch-tabs__tab\" id=\"ch-tab-1\" role=\"tab\" aria-selected=\"true\" aria-controls=\"ch-panel-1\" type=\"button\">Overview</button>\n    <button class=\"ch-tabs__tab\" id=\"ch-tab-2\" role=\"tab\" aria-selected=\"false\" aria-controls=\"ch-panel-2\" tabindex=\"-1\" type=\"button\">Details</button>\n    <button class=\"ch-tabs__tab\" id=\"ch-tab-3\" role=\"tab\" aria-selected=\"false\" aria-controls=\"ch-panel-3\" tabindex=\"-1\" type=\"button\">Notes</button>\n  </div>\n  <div class=\"ch-tabs__panel\" id=\"ch-panel-1\" role=\"tabpanel\" aria-labelledby=\"ch-tab-1\" tabindex=\"0\">\n    <p>Quarter average: <strong>4.62</strong></p>\n  </div>\n  <div class=\"ch-tabs__panel\" id=\"ch-panel-2\" role=\"tabpanel\" aria-labelledby=\"ch-tab-2\" tabindex=\"0\" hidden>\n    <p>Regular: 4.50 · Exams: 4.80</p>\n  </div>\n  <div class=\"ch-tabs__panel\" id=\"ch-panel-3\" role=\"tabpanel\" aria-labelledby=\"ch-tab-3\" tabindex=\"0\" hidden>\n    <p>No notes for this quarter.</p>\n  </div>\n</div>\n"
+  },
+  {
+    "name": "accordion",
+    "title": "Accordion",
+    "desc": "Expandable sections built on native `<details>` and `<summary>`, with a rotating chevron and optional exclusive behavior.",
+    "css": "\n/* Choryak Design System — Accordion */\n\n.ch-accordion-group {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ch-space-2);\n}\n\n.ch-accordion {\n  overflow: hidden;\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-lg);\n  background: var(--ch-color-surface);\n  color: var(--ch-color-text);\n}\n\n.ch-accordion__trigger {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--ch-space-3);\n  padding: var(--ch-space-4);\n  list-style: none;\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-base);\n  font-weight: var(--ch-weight-bold);\n  line-height: var(--ch-leading-snug);\n  cursor: pointer;\n  transition: background-color var(--ch-transition-fast);\n}\n\n.ch-accordion__trigger::-webkit-details-marker {\n  display: none;\n}\n\n.ch-accordion__trigger:hover {\n  background: var(--ch-color-surface-hover);\n}\n\n.ch-accordion__trigger:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: -2px;\n}\n\n.ch-accordion__icon {\n  flex: none;\n  width: 0.5rem;\n  height: 0.5rem;\n  border-right: 2px solid var(--ch-color-text-muted);\n  border-bottom: 2px solid var(--ch-color-text-muted);\n  transform: rotate(45deg);\n  transition: transform var(--ch-transition-moderate);\n}\n\n.ch-accordion[open] .ch-accordion__icon {\n  transform: rotate(-135deg);\n}\n\n.ch-accordion__content {\n  padding: 0 var(--ch-space-4) var(--ch-space-4);\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-sm);\n  line-height: var(--ch-leading-relaxed);\n}\n\n.ch-accordion__content > :first-child {\n  margin-top: 0;\n}\n\n.ch-accordion__content > :last-child {\n  margin-bottom: 0;\n}\n",
+    "variants": "\n/* Choryak Design System — Accordion variants */\n\n.ch-accordion--flush {\n  border: 0;\n  border-bottom: 1px solid var(--ch-color-border);\n  border-radius: 0;\n  background: transparent;\n}\n\n.ch-accordion--flush .ch-accordion__trigger {\n  padding-inline: 0;\n}\n\n.ch-accordion--flush .ch-accordion__content {\n  padding-inline: 0;\n}\n\n.ch-accordion--filled {\n  border-color: transparent;\n  background: var(--ch-color-primary-soft);\n}\n\n.ch-accordion--sm .ch-accordion__trigger {\n  padding: var(--ch-space-3);\n  font-size: var(--ch-text-sm);\n}\n\n.ch-accordion--sm .ch-accordion__content {\n  padding: 0 var(--ch-space-3) var(--ch-space-3);\n  font-size: var(--ch-text-xs);\n}\n\n.ch-accordion--lg .ch-accordion__trigger {\n  padding: var(--ch-space-5);\n  font-size: var(--ch-text-lg);\n}\n\n.ch-accordion--lg .ch-accordion__content {\n  padding: 0 var(--ch-space-5) var(--ch-space-5);\n}\n",
+    "classes": [
+      [
+        ".ch-accordion-group",
+        "Vertical stack of accordion items."
+      ],
+      [
+        ".ch-accordion",
+        "`<details>` element for one item."
+      ],
+      [
+        ".ch-accordion__trigger",
+        "`<summary>` clickable header."
+      ],
+      [
+        ".ch-accordion__icon",
+        "Chevron that rotates when open."
+      ],
+      [
+        ".ch-accordion__content",
+        "Content shown while open."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-accordion--flush",
+        "Borderless rows with bottom dividers."
+      ],
+      [
+        ".ch-accordion--filled",
+        "Soft brand background."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-accordion--sm",
+        "Small padding and text."
+      ],
+      [
+        "(default)",
+        "16px padding, base text."
+      ],
+      [
+        ".ch-accordion--lg",
+        "20px padding, large title."
+      ]
+    ],
+    "states": [
+      "Closed: `<details>` without `open`.",
+      "Open: native `open` attribute; the chevron rotates.",
+      "Hover: soft header background.",
+      "Focus-visible: inner outline on the summary.",
+      "Exclusive: give sibling `<details>` the same `name` attribute."
+    ],
+    "responsive": "Accordion headers wrap their label and keep the chevron on the right at every width.",
+    "a11y": [
+      "Native `<details>` and `<summary>` are keyboard accessible without JavaScript.",
+      "Do not put interactive controls inside `<summary>`.",
+      "Use `name` on `<details>` for an exclusive group in modern browsers; otherwise keep several items open.",
+      "Put the most important section first (or open it by default)."
+    ],
+    "tokens": [
+      [
+        "--ch-radius-lg",
+        "1.25rem",
+        "Item corner radius."
+      ],
+      [
+        "--ch-color-border",
+        "theme value",
+        "Item border."
+      ]
+    ],
+    "example": "\n<div class=\"ch-accordion-group\">\n  <details class=\"ch-accordion\" name=\"ch-accordion-demo\" open>\n    <summary class=\"ch-accordion__trigger\">\n      How is the quarter grade calculated?\n      <span class=\"ch-accordion__icon\" aria-hidden=\"true\"></span>\n    </summary>\n    <div class=\"ch-accordion__content\">\n      <p>Regular and exam grades are averaged separately, then combined with the configured weights.</p>\n    </div>\n  </details>\n  <details class=\"ch-accordion\" name=\"ch-accordion-demo\">\n    <summary class=\"ch-accordion__trigger\">\n      Can I use the app offline?\n      <span class=\"ch-accordion__icon\" aria-hidden=\"true\"></span>\n    </summary>\n    <div class=\"ch-accordion__content\">\n      <p>Yes. The app stores data on your device and caches its files for offline use.</p>\n    </div>\n  </details>\n</div>\n"
+  },
+  {
+    "name": "toast",
+    "title": "Toast",
+    "desc": "Short, non-blocking status message that appears in a fixed region at the top or bottom of the screen.",
+    "css": "\n/* Choryak Design System — Toast */\n\n.ch-toast-region {\n  position: fixed;\n  top: var(--ch-space-4);\n  left: 50%;\n  z-index: 3000;\n  display: flex;\n  flex-direction: column;\n  gap: var(--ch-space-2);\n  width: min(26rem, calc(100% - var(--ch-space-8)));\n  pointer-events: none;\n  transform: translateX(-50%);\n}\n\n.ch-toast {\n  --ch-toast-accent: var(--ch-color-primary);\n\n  display: flex;\n  align-items: flex-start;\n  gap: var(--ch-space-3);\n  width: 100%;\n  padding: var(--ch-space-3) var(--ch-space-4);\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-md);\n  background: var(--ch-color-surface-elevated);\n  color: var(--ch-color-text);\n  box-shadow: var(--ch-shadow-md);\n  pointer-events: auto;\n  animation: ch-toast-in var(--ch-duration-moderate) var(--ch-ease-out) both;\n}\n\n.ch-toast[hidden] {\n  display: none;\n}\n\n.ch-toast__icon {\n  display: inline-grid;\n  place-items: center;\n  flex: none;\n  width: 1.25rem;\n  height: 1.25rem;\n  color: var(--ch-toast-accent);\n  font-size: var(--ch-text-md);\n  font-weight: var(--ch-weight-black);\n  line-height: 1;\n}\n\n.ch-toast__content {\n  display: flex;\n  flex-direction: column;\n  gap: 0.125rem;\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n.ch-toast__title {\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-sm);\n  font-weight: var(--ch-weight-heavy);\n  line-height: var(--ch-leading-snug);\n}\n\n.ch-toast__message {\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-xs);\n  line-height: var(--ch-leading-normal);\n  overflow-wrap: anywhere;\n}\n\n.ch-toast__close {\n  flex: none;\n  width: 1.75rem;\n  height: 1.75rem;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: transparent;\n  color: var(--ch-color-text-muted);\n  font-size: 1.1rem;\n  line-height: 1;\n  cursor: pointer;\n}\n\n.ch-toast__close:hover {\n  background: var(--ch-color-soft);\n  color: var(--ch-color-text);\n}\n\n.ch-toast__close:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n@keyframes ch-toast-in {\n  from {\n    opacity: 0;\n    transform: translateY(-10px) scale(0.98);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0) scale(1);\n  }\n}\n",
+    "variants": "\n/* Choryak Design System — Toast variants and positions */\n\n.ch-toast--success {\n  --ch-toast-accent: var(--ch-color-success-emphasis);\n}\n\n.ch-toast--warning {\n  --ch-toast-accent: var(--ch-color-warning-emphasis);\n}\n\n.ch-toast--danger {\n  --ch-toast-accent: var(--ch-color-danger-emphasis);\n}\n\n.ch-toast--info {\n  --ch-toast-accent: var(--ch-color-info-emphasis);\n}\n\n.ch-toast-region--bottom {\n  top: auto;\n  bottom: var(--ch-space-4);\n}\n\n.ch-toast-region--end {\n  right: var(--ch-space-4);\n  left: auto;\n  transform: none;\n}\n\n.ch-toast-region--bottom .ch-toast {\n  animation-name: ch-toast-in-up;\n}\n\n@keyframes ch-toast-in-up {\n  from {\n    opacity: 0;\n    transform: translateY(10px) scale(0.98);\n  }\n  to {\n    opacity: 1;\n    transform: translateY(0) scale(1);\n  }\n}\n",
+    "classes": [
+      [
+        ".ch-toast-region",
+        "Fixed container for one or more toasts. Put it at the end of `<body>`."
+      ],
+      [
+        ".ch-toast",
+        "One toast message."
+      ],
+      [
+        ".ch-toast__icon",
+        "Leading status glyph or inline SVG."
+      ],
+      [
+        ".ch-toast__content",
+        "Column for title and message."
+      ],
+      [
+        ".ch-toast__title",
+        "Short bold summary."
+      ],
+      [
+        ".ch-toast__message",
+        "Optional details."
+      ],
+      [
+        ".ch-toast__close",
+        "Optional dismiss button."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-toast--success",
+        "Green icon accent."
+      ],
+      [
+        ".ch-toast--warning",
+        "Amber icon accent."
+      ],
+      [
+        ".ch-toast--danger",
+        "Red icon accent."
+      ],
+      [
+        ".ch-toast--info",
+        "Blue icon accent."
+      ],
+      [
+        ".ch-toast-region--bottom",
+        "Region at the bottom of the screen."
+      ],
+      [
+        ".ch-toast-region--end",
+        "Region aligned to the right edge."
+      ]
+    ],
+    "states": [
+      "Visible by default when rendered inside the region.",
+      "Hidden: add the `hidden` attribute after the timeout.",
+      "Enter animation: fades and slides in.",
+      "Close button: hover and focus-visible states."
+    ],
+    "responsive": "The region uses the full width minus 2rem on small screens and caps at 26rem on large screens.",
+    "a11y": [
+      "Use `role=\"status\"` for polite updates and `role=\"alert\"` for errors that need immediate attention.",
+      "Toasts disappear on their own. Do not put required actions or long text inside them.",
+      "Pause the dismiss timer while the pointer is over the toast or while it has focus.",
+      "The close button needs `aria-label=\"Dismiss notification\"` when it shows only an icon."
+    ],
+    "tokens": [
+      [
+        "--ch-toast-accent",
+        "var(--ch-color-primary)",
+        "Accent color for the icon."
+      ],
+      [
+        "--ch-radius-md",
+        "1rem",
+        "Toast corner radius."
+      ]
+    ],
+    "example": "\n<div class=\"ch-toast-region\" style=\"position: static; transform: none; width: 100%\">\n  <div class=\"ch-toast\" role=\"status\">\n    <span class=\"ch-toast__icon\" aria-hidden=\"true\">✓</span>\n    <div class=\"ch-toast__content\">\n      <span class=\"ch-toast__title\">Saved</span>\n      <span class=\"ch-toast__message\">Your grades were saved on this device.</span>\n    </div>\n    <button class=\"ch-toast__close\" type=\"button\" aria-label=\"Dismiss notification\">×</button>\n  </div>\n  <div class=\"ch-toast ch-toast--success\" role=\"status\">\n    <span class=\"ch-toast__icon\" aria-hidden=\"true\">✓</span>\n    <div class=\"ch-toast__content\">\n      <span class=\"ch-toast__title\">Backup exported</span>\n      <span class=\"ch-toast__message\">The backup file is ready in your downloads.</span>\n    </div>\n  </div>\n  <div class=\"ch-toast ch-toast--danger\" role=\"alert\">\n    <span class=\"ch-toast__icon\" aria-hidden=\"true\">!</span>\n    <div class=\"ch-toast__content\">\n      <span class=\"ch-toast__title\">Restore failed</span>\n      <span class=\"ch-toast__message\">The backup file is damaged or incomplete.</span>\n    </div>\n  </div>\n</div>\n"
+  },
+  {
+    "name": "alert",
+    "title": "Alert",
+    "desc": "Inline message block for information, success, warning and error states with optional icon, title and action.",
+    "css": "\n/* Choryak Design System — Alert */\n\n.ch-alert {\n  --ch-alert-accent: var(--ch-color-info);\n  --ch-alert-bg: var(--ch-color-info-soft);\n\n  display: flex;\n  align-items: flex-start;\n  gap: var(--ch-space-3);\n  padding: var(--ch-space-3) var(--ch-space-4);\n  border: 1px solid var(--ch-color-border);\n  border-inline-start: 4px solid var(--ch-alert-accent);\n  border-radius: var(--ch-radius-md);\n  background: var(--ch-alert-bg);\n  color: var(--ch-color-text);\n}\n\n.ch-alert__icon {\n  display: inline-grid;\n  place-items: center;\n  flex: none;\n  width: 1.25rem;\n  height: 1.25rem;\n  margin-top: 0.0625rem;\n  color: var(--ch-alert-accent);\n  font-size: var(--ch-text-md);\n  font-weight: var(--ch-weight-black);\n  line-height: 1;\n}\n\n.ch-alert__content {\n  display: flex;\n  flex-direction: column;\n  gap: 0.125rem;\n  flex: 1 1 auto;\n  min-width: 0;\n}\n\n.ch-alert__title {\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-sm);\n  font-weight: var(--ch-weight-heavy);\n  line-height: var(--ch-leading-snug);\n}\n\n.ch-alert__message {\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-sm);\n  line-height: var(--ch-leading-normal);\n}\n\n.ch-alert__action {\n  flex: none;\n  align-self: center;\n}\n\n.ch-alert__close {\n  flex: none;\n  width: 1.75rem;\n  height: 1.75rem;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: transparent;\n  color: var(--ch-color-text-muted);\n  font-size: 1.1rem;\n  line-height: 1;\n  cursor: pointer;\n}\n\n.ch-alert__close:hover {\n  background: var(--ch-color-soft);\n  color: var(--ch-color-text);\n}\n",
+    "variants": "\n/* Choryak Design System — Alert variants and sizes */\n\n.ch-alert--info {\n  --ch-alert-accent: var(--ch-color-info-emphasis);\n  --ch-alert-bg: var(--ch-color-info-soft);\n}\n\n.ch-alert--success {\n  --ch-alert-accent: var(--ch-color-success-emphasis);\n  --ch-alert-bg: var(--ch-color-success-soft);\n}\n\n.ch-alert--warning {\n  --ch-alert-accent: var(--ch-color-warning-emphasis);\n  --ch-alert-bg: var(--ch-color-warning-soft);\n}\n\n.ch-alert--danger {\n  --ch-alert-accent: var(--ch-color-danger-emphasis);\n  --ch-alert-bg: var(--ch-color-danger-soft);\n}\n\n.ch-alert--neutral {\n  --ch-alert-accent: var(--ch-color-text-muted);\n  --ch-alert-bg: var(--ch-color-soft);\n}\n\n.ch-alert--sm {\n  gap: var(--ch-space-2);\n  padding: var(--ch-space-2) var(--ch-space-3);\n  border-inline-start-width: 3px;\n  border-radius: var(--ch-radius-sm);\n}\n\n.ch-alert--sm .ch-alert__message {\n  font-size: var(--ch-text-xs);\n}\n\n.ch-alert--banner {\n  align-items: center;\n  flex-wrap: wrap;\n}\n",
+    "classes": [
+      [
+        ".ch-alert",
+        "Message container. Default look is informational."
+      ],
+      [
+        ".ch-alert__icon",
+        "Leading icon glyph or inline SVG."
+      ],
+      [
+        ".ch-alert__content",
+        "Column for title and message."
+      ],
+      [
+        ".ch-alert__title",
+        "Optional bold title."
+      ],
+      [
+        ".ch-alert__message",
+        "Message text."
+      ],
+      [
+        ".ch-alert__action",
+        "Optional action, for example a small button or link."
+      ],
+      [
+        ".ch-alert__close",
+        "Optional dismiss button."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-alert--info",
+        "Blue accent (default)."
+      ],
+      [
+        ".ch-alert--success",
+        "Green accent."
+      ],
+      [
+        ".ch-alert--warning",
+        "Amber accent."
+      ],
+      [
+        ".ch-alert--danger",
+        "Red accent."
+      ],
+      [
+        ".ch-alert--neutral",
+        "Muted accent."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-alert--sm",
+        "Compact padding and smaller message text."
+      ],
+      [
+        "(default)",
+        "Standard padding."
+      ],
+      [
+        ".ch-alert--banner",
+        "Wrapping action layout for full-width notices."
+      ]
+    ],
+    "states": [
+      "Static message block.",
+      "Optional close button with hover state.",
+      "Use a soft background for normal messages and keep text contrast high."
+    ],
+    "responsive": "Alert text wraps naturally. With `.ch-alert--banner`, the action moves to the next line on narrow screens.",
+    "a11y": [
+      "Use `role=\"alert\"` for urgent errors and `role=\"status\"` for non-urgent information that appears after page load.",
+      "Do not rely on color alone. Include an icon and clear text such as \"Error\" or \"Saved\".",
+      "If the alert contains a close button, it needs an accessible name (`aria-label=\"Dismiss\"`)."
+    ],
+    "tokens": [
+      [
+        "--ch-alert-accent",
+        "var(--ch-color-info)",
+        "Left border and icon color."
+      ],
+      [
+        "--ch-alert-bg",
+        "var(--ch-color-info-soft)",
+        "Background color."
+      ]
+    ],
+    "example": "\n<div class=\"ch-stack\">\n  <div class=\"ch-alert ch-alert--info\" role=\"status\">\n    <span class=\"ch-alert__icon\" aria-hidden=\"true\">i</span>\n    <div class=\"ch-alert__content\">\n      <span class=\"ch-alert__title\">Offline mode</span>\n      <span class=\"ch-alert__message\">The app works without internet. Data stays on this device.</span>\n    </div>\n  </div>\n  <div class=\"ch-alert ch-alert--success\" role=\"status\">\n    <span class=\"ch-alert__icon\" aria-hidden=\"true\">✓</span>\n    <div class=\"ch-alert__content\">\n      <span class=\"ch-alert__title\">Backup restored</span>\n      <span class=\"ch-alert__message\">12 classes and 48 notes were added.</span>\n    </div>\n  </div>\n  <div class=\"ch-alert ch-alert--warning\" role=\"status\">\n    <span class=\"ch-alert__icon\" aria-hidden=\"true\">!</span>\n    <div class=\"ch-alert__content\">\n      <span class=\"ch-alert__title\">Low storage</span>\n      <span class=\"ch-alert__message\">Export a backup before you clear browser data.</span>\n    </div>\n  </div>\n  <div class=\"ch-alert ch-alert--danger\" role=\"alert\">\n    <span class=\"ch-alert__icon\" aria-hidden=\"true\">×</span>\n    <div class=\"ch-alert__content\">\n      <span class=\"ch-alert__title\">Invalid file</span>\n      <span class=\"ch-alert__message\">The selected file is not a Choryak backup.</span>\n    </div>\n    <button class=\"ch-alert__close\" type=\"button\" aria-label=\"Dismiss alert\">×</button>\n  </div>\n</div>\n"
+  },
+  {
+    "name": "progress",
+    "title": "Progress",
+    "desc": "Linear progress bar with optional label, value and indeterminate animation.",
+    "css": "\n/* Choryak Design System — Progress */\n\n.ch-progress {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ch-space-1-5);\n  width: 100%;\n  min-width: 0;\n}\n\n.ch-progress__header {\n  display: flex;\n  align-items: baseline;\n  justify-content: space-between;\n  gap: var(--ch-space-2);\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-xs);\n  font-weight: var(--ch-weight-bold);\n  line-height: var(--ch-leading-snug);\n}\n\n.ch-progress__label {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ch-progress__value {\n  flex: none;\n  color: var(--ch-color-text);\n  font-weight: var(--ch-weight-heavy);\n  font-variant-numeric: tabular-nums;\n}\n\n.ch-progress__bar {\n  position: relative;\n  width: 100%;\n  height: var(--ch-progress-height, 0.5rem);\n  overflow: hidden;\n  border-radius: var(--ch-radius-full);\n  background: var(--ch-color-soft);\n}\n\n.ch-progress__fill {\n  display: block;\n  width: var(--ch-progress-value, 0%);\n  height: 100%;\n  border-radius: inherit;\n  background: var(--ch-progress-color, var(--ch-color-primary));\n  transition: width var(--ch-duration-moderate) var(--ch-ease-standard);\n}\n\n.ch-progress--indeterminate .ch-progress__fill {\n  width: 35%;\n  animation: ch-progress-slide 1.2s var(--ch-ease-standard) infinite;\n}\n\n@keyframes ch-progress-slide {\n  from {\n    transform: translateX(-100%);\n  }\n  to {\n    transform: translateX(300%);\n  }\n}\n",
+    "variants": "\n/* Choryak Design System — Progress sizes and colors */\n\n.ch-progress--sm {\n  --ch-progress-height: 0.25rem;\n}\n\n.ch-progress--lg {\n  --ch-progress-height: 0.75rem;\n}\n\n.ch-progress--xl {\n  --ch-progress-height: 1rem;\n}\n\n.ch-progress--success {\n  --ch-progress-color: var(--ch-color-success);\n}\n\n.ch-progress--warning {\n  --ch-progress-color: var(--ch-color-warning);\n}\n\n.ch-progress--danger {\n  --ch-progress-color: var(--ch-color-danger);\n}\n\n.ch-progress--info {\n  --ch-progress-color: var(--ch-color-info);\n}\n\n.ch-progress--secondary {\n  --ch-progress-color: var(--ch-color-accent);\n}\n",
+    "classes": [
+      [
+        ".ch-progress",
+        "Wrapper for header and bar."
+      ],
+      [
+        ".ch-progress__header",
+        "Optional row with label and value."
+      ],
+      [
+        ".ch-progress__label",
+        "Text shown on the left."
+      ],
+      [
+        ".ch-progress__value",
+        "Text shown on the right."
+      ],
+      [
+        ".ch-progress__bar",
+        "Track. Put `role=\"progressbar\"` and ARIA values here."
+      ],
+      [
+        ".ch-progress__fill",
+        "Colored fill controlled by `--ch-progress-value`."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-progress--indeterminate",
+        "Animated bar when the amount is unknown."
+      ],
+      [
+        ".ch-progress--success",
+        "Green fill."
+      ],
+      [
+        ".ch-progress--warning",
+        "Amber fill."
+      ],
+      [
+        ".ch-progress--danger",
+        "Red fill."
+      ],
+      [
+        ".ch-progress--info",
+        "Blue fill."
+      ],
+      [
+        ".ch-progress--secondary",
+        "Cyan accent fill."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-progress--sm",
+        "4px track."
+      ],
+      [
+        "(default)",
+        "8px track."
+      ],
+      [
+        ".ch-progress--lg",
+        "12px track."
+      ],
+      [
+        ".ch-progress--xl",
+        "16px track."
+      ]
+    ],
+    "states": [
+      "Determinate: set `--ch-progress-value` from 0% to 100%.",
+      "Indeterminate: add `.ch-progress--indeterminate` and omit the value.",
+      "Transition: width animates toward the new value."
+    ],
+    "a11y": [
+      "Add `role=\"progressbar\"` to `.ch-progress__bar` with `aria-valuemin=\"0\"`, `aria-valuemax=\"100\"` and `aria-valuenow`.",
+      "Give it an accessible name with `aria-label` or `aria-labelledby` pointing at `.ch-progress__label`.",
+      "For indeterminate progress, omit `aria-valuenow` and set `aria-busy=\"true\"` on the surrounding region if needed."
+    ],
+    "tokens": [
+      [
+        "--ch-progress-value",
+        "0%",
+        "Fill width."
+      ],
+      [
+        "--ch-progress-color",
+        "var(--ch-color-primary)",
+        "Fill color."
+      ],
+      [
+        "--ch-progress-height",
+        "0.5rem",
+        "Track height."
+      ]
+    ],
+    "example": "\n<div class=\"ch-progress\" style=\"--ch-progress-value: 65%\">\n  <div class=\"ch-progress__header\">\n    <span class=\"ch-progress__label\" id=\"ch-progress-demo\">Quarter progress</span>\n    <span class=\"ch-progress__value\">65%</span>\n  </div>\n  <div class=\"ch-progress__bar\" role=\"progressbar\" aria-labelledby=\"ch-progress-demo\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"65\">\n    <span class=\"ch-progress__fill\"></span>\n  </div>\n</div>\n<div class=\"ch-progress ch-progress--success\" style=\"--ch-progress-value: 100%\">\n  <div class=\"ch-progress__header\">\n    <span class=\"ch-progress__label\">Backup complete</span>\n    <span class=\"ch-progress__value\">100%</span>\n  </div>\n  <div class=\"ch-progress__bar\" role=\"progressbar\" aria-label=\"Backup complete\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"100\">\n    <span class=\"ch-progress__fill\"></span>\n  </div>\n</div>\n<div class=\"ch-progress ch-progress--danger ch-progress--lg\" style=\"--ch-progress-value: 20%\">\n  <div class=\"ch-progress__bar\" role=\"progressbar\" aria-label=\"Storage used\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"20\">\n    <span class=\"ch-progress__fill\"></span>\n  </div>\n</div>\n<div class=\"ch-progress ch-progress--sm ch-progress--indeterminate\">\n  <div class=\"ch-progress__bar\" role=\"progressbar\" aria-label=\"Loading results\">\n    <span class=\"ch-progress__fill\"></span>\n  </div>\n</div>\n"
+  },
+  {
+    "name": "skeleton",
+    "title": "Skeleton",
+    "desc": "Animated placeholder block for content that is still loading. Shows the shape of the coming content.",
+    "css": "\n/* Choryak Design System — Skeleton */\n\n.ch-skeleton {\n  position: relative;\n  display: block;\n  width: 100%;\n  height: 1rem;\n  overflow: hidden;\n  border-radius: var(--ch-radius-sm);\n  background: var(--ch-color-soft);\n}\n\n.ch-skeleton::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(\n    90deg,\n    transparent,\n    var(--ch-color-skeleton-shine),\n    transparent\n  );\n  transform: translateX(-100%);\n  animation: ch-skeleton-shimmer 1.4s ease-in-out infinite;\n}\n\n@keyframes ch-skeleton-shimmer {\n  to {\n    transform: translateX(100%);\n  }\n}\n",
+    "variants": "\n/* Choryak Design System — Skeleton shapes */\n\n.ch-skeleton--text {\n  height: 0.85em;\n  margin-block: 0.2em;\n  border-radius: var(--ch-radius-xs);\n}\n\n.ch-skeleton--title {\n  width: 42%;\n  height: 1.5rem;\n  border-radius: var(--ch-radius-sm);\n}\n\n.ch-skeleton--circle {\n  width: 2.5rem;\n  height: 2.5rem;\n  border-radius: 50%;\n}\n\n.ch-skeleton--avatar-lg {\n  width: 4rem;\n  height: 4rem;\n  border-radius: 50%;\n}\n\n.ch-skeleton--button {\n  width: 7rem;\n  height: 2.875rem;\n  border-radius: var(--ch-radius-full);\n}\n\n.ch-skeleton--card {\n  height: 8rem;\n  border-radius: var(--ch-radius-card);\n}\n\n.ch-skeleton--static::after {\n  animation: none;\n}\n",
+    "classes": [
+      [
+        ".ch-skeleton",
+        "Base rectangular placeholder."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-skeleton--text",
+        "One line of text width with height relative to font size."
+      ],
+      [
+        ".ch-skeleton--title",
+        "Short heading bar."
+      ],
+      [
+        ".ch-skeleton--circle",
+        "Circular placeholder for an avatar or icon."
+      ],
+      [
+        ".ch-skeleton--avatar-lg",
+        "Large circle."
+      ],
+      [
+        ".ch-skeleton--button",
+        "Pill placeholder matching a button."
+      ],
+      [
+        ".ch-skeleton--card",
+        "Large card placeholder."
+      ],
+      [
+        ".ch-skeleton--static",
+        "Disables the shimmer animation."
+      ]
+    ],
+    "states": [
+      "Loading: animated shimmer, left to right.",
+      "Static: `.ch-skeleton--static` shows a flat placeholder.",
+      "Reduced motion: the global reduced-motion rule stops the animation."
+    ],
+    "responsive": "Skeletons fill their parent width. Use spacing utilities for height and width.",
+    "a11y": [
+      "Hide decorative skeletons from screen readers with `aria-hidden=\"true\"`.",
+      "Announce loading state on the container with `aria-busy=\"true\"` and a visible or hidden status message.",
+      "Replace skeletons with real content as soon as it is ready. Keep the layout stable to avoid jumps."
+    ],
+    "tokens": [
+      [
+        "--ch-color-soft",
+        "theme value",
+        "Base placeholder color."
+      ],
+      [
+        "--ch-color-skeleton-shine",
+        "theme value",
+        "Shimmer highlight color."
+      ]
+    ],
+    "example": "\n<div class=\"ch-card\" aria-busy=\"true\" aria-label=\"Loading result\">\n  <div class=\"ch-card__body ch-stack ch-stack--sm\">\n    <div class=\"ch-cluster\">\n      <span class=\"ch-skeleton ch-skeleton--circle\" aria-hidden=\"true\"></span>\n      <span class=\"ch-stack ch-stack--xs ch-flex-1\">\n        <span class=\"ch-skeleton ch-skeleton--title\" aria-hidden=\"true\"></span>\n        <span class=\"ch-skeleton ch-skeleton--text ch-w-full\" aria-hidden=\"true\"></span>\n      </span>\n    </div>\n    <span class=\"ch-skeleton ch-skeleton--text ch-w-full\" aria-hidden=\"true\"></span>\n    <span class=\"ch-skeleton ch-skeleton--text\" style=\"width: 80%\" aria-hidden=\"true\"></span>\n    <span class=\"ch-skeleton ch-skeleton--button\" aria-hidden=\"true\"></span>\n  </div>\n</div>\n"
+  },
+  {
+    "name": "spinner",
+    "title": "Spinner",
+    "desc": "Small rotating indicator for short loading states and busy buttons.",
+    "css": "\n/* Choryak Design System — Spinner */\n\n.ch-spinner {\n  --ch-spinner-size: 1.5rem;\n  --ch-spinner-width: 2.5px;\n  --ch-spinner-color: var(--ch-color-primary);\n  --ch-spinner-track: var(--ch-color-primary-soft);\n\n  display: inline-block;\n  flex: none;\n  width: var(--ch-spinner-size);\n  height: var(--ch-spinner-size);\n  border: var(--ch-spinner-width) solid var(--ch-spinner-track);\n  border-top-color: var(--ch-spinner-color);\n  border-radius: 50%;\n  animation: ch-spinner-rotate 0.75s linear infinite;\n  vertical-align: middle;\n}\n\n.ch-spinner-label {\n  margin-left: var(--ch-space-2);\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-sm);\n  font-weight: var(--ch-weight-semibold);\n  vertical-align: middle;\n}\n\n@keyframes ch-spinner-rotate {\n  to {\n    transform: rotate(360deg);\n  }\n}\n",
+    "variants": "\n/* Choryak Design System — Spinner sizes and colors */\n\n.ch-spinner--sm {\n  --ch-spinner-size: 1rem;\n  --ch-spinner-width: 2px;\n}\n\n.ch-spinner--lg {\n  --ch-spinner-size: 2.25rem;\n  --ch-spinner-width: 3px;\n}\n\n.ch-spinner--xl {\n  --ch-spinner-size: 3rem;\n  --ch-spinner-width: 4px;\n}\n\n.ch-spinner--success {\n  --ch-spinner-color: var(--ch-color-success);\n  --ch-spinner-track: var(--ch-color-success-soft);\n}\n\n.ch-spinner--warning {\n  --ch-spinner-color: var(--ch-color-warning);\n  --ch-spinner-track: var(--ch-color-warning-soft);\n}\n\n.ch-spinner--danger {\n  --ch-spinner-color: var(--ch-color-danger);\n  --ch-spinner-track: var(--ch-color-danger-soft);\n}\n\n.ch-spinner--current {\n  --ch-spinner-color: currentColor;\n  --ch-spinner-track: transparent;\n}\n",
+    "classes": [
+      [
+        ".ch-spinner",
+        "Rotating ring. Decorative when a visible label or button text is present."
+      ],
+      [
+        ".ch-spinner-label",
+        "Optional text next to the spinner."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-spinner--success",
+        "Green ring."
+      ],
+      [
+        ".ch-spinner--warning",
+        "Amber ring."
+      ],
+      [
+        ".ch-spinner--danger",
+        "Red ring."
+      ],
+      [
+        ".ch-spinner--current",
+        "Uses the current text color, for use inside buttons."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-spinner--sm",
+        "16px."
+      ],
+      [
+        "(default)",
+        "24px."
+      ],
+      [
+        ".ch-spinner--lg",
+        "36px."
+      ],
+      [
+        ".ch-spinner--xl",
+        "48px."
+      ]
+    ],
+    "states": [
+      "Always animating while present.",
+      "Reduced motion: the global rule slows the animation to near zero; keep the text label so the state is still clear."
+    ],
+    "a11y": [
+      "Add `role=\"status\"` and an accessible name (for example `aria-label=\"Loading\"`) when the spinner is the only indicator.",
+      "Pair the spinner with visible text (`.ch-spinner-label`) whenever possible.",
+      "Buttons already support a loading state through `aria-busy=\"true\"`; prefer that inside buttons."
+    ],
+    "tokens": [
+      [
+        "--ch-spinner-size",
+        "1.5rem",
+        "Width and height."
+      ],
+      [
+        "--ch-spinner-width",
+        "2.5px",
+        "Ring thickness."
+      ],
+      [
+        "--ch-spinner-color",
+        "var(--ch-color-primary)",
+        "Active arc color."
+      ],
+      [
+        "--ch-spinner-track",
+        "var(--ch-color-primary-soft)",
+        "Track color."
+      ]
+    ],
+    "example": "\n<div class=\"ch-cluster ch-cluster--lg\">\n  <span class=\"ch-spinner ch-spinner--sm\" role=\"status\" aria-label=\"Loading\"></span>\n  <span class=\"ch-spinner\" role=\"status\" aria-label=\"Loading\"></span>\n  <span class=\"ch-spinner ch-spinner--lg ch-spinner--success\" role=\"status\" aria-label=\"Saving\"></span>\n  <span class=\"ch-spinner ch-spinner--lg ch-spinner--danger\" role=\"status\" aria-label=\"Error\"></span>\n</div>\n<p class=\"ch-cluster\">\n  <span class=\"ch-spinner ch-spinner--sm\" aria-hidden=\"true\"></span>\n  <span class=\"ch-spinner-label\">Loading classes...</span>\n</p>\n<p class=\"ch-cluster\">\n  <button class=\"ch-button ch-button--secondary\" type=\"button\" aria-busy=\"true\">Saving</button>\n</p>\n"
+  },
+  {
+    "name": "table",
+    "title": "Table",
+    "desc": "Responsive data table inside a rounded surface with optional caption, numeric columns and compact rows.",
+    "css": "\n/* Choryak Design System — Table */\n\n.ch-table-wrap {\n  width: 100%;\n  overflow-x: auto;\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-lg);\n  background: var(--ch-color-surface);\n  -webkit-overflow-scrolling: touch;\n}\n\n.ch-table {\n  width: 100%;\n  border-collapse: collapse;\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-sm);\n  line-height: var(--ch-leading-snug);\n}\n\n.ch-table caption {\n  padding: var(--ch-space-3) var(--ch-space-4);\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-xs);\n  font-weight: var(--ch-weight-bold);\n  letter-spacing: var(--ch-tracking-wide);\n  text-align: left;\n  text-transform: uppercase;\n}\n\n.ch-table th {\n  padding: var(--ch-space-3) var(--ch-space-4);\n  border-bottom: 1px solid var(--ch-color-border);\n  background: var(--ch-color-surface-inset);\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-xs);\n  font-weight: var(--ch-weight-black);\n  letter-spacing: var(--ch-tracking-wide);\n  text-align: left;\n  text-transform: uppercase;\n  white-space: nowrap;\n}\n\n.ch-table td {\n  padding: var(--ch-space-3) var(--ch-space-4);\n  border-bottom: 1px solid var(--ch-color-border-subtle);\n  vertical-align: middle;\n}\n\n.ch-table tbody tr:last-child td {\n  border-bottom: 0;\n}\n\n.ch-table tbody tr:hover {\n  background: var(--ch-color-surface-hover);\n}\n\n.ch-table__num {\n  text-align: right;\n  font-variant-numeric: tabular-nums;\n  white-space: nowrap;\n}\n\n.ch-table__strong {\n  font-weight: var(--ch-weight-bold);\n}\n\n.ch-table__muted {\n  color: var(--ch-color-text-muted);\n}\n",
+    "variants": "\n/* Choryak Design System — Table variants and sizes */\n\n.ch-table--striped tbody tr:nth-child(even) {\n  background: var(--ch-color-soft);\n}\n\n.ch-table--compact th,\n.ch-table--compact td {\n  padding: var(--ch-space-2) var(--ch-space-3);\n}\n\n.ch-table--lg th,\n.ch-table--lg td {\n  padding: var(--ch-space-4) var(--ch-space-5);\n}\n\n.ch-table--lg {\n  font-size: var(--ch-text-base);\n}\n\n.ch-table--plain .ch-table-wrap,\n.ch-table-wrap--plain {\n  border: 0;\n  border-radius: 0;\n  background: transparent;\n}\n\n.ch-table--sticky-head th {\n  position: sticky;\n  top: 0;\n  z-index: 1;\n}\n\n.ch-table--fixed {\n  table-layout: fixed;\n}\n",
+    "classes": [
+      [
+        ".ch-table-wrap",
+        "Scrollable rounded surface around the table."
+      ],
+      [
+        ".ch-table",
+        "The `<table>` element."
+      ],
+      [
+        ".ch-table__num",
+        "Right-aligned numeric cell or header with tabular figures."
+      ],
+      [
+        ".ch-table__strong",
+        "Bold cell text."
+      ],
+      [
+        ".ch-table__muted",
+        "Muted cell text."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-table--striped",
+        "Alternating row background."
+      ],
+      [
+        ".ch-table--compact",
+        "Tighter cell padding."
+      ],
+      [
+        ".ch-table--lg",
+        "Larger padding and text."
+      ],
+      [
+        ".ch-table-wrap--plain",
+        "Removes outer border, radius and background."
+      ],
+      [
+        ".ch-table--sticky-head",
+        "Sticky header cell inside a scrolling container."
+      ],
+      [
+        ".ch-table--fixed",
+        "Fixed table layout."
+      ]
+    ],
+    "states": [
+      "Row hover: soft surface highlight.",
+      "Sticky header: stays at the top while scrolling.",
+      "Overflow: horizontal scroll on narrow screens."
+    ],
+    "responsive": "The wrapper scrolls horizontally when the table is wider than its container. Keep important columns first and avoid hiding data needed on phones.",
+    "a11y": [
+      "Use `<th scope=\"col\">` for column headers and `<th scope=\"row\">` for row headers.",
+      "Add a `<caption>` or `aria-label` to describe the table.",
+      "Keep the DOM order equal to the visual order. Do not use tables for page layout.",
+      "Use `.ch-table__num` for numeric columns and align the matching header the same way."
+    ],
+    "tokens": [
+      [
+        "--ch-radius-lg",
+        "1.25rem",
+        "Outer corner radius."
+      ],
+      [
+        "--ch-color-border",
+        "theme value",
+        "Header and outer border."
+      ]
+    ],
+    "example": "\n<div class=\"ch-table-wrap\">\n  <table class=\"ch-table\">\n    <caption>Quarter 2 results</caption>\n    <thead>\n      <tr>\n        <th scope=\"col\">Student</th>\n        <th scope=\"col\" class=\"ch-table__num\">Regular</th>\n        <th scope=\"col\" class=\"ch-table__num\">Exam</th>\n        <th scope=\"col\" class=\"ch-table__num\">Quarter</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <th scope=\"row\" class=\"ch-table__strong\">Аҳмадов С.</th>\n        <td class=\"ch-table__num\">4.50</td>\n        <td class=\"ch-table__num\">5.00</td>\n        <td class=\"ch-table__num ch-table__strong\">4.70</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"ch-table__strong\">Каримова М.</th>\n        <td class=\"ch-table__num\">4.20</td>\n        <td class=\"ch-table__num\">4.00</td>\n        <td class=\"ch-table__num ch-table__strong\">4.12</td>\n      </tr>\n      <tr>\n        <th scope=\"row\" class=\"ch-table__strong\">Саидов Р.</th>\n        <td class=\"ch-table__num\">3.80</td>\n        <td class=\"ch-table__num\">4.00</td>\n        <td class=\"ch-table__num ch-table__strong\">3.88</td>\n      </tr>\n    </tbody>\n  </table>\n</div>\n<div class=\"ch-table-wrap ch-table-wrap--plain\">\n  <table class=\"ch-table ch-table--compact ch-table--striped\">\n    <thead>\n      <tr><th scope=\"col\">School</th><th scope=\"col\" class=\"ch-table__num\">Classes</th></tr>\n    </thead>\n    <tbody>\n      <tr><td>School 12</td><td class=\"ch-table__num\">8</td></tr>\n      <tr><td>School 7</td><td class=\"ch-table__num\">4</td></tr>\n    </tbody>\n  </table>\n</div>\n"
+  },
+  {
+    "name": "pagination",
+    "title": "Pagination",
+    "desc": "Page navigation with links, previous and next controls, current page and ellipsis.",
+    "css": "\n/* Choryak Design System — Pagination */\n\n.ch-pagination {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ch-space-2);\n  flex-wrap: wrap;\n}\n\n.ch-pagination__list {\n  display: flex;\n  align-items: center;\n  gap: var(--ch-space-1);\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.ch-pagination__link {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ch-space-1);\n  min-width: 2.25rem;\n  height: 2.25rem;\n  padding: 0 var(--ch-space-2);\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-sm);\n  background: var(--ch-color-surface);\n  color: var(--ch-color-text);\n  font-family: inherit;\n  font-size: var(--ch-text-sm);\n  font-weight: var(--ch-weight-bold);\n  line-height: 1;\n  text-decoration: none;\n  white-space: nowrap;\n  cursor: pointer;\n  transition:\n    background-color var(--ch-transition-fast),\n    border-color var(--ch-transition-fast),\n    color var(--ch-transition-fast);\n}\n\n.ch-pagination__link:hover {\n  border-color: var(--ch-color-border-strong);\n  background: var(--ch-color-surface-hover);\n  color: var(--ch-color-text);\n}\n\n.ch-pagination__link:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-pagination__link[aria-current=\"page\"],\n.ch-pagination__link.is-active {\n  border-color: var(--ch-color-primary);\n  background: var(--ch-color-primary);\n  color: var(--ch-color-primary-contrast);\n  box-shadow: var(--ch-shadow-brand);\n}\n\n.ch-pagination__link[aria-disabled=\"true\"] {\n  opacity: 0.45;\n  pointer-events: none;\n}\n\n.ch-pagination__ellipsis {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 1.5rem;\n  height: 2.25rem;\n  color: var(--ch-color-text-subtle);\n  font-size: var(--ch-text-sm);\n  font-weight: var(--ch-weight-bold);\n}\n",
+    "variants": "\n/* Choryak Design System — Pagination sizes */\n\n.ch-pagination--sm .ch-pagination__link {\n  min-width: 1.875rem;\n  height: 1.875rem;\n  padding: 0 var(--ch-space-1-5);\n  border-radius: var(--ch-radius-xs);\n  font-size: var(--ch-text-xs);\n}\n\n.ch-pagination--lg .ch-pagination__link {\n  min-width: 2.75rem;\n  height: 2.75rem;\n  padding: 0 var(--ch-space-3);\n  border-radius: var(--ch-radius-md);\n  font-size: var(--ch-text-base);\n}\n\n.ch-pagination--start {\n  justify-content: flex-start;\n}\n\n.ch-pagination--end {\n  justify-content: flex-end;\n}\n",
+    "classes": [
+      [
+        ".ch-pagination",
+        "Navigation wrapper. Use `<nav aria-label=\"Pagination\">`."
+      ],
+      [
+        ".ch-pagination__list",
+        "List of page items."
+      ],
+      [
+        ".ch-pagination__link",
+        "Page link or button. Use `aria-current=\"page\"` on the current page."
+      ],
+      [
+        ".ch-pagination__ellipsis",
+        "Non-interactive gap marker (…)."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-pagination--start",
+        "Align to the start."
+      ],
+      [
+        ".ch-pagination--end",
+        "Align to the end."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-pagination--sm",
+        "30px controls."
+      ],
+      [
+        "(default)",
+        "36px controls."
+      ],
+      [
+        ".ch-pagination--lg",
+        "44px controls."
+      ]
+    ],
+    "states": [
+      "Current page: `aria-current=\"page\"` or `.is-active`.",
+      "Hover: stronger border and soft background.",
+      "Focus-visible: outline.",
+      "Disabled previous or next: `aria-disabled=\"true\"`."
+    ],
+    "responsive": "Controls wrap onto the next line when space is limited. Hide middle page numbers on tiny screens with a media query in your own CSS if needed.",
+    "a11y": [
+      "Wrap in `<nav aria-label=\"Pagination\">` so screen-reader users can find it.",
+      "Mark the current page with `aria-current=\"page\"`.",
+      "Use links for page URLs and buttons only when navigation happens without a URL.",
+      "Give previous and next controls accessible labels such as \"Previous page\"."
+    ],
+    "tokens": [
+      [
+        "--ch-radius-sm",
+        "0.75rem",
+        "Control radius."
+      ],
+      [
+        "--ch-color-primary",
+        "theme value",
+        "Current page fill."
+      ]
+    ],
+    "example": "\n<nav class=\"ch-pagination\" aria-label=\"Results pages\">\n  <ul class=\"ch-pagination__list\">\n    <li><a class=\"ch-pagination__link\" href=\"#pagination\" aria-label=\"Previous page\" aria-disabled=\"true\">←</a></li>\n    <li><a class=\"ch-pagination__link\" href=\"#pagination\" aria-current=\"page\">1</a></li>\n    <li><a class=\"ch-pagination__link\" href=\"#pagination\">2</a></li>\n    <li><a class=\"ch-pagination__link\" href=\"#pagination\">3</a></li>\n    <li><span class=\"ch-pagination__ellipsis\" aria-hidden=\"true\">…</span></li>\n    <li><a class=\"ch-pagination__link\" href=\"#pagination\">12</a></li>\n    <li><a class=\"ch-pagination__link\" href=\"#pagination\" aria-label=\"Next page\">→</a></li>\n  </ul>\n</nav>\n"
+  },
+  {
+    "name": "navigation",
+    "title": "Navigation",
+    "desc": "Pill navigation bar for the main sections of an app. Can sit in a layout or dock to the bottom of the screen.",
+    "css": "\n/* Choryak Design System — Navigation */\n\n.ch-nav {\n  display: flex;\n  justify-content: center;\n  width: 100%;\n  min-width: 0;\n}\n\n.ch-nav__list {\n  display: flex;\n  align-items: center;\n  gap: var(--ch-space-1);\n  max-width: 100%;\n  margin: 0;\n  padding: var(--ch-space-1);\n  overflow-x: auto;\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-full);\n  background: var(--ch-color-surface);\n  box-shadow: var(--ch-shadow-md);\n  list-style: none;\n  scrollbar-width: none;\n}\n\n.ch-nav__list::-webkit-scrollbar {\n  display: none;\n}\n\n.ch-nav__item {\n  display: flex;\n  flex: none;\n}\n\n.ch-nav__link {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ch-space-1-5);\n  min-width: 3.25rem;\n  min-height: 2.75rem;\n  padding: var(--ch-space-1-5) var(--ch-space-3);\n  border-radius: var(--ch-radius-full);\n  color: var(--ch-color-text-muted);\n  font-family: inherit;\n  font-size: var(--ch-text-2xs);\n  font-weight: var(--ch-weight-heavy);\n  line-height: 1.1;\n  text-align: center;\n  text-decoration: none;\n  white-space: nowrap;\n  cursor: pointer;\n  transition:\n    color var(--ch-transition-fast),\n    background-color var(--ch-transition-fast),\n    box-shadow var(--ch-transition-fast);\n}\n\n.ch-nav__link:hover {\n  color: var(--ch-color-text);\n  background: var(--ch-color-soft);\n}\n\n.ch-nav__link:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-nav__link[aria-current=\"page\"],\n.ch-nav__link.is-active {\n  color: var(--ch-color-primary-contrast);\n  background: var(--ch-color-primary);\n  box-shadow: var(--ch-shadow-brand);\n}\n\n.ch-nav__icon {\n  width: 1.25rem;\n  height: 1.25rem;\n  flex: none;\n}\n\n.ch-nav__label {\n  display: block;\n}\n\n.ch-nav__badge {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  min-width: 1.1rem;\n  height: 1.1rem;\n  padding: 0 0.25rem;\n  border-radius: var(--ch-radius-full);\n  background: var(--ch-color-danger);\n  color: #ffffff;\n  font-size: 0.625rem;\n  font-weight: var(--ch-weight-black);\n  line-height: 1;\n}\n",
+    "variants": "\n/* Choryak Design System — Navigation layouts */\n\n.ch-nav--dock {\n  position: fixed;\n  bottom: max(var(--ch-space-3), env(safe-area-inset-bottom));\n  left: 50%;\n  z-index: 900;\n  width: auto;\n  max-width: calc(100% - var(--ch-space-6));\n  transform: translateX(-50%);\n  pointer-events: none;\n}\n\n.ch-nav--dock .ch-nav__list {\n  pointer-events: auto;\n}\n\n.ch-nav--vertical {\n  justify-content: flex-start;\n}\n\n.ch-nav--vertical .ch-nav__list {\n  flex-direction: column;\n  align-items: stretch;\n  width: 100%;\n  border-radius: var(--ch-radius-lg);\n}\n\n.ch-nav--vertical .ch-nav__link {\n  justify-content: flex-start;\n  width: 100%;\n  border-radius: var(--ch-radius-md);\n  font-size: var(--ch-text-sm);\n}\n\n.ch-nav--sm .ch-nav__link {\n  min-width: 2.5rem;\n  min-height: 2.25rem;\n  padding: var(--ch-space-1) var(--ch-space-2-5);\n  font-size: var(--ch-text-xs);\n}\n\n.ch-nav--lg .ch-nav__link {\n  min-width: 4rem;\n  min-height: 3.25rem;\n  padding: var(--ch-space-2) var(--ch-space-4);\n  font-size: var(--ch-text-xs);\n}\n\n.ch-nav--stretch .ch-nav__list {\n  width: 100%;\n}\n\n.ch-nav--stretch .ch-nav__item {\n  flex: 1 1 0;\n}\n\n.ch-nav--stretch .ch-nav__link {\n  width: 100%;\n}\n",
+    "classes": [
+      [
+        ".ch-nav",
+        "Outer wrapper. Use `<nav aria-label=\"Main\">`."
+      ],
+      [
+        ".ch-nav__list",
+        "Pill container with the list of links."
+      ],
+      [
+        ".ch-nav__item",
+        "List item for one link."
+      ],
+      [
+        ".ch-nav__link",
+        "Navigation link or button. Active item uses `aria-current=\"page\"`."
+      ],
+      [
+        ".ch-nav__icon",
+        "Optional inline icon."
+      ],
+      [
+        ".ch-nav__label",
+        "Visible text label."
+      ],
+      [
+        ".ch-nav__badge",
+        "Optional count badge."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-nav--dock",
+        "Fixes the nav to the bottom center of the screen."
+      ],
+      [
+        ".ch-nav--vertical",
+        "Stacked vertical navigation."
+      ],
+      [
+        ".ch-nav--stretch",
+        "Items share the width equally."
+      ]
+    ],
+    "size_docs": [
+      [
+        ".ch-nav--sm",
+        "Compact items."
+      ],
+      [
+        "(default)",
+        "44px items."
+      ],
+      [
+        ".ch-nav--lg",
+        "52px items."
+      ]
+    ],
+    "states": [
+      "Active: `aria-current=\"page\"` (or `.is-active`) shows a brand-blue pill.",
+      "Hover: soft background and stronger text.",
+      "Focus-visible: outline.",
+      "Dock: stays above content and uses safe-area padding."
+    ],
+    "responsive": "The list scrolls horizontally when items do not fit. Use `--dock` for phone layouts and a normal nav or `ch-sidebar` on desktop.",
+    "a11y": [
+      "Wrap in `<nav>` with `aria-label=\"Main\"` (or a specific name).",
+      "Set `aria-current=\"page\"` on the active link.",
+      "Give every link a visible text label. If you use icons only, add `aria-label`.",
+      "The dock covers page content; add bottom padding to the page equal to the dock height."
+    ],
+    "tokens": [
+      [
+        "--ch-radius-full",
+        "999px",
+        "Pill radius."
+      ],
+      [
+        "--ch-color-primary",
+        "theme value",
+        "Active item fill."
+      ]
+    ],
+    "notes": "This component is intentionally separate from `.ch-navbar` (top page bar) and `.ch-sidebar` (side layout).",
+    "example": "\n<nav class=\"ch-nav\" aria-label=\"Main sections\">\n  <ul class=\"ch-nav__list\">\n    <li class=\"ch-nav__item\"><a class=\"ch-nav__link\" href=\"#navigation\" aria-current=\"page\"><span class=\"ch-nav__label\">Home</span></a></li>\n    <li class=\"ch-nav__item\"><a class=\"ch-nav__link\" href=\"#navigation\"><span class=\"ch-nav__label\">Percent</span></a></li>\n    <li class=\"ch-nav__item\"><a class=\"ch-nav__link\" href=\"#navigation\"><span class=\"ch-nav__label\">Notes</span><span class=\"ch-nav__badge\">3</span></a></li>\n    <li class=\"ch-nav__item\"><a class=\"ch-nav__link\" href=\"#navigation\"><span class=\"ch-nav__label\">Calendar</span></a></li>\n    <li class=\"ch-nav__item\"><a class=\"ch-nav__link\" href=\"#navigation\"><span class=\"ch-nav__label\">More</span></a></li>\n  </ul>\n</nav>\n"
+  },
+  {
+    "name": "breadcrumb",
+    "title": "Breadcrumb",
+    "desc": "Hierarchical trail of links that shows where the current page sits.",
+    "css": "\n/* Choryak Design System — Breadcrumb */\n\n.ch-breadcrumb {\n  min-width: 0;\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-sm);\n  line-height: var(--ch-leading-snug);\n}\n\n.ch-breadcrumb__list {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: var(--ch-space-1-5);\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.ch-breadcrumb__item {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--ch-space-1-5);\n  min-width: 0;\n}\n\n.ch-breadcrumb__item + .ch-breadcrumb__item::before {\n  content: \"/\";\n  color: var(--ch-color-text-subtle);\n  font-weight: var(--ch-weight-regular);\n}\n\n.ch-breadcrumb__link {\n  border-radius: var(--ch-radius-xs);\n  color: var(--ch-color-text-muted);\n  font-weight: var(--ch-weight-semibold);\n  text-decoration: none;\n  transition: color var(--ch-transition-fast);\n}\n\n.ch-breadcrumb__link:hover {\n  color: var(--ch-color-primary);\n}\n\n.ch-breadcrumb__link:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-breadcrumb__current {\n  max-width: 18rem;\n  overflow: hidden;\n  color: var(--ch-color-text);\n  font-weight: var(--ch-weight-bold);\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n",
+    "classes": [
+      [
+        ".ch-breadcrumb",
+        "Wrapper. Use `<nav aria-label=\"Breadcrumb\">`."
+      ],
+      [
+        ".ch-breadcrumb__list",
+        "Ordered or unordered list of trail items."
+      ],
+      [
+        ".ch-breadcrumb__item",
+        "One trail step. The separator is added automatically."
+      ],
+      [
+        ".ch-breadcrumb__link",
+        "Link to an ancestor page."
+      ],
+      [
+        ".ch-breadcrumb__current",
+        "Current page text with `aria-current=\"page\"`."
+      ]
+    ],
+    "states": [
+      "Link hover: brand color.",
+      "Focus-visible: outline on links.",
+      "Current page: bold text, truncated when long."
+    ],
+    "responsive": "Items wrap onto a second line on narrow screens. The current page truncates after 18rem.",
+    "a11y": [
+      "Use `<nav aria-label=\"Breadcrumb\">` and an ordered list.",
+      "Mark the current page with `aria-current=\"page\"`; render it as plain text, not a link.",
+      "Keep labels short and match the page titles."
+    ],
+    "tokens": [
+      [
+        "--ch-color-text-muted",
+        "theme value",
+        "Link color."
+      ],
+      [
+        "--ch-color-primary",
+        "theme value",
+        "Link hover color."
+      ]
+    ],
+    "example": "\n<nav class=\"ch-breadcrumb\" aria-label=\"Breadcrumb\">\n  <ol class=\"ch-breadcrumb__list\">\n    <li class=\"ch-breadcrumb__item\"><a class=\"ch-breadcrumb__link\" href=\"#breadcrumb\">Home</a></li>\n    <li class=\"ch-breadcrumb__item\"><a class=\"ch-breadcrumb__link\" href=\"#breadcrumb\">School 12</a></li>\n    <li class=\"ch-breadcrumb__item\"><a class=\"ch-breadcrumb__link\" href=\"#breadcrumb\">Class 7A</a></li>\n    <li class=\"ch-breadcrumb__item\"><span class=\"ch-breadcrumb__current\" aria-current=\"page\">Quarter 2 results</span></li>\n  </ol>\n</nav>\n"
+  },
+  {
+    "name": "sidebar",
+    "title": "Sidebar",
+    "desc": "Two-column app layout with a navigation sidebar and a main content area. Collapses to one column on small screens.",
+    "css": "\n/* Choryak Design System — Sidebar */\n\n.ch-sidebar-layout {\n  display: grid;\n  grid-template-columns: minmax(0, var(--ch-sidebar-width, 264px)) minmax(0, 1fr);\n  gap: var(--ch-space-6);\n  align-items: start;\n  width: 100%;\n  min-width: 0;\n}\n\n.ch-sidebar {\n  display: flex;\n  flex-direction: column;\n  gap: var(--ch-space-4);\n  min-width: 0;\n  padding: var(--ch-space-4);\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-card);\n  background: var(--ch-color-surface);\n  box-shadow: var(--ch-shadow-sm);\n}\n\n.ch-sidebar__header {\n  display: flex;\n  align-items: center;\n  gap: var(--ch-space-3);\n  min-width: 0;\n}\n\n.ch-sidebar__title {\n  margin: 0;\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-md);\n  font-weight: var(--ch-weight-black);\n  line-height: var(--ch-leading-snug);\n  letter-spacing: var(--ch-tracking-tight);\n}\n\n.ch-sidebar__description {\n  margin: 0;\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-xs);\n  line-height: var(--ch-leading-normal);\n}\n\n.ch-sidebar__nav {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n}\n\n.ch-sidebar__section-label {\n  padding: var(--ch-space-2) var(--ch-space-3) var(--ch-space-1);\n  color: var(--ch-color-text-subtle);\n  font-size: var(--ch-text-2xs);\n  font-weight: var(--ch-weight-black);\n  letter-spacing: var(--ch-tracking-wide);\n  text-transform: uppercase;\n}\n\n.ch-sidebar__link {\n  display: flex;\n  align-items: center;\n  gap: var(--ch-space-2-5);\n  padding: var(--ch-space-2-5) var(--ch-space-3);\n  border-radius: var(--ch-radius-md);\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-sm);\n  font-weight: var(--ch-weight-bold);\n  line-height: var(--ch-leading-snug);\n  text-decoration: none;\n  transition:\n    color var(--ch-transition-fast),\n    background-color var(--ch-transition-fast);\n}\n\n.ch-sidebar__link:hover {\n  color: var(--ch-color-text);\n  background: var(--ch-color-soft);\n}\n\n.ch-sidebar__link:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-sidebar__link[aria-current=\"page\"],\n.ch-sidebar__link.is-active {\n  color: var(--ch-color-primary-emphasis);\n  background: var(--ch-color-primary-soft);\n  font-weight: var(--ch-weight-heavy);\n}\n\n.ch-sidebar__icon {\n  width: 1.25rem;\n  height: 1.25rem;\n  flex: none;\n}\n\n.ch-sidebar__footer {\n  margin-top: auto;\n  padding-top: var(--ch-space-3);\n  border-top: 1px solid var(--ch-color-border-subtle);\n}\n\n.ch-sidebar-main {\n  min-width: 0;\n}\n\n@media (max-width: 900px) {\n  .ch-sidebar-layout {\n    grid-template-columns: minmax(0, 1fr);\n    gap: var(--ch-space-4);\n  }\n\n  .ch-sidebar__nav {\n    flex-direction: row;\n    flex-wrap: wrap;\n    gap: var(--ch-space-1-5);\n  }\n\n  .ch-sidebar__link {\n    padding: var(--ch-space-2) var(--ch-space-3);\n    border-radius: var(--ch-radius-full);\n  }\n}\n",
+    "variants": "\n/* Choryak Design System — Sidebar variants */\n\n.ch-sidebar-layout--narrow {\n  --ch-sidebar-width: 220px;\n}\n\n.ch-sidebar-layout--wide {\n  --ch-sidebar-width: 320px;\n}\n\n.ch-sidebar-layout--right {\n  grid-template-columns: minmax(0, 1fr) minmax(0, var(--ch-sidebar-width, 264px));\n}\n\n.ch-sidebar-layout--right .ch-sidebar {\n  order: 2;\n}\n\n.ch-sidebar--sticky {\n  position: sticky;\n  top: var(--ch-space-4);\n}\n\n.ch-sidebar--compact {\n  gap: var(--ch-space-2);\n  padding: var(--ch-space-3);\n}\n\n.ch-sidebar--flat {\n  border-color: transparent;\n  background: transparent;\n  box-shadow: none;\n}\n\n.ch-sidebar--brand {\n  border-color: var(--ch-color-primary-border);\n  background: linear-gradient(\n    160deg,\n    var(--ch-color-primary),\n    var(--ch-color-primary-strong)\n  );\n  color: var(--ch-color-primary-contrast);\n}\n\n.ch-sidebar--brand .ch-sidebar__title,\n.ch-sidebar--brand .ch-sidebar__link,\n.ch-sidebar--brand .ch-sidebar__description,\n.ch-sidebar--brand .ch-sidebar__section-label {\n  color: var(--ch-color-primary-contrast);\n}\n\n.ch-sidebar--brand .ch-sidebar__link:hover {\n  background: rgba(255, 255, 255, 0.14);\n}\n\n.ch-sidebar--brand .ch-sidebar__link[aria-current=\"page\"],\n.ch-sidebar--brand .ch-sidebar__link.is-active {\n  color: var(--ch-color-primary);\n  background: #ffffff;\n}\n\n@media (max-width: 900px) {\n  .ch-sidebar-layout--right {\n    grid-template-columns: minmax(0, 1fr);\n  }\n\n  .ch-sidebar-layout--right .ch-sidebar {\n    order: 0;\n  }\n\n  .ch-sidebar--sticky {\n    position: static;\n  }\n}\n",
+    "classes": [
+      [
+        ".ch-sidebar-layout",
+        "Grid wrapper with sidebar and main column."
+      ],
+      [
+        ".ch-sidebar",
+        "Sidebar surface."
+      ],
+      [
+        ".ch-sidebar__header",
+        "Brand or heading block at the top."
+      ],
+      [
+        ".ch-sidebar__title",
+        "Sidebar heading."
+      ],
+      [
+        ".ch-sidebar__description",
+        "Optional muted line under the title."
+      ],
+      [
+        ".ch-sidebar__nav",
+        "Vertical navigation list."
+      ],
+      [
+        ".ch-sidebar__section-label",
+        "Small uppercase label for a group of links."
+      ],
+      [
+        ".ch-sidebar__link",
+        "Navigation link. Mark the active one with `aria-current=\"page\"`."
+      ],
+      [
+        ".ch-sidebar__icon",
+        "Optional inline icon."
+      ],
+      [
+        ".ch-sidebar__footer",
+        "Pinned bottom area."
+      ],
+      [
+        ".ch-sidebar-main",
+        "Main content column."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-sidebar-layout--narrow",
+        "220px sidebar."
+      ],
+      [
+        "(default)",
+        "264px sidebar."
+      ],
+      [
+        ".ch-sidebar-layout--wide",
+        "320px sidebar."
+      ],
+      [
+        ".ch-sidebar-layout--right",
+        "Sidebar on the right."
+      ],
+      [
+        ".ch-sidebar--sticky",
+        "Stays in view while the main column scrolls."
+      ],
+      [
+        ".ch-sidebar--compact",
+        "Tighter spacing."
+      ],
+      [
+        ".ch-sidebar--flat",
+        "No border or shadow."
+      ],
+      [
+        ".ch-sidebar--brand",
+        "Brand gradient sidebar with inverted colors."
+      ]
+    ],
+    "states": [
+      "Active link: `aria-current=\"page\"` or `.is-active`.",
+      "Hover: soft surface and stronger text.",
+      "Focus-visible: outline.",
+      "Brand variant: inverted link colors for contrast on blue."
+    ],
+    "responsive": "At 900px and below the layout becomes one column and the navigation turns into a wrapping row of pills. Sticky positioning is disabled in one-column mode.",
+    "a11y": [
+      "Wrap the sidebar links in `<nav aria-label=\"Sidebar\">`.",
+      "Set `aria-current=\"page\"` on the active link.",
+      "Use one `<h2>` for `.ch-sidebar__title` only when it fits the page outline; otherwise use a `<p>` styled as a title.",
+      "Keep the main content after the sidebar in DOM order so keyboard order matches the layout."
+    ],
+    "tokens": [
+      [
+        "--ch-sidebar-width",
+        "264px",
+        "Sidebar column width."
+      ],
+      [
+        "--ch-radius-card",
+        "1.625rem",
+        "Sidebar corner radius."
+      ]
+    ],
+    "example": "\n<div class=\"ch-sidebar-layout\">\n  <aside class=\"ch-sidebar\">\n    <header class=\"ch-sidebar__header\">\n      <span class=\"ch-avatar ch-avatar--sm\" aria-hidden=\"true\">Ч</span>\n      <div>\n        <p class=\"ch-sidebar__title\">Чоряк</p>\n        <p class=\"ch-sidebar__description\">School 12 · 7A</p>\n      </div>\n    </header>\n    <nav class=\"ch-sidebar__nav\" aria-label=\"Sidebar\">\n      <span class=\"ch-sidebar__section-label\">Workspace</span>\n      <a class=\"ch-sidebar__link\" href=\"#sidebar\" aria-current=\"page\">Calculator</a>\n      <a class=\"ch-sidebar__link\" href=\"#sidebar\">Percent</a>\n      <a class=\"ch-sidebar__link\" href=\"#sidebar\">Notes</a>\n      <a class=\"ch-sidebar__link\" href=\"#sidebar\">Calendar</a>\n    </nav>\n    <div class=\"ch-sidebar__footer\">\n      <a class=\"ch-sidebar__link\" href=\"#sidebar\">Settings</a>\n    </div>\n  </aside>\n  <main class=\"ch-sidebar-main\">\n    <div class=\"ch-card\">\n      <div class=\"ch-card__body\">Main content area</div>\n    </div>\n  </main>\n</div>\n"
+  },
+  {
+    "name": "navbar",
+    "title": "Navbar",
+    "desc": "Top navigation bar with brand, links, actions and a collapsible menu on small screens.",
+    "css": "\n/* Choryak Design System — Navbar */\n\n.ch-navbar {\n  position: relative;\n  z-index: 500;\n  width: 100%;\n  border-bottom: 1px solid var(--ch-color-border);\n  background: var(--ch-color-surface);\n  color: var(--ch-color-text);\n}\n\n.ch-navbar__inner {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--ch-space-4);\n  width: 100%;\n  max-width: var(--ch-container-width, var(--ch-container-lg));\n  min-height: 3.75rem;\n  margin-inline: auto;\n  padding-inline: var(--ch-gutter);\n}\n\n.ch-navbar__brand {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--ch-space-2);\n  min-width: 0;\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-md);\n  font-weight: var(--ch-weight-black);\n  letter-spacing: var(--ch-tracking-tight);\n  text-decoration: none;\n}\n\n.ch-navbar__brand-mark {\n  display: inline-grid;\n  place-items: center;\n  flex: none;\n  width: 2rem;\n  height: 2rem;\n  border-radius: 0.65rem;\n  background: linear-gradient(\n    135deg,\n    var(--ch-color-primary),\n    var(--ch-color-accent)\n  );\n  color: #ffffff;\n  font-size: var(--ch-text-sm);\n  font-weight: var(--ch-weight-black);\n}\n\n.ch-navbar__menu {\n  display: flex;\n  align-items: center;\n  gap: var(--ch-space-1-5);\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n.ch-navbar__link {\n  display: inline-flex;\n  align-items: center;\n  gap: var(--ch-space-1-5);\n  padding: var(--ch-space-2) var(--ch-space-3);\n  border-radius: var(--ch-radius-full);\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-sm);\n  font-weight: var(--ch-weight-bold);\n  line-height: var(--ch-leading-snug);\n  text-decoration: none;\n  white-space: nowrap;\n  transition:\n    color var(--ch-transition-fast),\n    background-color var(--ch-transition-fast);\n}\n\n.ch-navbar__link:hover {\n  color: var(--ch-color-text);\n  background: var(--ch-color-soft);\n}\n\n.ch-navbar__link:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-navbar__link[aria-current=\"page\"],\n.ch-navbar__link.is-active {\n  color: var(--ch-color-primary-emphasis);\n  background: var(--ch-color-primary-soft);\n  font-weight: var(--ch-weight-heavy);\n}\n\n.ch-navbar__actions {\n  display: flex;\n  align-items: center;\n  gap: var(--ch-space-2);\n  flex: none;\n}\n\n.ch-navbar__toggle {\n  display: none;\n  place-items: center;\n  width: 2.5rem;\n  height: 2.5rem;\n  padding: 0;\n  border: 1px solid var(--ch-color-border);\n  border-radius: 50%;\n  background: var(--ch-color-surface);\n  color: var(--ch-color-text);\n  cursor: pointer;\n}\n\n.ch-navbar__toggle:hover {\n  background: var(--ch-color-soft);\n}\n\n.ch-navbar__toggle:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-navbar__toggle-line {\n  display: block;\n  width: 1rem;\n  height: 2px;\n  margin: 2px 0;\n  border-radius: 2px;\n  background: currentColor;\n}\n\n@media (max-width: 768px) {\n  .ch-navbar__toggle {\n    display: inline-grid;\n  }\n\n  .ch-navbar__menu {\n    position: absolute;\n    top: 100%;\n    right: 0;\n    left: 0;\n    display: none;\n    flex-direction: column;\n    align-items: stretch;\n    gap: var(--ch-space-1);\n    padding: var(--ch-space-3) var(--ch-gutter) var(--ch-space-4);\n    border-bottom: 1px solid var(--ch-color-border);\n    background: var(--ch-color-surface-elevated);\n    box-shadow: var(--ch-shadow-lg);\n  }\n\n  .ch-navbar.is-open .ch-navbar__menu,\n  .ch-navbar__menu.is-open {\n    display: flex;\n  }\n\n  .ch-navbar__link {\n    width: 100%;\n    padding: var(--ch-space-3);\n    border-radius: var(--ch-radius-md);\n    font-size: var(--ch-text-base);\n  }\n}\n",
+    "variants": "\n/* Choryak Design System — Navbar variants */\n\n.ch-navbar--sticky {\n  position: sticky;\n  top: 0;\n  -webkit-backdrop-filter: blur(var(--ch-blur-md));\n  backdrop-filter: blur(var(--ch-blur-md));\n}\n\n.ch-navbar--transparent {\n  border-bottom-color: transparent;\n  background: transparent;\n}\n\n.ch-navbar--brand {\n  border-bottom-color: transparent;\n  background: linear-gradient(\n    120deg,\n    var(--ch-color-primary),\n    var(--ch-color-primary-strong)\n  );\n  color: var(--ch-color-primary-contrast);\n}\n\n.ch-navbar--brand .ch-navbar__brand,\n.ch-navbar--brand .ch-navbar__link {\n  color: var(--ch-color-primary-contrast);\n}\n\n.ch-navbar--brand .ch-navbar__link:hover {\n  background: rgba(255, 255, 255, 0.14);\n}\n\n.ch-navbar--brand .ch-navbar__link[aria-current=\"page\"],\n.ch-navbar--brand .ch-navbar__link.is-active {\n  color: var(--ch-color-primary);\n  background: #ffffff;\n}\n\n.ch-navbar--compact .ch-navbar__inner {\n  min-height: 3rem;\n}\n\n.ch-navbar--centered .ch-navbar__menu {\n  position: absolute;\n  left: 50%;\n  transform: translateX(-50%);\n}\n\n@media (max-width: 768px) {\n  .ch-navbar--centered .ch-navbar__menu {\n    position: absolute;\n    left: 0;\n    transform: none;\n  }\n}\n",
+    "classes": [
+      [
+        ".ch-navbar",
+        "Header bar. Add `.is-open` to show the mobile menu."
+      ],
+      [
+        ".ch-navbar__inner",
+        "Centered content row."
+      ],
+      [
+        ".ch-navbar__brand",
+        "Brand link."
+      ],
+      [
+        ".ch-navbar__brand-mark",
+        "Small square logo mark."
+      ],
+      [
+        ".ch-navbar__menu",
+        "List of navigation links."
+      ],
+      [
+        ".ch-navbar__link",
+        "One navigation link."
+      ],
+      [
+        ".ch-navbar__actions",
+        "Right-side action group."
+      ],
+      [
+        ".ch-navbar__toggle",
+        "Menu button shown on small screens."
+      ],
+      [
+        ".ch-navbar__toggle-line",
+        "One bar of the hamburger icon."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-navbar--sticky",
+        "Sticks to the top with a blurred surface."
+      ],
+      [
+        ".ch-navbar--transparent",
+        "No border and transparent background."
+      ],
+      [
+        ".ch-navbar--brand",
+        "Brand gradient bar with inverted colors."
+      ],
+      [
+        ".ch-navbar--compact",
+        "48px bar height."
+      ],
+      [
+        ".ch-navbar--centered",
+        "Centers the menu on desktop."
+      ]
+    ],
+    "states": [
+      "Active link: `aria-current=\"page\"` or `.is-active`.",
+      "Hover: soft background.",
+      "Focus-visible: outline on links and toggle.",
+      "Mobile menu closed: menu has `display: none`; open: `.ch-navbar.is-open` or `.ch-navbar__menu.is-open`."
+    ],
+    "responsive": "At 768px and below the links move into a dropdown panel below the bar and the toggle button appears. Toggle `aria-expanded` and `.is-open` from a small script.",
+    "a11y": [
+      "Use `<header>` with `<nav aria-label=\"Main\">`.",
+      "The toggle button needs `aria-expanded=\"false|true\"` and `aria-controls` pointing at the menu `id`.",
+      "Keep the menu in the DOM order right after the toggle.",
+      "Set `aria-current=\"page\"` on the active link."
+    ],
+    "tokens": [
+      [
+        "--ch-container-width",
+        "1120px",
+        "Max content width."
+      ],
+      [
+        "--ch-gutter",
+        "clamp(1rem, 4vw, 2rem)",
+        "Horizontal padding."
+      ],
+      [
+        "--ch-blur-md",
+        "16px",
+        "Blur for sticky variant."
+      ]
+    ],
+    "notes": "The CSS shows and hides the mobile menu. Add a few lines of JavaScript to toggle `.is-open` and `aria-expanded` on `.ch-navbar__toggle` click.",
+    "example": "\n<header class=\"ch-navbar\">\n  <div class=\"ch-navbar__inner\">\n    <a class=\"ch-navbar__brand\" href=\"#navbar\"><span class=\"ch-navbar__brand-mark\" aria-hidden=\"true\">Ч</span>Choryak</a>\n    <nav aria-label=\"Main\">\n      <ul class=\"ch-navbar__menu\" id=\"ch-navbar-demo-menu\">\n        <li><a class=\"ch-navbar__link\" href=\"#navbar\" aria-current=\"page\">Home</a></li>\n        <li><a class=\"ch-navbar__link\" href=\"#navbar\">Components</a></li>\n        <li><a class=\"ch-navbar__link\" href=\"#navbar\">Docs</a></li>\n      </ul>\n    </nav>\n    <div class=\"ch-navbar__actions\">\n      <a class=\"ch-button ch-button--sm\" href=\"#navbar\">Get started</a>\n      <button class=\"ch-navbar__toggle\" type=\"button\" aria-label=\"Open menu\" aria-expanded=\"false\" aria-controls=\"ch-navbar-demo-menu\">\n        <span class=\"ch-navbar__toggle-line\"></span>\n        <span class=\"ch-navbar__toggle-line\"></span>\n        <span class=\"ch-navbar__toggle-line\"></span>\n      </button>\n    </div>\n  </div>\n</header>\n"
+  },
+  {
+    "name": "calendar",
+    "title": "Calendar",
+    "desc": "Month calendar grid with weekday labels, navigation controls, today, selected and disabled days.",
+    "css": "\n/* Choryak Design System — Calendar */\n\n.ch-calendar {\n  --ch-calendar-cell: 2.375rem;\n\n  width: 100%;\n  max-width: 26rem;\n  padding: var(--ch-space-4);\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-card);\n  background: linear-gradient(\n    180deg,\n    var(--ch-color-surface),\n    var(--ch-color-surface-2)\n  );\n  color: var(--ch-color-text);\n  box-shadow: var(--ch-shadow-md);\n}\n\n.ch-calendar__header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--ch-space-2);\n  margin-bottom: var(--ch-space-3);\n}\n\n.ch-calendar__title {\n  margin: 0;\n  font-size: var(--ch-text-md);\n  font-weight: var(--ch-weight-black);\n  line-height: var(--ch-leading-snug);\n  letter-spacing: var(--ch-tracking-tight);\n}\n\n.ch-calendar__nav {\n  display: flex;\n  align-items: center;\n  gap: var(--ch-space-1);\n}\n\n.ch-calendar__nav-button {\n  display: inline-grid;\n  place-items: center;\n  width: 2rem;\n  height: 2rem;\n  padding: 0;\n  border: 1px solid var(--ch-color-border);\n  border-radius: 50%;\n  background: var(--ch-color-surface);\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-md);\n  line-height: 1;\n  cursor: pointer;\n  transition: background-color var(--ch-transition-fast);\n}\n\n.ch-calendar__nav-button:hover {\n  background: var(--ch-color-soft);\n}\n\n.ch-calendar__nav-button:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-calendar__weekdays,\n.ch-calendar__grid {\n  display: grid;\n  grid-template-columns: repeat(7, minmax(0, 1fr));\n  gap: var(--ch-space-1);\n}\n\n.ch-calendar__weekdays {\n  margin-bottom: var(--ch-space-1);\n}\n\n.ch-calendar__weekday {\n  display: grid;\n  place-items: center;\n  height: 1.75rem;\n  color: var(--ch-color-text-subtle);\n  font-size: var(--ch-text-2xs);\n  font-weight: var(--ch-weight-heavy);\n  letter-spacing: var(--ch-tracking-wide);\n  text-transform: uppercase;\n}\n\n.ch-calendar__day {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 100%;\n  min-height: var(--ch-calendar-cell);\n  padding: 0;\n  border: 0;\n  border-radius: var(--ch-radius-full);\n  background: transparent;\n  color: var(--ch-color-text);\n  font-family: inherit;\n  font-size: var(--ch-text-sm);\n  font-weight: var(--ch-weight-semibold);\n  font-variant-numeric: tabular-nums;\n  line-height: 1;\n  cursor: pointer;\n  transition:\n    background-color var(--ch-transition-fast),\n    color var(--ch-transition-fast),\n    box-shadow var(--ch-transition-fast);\n}\n\n.ch-calendar__day:hover {\n  background: var(--ch-color-soft);\n}\n\n.ch-calendar__day:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-calendar__day[aria-current=\"date\"],\n.ch-calendar__day--today {\n  color: var(--ch-color-primary-emphasis);\n  box-shadow: inset 0 0 0 1.5px var(--ch-color-primary);\n  font-weight: var(--ch-weight-heavy);\n}\n\n.ch-calendar__day[aria-selected=\"true\"],\n.ch-calendar__day--selected {\n  color: var(--ch-color-primary-contrast);\n  background: var(--ch-color-primary);\n  box-shadow: var(--ch-shadow-brand);\n  font-weight: var(--ch-weight-heavy);\n}\n\n.ch-calendar__day:disabled,\n.ch-calendar__day--outside {\n  color: var(--ch-color-text-subtle);\n  opacity: 0.45;\n}\n\n.ch-calendar__day:disabled {\n  cursor: not-allowed;\n}\n\n.ch-calendar__empty {\n  min-height: var(--ch-calendar-cell);\n}\n\n.ch-calendar__footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: var(--ch-space-2);\n  margin-top: var(--ch-space-3);\n  padding-top: var(--ch-space-3);\n  border-top: 1px solid var(--ch-color-border-subtle);\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-xs);\n}\n",
+    "variants": "\n/* Choryak Design System — Calendar variants */\n\n.ch-calendar--compact {\n  --ch-calendar-cell: 1.875rem;\n  padding: var(--ch-space-3);\n}\n\n.ch-calendar--compact .ch-calendar__day {\n  font-size: var(--ch-text-xs);\n}\n\n.ch-calendar--wide {\n  max-width: none;\n}\n\n.ch-calendar--flat {\n  box-shadow: none;\n}\n\n.ch-calendar--brand .ch-calendar__day[aria-selected=\"true\"],\n.ch-calendar--brand .ch-calendar__day--selected {\n  background: var(--ch-color-accent);\n  box-shadow: 0 10px 22px rgba(6, 182, 212, 0.28);\n}\n\n.ch-calendar--range .ch-calendar__day--in-range {\n  background: var(--ch-color-primary-soft);\n  color: var(--ch-color-primary-emphasis);\n  border-radius: 0;\n}\n",
+    "classes": [
+      [
+        ".ch-calendar",
+        "Calendar surface."
+      ],
+      [
+        ".ch-calendar__header",
+        "Month title row."
+      ],
+      [
+        ".ch-calendar__title",
+        "Month and year label."
+      ],
+      [
+        ".ch-calendar__nav",
+        "Group for previous and next buttons."
+      ],
+      [
+        ".ch-calendar__nav-button",
+        "Round previous or next button."
+      ],
+      [
+        ".ch-calendar__weekdays",
+        "Seven-column weekday header grid."
+      ],
+      [
+        ".ch-calendar__weekday",
+        "One weekday abbreviation."
+      ],
+      [
+        ".ch-calendar__grid",
+        "Seven-column day grid."
+      ],
+      [
+        ".ch-calendar__day",
+        "Day button. Use `aria-selected`, `aria-current=\"date\"` and `disabled`."
+      ],
+      [
+        ".ch-calendar__empty",
+        "Leading or trailing blank cell."
+      ],
+      [
+        ".ch-calendar__footer",
+        "Optional summary row."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-calendar--compact",
+        "Smaller cells and padding."
+      ],
+      [
+        ".ch-calendar--wide",
+        "Removes the 26rem max width."
+      ],
+      [
+        ".ch-calendar--flat",
+        "No shadow."
+      ],
+      [
+        ".ch-calendar--brand",
+        "Cyan accent for the selected day."
+      ],
+      [
+        ".ch-calendar__day--in-range",
+        "Marks days inside a selected range."
+      ]
+    ],
+    "states": [
+      "Default day and hover (soft background).",
+      "Today: `aria-current=\"date\"` or `.ch-calendar__day--today` draws a focus ring.",
+      "Selected: `aria-selected=\"true\"` or `.ch-calendar__day--selected` fills brand blue.",
+      "Outside month: `.ch-calendar__day--outside` is dimmed.",
+      "Disabled: `disabled` removes interaction and dims the day.",
+      "Focus-visible: outline around the day."
+    ],
+    "responsive": "The grid has seven equal columns and stretches up to 26rem. Use `.ch-calendar--compact` below 360px if days feel tight.",
+    "a11y": [
+      "Wrap the day buttons in a grid or table with an accessible label for the month.",
+      "Use `aria-current=\"date\"` for today and `aria-selected=\"true\"` for the chosen day (or `aria-pressed`).",
+      "Each day button needs an accessible date, for example `aria-label=\"15 January 2026\"`.",
+      "Implement arrow-key navigation between days and announce month changes with `aria-live=\"polite\"` on `.ch-calendar__title`."
+    ],
+    "tokens": [
+      [
+        "--ch-calendar-cell",
+        "2.375rem",
+        "Minimum day cell height."
+      ],
+      [
+        "--ch-radius-card",
+        "1.625rem",
+        "Calendar corner radius."
+      ],
+      [
+        "--ch-color-primary",
+        "theme value",
+        "Selected day fill."
+      ]
+    ],
+    "example": "\n<div class=\"ch-calendar\">\n  <div class=\"ch-calendar__header\">\n    <h2 class=\"ch-calendar__title\" aria-live=\"polite\">January 2026</h2>\n    <div class=\"ch-calendar__nav\">\n      <button class=\"ch-calendar__nav-button\" type=\"button\" aria-label=\"Previous month\">‹</button>\n      <button class=\"ch-calendar__nav-button\" type=\"button\" aria-label=\"Next month\">›</button>\n    </div>\n  </div>\n  <div class=\"ch-calendar__weekdays\" aria-hidden=\"true\">\n    <span class=\"ch-calendar__weekday\">Mon</span>\n    <span class=\"ch-calendar__weekday\">Tue</span>\n    <span class=\"ch-calendar__weekday\">Wed</span>\n    <span class=\"ch-calendar__weekday\">Thu</span>\n    <span class=\"ch-calendar__weekday\">Fri</span>\n    <span class=\"ch-calendar__weekday\">Sat</span>\n    <span class=\"ch-calendar__weekday\">Sun</span>\n  </div>\n  <div class=\"ch-calendar__grid\" role=\"grid\" aria-label=\"January 2026\">\n    <span class=\"ch-calendar__empty\" aria-hidden=\"true\"></span>\n    <span class=\"ch-calendar__empty\" aria-hidden=\"true\"></span>\n    <span class=\"ch-calendar__empty\" aria-hidden=\"true\"></span>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"1 January 2026\">1</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"2 January 2026\">2</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"3 January 2026\">3</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"4 January 2026\">4</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"5 January 2026\">5</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"6 January 2026\">6</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"7 January 2026\">7</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"8 January 2026\">8</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"9 January 2026\">9</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"10 January 2026\">10</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"11 January 2026\">11</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"12 January 2026\">12</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"13 January 2026\">13</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"14 January 2026\">14</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"15 January 2026\" aria-selected=\"true\">15</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"16 January 2026\" aria-current=\"date\">16</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"17 January 2026\">17</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"18 January 2026\">18</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"19 January 2026\">19</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"20 January 2026\">20</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"21 January 2026\">21</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"22 January 2026\">22</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"23 January 2026\">23</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"24 January 2026\">24</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"25 January 2026\">25</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"26 January 2026\">26</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"27 January 2026\">27</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"28 January 2026\">28</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"29 January 2026\">29</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"30 January 2026\">30</button>\n    <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"31 January 2026\">31</button>\n  </div>\n</div>\n"
+  },
+  {
+    "name": "date-picker",
+    "title": "Date picker",
+    "desc": "Text input paired with a calendar panel. The panel opens on focus-within or when `.is-open` is added.",
+    "requires": [
+      "calendar"
+    ],
+    "requires_note": "Load `components/calendar/calendar.css` (plus its variants) before `date-picker.css`. The merged `dist/components/date-picker.css` already includes the calendar styles.",
+    "css": "\n/* Choryak Design System — Date picker\n   Requires calendar component styles. */\n\n.ch-date-picker {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  gap: var(--ch-space-1-5);\n  min-width: 0;\n}\n\n.ch-date-picker__control {\n  position: relative;\n  display: flex;\n  align-items: center;\n  min-width: 0;\n}\n\n.ch-date-picker__control .ch-input {\n  padding-right: 2.875rem;\n}\n\n.ch-date-picker__toggle {\n  position: absolute;\n  top: 50%;\n  right: 0.375rem;\n  display: inline-grid;\n  place-items: center;\n  width: 2rem;\n  height: 2rem;\n  padding: 0;\n  border: 0;\n  border-radius: 50%;\n  background: transparent;\n  color: var(--ch-color-text-muted);\n  cursor: pointer;\n  transform: translateY(-50%);\n  transition:\n    background-color var(--ch-transition-fast),\n    color var(--ch-transition-fast);\n}\n\n.ch-date-picker__toggle:hover {\n  background: var(--ch-color-soft);\n  color: var(--ch-color-text);\n}\n\n.ch-date-picker__toggle:focus-visible {\n  outline: 2px solid var(--ch-color-focus-ring);\n  outline-offset: 2px;\n}\n\n.ch-date-picker__toggle svg {\n  width: 1.15rem;\n  height: 1.15rem;\n}\n\n.ch-date-picker__panel {\n  position: absolute;\n  top: calc(100% + var(--ch-space-2));\n  left: 0;\n  z-index: 300;\n  display: none;\n  width: min(22rem, calc(100vw - 2rem));\n  max-width: 100%;\n  padding: var(--ch-space-2);\n  border: 1px solid var(--ch-color-border);\n  border-radius: var(--ch-radius-card);\n  background: var(--ch-color-surface-elevated);\n  box-shadow: var(--ch-shadow-lg);\n}\n\n.ch-date-picker:focus-within .ch-date-picker__panel,\n.ch-date-picker.is-open .ch-date-picker__panel,\n.ch-date-picker__panel.is-open {\n  display: block;\n}\n\n.ch-date-picker__panel .ch-calendar {\n  max-width: none;\n  border: 0;\n  background: transparent;\n  box-shadow: none;\n}\n\n.ch-date-picker__actions {\n  display: flex;\n  justify-content: flex-end;\n  gap: var(--ch-space-2);\n  padding: var(--ch-space-2) var(--ch-space-1) var(--ch-space-1);\n}\n",
+    "classes": [
+      [
+        ".ch-date-picker",
+        "Root wrapper. Add `.is-open` to pin the panel open."
+      ],
+      [
+        ".ch-date-picker__control",
+        "Positions the toggle button over the input."
+      ],
+      [
+        ".ch-date-picker__toggle",
+        "Calendar icon button next to the input. Add `aria-label`."
+      ],
+      [
+        ".ch-date-picker__panel",
+        "Floating panel that holds a `.ch-calendar`."
+      ],
+      [
+        ".ch-date-picker__actions",
+        "Optional row for Clear and Apply buttons."
+      ]
+    ],
+    "states": [
+      "Closed: panel is hidden.",
+      "Open: focus within the wrapper (keyboard or mouse) or `.is-open`.",
+      "Selected day: comes from `.ch-calendar` states.",
+      "Disabled: use the `disabled` attribute on the input and toggle."
+    ],
+    "responsive": "The panel is capped to the viewport width minus 2rem and stays inside the wrapper. Use it inside forms with enough surrounding space.",
+    "a11y": [
+      "Connect the label to the input; the toggle button needs `aria-label=\"Open calendar\"` and `aria-expanded`.",
+      "Use the calendar component's ARIA guidance for the day grid.",
+      "Keep a plain date format hint such as `YYYY-MM-DD` in the label or placeholder.",
+      "Close the panel on Escape and after a date is chosen when you add JavaScript."
+    ],
+    "tokens": [
+      [
+        "--ch-radius-card",
+        "1.625rem",
+        "Panel corner radius."
+      ],
+      [
+        "--ch-shadow-lg",
+        "0 24px 60px rgba(15, 23, 42, 0.08)",
+        "Panel shadow."
+      ]
+    ],
+    "notes": "This example uses the `:focus-within` rule plus `.is-open` so the calendar is visible right away. In production, toggle `.is-open` and `aria-expanded` from a script and close the panel after selection.",
+    "example": "\n<div class=\"ch-date-picker is-open\">\n  <label class=\"ch-field__label\" for=\"ch-date-picker-demo\">Exam date</label>\n  <div class=\"ch-date-picker__control\">\n    <input class=\"ch-input\" id=\"ch-date-picker-demo\" type=\"text\" value=\"2026-01-15\" placeholder=\"YYYY-MM-DD\" aria-haspopup=\"dialog\" aria-expanded=\"true\" />\n    <button class=\"ch-date-picker__toggle\" type=\"button\" aria-label=\"Open calendar\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M8 3v4M16 3v4M3 10h18\"/></svg>\n    </button>\n  </div>\n  <div class=\"ch-date-picker__panel\">\n    <div class=\"ch-calendar ch-calendar--compact\">\n      <div class=\"ch-calendar__header\">\n        <h2 class=\"ch-calendar__title\">January 2026</h2>\n        <div class=\"ch-calendar__nav\">\n          <button class=\"ch-calendar__nav-button\" type=\"button\" aria-label=\"Previous month\">‹</button>\n          <button class=\"ch-calendar__nav-button\" type=\"button\" aria-label=\"Next month\">›</button>\n        </div>\n      </div>\n      <div class=\"ch-calendar__weekdays\" aria-hidden=\"true\">\n        <span class=\"ch-calendar__weekday\">Mo</span><span class=\"ch-calendar__weekday\">Tu</span><span class=\"ch-calendar__weekday\">We</span><span class=\"ch-calendar__weekday\">Th</span><span class=\"ch-calendar__weekday\">Fr</span><span class=\"ch-calendar__weekday\">Sa</span><span class=\"ch-calendar__weekday\">Su</span>\n      </div>\n      <div class=\"ch-calendar__grid\" role=\"grid\" aria-label=\"January 2026\">\n        <span class=\"ch-calendar__empty\" aria-hidden=\"true\"></span>\n        <span class=\"ch-calendar__empty\" aria-hidden=\"true\"></span>\n        <span class=\"ch-calendar__empty\" aria-hidden=\"true\"></span>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"1 January 2026\">1</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"2 January 2026\">2</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"3 January 2026\">3</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"4 January 2026\">4</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"5 January 2026\">5</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"6 January 2026\">6</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"7 January 2026\">7</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"8 January 2026\">8</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"9 January 2026\">9</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"10 January 2026\">10</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"11 January 2026\">11</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"12 January 2026\">12</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"13 January 2026\">13</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"14 January 2026\">14</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"15 January 2026\" aria-selected=\"true\">15</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"16 January 2026\" aria-current=\"date\">16</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"17 January 2026\">17</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"18 January 2026\">18</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"19 January 2026\">19</button>\n        <button class=\"ch-calendar__day\" type=\"button\" aria-label=\"20 January 2026\">20</button>\n      </div>\n      <div class=\"ch-calendar__footer\">Selected: 15 January 2026</div>\n    </div>\n  </div>\n</div>\n"
+  },
+  {
+    "name": "empty-state",
+    "title": "Empty state",
+    "desc": "Friendly placeholder for empty lists, search results and first-run screens, with optional icon, title, text and actions.",
+    "css": "\n/* Choryak Design System — Empty state */\n\n.ch-empty-state {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: var(--ch-space-3);\n  width: 100%;\n  padding: var(--ch-space-8) var(--ch-space-4);\n  color: var(--ch-color-text-muted);\n  text-align: center;\n}\n\n.ch-empty-state__icon {\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 5rem;\n  height: 5rem;\n  overflow: hidden;\n  border-radius: var(--ch-radius-lg);\n  background: var(--ch-color-primary-soft);\n  color: var(--ch-color-primary);\n  font-size: 1.75rem;\n  line-height: 1;\n}\n\n.ch-empty-state__icon img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n}\n\n.ch-empty-state__title {\n  margin: 0;\n  color: var(--ch-color-text);\n  font-size: var(--ch-text-lg);\n  font-weight: var(--ch-weight-black);\n  line-height: var(--ch-leading-snug);\n  letter-spacing: var(--ch-tracking-tight);\n}\n\n.ch-empty-state__description {\n  max-width: 32rem;\n  margin: 0;\n  color: var(--ch-color-text-muted);\n  font-size: var(--ch-text-sm);\n  line-height: var(--ch-leading-normal);\n}\n\n.ch-empty-state__actions {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: var(--ch-space-2);\n  margin-top: var(--ch-space-1);\n}\n",
+    "variants": "\n/* Choryak Design System — Empty state variants */\n\n.ch-empty-state--compact {\n  gap: var(--ch-space-2);\n  padding: var(--ch-space-5) var(--ch-space-3);\n}\n\n.ch-empty-state--compact .ch-empty-state__icon {\n  width: 3.5rem;\n  height: 3.5rem;\n  font-size: 1.25rem;\n}\n\n.ch-empty-state--compact .ch-empty-state__title {\n  font-size: var(--ch-text-md);\n}\n\n.ch-empty-state--card {\n  border: 1px dashed var(--ch-color-border-strong);\n  border-radius: var(--ch-radius-card);\n  background: linear-gradient(\n    180deg,\n    var(--ch-color-surface),\n    var(--ch-color-surface-2)\n  );\n}\n\n.ch-empty-state--inline {\n  flex-direction: row;\n  align-items: center;\n  justify-content: flex-start;\n  gap: var(--ch-space-4);\n  text-align: left;\n}\n\n.ch-empty-state--inline .ch-empty-state__actions {\n  margin-top: 0;\n  margin-left: auto;\n  justify-content: flex-end;\n}\n\n.ch-empty-state--brand .ch-empty-state__icon {\n  background: linear-gradient(\n    135deg,\n    var(--ch-color-primary),\n    var(--ch-color-accent)\n  );\n  color: #ffffff;\n}\n\n@media (max-width: 640px) {\n  .ch-empty-state--inline {\n    flex-direction: column;\n    text-align: center;\n  }\n\n  .ch-empty-state--inline .ch-empty-state__actions {\n    margin-left: 0;\n    justify-content: center;\n  }\n}\n",
+    "classes": [
+      [
+        ".ch-empty-state",
+        "Centered empty state block."
+      ],
+      [
+        ".ch-empty-state__icon",
+        "Illustration or icon box. Can contain an `<img>` or inline SVG."
+      ],
+      [
+        ".ch-empty-state__title",
+        "Short heading, usually an `<h3>`."
+      ],
+      [
+        ".ch-empty-state__description",
+        "One or two lines that explain what to do next."
+      ],
+      [
+        ".ch-empty-state__actions",
+        "Row of buttons or links."
+      ]
+    ],
+    "variant_docs": [
+      [
+        ".ch-empty-state--compact",
+        "Smaller icon and padding for dense panels."
+      ],
+      [
+        ".ch-empty-state--card",
+        "Dashed border and surface background."
+      ],
+      [
+        ".ch-empty-state--inline",
+        "Horizontal layout on desktop, centered on mobile."
+      ],
+      [
+        ".ch-empty-state--brand",
+        "Brand gradient icon background."
+      ]
+    ],
+    "states": [
+      "Static element. Hide it when content arrives and show the list instead.",
+      "Actions wrap on narrow screens."
+    ],
+    "responsive": "The inline variant becomes vertical at 640px and below.",
+    "a11y": [
+      "Use a heading for `.ch-empty-state__title` that fits the page outline.",
+      "Mark decorative illustrations with `alt=\"\"` and `aria-hidden=\"true\"`.",
+      "Give the user a clear next step with one primary action.",
+      "If the empty state appears after a search or filter, announce the result count in a polite live region."
+    ],
+    "tokens": [
+      [
+        "--ch-radius-card",
+        "1.625rem",
+        "Card variant radius."
+      ],
+      [
+        "--ch-color-primary-soft",
+        "theme value",
+        "Icon background."
+      ]
+    ],
+    "notes": "Quarter27 adds `.ch-empty-state` to its existing `.empty` containers. The legacy page rules set the final row layout, border and spacing.",
+    "example": "\n<div class=\"ch-empty-state ch-empty-state--card\">\n  <span class=\"ch-empty-state__icon\" aria-hidden=\"true\">✎</span>\n  <h2 class=\"ch-empty-state__title\">No grades yet</h2>\n  <p class=\"ch-empty-state__description\">Enter the first grade with the keypad. The quarter result will appear here.</p>\n  <div class=\"ch-empty-state__actions\">\n    <button class=\"ch-button\" type=\"button\">Add grade</button>\n    <button class=\"ch-button ch-button--ghost\" type=\"button\">How it works</button>\n  </div>\n</div>\n<div class=\"ch-empty-state ch-empty-state--compact ch-empty-state--inline\">\n  <span class=\"ch-empty-state__icon ch-empty-state--brand\" aria-hidden=\"true\">✓</span>\n  <div>\n    <h3 class=\"ch-empty-state__title\">All tasks done</h3>\n    <p class=\"ch-empty-state__description\">Nothing needs your attention today.</p>\n  </div>\n  <div class=\"ch-empty-state__actions\">\n    <button class=\"ch-button ch-button--sm ch-button--secondary\" type=\"button\">View archive</button>\n  </div>\n</div>\n"
+  }
+]

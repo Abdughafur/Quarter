@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Switch</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Switch</h1>
+        <p class="ch-text-muted">Instant on/off toggle for settings. The checked state turns the track brand blue.</p>
+      </header>
+      <div class="ch-stack ch-stack--sm">
+  <label class="ch-switch">
+    <input class="ch-switch__input" type="checkbox" role="switch" checked />
+    <span class="ch-switch__track" aria-hidden="true"><span class="ch-switch__thumb"></span></span>
+    <span class="ch-switch__label">Sound effects</span>
+  </label>
+  <label class="ch-switch">
+    <input class="ch-switch__input" type="checkbox" role="switch" />
+    <span class="ch-switch__track" aria-hidden="true"><span class="ch-switch__thumb"></span></span>
+    <span class="ch-switch__label">Vibration</span>
+  </label>
+  <label class="ch-switch ch-switch--sm">
+    <input class="ch-switch__input" type="checkbox" role="switch" checked />
+    <span class="ch-switch__track" aria-hidden="true"><span class="ch-switch__thumb"></span></span>
+    <span class="ch-switch__label">Small switch</span>
+  </label>
+  <label class="ch-switch ch-switch--between">
+    <span class="ch-switch__label">Full row layout<span class="ch-switch__description">Label on the left, control on the right.</span></span>
+    <input class="ch-switch__input" type="checkbox" role="switch" checked />
+    <span class="ch-switch__track" aria-hidden="true"><span class="ch-switch__thumb"></span></span>
+  </label>
+  <label class="ch-switch">
+    <input class="ch-switch__input" type="checkbox" role="switch" disabled />
+    <span class="ch-switch__track" aria-hidden="true"><span class="ch-switch__thumb"></span></span>
+    <span class="ch-switch__label">Disabled</span>
+  </label>
+</div>
+    </main>
+  </body>
+</html>

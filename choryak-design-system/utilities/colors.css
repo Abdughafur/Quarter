@@ -1,0 +1,40 @@
+/* Choryak Design System — semantic color utilities */
+
+.ch-text-primary { color: var(--ch-color-primary); }
+.ch-text-default { color: var(--ch-color-text); }
+.ch-text-muted { color: var(--ch-color-text-muted); }
+.ch-text-subtle { color: var(--ch-color-text-subtle); }
+.ch-text-inverse { color: var(--ch-color-text-inverse); }
+.ch-text-success { color: var(--ch-color-success); }
+.ch-text-warning { color: var(--ch-color-warning); }
+.ch-text-danger { color: var(--ch-color-danger); }
+.ch-text-info { color: var(--ch-color-info); }
+
+.ch-bg-page { background-color: var(--ch-color-bg); }
+.ch-bg-surface { background-color: var(--ch-color-surface); }
+.ch-bg-surface-2 { background-color: var(--ch-color-surface-2); }
+.ch-bg-elevated { background-color: var(--ch-color-surface-elevated); }
+.ch-bg-inset { background-color: var(--ch-color-surface-inset); }
+.ch-bg-primary { background-color: var(--ch-color-primary); color: var(--ch-color-primary-contrast); }
+.ch-bg-primary-soft { background-color: var(--ch-color-primary-soft); }
+.ch-bg-success-soft { background-color: var(--ch-color-success-soft); }
+.ch-bg-warning-soft { background-color: var(--ch-color-warning-soft); }
+.ch-bg-danger-soft { background-color: var(--ch-color-danger-soft); }
+.ch-bg-info-soft { background-color: var(--ch-color-info-soft); }
+
+.ch-border { border: 1px solid var(--ch-color-border); }
+.ch-border-strong { border: 1px solid var(--ch-color-border-strong); }
+.ch-border-primary { border: 1px solid var(--ch-color-primary-border); }
+.ch-border-0 { border: 0; }
+
+.ch-radius-none { border-radius: var(--ch-radius-none); }
+.ch-radius-sm { border-radius: var(--ch-radius-sm); }
+.ch-radius-md { border-radius: var(--ch-radius-md); }
+.ch-radius-lg { border-radius: var(--ch-radius-lg); }
+.ch-radius-xl { border-radius: var(--ch-radius-xl); }
+.ch-radius-full { border-radius: var(--ch-radius-full); }
+
+.ch-shadow-none { box-shadow: none; }
+.ch-shadow-sm { box-shadow: var(--ch-shadow-sm); }
+.ch-shadow-md { box-shadow: var(--ch-shadow-md); }
+.ch-shadow-lg { box-shadow: var(--ch-shadow-lg); }

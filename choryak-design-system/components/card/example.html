@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Card</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Card</h1>
+        <p class="ch-text-muted">Rounded surface for one group of related content. Supports header, body, footer, media and interactive states.</p>
+      </header>
+      <article class="ch-card">
+  <header class="ch-card__header">
+    <div class="ch-card__heading">
+      <h2 class="ch-card__title">Quarter result</h2>
+      <p class="ch-card__description">Average of all entered grades.</p>
+    </div>
+    <span class="ch-badge ch-badge--success">Ready</span>
+  </header>
+  <div class="ch-card__body">
+    <p class="ch-text-3xl ch-font-black">4.62</p>
+  </div>
+  <footer class="ch-card__footer">
+    <button class="ch-button ch-button--sm" type="button">Open details</button>
+    <button class="ch-button ch-button--sm ch-button--ghost" type="button">Dismiss</button>
+  </footer>
+</article>
+<div class="ch-grid ch-grid--auto">
+  <div class="ch-card ch-card--interactive ch-card--sm">
+    <div class="ch-card__body">Interactive small card</div>
+  </div>
+  <div class="ch-card ch-card--outline ch-card--sm">
+    <div class="ch-card__body">Outline card</div>
+  </div>
+  <div class="ch-card ch-card--brand ch-card--sm">
+    <div class="ch-card__body">Brand card</div>
+  </div>
+</div>
+    </main>
+  </body>
+</html>

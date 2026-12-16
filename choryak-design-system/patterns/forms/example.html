@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Forms pattern</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Forms pattern</h1>
+        <p class="ch-text-muted">A complete form composed from the field, input, select, textarea, checkbox and button components.</p>
+      </header>
+      <form class="ch-form">
+  <fieldset class="ch-fieldset">
+    <legend class="ch-field__label">Student details</legend>
+    <div class="ch-form-grid">
+      <div class="ch-field">
+        <label class="ch-field__label" for="pf-name">Full name</label>
+        <input class="ch-input" id="pf-name" type="text" placeholder="Abdughafur Khujzoda" />
+      </div>
+      <div class="ch-field">
+        <label class="ch-field__label" for="pf-school">School</label>
+        <div class="ch-select-wrap">
+          <select class="ch-select" id="pf-school">
+            <option value="12" selected>School 12</option>
+            <option value="7">School 7</option>
+          </select>
+        </div>
+      </div>
+      <div class="ch-field ch-form__full">
+        <label class="ch-field__label" for="pf-note">Note <span class="ch-field__optional">(optional)</span></label>
+        <textarea class="ch-textarea" id="pf-note" placeholder="Add a short note"></textarea>
+        <p class="ch-field__hint">Notes stay on this device.</p>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="ch-fieldset">
+    <legend class="ch-field__label">Options</legend>
+    <label class="ch-checkbox">
+      <input class="ch-checkbox__input" type="checkbox" checked />
+      <span class="ch-checkbox__box" aria-hidden="true"></span>
+      <span class="ch-checkbox__label">Send a reminder before the quarter ends</span>
+    </label>
+  </fieldset>
+  <div class="ch-form__actions">
+    <button class="ch-button ch-button--secondary" type="button">Cancel</button>
+    <button class="ch-button" type="submit">Save changes</button>
+  </div>
+</form>
+    </main>
+  </body>
+</html>

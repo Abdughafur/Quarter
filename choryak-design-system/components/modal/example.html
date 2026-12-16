@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Modal</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Modal</h1>
+        <p class="ch-text-muted">Overlay dialog with header, scrollable body and footer actions. Opens with `:target` or the `.is-open` class; JavaScript toggles the state.</p>
+      </header>
+      <div class="ch-cluster">
+  <a class="ch-button" href="#ch-modal-demo">Open modal</a>
+  <a class="ch-button ch-button--ghost" href="#!">Close any modal (target reset)</a>
+</div>
+<div class="ch-modal" id="ch-modal-demo" role="dialog" aria-modal="true" aria-labelledby="ch-modal-demo-title">
+  <div class="ch-modal__dialog">
+    <div class="ch-modal__header">
+      <div>
+        <h2 class="ch-modal__title" id="ch-modal-demo-title">Delete note?</h2>
+        <p class="ch-modal__description">This action cannot be undone.</p>
+      </div>
+      <a class="ch-modal__close" href="#!" aria-label="Close dialog">×</a>
+    </div>
+    <div class="ch-modal__body">
+      <p>The note will be removed from this device. Export a backup first if you need a copy.</p>
+    </div>
+    <div class="ch-modal__footer">
+      <a class="ch-button ch-button--secondary" href="#!">Cancel</a>
+      <a class="ch-button ch-button--danger" href="#!">Delete note</a>
+    </div>
+  </div>
+</div>
+    </main>
+    
+  </body>
+</html>

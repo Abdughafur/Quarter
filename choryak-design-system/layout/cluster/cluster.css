@@ -1,0 +1,41 @@
+/* Choryak Design System — cluster layout primitive (wrapping row) */
+
+.ch-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ch-cluster-gap, var(--ch-space-3));
+  min-width: 0;
+}
+
+.ch-cluster--xs {
+  --ch-cluster-gap: var(--ch-space-1);
+}
+
+.ch-cluster--sm {
+  --ch-cluster-gap: var(--ch-space-2);
+}
+
+.ch-cluster--md {
+  --ch-cluster-gap: var(--ch-space-3);
+}
+
+.ch-cluster--lg {
+  --ch-cluster-gap: var(--ch-space-6);
+}
+
+.ch-cluster--between {
+  justify-content: space-between;
+}
+
+.ch-cluster--center {
+  justify-content: center;
+}
+
+.ch-cluster--end {
+  justify-content: flex-end;
+}
+
+.ch-cluster--nowrap {
+  flex-wrap: nowrap;
+}

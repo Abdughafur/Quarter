@@ -1,0 +1,23 @@
+/* Choryak Design System — motion tokens */
+
+:root {
+  --ch-duration-instant: 0ms;
+  --ch-duration-fast: 120ms;
+  --ch-duration-base: 180ms;
+  --ch-duration-moderate: 260ms;
+  --ch-duration-slow: 420ms;
+
+  --ch-ease-standard: cubic-bezier(0.22, 0.9, 0.24, 1);
+  --ch-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ch-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ch-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ch-ease-linear: linear;
+
+  --ch-transition-fast: var(--ch-duration-fast) var(--ch-ease-standard);
+  --ch-transition-base:
+    var(--ch-duration-base) var(--ch-ease-standard);
+  --ch-transition-moderate:
+    var(--ch-duration-moderate) var(--ch-ease-standard);
+  --ch-transition-spring:
+    var(--ch-duration-moderate) var(--ch-ease-spring);
+}

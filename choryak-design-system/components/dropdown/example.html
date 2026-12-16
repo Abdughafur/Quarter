@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Dropdown</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Dropdown</h1>
+        <p class="ch-text-muted">Disclosure menu built on native `<details>` and `<summary>`. No JavaScript is needed to open or close it.</p>
+      </header>
+      <div class="ch-cluster ch-cluster--lg">
+  <details class="ch-dropdown">
+    <summary class="ch-dropdown__trigger ch-button ch-button--secondary">
+      Actions <span class="ch-dropdown__caret" aria-hidden="true"></span>
+    </summary>
+    <div class="ch-dropdown__menu">
+      <span class="ch-dropdown__label">Note</span>
+      <button class="ch-dropdown__item" type="button">Open note</button>
+      <button class="ch-dropdown__item" type="button">Duplicate note</button>
+      <hr class="ch-dropdown__separator" />
+      <button class="ch-dropdown__item ch-dropdown__item--danger" type="button">Delete note</button>
+    </div>
+  </details>
+  <details class="ch-dropdown ch-dropdown--end">
+    <summary class="ch-dropdown__trigger ch-button ch-button--outline">
+      Align end <span class="ch-dropdown__caret" aria-hidden="true"></span>
+    </summary>
+    <div class="ch-dropdown__menu">
+      <a class="ch-dropdown__item" href="#dropdown">Profile</a>
+      <a class="ch-dropdown__item" href="#dropdown">Settings</a>
+      <button class="ch-dropdown__item" type="button" aria-disabled="true">Disabled item</button>
+    </div>
+  </details>
+</div>
+    </main>
+    
+  </body>
+</html>

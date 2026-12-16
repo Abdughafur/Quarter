@@ -1,0 +1,58 @@
+/* Choryak Design System — Tooltip (CSS-only) */
+
+[data-ch-tooltip] {
+  position: relative;
+  display: inline-flex;
+}
+
+[data-ch-tooltip]::after {
+  content: attr(data-ch-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.5rem);
+  z-index: 600;
+  width: max-content;
+  max-width: 15rem;
+  padding: var(--ch-space-1-5) var(--ch-space-2-5);
+  border-radius: var(--ch-radius-xs);
+  background: var(--ch-color-text);
+  color: var(--ch-color-bg);
+  box-shadow: var(--ch-shadow-md);
+  font-family: var(--ch-font-sans);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: 0;
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0.25rem);
+  transition:
+    opacity var(--ch-duration-fast) var(--ch-ease-standard),
+    transform var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+[data-ch-tooltip]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 0.0625rem);
+  z-index: 601;
+  border: 0.3125rem solid transparent;
+  border-top-color: var(--ch-color-text);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0.25rem);
+  transition:
+    opacity var(--ch-duration-fast) var(--ch-ease-standard),
+    transform var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+[data-ch-tooltip]:hover::after,
+[data-ch-tooltip]:hover::before,
+[data-ch-tooltip]:focus-visible::after,
+[data-ch-tooltip]:focus-visible::before {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

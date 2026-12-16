@@ -1,0 +1,94 @@
+/*! Choryak Design System v1.0.0 — component: badge
+ * MIT License · https://github.com/Abdughafur/Quarter
+ * Generated file. Edit the source files and run "npm run build". */
+
+/* ---- Component: badge ---- */
+
+/* Choryak Design System — Badge */
+
+.ch-badge {
+  --ch-badge-bg: var(--ch-color-primary-soft);
+  --ch-badge-fg: var(--ch-color-primary-emphasis);
+  --ch-badge-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-1-5);
+  min-height: 1.5rem;
+  padding: 0.1875rem 0.625rem;
+  border: 1px solid var(--ch-badge-border);
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-badge-bg);
+  color: var(--ch-badge-fg);
+  font-family: inherit;
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-black);
+  line-height: 1.2;
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.ch-badge__dot {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Choryak Design System — Badge variants and sizes */
+
+.ch-badge--neutral {
+  --ch-badge-bg: var(--ch-color-soft);
+  --ch-badge-fg: var(--ch-color-text-muted);
+}
+
+.ch-badge--primary {
+  --ch-badge-bg: var(--ch-color-primary-soft);
+  --ch-badge-fg: var(--ch-color-primary-emphasis);
+}
+
+.ch-badge--success {
+  --ch-badge-bg: var(--ch-color-success-soft);
+  --ch-badge-fg: var(--ch-color-success-emphasis);
+}
+
+.ch-badge--warning {
+  --ch-badge-bg: var(--ch-color-warning-soft);
+  --ch-badge-fg: var(--ch-color-warning-emphasis);
+}
+
+.ch-badge--danger {
+  --ch-badge-bg: var(--ch-color-danger-soft);
+  --ch-badge-fg: var(--ch-color-danger-emphasis);
+}
+
+.ch-badge--info {
+  --ch-badge-bg: var(--ch-color-info-soft);
+  --ch-badge-fg: var(--ch-color-info-emphasis);
+}
+
+.ch-badge--outline {
+  --ch-badge-bg: transparent;
+  --ch-badge-border: currentColor;
+}
+
+.ch-badge--solid {
+  --ch-badge-bg: var(--ch-color-primary);
+  --ch-badge-fg: var(--ch-color-primary-contrast);
+}
+
+.ch-badge--sm {
+  min-height: 1.25rem;
+  padding: 0.0625rem 0.45rem;
+  font-size: 0.625rem;
+}
+
+.ch-badge--lg {
+  min-height: 1.875rem;
+  padding: 0.25rem 0.8rem;
+  font-size: var(--ch-text-xs);
+}

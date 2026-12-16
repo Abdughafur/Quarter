@@ -1,0 +1,99 @@
+/* Choryak Design System — Navigation */
+
+.ch-nav {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.ch-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-1);
+  max-width: 100%;
+  margin: 0;
+  padding: var(--ch-space-1);
+  overflow-x: auto;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-color-surface);
+  box-shadow: var(--ch-shadow-md);
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.ch-nav__list::-webkit-scrollbar {
+  display: none;
+}
+
+.ch-nav__item {
+  display: flex;
+  flex: none;
+}
+
+.ch-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-1-5);
+  min-width: 3.25rem;
+  min-height: 2.75rem;
+  padding: var(--ch-space-1-5) var(--ch-space-3);
+  border-radius: var(--ch-radius-full);
+  color: var(--ch-color-text-muted);
+  font-family: inherit;
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-heavy);
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--ch-transition-fast),
+    background-color var(--ch-transition-fast),
+    box-shadow var(--ch-transition-fast);
+}
+
+.ch-nav__link:hover {
+  color: var(--ch-color-text);
+  background: var(--ch-color-soft);
+}
+
+.ch-nav__link:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-nav__link[aria-current="page"],
+.ch-nav__link.is-active {
+  color: var(--ch-color-primary-contrast);
+  background: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-brand);
+}
+
+.ch-nav__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.ch-nav__label {
+  display: block;
+}
+
+.ch-nav__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-color-danger);
+  color: #ffffff;
+  font-size: 0.625rem;
+  font-weight: var(--ch-weight-black);
+  line-height: 1;
+}

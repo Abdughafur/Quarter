@@ -1,0 +1,160 @@
+/* Choryak Design System — Calendar */
+
+.ch-calendar {
+  --ch-calendar-cell: 2.375rem;
+
+  width: 100%;
+  max-width: 26rem;
+  padding: var(--ch-space-4);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-card);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  color: var(--ch-color-text);
+  box-shadow: var(--ch-shadow-md);
+}
+
+.ch-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ch-space-2);
+  margin-bottom: var(--ch-space-3);
+}
+
+.ch-calendar__title {
+  margin: 0;
+  font-size: var(--ch-text-md);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-calendar__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-1);
+}
+
+.ch-calendar__nav-button {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--ch-color-border);
+  border-radius: 50%;
+  background: var(--ch-color-surface);
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-md);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--ch-transition-fast);
+}
+
+.ch-calendar__nav-button:hover {
+  background: var(--ch-color-soft);
+}
+
+.ch-calendar__nav-button:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-calendar__weekdays,
+.ch-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--ch-space-1);
+}
+
+.ch-calendar__weekdays {
+  margin-bottom: var(--ch-space-1);
+}
+
+.ch-calendar__weekday {
+  display: grid;
+  place-items: center;
+  height: 1.75rem;
+  color: var(--ch-color-text-subtle);
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-heavy);
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+}
+
+.ch-calendar__day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--ch-calendar-cell);
+  padding: 0;
+  border: 0;
+  border-radius: var(--ch-radius-full);
+  background: transparent;
+  color: var(--ch-color-text);
+  font-family: inherit;
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--ch-transition-fast),
+    color var(--ch-transition-fast),
+    box-shadow var(--ch-transition-fast);
+}
+
+.ch-calendar__day:hover {
+  background: var(--ch-color-soft);
+}
+
+.ch-calendar__day:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-calendar__day[aria-current="date"],
+.ch-calendar__day--today {
+  color: var(--ch-color-primary-emphasis);
+  box-shadow: inset 0 0 0 1.5px var(--ch-color-primary);
+  font-weight: var(--ch-weight-heavy);
+}
+
+.ch-calendar__day[aria-selected="true"],
+.ch-calendar__day--selected {
+  color: var(--ch-color-primary-contrast);
+  background: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-brand);
+  font-weight: var(--ch-weight-heavy);
+}
+
+.ch-calendar__day:disabled,
+.ch-calendar__day--outside {
+  color: var(--ch-color-text-subtle);
+  opacity: 0.45;
+}
+
+.ch-calendar__day:disabled {
+  cursor: not-allowed;
+}
+
+.ch-calendar__empty {
+  min-height: var(--ch-calendar-cell);
+}
+
+.ch-calendar__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ch-space-2);
+  margin-top: var(--ch-space-3);
+  padding-top: var(--ch-space-3);
+  border-top: 1px solid var(--ch-color-border-subtle);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+}

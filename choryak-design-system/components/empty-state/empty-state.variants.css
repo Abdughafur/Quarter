@@ -1,0 +1,61 @@
+/* Choryak Design System — Empty state variants */
+
+.ch-empty-state--compact {
+  gap: var(--ch-space-2);
+  padding: var(--ch-space-5) var(--ch-space-3);
+}
+
+.ch-empty-state--compact .ch-empty-state__icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.25rem;
+}
+
+.ch-empty-state--compact .ch-empty-state__title {
+  font-size: var(--ch-text-md);
+}
+
+.ch-empty-state--card {
+  border: 1px dashed var(--ch-color-border-strong);
+  border-radius: var(--ch-radius-card);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+}
+
+.ch-empty-state--inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--ch-space-4);
+  text-align: left;
+}
+
+.ch-empty-state--inline .ch-empty-state__actions {
+  margin-top: 0;
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+.ch-empty-state--brand .ch-empty-state__icon {
+  background: linear-gradient(
+    135deg,
+    var(--ch-color-primary),
+    var(--ch-color-accent)
+  );
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .ch-empty-state--inline {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .ch-empty-state--inline .ch-empty-state__actions {
+    margin-left: 0;
+    justify-content: center;
+  }
+}

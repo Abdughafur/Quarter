@@ -1,0 +1,162 @@
+/*! Choryak Design System v1.0.0 — component: tabs
+ * MIT License · https://github.com/Abdughafur/Quarter
+ * Generated file. Edit the source files and run "npm run build". */
+
+/* ---- Component: tabs ---- */
+
+/* Choryak Design System — Tabs */
+
+.ch-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-4);
+  min-width: 0;
+}
+
+.ch-tabs__list {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-1);
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--ch-space-1);
+  overflow-x: auto;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-color-surface);
+  scrollbar-width: none;
+}
+
+.ch-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+
+.ch-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-2);
+  min-height: 2.25rem;
+  padding: 0 var(--ch-space-4);
+  border: 0;
+  border-radius: var(--ch-radius-full);
+  background: transparent;
+  color: var(--ch-color-text-muted);
+  font-family: inherit;
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-heavy);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--ch-transition-fast),
+    background-color var(--ch-transition-fast),
+    box-shadow var(--ch-transition-fast);
+}
+
+.ch-tabs__tab:hover {
+  color: var(--ch-color-text);
+  background: var(--ch-color-soft);
+}
+
+.ch-tabs__tab:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-tabs__tab[aria-selected="true"],
+.ch-tabs__tab.is-active {
+  color: var(--ch-color-primary-contrast);
+  background: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-brand);
+}
+
+.ch-tabs__tab[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ch-tabs__panel {
+  min-width: 0;
+  outline: none;
+}
+
+.ch-tabs__panel[hidden] {
+  display: none;
+}
+
+.ch-tabs__panel:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 4px;
+  border-radius: var(--ch-radius-md);
+}
+
+/* Choryak Design System — Tabs variants */
+
+.ch-tabs--stretch .ch-tabs__list {
+  width: 100%;
+}
+
+.ch-tabs--stretch .ch-tabs__tab {
+  flex: 1 1 0;
+}
+
+.ch-tabs--underline .ch-tabs__list {
+  gap: var(--ch-space-4);
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ch-color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.ch-tabs--underline .ch-tabs__tab {
+  padding: 0 var(--ch-space-1) var(--ch-space-2);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ch-tabs--underline .ch-tabs__tab[aria-selected="true"],
+.ch-tabs--underline .ch-tabs__tab.is-active {
+  color: var(--ch-color-primary);
+  background: transparent;
+  box-shadow: inset 0 -2px 0 var(--ch-color-primary);
+}
+
+.ch-tabs--vertical {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--ch-space-5);
+}
+
+.ch-tabs--vertical .ch-tabs__list {
+  flex-direction: column;
+  align-items: stretch;
+  width: 12rem;
+  flex: none;
+  border-radius: var(--ch-radius-lg);
+}
+
+.ch-tabs--vertical .ch-tabs__tab {
+  justify-content: flex-start;
+  border-radius: var(--ch-radius-md);
+}
+
+.ch-tabs--sm .ch-tabs__tab {
+  min-height: 1.875rem;
+  padding: 0 var(--ch-space-3);
+  font-size: var(--ch-text-xs);
+}
+
+@media (max-width: 640px) {
+  .ch-tabs--vertical {
+    flex-direction: column;
+  }
+
+  .ch-tabs--vertical .ch-tabs__list {
+    flex-direction: row;
+    width: fit-content;
+    max-width: 100%;
+  }
+}

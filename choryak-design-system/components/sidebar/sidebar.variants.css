@@ -1,0 +1,74 @@
+/* Choryak Design System — Sidebar variants */
+
+.ch-sidebar-layout--narrow {
+  --ch-sidebar-width: 220px;
+}
+
+.ch-sidebar-layout--wide {
+  --ch-sidebar-width: 320px;
+}
+
+.ch-sidebar-layout--right {
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--ch-sidebar-width, 264px));
+}
+
+.ch-sidebar-layout--right .ch-sidebar {
+  order: 2;
+}
+
+.ch-sidebar--sticky {
+  position: sticky;
+  top: var(--ch-space-4);
+}
+
+.ch-sidebar--compact {
+  gap: var(--ch-space-2);
+  padding: var(--ch-space-3);
+}
+
+.ch-sidebar--flat {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ch-sidebar--brand {
+  border-color: var(--ch-color-primary-border);
+  background: linear-gradient(
+    160deg,
+    var(--ch-color-primary),
+    var(--ch-color-primary-strong)
+  );
+  color: var(--ch-color-primary-contrast);
+}
+
+.ch-sidebar--brand .ch-sidebar__title,
+.ch-sidebar--brand .ch-sidebar__link,
+.ch-sidebar--brand .ch-sidebar__description,
+.ch-sidebar--brand .ch-sidebar__section-label {
+  color: var(--ch-color-primary-contrast);
+}
+
+.ch-sidebar--brand .ch-sidebar__link:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ch-sidebar--brand .ch-sidebar__link[aria-current="page"],
+.ch-sidebar--brand .ch-sidebar__link.is-active {
+  color: var(--ch-color-primary);
+  background: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .ch-sidebar-layout--right {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ch-sidebar-layout--right .ch-sidebar {
+    order: 0;
+  }
+
+  .ch-sidebar--sticky {
+    position: static;
+  }
+}

@@ -1,0 +1,72 @@
+/* Choryak Design System — Accordion */
+
+.ch-accordion-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-2);
+}
+
+.ch-accordion {
+  overflow: hidden;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-lg);
+  background: var(--ch-color-surface);
+  color: var(--ch-color-text);
+}
+
+.ch-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ch-space-3);
+  padding: var(--ch-space-4);
+  list-style: none;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-base);
+  font-weight: var(--ch-weight-bold);
+  line-height: var(--ch-leading-snug);
+  cursor: pointer;
+  transition: background-color var(--ch-transition-fast);
+}
+
+.ch-accordion__trigger::-webkit-details-marker {
+  display: none;
+}
+
+.ch-accordion__trigger:hover {
+  background: var(--ch-color-surface-hover);
+}
+
+.ch-accordion__trigger:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.ch-accordion__icon {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--ch-color-text-muted);
+  border-bottom: 2px solid var(--ch-color-text-muted);
+  transform: rotate(45deg);
+  transition: transform var(--ch-transition-moderate);
+}
+
+.ch-accordion[open] .ch-accordion__icon {
+  transform: rotate(-135deg);
+}
+
+.ch-accordion__content {
+  padding: 0 var(--ch-space-4) var(--ch-space-4);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-relaxed);
+}
+
+.ch-accordion__content > :first-child {
+  margin-top: 0;
+}
+
+.ch-accordion__content > :last-child {
+  margin-bottom: 0;
+}

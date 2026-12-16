@@ -1,0 +1,59 @@
+{
+  "name": "choryak-design-system",
+  "version": "1.0.0",
+  "description": "Choryak Design System — a lightweight, themeable, accessible CSS component library with ch- classes.",
+  "license": "MIT",
+  "author": "Abdughafur Khujzoda",
+  "keywords": [
+    "css",
+    "design-system",
+    "component-library",
+    "design-tokens",
+    "themes",
+    "accessibility",
+    "choryak"
+  ],
+  "style": "dist/choryak.css",
+  "exports": {
+    ".": "./dist/choryak.css",
+    "./choryak.css": "./dist/choryak.css",
+    "./choryak.min.css": "./dist/choryak.min.css",
+    "./foundations": "./dist/foundations.css",
+    "./layout": "./dist/layout.css",
+    "./components": "./dist/components.css",
+    "./patterns": "./dist/patterns.css",
+    "./utilities": "./dist/utilities.css",
+    "./components/*": "./dist/components/*.css",
+    "./tokens/*": "./foundations/tokens/*.css",
+    "./themes/*": "./foundations/themes/*.css",
+    "./index.css": "./index.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "foundations",
+    "layout",
+    "components",
+    "patterns",
+    "utilities",
+    "documentation",
+    "examples",
+    "playground",
+    "index.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "*.css",
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test": "node scripts/verify.mjs",
+    "serve": "python3 -m http.server 4174"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

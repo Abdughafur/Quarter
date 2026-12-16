@@ -1,0 +1,147 @@
+/* Choryak Design System — Modal */
+
+.ch-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--ch-space-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--ch-color-overlay);
+  -webkit-backdrop-filter: blur(var(--ch-blur-md));
+  backdrop-filter: blur(var(--ch-blur-md));
+}
+
+.ch-modal:target,
+.ch-modal.is-open {
+  display: flex;
+  animation: ch-modal-fade var(--ch-duration-base) var(--ch-ease-standard) both;
+}
+
+.ch-modal[hidden] {
+  display: none;
+}
+
+.ch-modal__dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 30rem;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-modal);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  color: var(--ch-color-text);
+  box-shadow: var(--ch-shadow-xl);
+  animation: ch-modal-rise var(--ch-duration-moderate) var(--ch-ease-out) both;
+}
+
+.ch-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ch-space-3);
+  padding: var(--ch-space-5) var(--ch-space-5) 0;
+}
+
+.ch-modal__title {
+  margin: 0;
+  font-size: var(--ch-text-xl);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-modal__description {
+  margin: var(--ch-space-1) 0 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-modal__close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--ch-color-border);
+  border-radius: 50%;
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text);
+  font-size: 1.25rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ch-transition-fast);
+}
+
+.ch-modal__close:hover {
+  background: var(--ch-color-primary-soft);
+}
+
+.ch-modal__close:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-modal__body {
+  padding: var(--ch-space-4) var(--ch-space-5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-base);
+  line-height: var(--ch-leading-relaxed);
+}
+
+.ch-modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ch-space-2);
+  padding: var(--ch-space-3) var(--ch-space-5) var(--ch-space-5);
+}
+
+@media (max-width: 640px) {
+  .ch-modal {
+    padding: var(--ch-space-3);
+    padding-bottom: max(var(--ch-space-3), env(safe-area-inset-bottom));
+  }
+
+  .ch-modal__dialog {
+    max-height: 88vh;
+    max-height: 88dvh;
+  }
+}
+
+@keyframes ch-modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ch-modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Confirmation pattern</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Confirmation pattern</h1>
+        <p class="ch-text-muted">A destructive confirmation dialog composed with the dialog and button components.</p>
+      </header>
+      <dialog class="ch-dialog ch-dialog--sm ch-confirmation ch-confirmation--danger" open aria-labelledby="pc-title" aria-describedby="pc-text">
+  <div class="ch-dialog__body">
+    <span class="ch-confirmation__icon" aria-hidden="true">!</span>
+    <h2 class="ch-confirmation__title" id="pc-title">Delete all grades?</h2>
+    <p class="ch-confirmation__text" id="pc-text">All entered grades for School 12 will be removed from this device. This action cannot be undone.</p>
+    <div class="ch-confirmation__detail">Tip: export a backup first. You can restore it later from Settings.</div>
+  </div>
+  <form method="dialog" class="ch-dialog__footer">
+    <div class="ch-confirmation__actions">
+      <button class="ch-button ch-button--secondary" value="cancel">Keep grades</button>
+      <button class="ch-button ch-button--danger" value="confirm">Delete all grades</button>
+    </div>
+  </form>
+</dialog>
+    </main>
+  </body>
+</html>

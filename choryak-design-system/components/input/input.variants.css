@@ -1,0 +1,20 @@
+/* Choryak Design System — Input sizes */
+
+.ch-input--sm {
+  min-height: 2.25rem;
+  padding: 0 var(--ch-space-2-5);
+  border-radius: var(--ch-radius-sm);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-input--lg {
+  min-height: 3.25rem;
+  padding: 0 var(--ch-space-5);
+  border-radius: var(--ch-radius-lg);
+  font-size: var(--ch-text-md);
+}
+
+.ch-input--pill {
+  border-radius: var(--ch-radius-full);
+  padding-inline: var(--ch-space-5);
+}

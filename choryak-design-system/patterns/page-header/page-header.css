@@ -1,0 +1,67 @@
+/* Choryak Design System — Page header pattern */
+
+.ch-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ch-space-4);
+  width: 100%;
+  padding-bottom: var(--ch-space-4);
+  border-bottom: 1px solid var(--ch-color-border-subtle);
+}
+
+.ch-page-header__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-1-5);
+  min-width: 0;
+}
+
+.ch-page-header__eyebrow {
+  color: var(--ch-color-primary-emphasis);
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-black);
+  letter-spacing: var(--ch-tracking-wider);
+  text-transform: uppercase;
+}
+
+.ch-page-header__title {
+  margin: 0;
+  color: var(--ch-color-text);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-tight);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-page-header__description {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ch-space-2);
+}
+
+.ch-page-header--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ch-page-header--center .ch-page-header__main {
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .ch-page-header {
+    align-items: flex-start;
+  }
+}

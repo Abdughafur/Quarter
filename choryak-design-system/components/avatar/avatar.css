@@ -1,0 +1,69 @@
+/* Choryak Design System — Avatar */
+
+.ch-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--ch-color-primary),
+    var(--ch-color-accent)
+  );
+  color: var(--ch-color-primary-contrast);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-black);
+  line-height: 1;
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.ch-avatar__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.ch-avatar__initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.ch-avatar__status {
+  position: absolute;
+  right: -0.0625rem;
+  bottom: -0.0625rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--ch-color-surface-elevated);
+  border-radius: 50%;
+  background: var(--ch-color-text-subtle);
+}
+
+.ch-avatar__status--online {
+  background: var(--ch-color-success);
+}
+
+.ch-avatar__status--busy {
+  background: var(--ch-color-danger);
+}
+
+.ch-avatar__status--away {
+  background: var(--ch-color-warning);
+}
+
+.ch-avatar__status--offline {
+  background: var(--ch-color-text-subtle);
+}

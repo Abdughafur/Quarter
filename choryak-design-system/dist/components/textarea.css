@@ -1,0 +1,84 @@
+/*! Choryak Design System v1.0.0 — component: textarea
+ * MIT License · https://github.com/Abdughafur/Quarter
+ * Generated file. Edit the source files and run "npm run build". */
+
+/* ---- Component: textarea ---- */
+
+/* Choryak Design System — Textarea */
+
+.ch-textarea {
+  width: 100%;
+  min-height: 7.5rem;
+  padding: var(--ch-space-3);
+  border: 1px solid var(--ch-color-input-border);
+  border-radius: var(--ch-radius-control);
+  color: var(--ch-color-text);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-relaxed);
+  resize: vertical;
+  outline: none;
+  transition:
+    border-color var(--ch-duration-fast) var(--ch-ease-standard),
+    box-shadow var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+.ch-textarea::placeholder {
+  color: var(--ch-color-text-muted);
+  opacity: 0.8;
+}
+
+.ch-textarea:hover:not(:disabled):not([aria-invalid="true"]) {
+  border-color: var(--ch-color-border-strong);
+}
+
+.ch-textarea:focus-visible,
+.ch-textarea:focus {
+  border-color: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-focus);
+}
+
+.ch-textarea[aria-invalid="true"] {
+  border-color: var(--ch-color-danger);
+}
+
+.ch-textarea[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 4px var(--ch-color-danger-soft);
+}
+
+.ch-textarea:disabled {
+  color: var(--ch-color-text-subtle);
+  background: var(--ch-color-surface-inset);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ch-textarea[readonly] {
+  background: var(--ch-color-surface-inset);
+}
+
+/* Choryak Design System — Textarea sizes */
+
+.ch-textarea--sm {
+  min-height: 5rem;
+  padding: var(--ch-space-2);
+  border-radius: var(--ch-radius-sm);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-textarea--lg {
+  min-height: 10rem;
+  padding: var(--ch-space-4);
+  border-radius: var(--ch-radius-lg);
+  font-size: var(--ch-text-md);
+}
+
+.ch-textarea--no-resize {
+  resize: none;
+}

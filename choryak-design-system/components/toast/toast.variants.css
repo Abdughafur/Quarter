@@ -1,0 +1,43 @@
+/* Choryak Design System — Toast variants and positions */
+
+.ch-toast--success {
+  --ch-toast-accent: var(--ch-color-success-emphasis);
+}
+
+.ch-toast--warning {
+  --ch-toast-accent: var(--ch-color-warning-emphasis);
+}
+
+.ch-toast--danger {
+  --ch-toast-accent: var(--ch-color-danger-emphasis);
+}
+
+.ch-toast--info {
+  --ch-toast-accent: var(--ch-color-info-emphasis);
+}
+
+.ch-toast-region--bottom {
+  top: auto;
+  bottom: var(--ch-space-4);
+}
+
+.ch-toast-region--end {
+  right: var(--ch-space-4);
+  left: auto;
+  transform: none;
+}
+
+.ch-toast-region--bottom .ch-toast {
+  animation-name: ch-toast-in-up;
+}
+
+@keyframes ch-toast-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

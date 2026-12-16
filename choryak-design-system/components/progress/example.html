@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Progress</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Progress</h1>
+        <p class="ch-text-muted">Linear progress bar with optional label, value and indeterminate animation.</p>
+      </header>
+      <div class="ch-progress" style="--ch-progress-value: 65%">
+  <div class="ch-progress__header">
+    <span class="ch-progress__label" id="ch-progress-demo">Quarter progress</span>
+    <span class="ch-progress__value">65%</span>
+  </div>
+  <div class="ch-progress__bar" role="progressbar" aria-labelledby="ch-progress-demo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65">
+    <span class="ch-progress__fill"></span>
+  </div>
+</div>
+<div class="ch-progress ch-progress--success" style="--ch-progress-value: 100%">
+  <div class="ch-progress__header">
+    <span class="ch-progress__label">Backup complete</span>
+    <span class="ch-progress__value">100%</span>
+  </div>
+  <div class="ch-progress__bar" role="progressbar" aria-label="Backup complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+    <span class="ch-progress__fill"></span>
+  </div>
+</div>
+<div class="ch-progress ch-progress--danger ch-progress--lg" style="--ch-progress-value: 20%">
+  <div class="ch-progress__bar" role="progressbar" aria-label="Storage used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+    <span class="ch-progress__fill"></span>
+  </div>
+</div>
+<div class="ch-progress ch-progress--sm ch-progress--indeterminate">
+  <div class="ch-progress__bar" role="progressbar" aria-label="Loading results">
+    <span class="ch-progress__fill"></span>
+  </div>
+</div>
+    </main>
+    
+  </body>
+</html>

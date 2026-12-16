@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Tabs</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Tabs</h1>
+        <p class="ch-text-muted">Pill tab list with panels. A small script switches `aria-selected`, `tabindex` and hidden panels with standard ARIA patterns.</p>
+      </header>
+      <div class="ch-tabs" data-ch-tabs>
+  <div class="ch-tabs__list" role="tablist" aria-label="Result views">
+    <button class="ch-tabs__tab" id="ch-tab-1" role="tab" aria-selected="true" aria-controls="ch-panel-1" type="button">Overview</button>
+    <button class="ch-tabs__tab" id="ch-tab-2" role="tab" aria-selected="false" aria-controls="ch-panel-2" tabindex="-1" type="button">Details</button>
+    <button class="ch-tabs__tab" id="ch-tab-3" role="tab" aria-selected="false" aria-controls="ch-panel-3" tabindex="-1" type="button">Notes</button>
+  </div>
+  <div class="ch-tabs__panel" id="ch-panel-1" role="tabpanel" aria-labelledby="ch-tab-1" tabindex="0">
+    <p>Quarter average: <strong>4.62</strong></p>
+  </div>
+  <div class="ch-tabs__panel" id="ch-panel-2" role="tabpanel" aria-labelledby="ch-tab-2" tabindex="0" hidden>
+    <p>Regular: 4.50 · Exams: 4.80</p>
+  </div>
+  <div class="ch-tabs__panel" id="ch-panel-3" role="tabpanel" aria-labelledby="ch-tab-3" tabindex="0" hidden>
+    <p>No notes for this quarter.</p>
+  </div>
+</div>
+    </main>
+    <script>
+  document.querySelectorAll(".ch-tabs").forEach(function (root) {
+    var tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+    function select(tab) {
+      tabs.forEach(function (item) {
+        var active = item === tab;
+        item.setAttribute("aria-selected", String(active));
+        item.tabIndex = active ? 0 : -1;
+        var panel = document.getElementById(item.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !active;
+      });
+      tab.focus();
+    }
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () { select(tab); });
+      tab.addEventListener("keydown", function (event) {
+        var next = null;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = tabs[(index + 1) % tabs.length];
+        if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = tabs[(index - 1 + tabs.length) % tabs.length];
+        if (event.key === "Home") next = tabs[0];
+        if (event.key === "End") next = tabs[tabs.length - 1];
+        if (next) { event.preventDefault(); select(next); }
+      });
+    });
+  });
+</script>
+  </body>
+</html>

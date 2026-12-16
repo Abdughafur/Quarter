@@ -1,0 +1,35 @@
+/* Choryak Design System — Checkbox sizes and groups */
+
+.ch-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-3);
+}
+
+.ch-checkbox-group--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--ch-space-4);
+}
+
+.ch-checkbox--sm {
+  gap: var(--ch-space-2);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-checkbox--sm .ch-checkbox__box {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 0.4rem;
+}
+
+.ch-checkbox--lg {
+  gap: var(--ch-space-3);
+  font-size: var(--ch-text-md);
+}
+
+.ch-checkbox--lg .ch-checkbox__box {
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 0.5625rem;
+}

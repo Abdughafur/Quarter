@@ -1,0 +1,128 @@
+/* Choryak Design System — Sidebar */
+
+.ch-sidebar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--ch-sidebar-width, 264px)) minmax(0, 1fr);
+  gap: var(--ch-space-6);
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.ch-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-4);
+  min-width: 0;
+  padding: var(--ch-space-4);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-card);
+  background: var(--ch-color-surface);
+  box-shadow: var(--ch-shadow-sm);
+}
+
+.ch-sidebar__header {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-3);
+  min-width: 0;
+}
+
+.ch-sidebar__title {
+  margin: 0;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-md);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-sidebar__description {
+  margin: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ch-sidebar__section-label {
+  padding: var(--ch-space-2) var(--ch-space-3) var(--ch-space-1);
+  color: var(--ch-color-text-subtle);
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-black);
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+}
+
+.ch-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-2-5);
+  padding: var(--ch-space-2-5) var(--ch-space-3);
+  border-radius: var(--ch-radius-md);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-bold);
+  line-height: var(--ch-leading-snug);
+  text-decoration: none;
+  transition:
+    color var(--ch-transition-fast),
+    background-color var(--ch-transition-fast);
+}
+
+.ch-sidebar__link:hover {
+  color: var(--ch-color-text);
+  background: var(--ch-color-soft);
+}
+
+.ch-sidebar__link:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-sidebar__link[aria-current="page"],
+.ch-sidebar__link.is-active {
+  color: var(--ch-color-primary-emphasis);
+  background: var(--ch-color-primary-soft);
+  font-weight: var(--ch-weight-heavy);
+}
+
+.ch-sidebar__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+.ch-sidebar__footer {
+  margin-top: auto;
+  padding-top: var(--ch-space-3);
+  border-top: 1px solid var(--ch-color-border-subtle);
+}
+
+.ch-sidebar-main {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .ch-sidebar-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ch-space-4);
+  }
+
+  .ch-sidebar__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--ch-space-1-5);
+  }
+
+  .ch-sidebar__link {
+    padding: var(--ch-space-2) var(--ch-space-3);
+    border-radius: var(--ch-radius-full);
+  }
+}

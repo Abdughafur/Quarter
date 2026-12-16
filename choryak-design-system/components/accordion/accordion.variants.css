@@ -1,0 +1,40 @@
+/* Choryak Design System — Accordion variants */
+
+.ch-accordion--flush {
+  border: 0;
+  border-bottom: 1px solid var(--ch-color-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.ch-accordion--flush .ch-accordion__trigger {
+  padding-inline: 0;
+}
+
+.ch-accordion--flush .ch-accordion__content {
+  padding-inline: 0;
+}
+
+.ch-accordion--filled {
+  border-color: transparent;
+  background: var(--ch-color-primary-soft);
+}
+
+.ch-accordion--sm .ch-accordion__trigger {
+  padding: var(--ch-space-3);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-accordion--sm .ch-accordion__content {
+  padding: 0 var(--ch-space-3) var(--ch-space-3);
+  font-size: var(--ch-text-xs);
+}
+
+.ch-accordion--lg .ch-accordion__trigger {
+  padding: var(--ch-space-5);
+  font-size: var(--ch-text-lg);
+}
+
+.ch-accordion--lg .ch-accordion__content {
+  padding: 0 var(--ch-space-5) var(--ch-space-5);
+}

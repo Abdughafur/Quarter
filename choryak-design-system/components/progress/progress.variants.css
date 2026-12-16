@@ -1,0 +1,33 @@
+/* Choryak Design System — Progress sizes and colors */
+
+.ch-progress--sm {
+  --ch-progress-height: 0.25rem;
+}
+
+.ch-progress--lg {
+  --ch-progress-height: 0.75rem;
+}
+
+.ch-progress--xl {
+  --ch-progress-height: 1rem;
+}
+
+.ch-progress--success {
+  --ch-progress-color: var(--ch-color-success);
+}
+
+.ch-progress--warning {
+  --ch-progress-color: var(--ch-color-warning);
+}
+
+.ch-progress--danger {
+  --ch-progress-color: var(--ch-color-danger);
+}
+
+.ch-progress--info {
+  --ch-progress-color: var(--ch-color-info);
+}
+
+.ch-progress--secondary {
+  --ch-progress-color: var(--ch-color-accent);
+}

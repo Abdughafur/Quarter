@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Sidebar</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Sidebar</h1>
+        <p class="ch-text-muted">Two-column app layout with a navigation sidebar and a main content area. Collapses to one column on small screens.</p>
+      </header>
+      <div class="ch-sidebar-layout">
+  <aside class="ch-sidebar">
+    <header class="ch-sidebar__header">
+      <span class="ch-avatar ch-avatar--sm" aria-hidden="true">Ч</span>
+      <div>
+        <p class="ch-sidebar__title">Чоряк</p>
+        <p class="ch-sidebar__description">School 12 · 7A</p>
+      </div>
+    </header>
+    <nav class="ch-sidebar__nav" aria-label="Sidebar">
+      <span class="ch-sidebar__section-label">Workspace</span>
+      <a class="ch-sidebar__link" href="#sidebar" aria-current="page">Calculator</a>
+      <a class="ch-sidebar__link" href="#sidebar">Percent</a>
+      <a class="ch-sidebar__link" href="#sidebar">Notes</a>
+      <a class="ch-sidebar__link" href="#sidebar">Calendar</a>
+    </nav>
+    <div class="ch-sidebar__footer">
+      <a class="ch-sidebar__link" href="#sidebar">Settings</a>
+    </div>
+  </aside>
+  <main class="ch-sidebar-main">
+    <div class="ch-card">
+      <div class="ch-card__body">Main content area</div>
+    </div>
+  </main>
+</div>
+    </main>
+    
+  </body>
+</html>

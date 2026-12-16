@@ -1,0 +1,42 @@
+/* Choryak Design System — Alert variants and sizes */
+
+.ch-alert--info {
+  --ch-alert-accent: var(--ch-color-info-emphasis);
+  --ch-alert-bg: var(--ch-color-info-soft);
+}
+
+.ch-alert--success {
+  --ch-alert-accent: var(--ch-color-success-emphasis);
+  --ch-alert-bg: var(--ch-color-success-soft);
+}
+
+.ch-alert--warning {
+  --ch-alert-accent: var(--ch-color-warning-emphasis);
+  --ch-alert-bg: var(--ch-color-warning-soft);
+}
+
+.ch-alert--danger {
+  --ch-alert-accent: var(--ch-color-danger-emphasis);
+  --ch-alert-bg: var(--ch-color-danger-soft);
+}
+
+.ch-alert--neutral {
+  --ch-alert-accent: var(--ch-color-text-muted);
+  --ch-alert-bg: var(--ch-color-soft);
+}
+
+.ch-alert--sm {
+  gap: var(--ch-space-2);
+  padding: var(--ch-space-2) var(--ch-space-3);
+  border-inline-start-width: 3px;
+  border-radius: var(--ch-radius-sm);
+}
+
+.ch-alert--sm .ch-alert__message {
+  font-size: var(--ch-text-xs);
+}
+
+.ch-alert--banner {
+  align-items: center;
+  flex-wrap: wrap;
+}

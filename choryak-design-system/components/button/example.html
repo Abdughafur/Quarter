@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Button</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Button</h1>
+        <p class="ch-text-muted">Pill-shaped action control with primary, secondary, ghost, outline and danger variants, three sizes, loading and disabled states.</p>
+      </header>
+      <div class="ch-cluster">
+  <button class="ch-button" type="button">Primary</button>
+  <button class="ch-button ch-button--secondary" type="button">Secondary</button>
+  <button class="ch-button ch-button--ghost" type="button">Ghost</button>
+  <button class="ch-button ch-button--outline" type="button">Outline</button>
+  <button class="ch-button ch-button--danger" type="button">Danger</button>
+</div>
+<div class="ch-cluster">
+  <button class="ch-button ch-button--sm" type="button">Small</button>
+  <button class="ch-button" type="button">Medium</button>
+  <button class="ch-button ch-button--lg" type="button">Large</button>
+  <button class="ch-button ch-button--icon" type="button" aria-label="Add item">+</button>
+</div>
+<div class="ch-cluster">
+  <button class="ch-button" type="button" disabled>Disabled</button>
+  <button class="ch-button" type="button" aria-busy="true">Saving</button>
+  <a class="ch-button ch-button--secondary" href="#button">Link button</a>
+</div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+/* Choryak Design System — radius tokens */
+
+:root {
+  --ch-radius-none: 0;
+  --ch-radius-xs: 0.5rem;
+  --ch-radius-sm: 0.75rem;
+  --ch-radius-md: 1rem;
+  --ch-radius-lg: 1.25rem;
+  --ch-radius-xl: 1.5rem;
+  --ch-radius-2xl: 1.625rem;
+  --ch-radius-3xl: 1.875rem;
+  --ch-radius-full: 999px;
+
+  --ch-radius-control: var(--ch-radius-md);
+  --ch-radius-card: var(--ch-radius-2xl);
+  --ch-radius-modal: 1.75rem;
+  --ch-radius-pill: var(--ch-radius-full);
+}

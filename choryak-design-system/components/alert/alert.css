@@ -1,0 +1,74 @@
+/* Choryak Design System — Alert */
+
+.ch-alert {
+  --ch-alert-accent: var(--ch-color-info);
+  --ch-alert-bg: var(--ch-color-info-soft);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ch-space-3);
+  padding: var(--ch-space-3) var(--ch-space-4);
+  border: 1px solid var(--ch-color-border);
+  border-inline-start: 4px solid var(--ch-alert-accent);
+  border-radius: var(--ch-radius-md);
+  background: var(--ch-alert-bg);
+  color: var(--ch-color-text);
+}
+
+.ch-alert__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.0625rem;
+  color: var(--ch-alert-accent);
+  font-size: var(--ch-text-md);
+  font-weight: var(--ch-weight-black);
+  line-height: 1;
+}
+
+.ch-alert__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ch-alert__title {
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-heavy);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-alert__message {
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-alert__action {
+  flex: none;
+  align-self: center;
+}
+
+.ch-alert__close {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ch-color-text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ch-alert__close:hover {
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text);
+}

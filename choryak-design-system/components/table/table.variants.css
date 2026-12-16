@@ -1,0 +1,36 @@
+/* Choryak Design System — Table variants and sizes */
+
+.ch-table--striped tbody tr:nth-child(even) {
+  background: var(--ch-color-soft);
+}
+
+.ch-table--compact th,
+.ch-table--compact td {
+  padding: var(--ch-space-2) var(--ch-space-3);
+}
+
+.ch-table--lg th,
+.ch-table--lg td {
+  padding: var(--ch-space-4) var(--ch-space-5);
+}
+
+.ch-table--lg {
+  font-size: var(--ch-text-base);
+}
+
+.ch-table--plain .ch-table-wrap,
+.ch-table-wrap--plain {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ch-table--sticky-head th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.ch-table--fixed {
+  table-layout: fixed;
+}

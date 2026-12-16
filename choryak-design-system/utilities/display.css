@@ -1,0 +1,51 @@
+/* Choryak Design System — display utilities */
+
+.ch-block { display: block; }
+.ch-inline { display: inline; }
+.ch-inline-block { display: inline-block; }
+.ch-flex { display: flex; }
+.ch-inline-flex { display: inline-flex; }
+.ch-grid-display { display: grid; }
+.ch-hidden { display: none; }
+
+.ch-flex-col { flex-direction: column; }
+.ch-flex-row { flex-direction: row; }
+.ch-flex-wrap { flex-wrap: wrap; }
+.ch-flex-nowrap { flex-wrap: nowrap; }
+.ch-flex-1 { flex: 1 1 0%; }
+.ch-grow { flex-grow: 1; }
+.ch-shrink-0 { flex-shrink: 0; }
+
+.ch-items-start { align-items: flex-start; }
+.ch-items-center { align-items: center; }
+.ch-items-end { align-items: flex-end; }
+.ch-items-stretch { align-items: stretch; }
+.ch-self-start { align-self: flex-start; }
+.ch-self-center { align-self: center; }
+.ch-self-end { align-self: flex-end; }
+
+.ch-justify-start { justify-content: flex-start; }
+.ch-justify-center { justify-content: center; }
+.ch-justify-end { justify-content: flex-end; }
+.ch-justify-between { justify-content: space-between; }
+
+.ch-relative { position: relative; }
+.ch-absolute { position: absolute; }
+.ch-sticky { position: sticky; }
+.ch-overflow-hidden { overflow: hidden; }
+.ch-overflow-auto { overflow: auto; }
+.ch-w-full { width: 100%; }
+.ch-h-full { height: 100%; }
+.ch-min-w-0 { min-width: 0; }
+
+@media (max-width: 640px) {
+  .ch-hide-sm { display: none; }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  .ch-hide-md { display: none; }
+}
+
+@media (min-width: 961px) {
+  .ch-hide-lg { display: none; }
+}

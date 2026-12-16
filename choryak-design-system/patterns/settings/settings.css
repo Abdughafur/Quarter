@@ -1,0 +1,154 @@
+/* Choryak Design System — Settings pattern
+   Composes cards, setting rows, switches, segmented controls and buttons. */
+
+.ch-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-4);
+  width: 100%;
+  min-width: 0;
+}
+
+.ch-settings__group {
+  overflow: hidden;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-card);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  box-shadow: var(--ch-shadow-sm);
+}
+
+.ch-settings__header {
+  padding: var(--ch-space-4) var(--ch-space-4) var(--ch-space-2);
+}
+
+.ch-settings__title {
+  margin: 0;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-md);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-settings__subtitle {
+  margin: var(--ch-space-1) 0 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-settings__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ch-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ch-space-4);
+  padding: var(--ch-space-3) var(--ch-space-4);
+  border-top: 1px solid var(--ch-color-border-subtle);
+}
+
+.ch-setting-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.ch-setting-row__label {
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-bold);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-setting-row__description {
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-setting-row__control {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-2);
+  flex: none;
+}
+
+.ch-setting-row--stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ch-space-2);
+}
+
+.ch-setting-row--stack .ch-setting-row__control {
+  width: 100%;
+}
+
+.ch-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--ch-space-1);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-color-surface-2);
+}
+
+.ch-segmented__option {
+  min-height: 2rem;
+  padding: 0 var(--ch-space-3);
+  border: 0;
+  border-radius: var(--ch-radius-full);
+  background: transparent;
+  color: var(--ch-color-text-muted);
+  font-family: inherit;
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-heavy);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--ch-transition-fast),
+    background-color var(--ch-transition-fast),
+    box-shadow var(--ch-transition-fast);
+}
+
+.ch-segmented__option:hover {
+  color: var(--ch-color-text);
+}
+
+.ch-segmented__option:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-segmented__option[aria-pressed="true"],
+.ch-segmented__option[aria-checked="true"],
+.ch-segmented__option.is-active {
+  color: var(--ch-color-primary-contrast);
+  background: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-brand);
+}
+
+.ch-segmented--full {
+  display: flex;
+  width: 100%;
+}
+
+.ch-segmented--full .ch-segmented__option {
+  flex: 1 1 0;
+}
+
+@media (max-width: 520px) {
+  .ch-setting-row {
+    flex-wrap: wrap;
+  }
+}

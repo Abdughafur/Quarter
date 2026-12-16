@@ -1,0 +1,32 @@
+/* Choryak Design System — Spinner */
+
+.ch-spinner {
+  --ch-spinner-size: 1.5rem;
+  --ch-spinner-width: 2.5px;
+  --ch-spinner-color: var(--ch-color-primary);
+  --ch-spinner-track: var(--ch-color-primary-soft);
+
+  display: inline-block;
+  flex: none;
+  width: var(--ch-spinner-size);
+  height: var(--ch-spinner-size);
+  border: var(--ch-spinner-width) solid var(--ch-spinner-track);
+  border-top-color: var(--ch-spinner-color);
+  border-radius: 50%;
+  animation: ch-spinner-rotate 0.75s linear infinite;
+  vertical-align: middle;
+}
+
+.ch-spinner-label {
+  margin-left: var(--ch-space-2);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-semibold);
+  vertical-align: middle;
+}
+
+@keyframes ch-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

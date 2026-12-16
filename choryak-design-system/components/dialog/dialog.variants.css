@@ -1,0 +1,22 @@
+/* Choryak Design System — Dialog sizes */
+
+.ch-dialog--sm {
+  max-width: 22rem;
+}
+
+.ch-dialog--lg {
+  max-width: 44rem;
+}
+
+.ch-dialog--xl {
+  max-width: 56rem;
+}
+
+.ch-dialog--full {
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+}
+
+.ch-dialog--flush .ch-dialog__body {
+  padding-top: 0;
+}

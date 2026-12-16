@@ -1,0 +1,19 @@
+/* Choryak Design System — Textarea sizes */
+
+.ch-textarea--sm {
+  min-height: 5rem;
+  padding: var(--ch-space-2);
+  border-radius: var(--ch-radius-sm);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-textarea--lg {
+  min-height: 10rem;
+  padding: var(--ch-space-4);
+  border-radius: var(--ch-radius-lg);
+  font-size: var(--ch-text-md);
+}
+
+.ch-textarea--no-resize {
+  resize: none;
+}

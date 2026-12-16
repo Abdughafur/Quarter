@@ -1,0 +1,53 @@
+/* Choryak Design System — Badge variants and sizes */
+
+.ch-badge--neutral {
+  --ch-badge-bg: var(--ch-color-soft);
+  --ch-badge-fg: var(--ch-color-text-muted);
+}
+
+.ch-badge--primary {
+  --ch-badge-bg: var(--ch-color-primary-soft);
+  --ch-badge-fg: var(--ch-color-primary-emphasis);
+}
+
+.ch-badge--success {
+  --ch-badge-bg: var(--ch-color-success-soft);
+  --ch-badge-fg: var(--ch-color-success-emphasis);
+}
+
+.ch-badge--warning {
+  --ch-badge-bg: var(--ch-color-warning-soft);
+  --ch-badge-fg: var(--ch-color-warning-emphasis);
+}
+
+.ch-badge--danger {
+  --ch-badge-bg: var(--ch-color-danger-soft);
+  --ch-badge-fg: var(--ch-color-danger-emphasis);
+}
+
+.ch-badge--info {
+  --ch-badge-bg: var(--ch-color-info-soft);
+  --ch-badge-fg: var(--ch-color-info-emphasis);
+}
+
+.ch-badge--outline {
+  --ch-badge-bg: transparent;
+  --ch-badge-border: currentColor;
+}
+
+.ch-badge--solid {
+  --ch-badge-bg: var(--ch-color-primary);
+  --ch-badge-fg: var(--ch-color-primary-contrast);
+}
+
+.ch-badge--sm {
+  min-height: 1.25rem;
+  padding: 0.0625rem 0.45rem;
+  font-size: 0.625rem;
+}
+
+.ch-badge--lg {
+  min-height: 1.875rem;
+  padding: 0.25rem 0.8rem;
+  font-size: var(--ch-text-xs);
+}

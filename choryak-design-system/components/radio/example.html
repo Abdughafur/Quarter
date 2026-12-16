@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Radio</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Radio</h1>
+        <p class="ch-text-muted">Custom radio button that keeps the native input for keyboard and screen-reader support.</p>
+      </header>
+      <fieldset class="ch-fieldset">
+  <legend class="ch-field__label">Theme</legend>
+  <div class="ch-radio-group">
+    <label class="ch-radio ch-radio--card">
+      <input class="ch-radio__input" type="radio" name="ch-radio-theme" value="light" checked />
+      <span class="ch-radio__dot" aria-hidden="true"></span>
+      <span class="ch-radio__label">Light<span class="ch-radio__description">Bright surface for daytime work.</span></span>
+    </label>
+    <label class="ch-radio ch-radio--card">
+      <input class="ch-radio__input" type="radio" name="ch-radio-theme" value="dark" />
+      <span class="ch-radio__dot" aria-hidden="true"></span>
+      <span class="ch-radio__label">Dark<span class="ch-radio__description">Low-light surface for evening work.</span></span>
+    </label>
+    <label class="ch-radio ch-radio--card">
+      <input class="ch-radio__input" type="radio" name="ch-radio-theme" value="system" disabled />
+      <span class="ch-radio__dot" aria-hidden="true"></span>
+      <span class="ch-radio__label">System (disabled)</span>
+    </label>
+  </div>
+</fieldset>
+    </main>
+  </body>
+</html>

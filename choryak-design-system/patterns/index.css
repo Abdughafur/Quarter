@@ -1,0 +1,6 @@
+/* Choryak Design System — patterns */
+@import url("./forms/forms.css");
+@import url("./settings/settings.css");
+@import url("./page-header/page-header.css");
+@import url("./empty-pages/empty-pages.css");
+@import url("./confirmation/confirmation.css");
