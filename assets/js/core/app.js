@@ -16,6 +16,7 @@ import { settingsFeature } from "./app/features/settings.js";
 import { notesFeature } from "./app/features/notes.js";
 import { lessonsFeature } from "./app/features/lessons.js";
 import { notificationsFeature } from "./app/features/notifications.js";
+import { tasksFeature } from "./app/features/tasks.js";
 
 export const app = {
   ...recoveryFeature,
@@ -26,6 +27,7 @@ export const app = {
   ...  notesFeature,
   ...lessonsFeature,
   ...notificationsFeature,
+  ...tasksFeature,
   grades: [],
   pct: { total: 0, counts: {} },
   settings: {},
@@ -45,6 +47,11 @@ export const app = {
   lessonsSaveTimer: null,
   notifications: { version: 1, items: {} },
   notificationFilter: "unread",
+  tasks: [],
+  taskFilter: "active",
+  editingTaskId: null,
+  taskPendingDeleteId: null,
+  taskDeleteMode: "",
   notificationDetailId: null,
   calendarMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
   calendarSelectedDate: new Date(),
@@ -89,6 +96,7 @@ export const app = {
     this.notes = Array.isArray(state.notes) ? state.notes : [];
     this.lessons = state.lessons || {};
     this.notifications = state.notifications || { version: 1, items: {} };
+    this.tasks = Array.isArray(state.tasks) ? state.tasks : [];
     this.activeNoteId = null;
 
     this.systemThemeQuery =
@@ -144,6 +152,7 @@ export const app = {
 
     this.bind(state.info);
     this.bindNotifications();
+    this.bindTasks();
     this.bindBackupControls();
     this.bindLogoutSwipe();
     this.info = state.info || {};
@@ -172,10 +181,12 @@ export const app = {
     this.buildKeypad();
     this.buildPercentRows();
     this.applySettings();
+    if (this.cleanupExpiredTasks()) void this.save();
     this.updateAll();
     this.renderNotes();
     this.bindLessons();
     this.renderLessons();
+    this.renderTasks();
     this.renderCalendar();
     this.renderNotifications();
     this.bindCalendarSwipe();
@@ -782,6 +793,10 @@ export const app = {
       if (event.target.id === "notificationModal") {
         this.closeNotificationDetail();
       }
+      if (event.target.id === "taskModal") this.closeTaskModal();
+      if (event.target.id === "taskDeleteModal") {
+        this.closeTaskDeleteModal();
+      }
       if (event.target.id === "shareModal") this.closeShareModal();
       if (event.target.id === "resultDetailsModal")
         this.closeResultDetailsModal();
@@ -822,6 +837,10 @@ export const app = {
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         document.getElementById("developerPhotoLightbox")?.classList.remove("open");
+        if (qs("taskDeleteModal")?.classList.contains("open")) {
+          this.closeTaskDeleteModal();
+        }
+        this.closeTaskModal();
         this.closeNotificationDetail();
         this.closeShareModal();
         this.closeResultDetailsModal();
@@ -1198,6 +1217,20 @@ export const app = {
         this.navigateFromMobileMore(payload?.targetTab),
       notificationsFilter: (payload) =>
         this.setNotificationFilter(payload?.notifFilter),
+      openTaskModal: (payload) => this.openTaskModal(payload?.taskId || null),
+      openTaskEdit: (payload) => this.openTaskModal(payload?.taskId || null),
+      closeTaskModal: () => this.closeTaskModal(),
+      toggleTask: (payload) => this.toggleTask(payload?.taskId),
+      restoreTask: (payload) => this.restoreTask(payload?.taskId),
+      requestDeleteTask: (payload) =>
+        this.requestDeleteTask(payload?.taskId),
+      requestPurgeTask: (payload) =>
+        this.requestPurgeTask(payload?.taskId),
+      confirmTaskDelete: () => this.confirmTaskDelete(),
+      cancelTaskDelete: () => this.cancelTaskDelete(),
+      changeTaskRetention: (payload) =>
+        this.setTaskRetention(payload?.taskRetention),
+      tasksFilter: (payload) => this.setTaskFilter(payload?.filter),
       openNotification: (payload) =>
         this.openNotificationDetail(payload?.notifId),
       closeNotification: () => this.closeNotificationDetail(),
@@ -1239,6 +1272,7 @@ export const app = {
       notes: this.notes,
       lessons: this.lessons,
       notifications: this.notifications,
+      tasks: this.tasks,
     }).catch((error) => {
       console.error("Could not save app state.", error);
       if (!this.storageWarningShown) {

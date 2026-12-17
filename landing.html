@@ -3,341 +3,1199 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0284c7" />
+    <title>Чоряк — ҳамсафари рақамии омӯзгор | Ҳисоб, вазифа ва тақвим</title>
     <meta
       name="description"
-      content="Чоряк — барномаи ройгони омӯзгор барои ҳисоб кардани баҳои чоряк, дидани пешрафт ва нигоҳ доштани ёддоштҳо. Офлайн ва махфӣ."
+      content="Чоряк — барномаи ройгони омӯзгор барои ҳисоби натиҷаи чоряк, тақсимоти фоизӣ, вазифаҳо, тақвим, ёддоштҳо ва ҷадвали дарсҳо. Офлайн кор мекунад ва маълумот дар дастгоҳи шумо мемонад."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Чоряк — ҳисобкунии баҳои чоряк" />
-    <meta
-      property="og:description"
-      content="Ҳисоби чоряк ба осонии як нигоҳ. Баллҳоро ҳисоб кунед, пешрафтро бинед ва дарсҳоро ба нақша гиред."
-    />
-    <meta property="og:url" content="https://abdughafur.github.io/Quarter/landing.html" />
-    <title>Чоряк — ҳисобкунии баҳои чоряк барои омӯзгорон</title>
+    <meta name="theme-color" content="#f7f4ee" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="author" content="Абдуғафур Хуҷзода" />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://abdughafur.github.io/Quarter/landing.html" />
     <link rel="icon" href="assets/images/pics/logo.png" type="image/png" />
-    <link rel="stylesheet" href="assets/css/landing.css?v=4.6.0" />
+    <link rel="apple-touch-icon" href="assets/images/pics/logo-192.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Чоряк" />
+    <meta property="og:locale" content="tg_TJ" />
+    <meta property="og:title" content="Чоряк — ҳамсафари рақамии омӯзгор" />
+    <meta
+      property="og:description"
+      content="Ҳисоб, фоиз, вазифа, тақвим ва ҷадвали дарсҳо дар як ҷои ором. Чоряк офлайн кор мекунад ва маълумот дар дастгоҳи шумо мемонад."
+    />
+    <meta property="og:url" content="https://abdughafur.github.io/Quarter/landing.html" />
+    <meta
+      property="og:image"
+      content="https://abdughafur.github.io/Quarter/assets/images/landing/og-cover.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Чоряк — Вақти худро ба омӯзгорӣ бахшед." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Чоряк — ҳамсафари рақамии омӯзгор" />
+    <meta
+      name="twitter:description"
+      content="Ҳисоб, фоиз, вазифа, тақвим ва ҷадвали дарсҳо дар як ҷои ором. Офлайн ва махфӣ."
+    />
+    <meta
+      name="twitter:image"
+      content="https://abdughafur.github.io/Quarter/assets/images/landing/og-cover.png"
+    />
+
+    <link
+      rel="preload"
+      as="image"
+      href="assets/images/landing/app-calculator.webp"
+      type="image/webp"
+    />
+    <link rel="stylesheet" href="assets/css/landing.css?v=4.7.0" />
     <script>
       document.documentElement.classList.add("ld-js");
+      window.setTimeout(function () {
+        if (!window.__ldReady) document.documentElement.classList.remove("ld-js");
+      }, 2200);
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Чоряк",
+        "alternateName": "Choryak",
+        "url": "https://abdughafur.github.io/Quarter/",
+        "description": "Барномаи ройгони омӯзгор барои ҳисоби натиҷаи чоряк, тақсимоти фоизӣ, вазифаҳо, тақвим, ёддоштҳо ва ҷадвали дарсҳо.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "inLanguage": "tg",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TJS" },
+        "license": "https://opensource.org/license/mit",
+        "author": {
+          "@type": "Person",
+          "name": "Абдуғафур Хуҷзода",
+          "url": "https://github.com/Abdughafur"
+        }
+      }
     </script>
   </head>
 
-  <body class="landing-page" data-theme="light">
-    <header class="ld-nav">
-      <div class="ld-nav-inner">
-        <a class="ld-brand" href="landing.html" aria-label="Чоряк — саҳифаи асосӣ">
-          <img src="assets/images/pics/logo.png" alt="" width="26" height="26" />
+  <body class="landing-page">
+    <a class="ld-skip-link" href="#main">Гузариш ба мундариҷа</a>
+
+    <header class="ld-header" data-header>
+      <div class="ld-container ld-header-inner">
+        <a class="ld-brand" href="#product" aria-label="Чоряк — аввали саҳифа">
+          <img src="assets/images/pics/logo.png" width="36" height="36" alt="" />
           <span>Чоряк</span>
         </a>
-        <nav class="ld-nav-links" aria-label="Пайвандҳои асосӣ">
-          <a href="#features">Хусусиятҳо</a>
-          <a href="#privacy">Махфият</a>
-          <a href="privacy.html">Шартҳо</a>
+
+        <nav class="ld-nav" aria-label="Асосӣ">
+          <a href="#product" data-nav-link="product">Маҳсулот</a>
+          <a href="#features" data-nav-link="features">Имкониятҳо</a>
+          <a href="#minai" data-nav-link="minai">MinAI</a>
+          <a href="#privacy" data-nav-link="privacy">Махфият</a>
+          <a href="#about" data-nav-link="about">Дар бораи</a>
         </nav>
-        <a class="ld-nav-cta" href="login.html">Кушодан</a>
+
+        <div class="ld-header-actions">
+          <a class="ld-btn ld-btn--primary ld-btn--sm ld-header-cta" href="login.html">
+            <span>Кушодани Чоряк</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 10h11M11 5l5 5-5 5" />
+            </svg>
+          </a>
+          <button
+            class="ld-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="ldMobileMenu"
+            aria-label="Кушодани меню"
+            data-menu-toggle
+          >
+            <span class="ld-menu-icon" aria-hidden="true"><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="ldMobileMenu"
+        class="ld-mobile-menu"
+        data-mobile-menu
+        hidden
+      >
+        <nav aria-label="Менюи мобилӣ">
+          <a href="#product" data-mobile-link>Маҳсулот</a>
+          <a href="#features" data-mobile-link>Имкониятҳо</a>
+          <a href="#tasks" data-mobile-link>Вазифаҳо ва тақвим</a>
+          <a href="#minai" data-mobile-link>MinAI</a>
+          <a href="#privacy" data-mobile-link>Махфият</a>
+          <a href="#about" data-mobile-link>Дар бораи</a>
+          <a class="ld-btn ld-btn--primary ld-mobile-menu-cta" href="login.html">
+            <span>Кушодани Чоряк</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 10h11M11 5l5 5-5 5" />
+            </svg>
+          </a>
+        </nav>
       </div>
     </header>
 
-    <main class="ld-main">
-      <section class="ld-hero">
-        <p class="ld-eyebrow ld-reveal">Барномаи ҳамроҳи омӯзгор</p>
-        <h1 class="ld-title ld-reveal">
-          Ҳисоби чоряк.<br />
-          <span class="ld-title-accent">Ба осонии як нигоҳ.</span>
-        </h1>
-        <p class="ld-sub ld-reveal">
-          Баллҳои хонандагонро ҳисоб кунед, пешрафтро бинед ва дарсҳоро ба нақша
-          гиред. Чоряк кори ҳаррӯзаи омӯзгорро дар як ҷои ором ҷамъ мекунад.
-        </p>
-        <div class="ld-actions ld-reveal">
-          <a class="ld-btn ld-btn-primary" href="login.html">
-            Оғози барнома <span aria-hidden="true">›</span>
-          </a>
-          <a class="ld-btn ld-btn-ghost" href="login.html?restore=1">
-            Барқарорсозӣ аз нусха
-          </a>
+    <main id="main">
+      <!-- 01 · HERO -->
+      <section
+        id="product"
+        class="ld-hero"
+        aria-labelledby="heroTitle"
+        data-header-theme="light"
+      >
+        <div class="ld-hero-atmos" aria-hidden="true">
+          <span class="ld-hero-glow ld-hero-glow--a"></span>
+          <span class="ld-hero-glow ld-hero-glow--b"></span>
+          <span class="ld-hero-grid"></span>
         </div>
-        <p class="ld-note ld-reveal">
-          Ройгон · Бе таблиғ · Маълумот дар дастгоҳи шумо
-        </p>
 
-        <div class="ld-stage ld-reveal">
-          <div class="ld-glow" aria-hidden="true"></div>
-          <div class="ld-mock">
-            <div class="ld-mock-top">
-              <div class="ld-mock-brand">
-                <img src="assets/images/pics/logo.png" alt="" width="22" height="22" />
-                <b>Чоряк</b>
-              </div>
-              <span class="ld-mock-tag">Синфи 9-А</span>
+        <div class="ld-container">
+          <div class="ld-hero-copy">
+            <p class="ld-hero-eyebrow ld-hero-enter" style="--ld-delay: 80ms">
+              <span class="ld-pulse-dot" aria-hidden="true"></span>
+              Ҳамсафари рақамии омӯзгор
+            </p>
+            <h1 id="heroTitle" class="ld-hero-title">
+              <span class="ld-hero-line"
+                ><span style="--ld-delay: 160ms">Вақти худро</span></span
+              >
+              <span class="ld-hero-line"
+                ><span style="--ld-delay: 260ms"
+                  ><em>ба омӯзгорӣ</em> бахшед.</span
+                ></span
+              >
+            </h1>
+            <p class="ld-hero-sub ld-hero-enter" style="--ld-delay: 380ms">
+              Чоряк — ҳамсафари рақамии омӯзгор. Ҳисоб, фоиз, вазифа,
+              тақвим ва ҷадвали дарсҳо дар як ҷои ором.
+            </p>
+            <div class="ld-hero-actions ld-hero-enter" style="--ld-delay: 470ms">
+              <a class="ld-btn ld-btn--primary ld-btn--lg" href="login.html">
+                <span>Кушодани Чоряк</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 10h11M11 5l5 5-5 5" />
+                </svg>
+              </a>
+              <a class="ld-btn ld-btn--ghost ld-btn--lg" href="#features">
+                <span>Дидани имкониятҳо</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M10 4v11M5 11l5 5 5-5" />
+                </svg>
+              </a>
             </div>
-
-            <div class="ld-mock-rows">
-              <div class="ld-mock-row">
-                <span class="ld-mock-avatar">АҶ</span>
-                <span class="ld-mock-name">Аҳмад Ҷӯраев</span>
-                <span class="ld-mock-marks"><i>5</i><i>4</i></span>
-                <b class="ld-mock-avg">4.5</b>
-              </div>
-              <div class="ld-mock-row">
-                <span class="ld-mock-avatar">ЗС</span>
-                <span class="ld-mock-name">Зарина Сафаева</span>
-                <span class="ld-mock-marks"><i>4</i><i>5</i></span>
-                <b class="ld-mock-avg">4.5</b>
-              </div>
-              <div class="ld-mock-row">
-                <span class="ld-mock-avatar">ФМ</span>
-                <span class="ld-mock-name">Фарҳод Миров</span>
-                <span class="ld-mock-marks"><i>3</i><i>4</i></span>
-                <b class="ld-mock-avg">3.5</b>
-              </div>
-            </div>
-
-            <div class="ld-mock-total">
-              <span>Миёнаи синф</span>
-              <b>4.13</b>
-            </div>
-            <div class="ld-mock-bar" aria-hidden="true">
-              <span></span>
-            </div>
+            <p class="ld-hero-note ld-hero-enter" style="--ld-delay: 560ms">
+              <span>Ройгон</span>
+              <span>Бе таблиғ</span>
+              <span>Офлайн</span>
+              <span>Маълумот дар дастгоҳи шумо</span>
+            </p>
           </div>
 
-          <div class="ld-chip ld-chip-ai">
-            <img src="assets/images/minai/smile.webp" alt="" width="34" height="34" />
-            <div><b>MinAI</b><span>Натиҷа омода аст</span></div>
-          </div>
-          <div class="ld-chip ld-chip-offline">
-            <span class="ld-dot" aria-hidden="true"></span> Офлайн кор мекунад
-          </div>
-        </div>
-      </section>
+          <div class="ld-hero-stage" data-parallax="0.06">
+            <div class="ld-device-window ld-hero-window ld-reveal ld-reveal--clip">
+              <div class="ld-window-bar" aria-hidden="true">
+                <span class="ld-window-dots"><i></i><i></i><i></i></span>
+                <span class="ld-window-title">Чоряк — Ҳисобкунак</span>
+                <span class="ld-window-offline">Офлайн</span>
+              </div>
+              <img
+                class="ld-hero-shot"
+                src="assets/images/landing/app-calculator.webp"
+                width="1400"
+                height="1082"
+                alt="Намунаи бахши Ҳисобкунак дар барномаи Чоряк: баллҳои дарсӣ ва санҷишӣ, натиҷаи чоряк 9 ва корти MinAI."
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
 
-      <section class="ld-statement">
-        <h2 class="ld-reveal">
-          Камтар ҳисоб кунед.<br /><span>Бештар дарк кунед.</span>
-        </h2>
-        <p class="ld-reveal">
-          Чоряк ҷадвалҳои дароз ва ҳисобҳои такрорӣ роҳат медиҳад. Шумо ба
-          натиҷа ва ба хонанда назар мекунед — ҳисобро барнома анҷом медиҳад.
-        </p>
-      </section>
+            <figure
+              class="ld-phone ld-hero-phone ld-reveal ld-reveal--scale"
+              style="--ld-delay: 420ms"
+              data-parallax="0.13"
+            >
+              <div class="ld-phone-frame">
+                <div class="ld-phone-screen">
+                  <img
+                    src="assets/images/landing/phone-tasks.webp"
+                    width="520"
+                    height="1125"
+                    alt="Намунаи бахши Вазифаҳо дар телефони мобилӣ: вазифаҳои фаъол бо сана, синф ва тавсиф."
+                    fetchpriority="high"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            </figure>
 
-      <section id="features" class="ld-features">
-        <div class="ld-feature-grid">
-          <article class="ld-card ld-reveal">
-            <span class="ld-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="4" y="3" width="16" height="18" rx="3" />
-                <path d="M8 8h8M8 12h3M8 16h5" stroke-linecap="round" />
-              </svg>
-            </span>
-            <h3>Ҳисоби дақиқ</h3>
-            <p>
-              Баҳои дарсӣ ва корҳои санҷиширо ҷудо ворид кунед. Чоряк миёнаро
-              фавран ва бехато ҳисоб мекунад.
-            </p>
-          </article>
-
-          <article class="ld-card ld-reveal">
-            <span class="ld-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <path d="M4 19V5M4 19h16" stroke-linecap="round" />
-                <path d="M8 15l4-5 3 3 4-6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-            <h3>Пешрафтро бинед</h3>
-            <p>
-              Натиҷаҳои синф ва ҳар хонанда дар намоиши содда нишон дода
-              мешаванд, то қадами баъдӣ равшан бошад.
-            </p>
-          </article>
-
-          <article class="ld-card ld-reveal">
-            <span class="ld-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="3" y="5" width="18" height="16" rx="3" />
-                <path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round" />
-              </svg>
-            </span>
-            <h3>Тақвими дарсҳо</h3>
-            <p>
-              Дарсҳо, санаҳо ва корҳои муҳимро дар тақвим нигоҳ доред. Рӯзи
-              навбатӣ ҳеҷ гоҳ фаромӯш намешавад.
-            </p>
-          </article>
-
-          <article class="ld-card ld-reveal">
-            <span class="ld-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H19v16H6.5A2.5 2.5 0 0 0 4 22V6.5Z" stroke-linejoin="round" />
-                <path d="M8 8h7" stroke-linecap="round" />
-              </svg>
-            </span>
-            <h3>Ёддоштҳои мураттаб</h3>
-            <p>
-              Ёддошти кӯтоҳ нависед ва онҳоро зуд пайдо кунед. Ҳамаи фикрҳо
-              назди баллҳо ва дарсҳо нигоҳ дошта мешаванд.
-            </p>
-          </article>
-
-          <article class="ld-card ld-reveal">
-            <span class="ld-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <path d="M12 3v4M12 17v4M3 12h4M17 12h4" stroke-linecap="round" />
-                <circle cx="12" cy="12" r="4.2" />
-              </svg>
-            </span>
-            <h3>Нусхаи эҳтиётӣ</h3>
-            <p>
-              Ҳамаи маълумотро дар як файл захира кунед ва ҳар вақт ба дастгоҳи
-              нав барқарор созед. Бе тарс аз гум шудан.
-            </p>
-          </article>
-
-          <article class="ld-card ld-card-wide ld-reveal">
-            <div>
-              <span class="ld-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                  <rect x="4" y="7" width="16" height="12" rx="4" />
-                  <path d="M12 3v4M9 13h.01M15 13h.01" stroke-linecap="round" />
-                  <path d="M9.5 16h5" stroke-linecap="round" />
+            <div
+              class="ld-hero-chip ld-hero-chip--task ld-reveal ld-reveal--fade"
+              style="--ld-delay: 620ms"
+              aria-hidden="true"
+            >
+              <span class="ld-chip-check">
+                <svg viewBox="0 0 20 20">
+                  <path d="M4.5 10.3l3.4 3.4 7.6-7.4" />
                 </svg>
               </span>
-              <h3>MinAI — ёвари зеҳнӣ</h3>
-              <p>
-                MinAI маълумоти хонанда ва сатҳи синфро ба шумо нишон медиҳад,
-                то қарорҳои таълимӣ бар заминаи дақиқ бошанд.
+              <span class="ld-chip-text">
+                <strong>Кори санҷишӣ</strong>
+                <span>22 декабр · 10А</span>
+              </span>
+            </div>
+            <div
+              class="ld-hero-chip ld-hero-chip--sync ld-reveal ld-reveal--fade"
+              style="--ld-delay: 720ms"
+              aria-hidden="true"
+            >
+              <span class="ld-sync-dot"></span>
+              <span>Дар тақвим низ ҳаст</span>
+            </div>
+          </div>
+
+          <a class="ld-scroll-cue ld-hero-enter" style="--ld-delay: 760ms" href="#problem">
+            <span>Ҳикояро бинед</span>
+            <span class="ld-scroll-cue-line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 02 · PROBLEM -->
+      <section
+        id="problem"
+        class="ld-scene ld-problem ld-dark"
+        aria-labelledby="problemTitle"
+        data-header-theme="dark"
+      >
+        <span class="ld-problem-ghost" aria-hidden="true" data-parallax="0.04">ҳисоб</span>
+        <div class="ld-container">
+          <p class="ld-kicker ld-kicker--light ld-reveal">Ҳаррӯза</p>
+          <h2 id="problemTitle" class="ld-display ld-reveal" style="--ld-delay: 80ms">
+            Омӯзгор бояд <span class="ld-display-soft">омӯзонад.</span
+            ><br />На ҳисоб кунад.
+          </h2>
+          <div class="ld-problem-grid">
+            <p class="ld-lede ld-lede--light ld-reveal" style="--ld-delay: 140ms">
+              Ҳисобҳои такрорӣ, вазифаҳои пароканда ва санаҳое, ки бояд дар
+              хотир монанд, вақти омӯзгорро мегиранд. Чоряк ин корҳоро дар як
+              ҷои ором ҷамъ мекунад, то ба шумо вақти бештар барои дарс бошад.
+            </p>
+            <ul class="ld-problem-list">
+              <li class="ld-reveal" style="--ld-delay: 180ms">
+                <span class="ld-problem-num">01</span>
+                <div>
+                  <h3>Ҳисоби такрорӣ</h3>
+                  <p>Натиҷаи чоряк ва баҳои яклухт фавран ҳисоб мешаванд.</p>
+                </div>
+              </li>
+              <li class="ld-reveal" style="--ld-delay: 240ms">
+                <span class="ld-problem-num">02</span>
+                <div>
+                  <h3>Вазифаҳои пароканда</h3>
+                  <p>Ҳамаи нақшаҳо дар як ҷо ва дар тақвим зоҳир мешаванд.</p>
+                </div>
+              </li>
+              <li class="ld-reveal" style="--ld-delay: 300ms">
+                <span class="ld-problem-num">03</span>
+                <div>
+                  <h3>Маълумот дар дастгоҳ</h3>
+                  <p>Ҳама чиз офлайн кор мекунад ва дар ихтиёри шумо мемонад.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · QUARTER CALCULATION -->
+      <section
+        id="features"
+        class="ld-scene ld-calc"
+        aria-labelledby="calcTitle"
+        data-header-theme="light"
+      >
+        <div class="ld-container">
+          <header class="ld-section-head ld-section-head--center">
+            <p class="ld-kicker ld-reveal">Ҳисобкунак</p>
+            <h2 id="calcTitle" class="ld-section-title ld-reveal" style="--ld-delay: 60ms">
+              Ҳар ҳисоб. <span class="ld-title-soft">Дақиқ.</span>
+            </h2>
+            <p class="ld-lede ld-reveal" style="--ld-delay: 120ms">
+              Баҳоҳои дарсӣ ва корҳои санҷиширо ворид кунед — Чоряк натиҷаи
+              ниҳоӣ, баҳои яклухт ва диаграммаро фавран нишон медиҳад.
+            </p>
+          </header>
+
+          <div class="ld-calc-stage">
+            <div
+              class="ld-calc-board ld-reveal ld-reveal--scale"
+              style="--ld-delay: 120ms"
+              role="img"
+              aria-label="Мисоли ҳисобкунак: панҷ баҳои дарсӣ 8, 9, 8, 9, 9 ва ду кори санҷишӣ 10, 9. Натиҷаи дарсӣ 8.60, натиҷаи корҳои санҷишӣ 9.50, натиҷаи ниҳоӣ 9.05 ва баҳои яклухт 9 — Олӣ."
+            >
+              <div class="ld-calc-top">
+                <span class="ld-calc-label">Намунаи ҳисоб</span>
+                <span class="ld-calc-live"><i aria-hidden="true"></i> Худкор</span>
+              </div>
+              <div class="ld-calc-grades" aria-hidden="true">
+                <span class="ld-grade">8</span>
+                <span class="ld-grade">9</span>
+                <span class="ld-grade">8</span>
+                <span class="ld-grade">9</span>
+                <span class="ld-grade">9</span>
+                <span class="ld-grade ld-grade--exam">10<i>санҷӣ</i></span>
+                <span class="ld-grade ld-grade--exam">9<i>санҷӣ</i></span>
+              </div>
+              <div class="ld-calc-result">
+                <div class="ld-calc-number-wrap">
+                  <span class="ld-calc-caption">Натиҷаи ниҳоӣ</span>
+                  <strong class="ld-calc-number" data-count-to="9.05" data-decimals="2">9.05</strong>
+                  <span class="ld-calc-badge">Баҳои яклухт: 9 · Олӣ</span>
+                </div>
+                <dl class="ld-calc-formula">
+                  <div>
+                    <dt>Баллҳои дарсӣ</dt>
+                    <dd>(8 + 9 + 8 + 9 + 9) ÷ 5 = 8.60</dd>
+                  </div>
+                  <div>
+                    <dt>Корҳои санҷишӣ</dt>
+                    <dd>(10 + 9) ÷ 2 = 9.50</dd>
+                  </div>
+                  <div>
+                    <dt>Натиҷаи ниҳоӣ</dt>
+                    <dd>(8.60 + 9.50) ÷ 2 = 9.05</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="ld-calc-bars" aria-hidden="true">
+                <div class="ld-calc-bar">
+                  <span>Дарсӣ</span>
+                  <div><i style="--ld-bar: 86%"></i></div>
+                  <strong>8.60</strong>
+                </div>
+                <div class="ld-calc-bar ld-calc-bar--exam">
+                  <span>Санҷишӣ</span>
+                  <div><i style="--ld-bar: 95%"></i></div>
+                  <strong>9.50</strong>
+                </div>
+              </div>
+            </div>
+
+            <ul class="ld-calc-points">
+              <li class="ld-reveal" style="--ld-delay: 80ms">
+                <span class="ld-point-num">01</span>
+                <h3>Ду навъи баҳо</h3>
+                <p>
+                  Баллҳои дарсӣ ва корҳои санҷиширо ҷудо ворид кунед. Агар ҳар
+                  ду навъ бошанд, натиҷа миёнаи онҳост; агар танҳо як навъ
+                  бошад — миёнаи ҳамон.
+                </p>
+              </li>
+              <li class="ld-reveal" style="--ld-delay: 140ms">
+                <span class="ld-point-num">02</span>
+                <h3>Шарҳи қадам ба қадам</h3>
+                <p>
+                  Тугмаи «Дидани ҳисоб» ҳар қадами ҳисобкуниро нишон медиҳад:
+                  аз миёнаи баллҳо то баҳои яклухт.
+                </p>
+              </li>
+              <li class="ld-reveal" style="--ld-delay: 200ms">
+                <span class="ld-point-num">03</span>
+                <h3>Диаграмма ва экспорт</h3>
+                <p>
+                  Диаграммаи баллҳоро бинед ва натиҷаи чорякро ҳамчун тасвир
+                  содир кунед. Баҳоро аз клавиатура ё тугмаҳо ворид кардан
+                  мумкин аст.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · STUDENTS / PERCENT (adapted from Journal scene to real features) -->
+      <section
+        id="students"
+        class="ld-scene ld-students"
+        aria-labelledby="studentsTitle"
+        data-header-theme="light"
+      >
+        <div class="ld-container">
+          <header class="ld-section-head">
+            <p class="ld-kicker ld-reveal">Хонандагон ва баҳоҳо</p>
+            <h2 id="studentsTitle" class="ld-section-title ld-reveal" style="--ld-delay: 60ms">
+              Ҳамаи хонандагон. <span class="ld-title-soft">Як ҷой.</span>
+            </h2>
+            <p class="ld-lede ld-reveal" style="--ld-delay: 120ms">
+              Шумораи умумии хонандагонро ворид кунед ва баҳоҳоро аз 1 то 10
+              ҳисоб кунед. Чоряк тақсимоти фоизӣ ва сатҳи синфро нишон медиҳад.
+            </p>
+          </header>
+
+          <div class="ld-students-layout">
+            <div class="ld-students-visual ld-reveal ld-reveal--scale" data-student-visual data-step="1">
+              <div class="ld-device-window">
+                <div class="ld-window-bar" aria-hidden="true">
+                  <span class="ld-window-dots"><i></i><i></i><i></i></span>
+                  <span class="ld-window-title">Чоряк — Фоизҳо</span>
+                  <span class="ld-window-offline">Офлайн</span>
+                </div>
+                <img
+                  src="assets/images/landing/app-percent.webp"
+                  width="1400"
+                  height="698"
+                  alt="Намунаи бахши Фоизҳо: шумораи 25 хонанда, тақсимоти баҳоҳо аз 1 то 10 ва ҳиссаи ҳудудҳои 7–10 ва 4–10."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="ld-callout ld-callout--students-1" aria-hidden="true">
+                <span class="ld-callout-small">Хонандагон</span>
+                <strong>25</strong>
+                <span class="ld-callout-note">максимум 100</span>
+              </div>
+              <div class="ld-callout ld-callout--students-2" aria-hidden="true">
+                <span class="ld-callout-small">Ҳудудҳо</span>
+                <div class="ld-callout-row"><span>7–10</span><strong>84%</strong></div>
+                <div class="ld-callout-row"><span>4–10</span><strong>100%</strong></div>
+              </div>
+              <div class="ld-callout ld-callout--students-3" aria-hidden="true">
+                <span class="ld-callout-ai">
+                  <img src="assets/images/minai/ai.webp" width="24" height="24" alt="" />
+                  MinAI
+                </span>
+                <strong>Сатҳи синф: аъло</strong>
+              </div>
+              <p class="ld-visual-caption">Мисоли маълумот</p>
+            </div>
+
+            <div class="ld-steps" data-steps>
+              <article class="ld-step is-active" data-step="1">
+                <span class="ld-step-num">01</span>
+                <h3>Шумораи хонандагон</h3>
+                <p>
+                  Шумораи умумии хонандагонро ворид кунед — то 100 нафар.
+                  Чоряк назорат мекунад, ки шумораи баҳоҳо аз шумораи
+                  хонандагон зиёд нашавад.
+                </p>
+              </article>
+              <article class="ld-step" data-step="2">
+                <span class="ld-step-num">02</span>
+                <h3>Тақсимоти дақиқ аз 1 то 10</h3>
+                <p>
+                  Шумораи хонандагонро аз рӯи ҳар баҳо ворид кунед. Фоизҳо,
+                  миёнаи балл ва ҳудудҳои 7–10 ва 4–10 худкор ҳисоб мешаванд.
+                </p>
+              </article>
+              <article class="ld-step" data-step="3">
+                <span class="ld-step-num">03</span>
+                <h3>Сатҳи синф ва экспорт</h3>
+                <p>
+                  Вақте ҳамаи баҳоҳо ворид шудаанд, MinAI сатҳи таҳсили
+                  синфро муайян мекунад. Тақсимоти фоизиро метавон ҳамчун
+                  тасвир содир кард.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · TASKS & CALENDAR -->
+      <section
+        id="tasks"
+        class="ld-scene ld-tasks ld-dark"
+        aria-labelledby="tasksTitle"
+        data-header-theme="dark"
+      >
+        <div class="ld-tasks-glow" aria-hidden="true"></div>
+        <div class="ld-container">
+          <header class="ld-section-head">
+            <p class="ld-kicker ld-kicker--light ld-reveal">Вазифаҳо ва тақвим</p>
+            <h2 id="tasksTitle" class="ld-section-title ld-reveal" style="--ld-delay: 60ms">
+              Ҳеҷ рӯзи муҳим<br /><span class="ld-text-grad">фаромӯш намешавад.</span>
+            </h2>
+            <p class="ld-lede ld-lede--light ld-reveal" style="--ld-delay: 120ms">
+              Вазифа созед, санаашро тағйир диҳед ё онро анҷомшуда қайд кунед
+              — тақвим фавран ҳамон тағйиротро нишон медиҳад. Як манбаъ, як
+              рӯйдод, ҳеҷ рӯйдоди такрорӣ.
+            </p>
+          </header>
+
+          <div class="ld-tasks-layout">
+            <div class="ld-tasks-copy">
+              <article class="ld-task-point ld-reveal">
+                <span class="ld-point-num">01</span>
+                <h3>Вазифаи нав — дар чанд сония</h3>
+                <p>
+                  Сарлавҳа ҳатмист. Синф, тавсиф ва тафсилоти иловагиро низ
+                  илова кардан мумкин аст. Ҳар вазифа санаи худро дорад.
+                </p>
+              </article>
+              <article class="ld-task-point ld-reveal" style="--ld-delay: 70ms">
+                <span class="ld-point-num">02</span>
+                <h3>Се бахши равшан</h3>
+                <p>
+                  «Фаъол», «Анҷомшуда» ва «Тозашуда». Вазифаи анҷомшуда бо
+                  хати рӯи сарлавҳа нишон дода мешавад ва метавон онро
+                  барқарор кард.
+                </p>
+              </article>
+              <article class="ld-task-point ld-reveal" style="--ld-delay: 140ms">
+                <span class="ld-point-num">03</span>
+                <h3>Тақвим ҳамеша ҳамроҳ аст</h3>
+                <p>
+                  Сохтан, таҳрир, ивази сана, анҷомкунӣ ва несткунӣ дар
+                  тақвим низ зоҳир мешаванд. Вазифаи нестшуда аз тақвим низ
+                  гирифта мешавад.
+                </p>
+              </article>
+              <article class="ld-task-point ld-reveal" style="--ld-delay: 210ms">
+                <span class="ld-point-num">04</span>
+                <h3>Несткунӣ бо эҳтиёт</h3>
+                <p>
+                  Несткунӣ тасдиқро талаб мекунад. Несткунии худкори
+                  вазифаҳои анҷомшуда ихтиёрӣ аст: аз рӯи умӯм хомӯш ва бо
+                  мӯҳлати 7, 14, 30, 60 ё 90 рӯз танзим мешавад. Вазифаҳои
+                  фаъол ҳеҷ гоҳ худкор нест намешаванд.
+                </p>
+              </article>
+            </div>
+
+            <div class="ld-task-demo-wrap">
+              <div
+                class="ld-task-demo ld-reveal ld-reveal--scale"
+                data-task-demo
+                aria-label="Намунаи зиндаи вазифаҳо ва тақвим"
+              >
+                <div class="ld-demo-head">
+                  <div>
+                    <span class="ld-demo-kicker">Намунаи зинда</span>
+                    <h3 class="ld-demo-title">Вазифаҳо ва тақвим</h3>
+                  </div>
+                  <span class="ld-demo-badge">Декабр 2026</span>
+                </div>
+
+                <div class="ld-demo-cal" data-demo-calendar>
+                  <div class="ld-cal-weekdays" aria-hidden="true">
+                    <span>Дш</span><span>Сш</span><span>Чш</span><span>Пш</span
+                    ><span>Ҷм</span><span>Шн</span><span>Яш</span>
+                  </div>
+                  <div class="ld-cal-grid" role="group" aria-label="Рӯзҳои моҳи декабри соли 2026"></div>
+                </div>
+
+                <div class="ld-demo-panel">
+                  <div class="ld-demo-day-head">
+                    <strong data-demo-day-title>22 декабр</strong>
+                    <span data-demo-day-count>1 вазифа</span>
+                  </div>
+                  <div class="ld-demo-tasks" data-demo-tasks>
+                    <p class="ld-demo-fallback">
+                      Кори санҷишӣ — 10А — 22 декабр. Барои дидани намунаи
+                      зинда JavaScript лозим аст.
+                    </p>
+                  </div>
+                  <p class="ld-demo-status" data-demo-status aria-live="polite">
+                    Рӯзро интихоб кунед ё вазифаро иҷрошуда қайд кунед.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 · OVERVIEW / MODULES -->
+      <section
+        id="overview"
+        class="ld-scene ld-overview"
+        aria-labelledby="overviewTitle"
+        data-header-theme="light"
+      >
+        <div class="ld-container">
+          <header class="ld-section-head ld-section-head--center">
+            <p class="ld-kicker ld-reveal">Як барнома</p>
+            <h2 id="overviewTitle" class="ld-section-title ld-reveal" style="--ld-delay: 60ms">
+              Ҳама чиз. <span class="ld-title-soft">Дар як нигоҳ.</span>
+            </h2>
+            <p class="ld-lede ld-reveal" style="--ld-delay: 120ms">
+              Ҳисобкунак, фоизҳо, вазифаҳо, тақвим, ёддоштҳо ва ҷадвали
+              дарсҳо дар як барномаи ягона ҷамъ шудаанд.
+            </p>
+          </header>
+
+          <div class="ld-overview-stage" aria-hidden="false">
+            <div class="ld-overview-window ld-reveal ld-reveal--clip" data-parallax="0.04">
+              <div class="ld-window-bar" aria-hidden="true">
+                <span class="ld-window-dots"><i></i><i></i><i></i></span>
+                <span class="ld-window-title">Чоряк — Тақвим</span>
+                <span class="ld-window-offline">Офлайн</span>
+              </div>
+              <img
+                src="assets/images/landing/app-calendar.webp"
+                width="1400"
+                height="1223"
+                alt="Намунаи бахши Тақвим: рӯзҳои моҳ, вазифаҳои рӯзи 22 декабр ва дарсҳои рӯз."
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+
+            <figure
+              class="ld-phone ld-overview-phone ld-reveal ld-reveal--scale"
+              style="--ld-delay: 180ms"
+              data-parallax="0.09"
+            >
+              <div class="ld-phone-frame">
+                <div class="ld-phone-screen">
+                  <img
+                    src="assets/images/landing/phone-home.webp"
+                    width="520"
+                    height="1125"
+                    alt="Намунаи Ҳисобкунак дар телефон: баҳоҳо, клавиатура ва натиҷаи чоряк."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            </figure>
+
+            <aside class="ld-note-float ld-reveal ld-reveal--fade" style="--ld-delay: 320ms" aria-hidden="true">
+              <span class="ld-note-pin">★</span>
+              <span class="ld-note-kicker">Ёддошт</span>
+              <strong>Дарси такрорӣ</strong>
+              <p>Мавзӯъҳои чоряки гузаштаро бо хонандагон такрор кардан лозим аст.</p>
+            </aside>
+          </div>
+
+          <ol class="ld-module-list">
+            <li class="ld-module ld-reveal">
+              <span class="ld-module-num">01</span>
+              <div>
+                <h3>Ҳисобкунак</h3>
+                <p>Баҳоҳои дарсӣ ва санҷишӣ, натиҷаи чоряк, диаграмма ва экспорти натиҷа.</p>
+              </div>
+            </li>
+            <li class="ld-module ld-reveal" style="--ld-delay: 40ms">
+              <span class="ld-module-num">02</span>
+              <div>
+                <h3>Фоизҳо</h3>
+                <p>Шумораи хонандагон, тақсимоти баҳоҳо аз 1 то 10 ва ҳудудҳои 7–10 ва 4–10.</p>
+              </div>
+            </li>
+            <li class="ld-module ld-reveal" style="--ld-delay: 80ms">
+              <span class="ld-module-num">03</span>
+              <div>
+                <h3>Вазифаҳо</h3>
+                <p>Вазифаҳои фаъол, анҷомшуда ва тозашуда бо сана, синф ва тафсилот.</p>
+              </div>
+            </li>
+            <li class="ld-module ld-reveal" style="--ld-delay: 120ms">
+              <span class="ld-module-num">04</span>
+              <div>
+                <h3>Тақвим</h3>
+                <p>Рӯзҳои моҳ, вазифаҳои рӯзи интихобшуда ва дарсҳои ҳафтӣ дар як ҷо.</p>
+              </div>
+            </li>
+            <li class="ld-module ld-reveal">
+              <span class="ld-module-num">05</span>
+              <div>
+                <h3>Ҷадвали дарсҳо</h3>
+                <p>Ҷадвали ҳафтаина барои ҳар мактаб бо санҷиши бархӯрди вақт.</p>
+              </div>
+            </li>
+            <li class="ld-module ld-reveal" style="--ld-delay: 40ms">
+              <span class="ld-module-num">06</span>
+              <div>
+                <h3>Ёддоштҳо</h3>
+                <p>Ёддоштҳои кӯтоҳ бо ҷустуҷӯ, сабти худкор ва нишонаи муҳим.</p>
+              </div>
+            </li>
+            <li class="ld-module ld-reveal" style="--ld-delay: 80ms">
+              <span class="ld-module-num">07</span>
+              <div>
+                <h3>Огоҳиномаҳо</h3>
+                <p>Паёмҳои дохилӣ бо филтрҳои нахонда, хонда ва тозашуда.</p>
+              </div>
+            </li>
+            <li class="ld-module ld-reveal" style="--ld-delay: 120ms">
+              <span class="ld-module-num">08</span>
+              <div>
+                <h3>Профил ва танзимот</h3>
+                <p>Профил, то 5 мактаб, мавзӯъ, овоз, ларзиш, экрани пурра ва нусхаи эҳтиётӣ.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 07 · MINAI -->
+      <section
+        id="minai"
+        class="ld-scene ld-minai ld-dark"
+        aria-labelledby="minaiTitle"
+        data-header-theme="dark"
+      >
+        <div class="ld-minai-bg" aria-hidden="true"></div>
+        <div class="ld-container">
+          <div class="ld-minai-layout">
+            <div class="ld-minai-copy">
+              <p class="ld-kicker ld-kicker--light ld-reveal">MinAI 1.3</p>
+              <h2 id="minaiTitle" class="ld-section-title ld-reveal" style="--ld-delay: 60ms">
+                Зеҳни сунъӣ.<br /><span class="ld-text-grad">Барои кори омӯзгор.</span>
+              </h2>
+              <p class="ld-lede ld-lede--light ld-reveal" style="--ld-delay: 120ms">
+                MinAI ёвари дохилии Чоряк аст. Он дар дастгоҳи шумо кор
+                мекунад, ба интернет ё сервери беруна ниёз надорад ва ба шумо
+                кӯмак мекунад, ки натиҷаҳоро тезтар дарк кунед.
+              </p>
+
+              <div class="ld-minai-features">
+                <article class="ld-minai-feature ld-reveal" style="--ld-delay: 80ms">
+                  <h3>Таҳлили пешравӣ</h3>
+                  <p>
+                    Дар Ҳисобкунак: натиҷаи чоряк, сатҳи баҳо ва самти тағйир.
+                    Баъди 6 балл MinAI нишон медиҳад, ки раванд болоравӣ,
+                    пастравӣ ё устувор аст.
+                  </p>
+                </article>
+                <article class="ld-minai-feature ld-reveal" style="--ld-delay: 140ms">
+                  <h3>Сатҳи таҳсили синф</h3>
+                  <p>
+                    Дар Фоизҳо: вақте ҳамаи баҳоҳои синф ворид шудаанд, MinAI
+                    сатҳи таҳсили синфро муайян мекунад.
+                  </p>
+                </article>
+                <article class="ld-minai-feature ld-reveal" style="--ld-delay: 200ms">
+                  <h3>Шарҳи ҳисоб</h3>
+                  <p>
+                    Тугмаи «Дидани ҳисоб» қадамҳои ҳисобкуниро нишон медиҳад:
+                    миёнаи баллҳои дарсӣ, корҳои санҷишӣ ва натиҷаи ниҳоӣ.
+                  </p>
+                </article>
+              </div>
+
+              <p class="ld-minai-foot ld-reveal" style="--ld-delay: 240ms">
+                Кардҳои MinAI-ро дар Танзимот метавон хомӯш кард.
               </p>
             </div>
-            <div class="ld-card-art" aria-hidden="true">
-              <img src="assets/images/minai/ai.webp" alt="" loading="lazy" decoding="async" />
+
+            <div class="ld-minai-stage" data-parallax="0.05">
+              <div class="ld-minai-aura" aria-hidden="true"></div>
+              <div class="ld-minai-orbits" aria-hidden="true"></div>
+              <img
+                class="ld-minai-mascot ld-reveal ld-reveal--scale"
+                src="assets/images/minai/ai.webp"
+                width="637"
+                height="634"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+              />
+
+              <img
+                class="ld-minai-spark ld-minai-spark--1"
+                src="assets/images/minai/smile.webp"
+                width="618"
+                height="626"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="ld-minai-spark ld-minai-spark--2"
+                src="assets/images/minai/search.webp"
+                width="552"
+                height="655"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+              />
+
+              <div class="ld-minai-card ld-minai-card--main ld-reveal ld-reveal--scale" style="--ld-delay: 150ms">
+                <div class="ld-minai-card-head">
+                  <img src="assets/images/minai/ai.webp" width="22" height="22" alt="" />
+                  <span>MinAI</span>
+                  <span class="ld-minai-card-tag">Таҳлили пешравӣ</span>
+                </div>
+                <div class="ld-minai-result">
+                  <span>Натиҷаи чоряк</span>
+                  <strong data-count-to="9.05" data-decimals="2">9.05</strong>
+                </div>
+                <dl class="ld-minai-rows">
+                  <div><dt>Сатҳ</dt><dd>Олӣ</dd></div>
+                  <div><dt>Раванд</dt><dd class="is-up">Болоравӣ +1.0</dd></div>
+                </dl>
+                <p class="ld-minai-sample">Мисоли маълумот</p>
+              </div>
+
+              <div class="ld-minai-card ld-minai-card--side ld-reveal ld-reveal--fade" style="--ld-delay: 300ms">
+                <div class="ld-minai-card-head">
+                  <img src="assets/images/minai/ai.webp" width="22" height="22" alt="" />
+                  <span>MinAI · Фоизҳо</span>
+                </div>
+                <p class="ld-minai-side-text">Сатҳи таҳсили синф дар ин фан <strong>аъло</strong> аст.</p>
+              </div>
             </div>
-          </article>
+          </div>
         </div>
       </section>
 
-      <section id="privacy" class="ld-dark">
-        <img
-          class="ld-dark-bg"
-          src="assets/images/pics/mountain.webp"
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="ld-dark-inner">
-          <p class="ld-eyebrow ld-eyebrow-light ld-reveal">Махфият</p>
-          <h2 class="ld-reveal">Маълумоти шумо.<br />Танҳо дар дастгоҳи шумо.</h2>
-          <p class="ld-dark-lead ld-reveal">
-            Чоряк ба сервер пайваст намешавад. Профил, баллҳо ва ёддоштҳо дар
-            ҳамин дастгоҳ нигоҳ дошта мешаванд — ҳатто бе интернет.
-          </p>
-          <ul class="ld-dark-list ld-reveal">
-            <li>
-              <b>Бе ҳисоби онлайн</b>
-              <span>Барои кор кардан номнависӣ лозим нест.</span>
-            </li>
-            <li>
-              <b>Нусхаи эҳтиётӣ дар дасти шумо</b>
-              <span>Файли захираро худатон месозед ва нигоҳ медоред.</span>
-            </li>
-            <li>
-              <b>Ройгон ва кушода</b>
-              <span>Коди лоиҳа таҳти иҷозатномаи MIT нашр шудааст.</span>
-            </li>
-          </ul>
+      <!-- 08 · OFFLINE -->
+      <section
+        id="offline"
+        class="ld-scene ld-offline"
+        aria-labelledby="offlineTitle"
+        data-header-theme="light"
+      >
+        <div class="ld-container">
+          <div class="ld-offline-layout">
+            <div class="ld-offline-copy">
+              <p class="ld-kicker ld-reveal">Офлайн</p>
+              <h2 id="offlineTitle" class="ld-section-title ld-reveal" style="--ld-delay: 60ms">
+                Интернет нест?<br /><span class="ld-title-soft">Мушкиле нест.</span>
+              </h2>
+              <p class="ld-lede ld-reveal" style="--ld-delay: 120ms">
+                Пас аз боркунии аввал Чоряк файлҳои худро дар кэши браузер
+                нигоҳ медорад. Ҳисобкунак, фоизҳо, вазифаҳо, ёддоштҳо, тақвим
+                ва ҷадвали дарсҳо бе интернет кор мекунанд.
+              </p>
+              <ul class="ld-check-list">
+                <li class="ld-reveal" style="--ld-delay: 80ms">
+                  <span class="ld-check-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><path d="M4.5 10.3l3.4 3.4 7.6-7.4" /></svg>
+                  </span>
+                  <div>
+                    <strong>Маълумот дар дастгоҳ</strong>
+                    <span>IndexedDB ва нусхаи эҳтиётии localStorage.</span>
+                  </div>
+                </li>
+                <li class="ld-reveal" style="--ld-delay: 140ms">
+                  <span class="ld-check-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><path d="M4.5 10.3l3.4 3.4 7.6-7.4" /></svg>
+                  </span>
+                  <div>
+                    <strong>Бе сервер ва бе ҳисоби онлайн</strong>
+                    <span>Барои кор кардан номнависӣ лозим нест.</span>
+                  </div>
+                </li>
+                <li class="ld-reveal" style="--ld-delay: 200ms">
+                  <span class="ld-check-icon" aria-hidden="true">
+                    <svg viewBox="0 0 20 20"><path d="M4.5 10.3l3.4 3.4 7.6-7.4" /></svg>
+                  </span>
+                  <div>
+                    <strong>Навсозиҳо ҳангоми пайвастшавӣ</strong>
+                    <span>Барнома офлайн кор мекунад; навсозиҳо ҳангоми интернет омад меоянд.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="ld-offline-visual ld-reveal ld-reveal--scale">
+              <span class="ld-offline-ring" aria-hidden="true"></span>
+              <div class="ld-phone ld-offline-phone">
+                <div class="ld-phone-frame">
+                  <div class="ld-phone-screen">
+                    <img
+                      src="assets/images/landing/phone-tasks-dark.webp"
+                      width="520"
+                      height="1125"
+                      alt="Намунаи бахши Вазифаҳо дар мавзӯи торик дар телефон — барнома бе интернет кор мекунад."
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="ld-offline-chip ld-offline-chip--status">
+                <span class="ld-offline-dot" aria-hidden="true"></span>
+                <span>Офлайн · кор мекунад</span>
+              </div>
+              <div class="ld-offline-chip ld-offline-chip--data">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M10 3l6 3v4.2c0 3.3-2.2 5.9-6 6.8-3.8-.9-6-3.5-6-6.8V6l6-3z" />
+                </svg>
+                <span>Маълумот дар дастгоҳ</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="ld-stats">
-        <div class="ld-stat ld-reveal">
-          <b>100%</b><span>Офлайн</span>
-        </div>
-        <div class="ld-stat ld-reveal">
-          <b>0</b><span>Пардохт</span>
-        </div>
-        <div class="ld-stat ld-reveal">
-          <b>MIT</b><span>Коди кушода</span>
+      <!-- 09 · PRIVACY -->
+      <section
+        id="privacy"
+        class="ld-scene ld-privacy ld-dark"
+        aria-labelledby="privacyTitle"
+        data-header-theme="dark"
+      >
+        <div class="ld-privacy-light" aria-hidden="true"></div>
+        <div class="ld-container">
+          <div class="ld-privacy-layout">
+            <div class="ld-privacy-copy">
+              <p class="ld-kicker ld-kicker--light ld-reveal">Махфият</p>
+              <h2 id="privacyTitle" class="ld-section-title ld-reveal" style="--ld-delay: 60ms">
+                Маълумоти шумо.<br /><span class="ld-text-grad">Дар ихтиёри шумо.</span>
+              </h2>
+              <p class="ld-lede ld-lede--light ld-reveal" style="--ld-delay: 120ms">
+                Чоряк маълумоти шуморо ба сервер намефиристад. Ҳама чиз дар
+                хотираи браузери дастгоҳи шумо нигоҳ дошта мешавад ва шумо
+                назорати пурраи онро доред.
+              </p>
+
+              <div class="ld-privacy-points">
+                <article class="ld-privacy-point ld-reveal" style="--ld-delay: 80ms">
+                  <span>01</span>
+                  <div>
+                    <h3>Локалӣ, на абрӣ</h3>
+                    <p>
+                      Профил, баҳоҳо, вазифаҳо ва ёддоштҳо дар IndexedDB нигоҳ
+                      дошта мешаванд. localStorage ҳамчун нусхаи эҳтиётии
+                      локалӣ истифода мешавад. Ҳеҷ ҳисоби онлайн ва аналитика нест.
+                    </p>
+                  </div>
+                </article>
+                <article class="ld-privacy-point ld-reveal" style="--ld-delay: 140ms">
+                  <span>02</span>
+                  <div>
+                    <h3>Нусхаи эҳтиётӣ дар дасти шумо</h3>
+                    <p>
+                      Нусхаи эҳтиётиро худатон месозед ва ҳар вақт барқарор
+                      мекунед. Файли JSON бо санҷиши SHA-256 ҳифз мешавад.
+                      Барқарорсозӣ метавонад маълумотро муттаҳид кунад ё пурра
+                      иваз кунад.
+                    </p>
+                  </div>
+                </article>
+                <article class="ld-privacy-point ld-reveal" style="--ld-delay: 200ms">
+                  <span>03</span>
+                  <div>
+                    <h3>Кушода ва шаффоф</h3>
+                    <p>
+                      Коди лоиҳа таҳти иҷозатномаи MIT нашр шудааст. Файли
+                      захира метавонад маълумоти шахсиро дар бар гирад — онро
+                      дар ҷои бехатар нигоҳ доред.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <aside class="ld-vault ld-reveal ld-reveal--scale" aria-hidden="true">
+              <div class="ld-vault-ring ld-vault-ring--outer"></div>
+              <div class="ld-vault-ring ld-vault-ring--middle"></div>
+              <div class="ld-vault-ring ld-vault-ring--inner"></div>
+              <div class="ld-vault-core">
+                <img src="assets/images/pics/logo.png" width="64" height="64" alt="" loading="lazy" decoding="async" />
+                <span>Локалӣ</span>
+              </div>
+              <span class="ld-vault-tag ld-vault-tag--1">IndexedDB</span>
+              <span class="ld-vault-tag ld-vault-tag--2">localStorage</span>
+              <span class="ld-vault-tag ld-vault-tag--3">JSON · SHA-256</span>
+              <span class="ld-vault-tag ld-vault-tag--4">Бе сервер</span>
+            </aside>
+          </div>
         </div>
       </section>
 
-      <section id="start" class="ld-start">
-        <div class="ld-start-card ld-reveal">
-          <h2>Имрӯз оғоз кунед.</h2>
-          <p>
-            Дарси навбатиро бо ҳисоби осон ва ором оғоз кунед. Чоряк дар ҳамин
-            лаҳза омода аст.
-          </p>
-          <a class="ld-btn ld-btn-primary ld-btn-light" href="login.html">
-            Оғози барнома <span aria-hidden="true">›</span>
-          </a>
-          <p class="ld-start-note">
-            Профил танҳо дар ҳамин дастгоҳ нигоҳ дошта мешавад.
-          </p>
+      <!-- 10 · EXPERIENCE / ABOUT -->
+      <section
+        id="about"
+        class="ld-scene ld-experience"
+        aria-labelledby="experienceTitle"
+        data-header-theme="light"
+      >
+        <div class="ld-container">
+          <header class="ld-section-head">
+            <p class="ld-kicker ld-reveal">Дар бораи Чоряк</p>
+            <h2 id="experienceTitle" class="ld-section-title ld-reveal" style="--ld-delay: 60ms">
+              Ҳар ҷузъ бо мақсад<br /><span class="ld-title-soft">сохта шудааст.</span>
+            </h2>
+            <p class="ld-lede ld-reveal" style="--ld-delay: 120ms">
+              Чоряк на танҳо ҳисоб мекунад. Он барои кори ҳаррӯзаи омӯзгор
+              тарҳрезӣ шудааст: ором, возеҳ ва сабук.
+            </p>
+          </header>
+
+          <div class="ld-experience-layout">
+            <div class="ld-theme-preview ld-reveal ld-reveal--scale">
+              <div class="ld-theme-stage" data-theme-preview-stage="light">
+                <div class="ld-phone ld-theme-phone">
+                  <div class="ld-phone-frame">
+                    <div class="ld-phone-screen">
+                      <img
+                        data-theme-image
+                        src="assets/images/landing/phone-tasks.webp"
+                        data-light-src="assets/images/landing/phone-tasks.webp"
+                        data-dark-src="assets/images/landing/phone-tasks-dark.webp"
+                        width="520"
+                        height="1125"
+                        alt="Намунаи бахши Вазифаҳо дар мавзӯи равшан."
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ld-theme-switch" role="group" aria-label="Намунаи мавзӯъ">
+                <button type="button" class="is-active" data-theme-preview="light" aria-pressed="true">
+                  Равшан
+                </button>
+                <button type="button" data-theme-preview="dark" aria-pressed="false">
+                  Торик
+                </button>
+              </div>
+            </div>
+
+            <div class="ld-experience-list">
+              <article class="ld-exp-item ld-reveal">
+                <span>01</span>
+                <div>
+                  <h3>Равшан ва торик</h3>
+                  <p>
+                    Мавзӯи равшан, торик ё системавӣ. Ҳар ду ҳолат бо ҳамон
+                    оромӣ ва возеҳӣ тарҳ шудаанд.
+                  </p>
+                </div>
+              </article>
+              <article class="ld-exp-item ld-reveal" style="--ld-delay: 60ms">
+                <span>02</span>
+                <div>
+                  <h3>Аз телефон то экрани калон</h3>
+                  <p>
+                    Дар телефон навигатсияи поёнӣ ва тугмаҳои калон; дар
+                    экранҳои калон панели паҳлӯӣ ва ҷойи бештар барои маълумот.
+                  </p>
+                </div>
+              </article>
+              <article class="ld-exp-item ld-reveal" style="--ld-delay: 120ms">
+                <span>03</span>
+                <div>
+                  <h3>Суръат бо клавиатура</h3>
+                  <p>
+                    Баҳоро аз клавиатура ворид кунед: 1–9 ва 0, Backspace барои
+                    пок кардани баҳои охирин, C барои тозакунӣ ва E барои
+                    ивази навъи балл.
+                  </p>
+                </div>
+              </article>
+              <article class="ld-exp-item ld-reveal" style="--ld-delay: 180ms">
+                <span>04</span>
+                <div>
+                  <h3>Сабук ва мустақил</h3>
+                  <p>
+                    Бе framework, бе китобхонаҳои вазнин ва бе зеркунии
+                    шрифтҳо. Танҳо HTML, CSS ва JavaScript — зуд бор мешавад ва
+                    офлайн мемонад.
+                  </p>
+                </div>
+              </article>
+              <article class="ld-exp-item ld-reveal" style="--ld-delay: 240ms">
+                <span>05</span>
+                <div>
+                  <h3>Танзимоти пурра</h3>
+                  <p>
+                    Овоз, ларзиш, экрани пурра, диаграмма, кардҳои MinAI ва
+                    несткунии худкори вазифаҳои анҷомшуда дар як ҷо.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
+
+      <!-- 11 · FINAL CTA + FOOTER -->
+      <div class="ld-closing" data-header-theme="dark">
+        <section id="start" class="ld-final ld-dark" aria-labelledby="finalTitle">
+          <div class="ld-final-light" aria-hidden="true"></div>
+          <div class="ld-container ld-final-inner">
+            <img
+              class="ld-final-logo ld-reveal ld-reveal--scale"
+              src="assets/images/pics/logo.png"
+              width="104"
+              height="104"
+              alt="Логотипи Чоряк"
+              loading="lazy"
+              decoding="async"
+            />
+            <p class="ld-kicker ld-kicker--light ld-reveal" style="--ld-delay: 80ms">Оғози кор</p>
+            <h2 id="finalTitle" class="ld-final-title ld-reveal" style="--ld-delay: 120ms">
+              Оғози кори осонтар.
+            </h2>
+            <p class="ld-final-text ld-reveal" style="--ld-delay: 180ms">
+              Чоряк кори ҳаррӯзаи омӯзгорро оромтар ва мураттабтар мекунад:
+              баҳоҳо, фоизҳо, вазифаҳо, тақвим ва ҷадвали дарсҳо дар як
+              дастгоҳ. Профил созед ва аз имрӯз оғоз кунед.
+            </p>
+            <div class="ld-final-actions ld-reveal" style="--ld-delay: 240ms">
+              <a class="ld-btn ld-btn--light ld-btn--lg" href="login.html">
+                <span>Кушодани Чоряк</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 10h11M11 5l5 5-5 5" />
+                </svg>
+              </a>
+              <a class="ld-btn ld-btn--outline-light ld-btn--lg" href="privacy.html">
+                <span>Махфият ва шартҳо</span>
+              </a>
+            </div>
+            <p class="ld-final-note ld-reveal" style="--ld-delay: 280ms">
+              Ройгон · Бе таблиғ · Офлайн · Маълумот дар дастгоҳи шумо
+            </p>
+          </div>
+        </section>
+
+        <footer class="ld-footer">
+          <div class="ld-container">
+            <div class="ld-footer-grid">
+              <div class="ld-footer-brand">
+                <a class="ld-brand ld-brand--light" href="#product" aria-label="Чоряк — аввали саҳифа">
+                  <img src="assets/images/pics/logo.png" width="36" height="36" alt="" loading="lazy" decoding="async" />
+                  <span>Чоряк</span>
+                </a>
+                <p>
+                  Ҳамсафари рақамии омӯзгор. Барномаи кушода барои кори
+                  ҳаррӯзаи омӯзгор.
+                </p>
+              </div>
+              <nav class="ld-footer-col" aria-labelledby="footerProduct">
+                <h3 id="footerProduct">Маҳсулот</h3>
+                <a href="#features">Ҳисобкунак</a>
+                <a href="#students">Фоизҳо</a>
+                <a href="#tasks">Вазифаҳо ва тақвим</a>
+                <a href="#minai">MinAI</a>
+              </nav>
+              <nav class="ld-footer-col" aria-labelledby="footerInfo">
+                <h3 id="footerInfo">Маълумот</h3>
+                <a href="#privacy">Махфият</a>
+                <a href="privacy.html">Шартҳои истифода</a>
+                <a href="LICENSE.md">Иҷозатномаи MIT</a>
+                <a href="https://github.com/Abdughafur" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </nav>
+              <div class="ld-footer-col">
+                <h3>Тамос</h3>
+                <a href="mailto:abdughafur.2010.khujzoda@gmail.com">abdughafur.2010.khujzoda@gmail.com</a>
+                <a href="login.html">Кушодани Чоряк</a>
+              </div>
+            </div>
+            <div class="ld-footer-base">
+              <span>© 2026 Чоряк · Абдуғафур Хуҷзода</span>
+              <span>Маълумот дар дастгоҳи шумо нигоҳ дошта мешавад</span>
+            </div>
+          </div>
+        </footer>
+      </div>
     </main>
 
-    <footer class="ld-footer">
-      <div class="ld-footer-inner">
-        <div class="ld-footer-brand">
-          <img src="assets/images/pics/logo.png" alt="" width="26" height="26" />
-          <div><strong>Чоряк</strong><span>Барномаи ҳамроҳи омӯзгор</span></div>
-        </div>
-        <nav class="ld-footer-links" aria-label="Пайвандҳои поён">
-          <a href="privacy.html">Махфият ва шартҳо</a>
-          <a href="LICENSE.md">Иҷозатнома</a>
-          <a href="mailto:abdughafur.2010.khujzoda@gmail.com">Тамос</a>
-        </nav>
-      </div>
-      <div class="ld-footer-inner ld-footer-base">
-        <span>© 2026 Чоряк · Абдуғафур Хуҷзода</span>
-        <a href="login.html">Оғоз <span aria-hidden="true">›</span></a>
-      </div>
-    </footer>
-
-    <div class="tiny-screen-warning" role="alert" aria-labelledby="tinyScreenTitle">
-      <div class="tiny-screen-card">
-        <img class="tiny-screen-logo" src="assets/images/pics/logo.png" alt="" />
-        <p class="tiny-screen-brand">Чоряк</p>
-        <h1 id="tinyScreenTitle">Экрани шумо хеле хурд аст</h1>
-        <p class="tiny-screen-message">
-          Барои истифодаи дурусти барнома экрани 280px ё калонтар лозим аст.
-        </p>
-        <p class="tiny-screen-requirement">Ҳадди ақал <strong>280px</strong></p>
-      </div>
-    </div>
-
-    <script>
-      (function () {
-        var items = document.querySelectorAll(".ld-reveal");
-        if (!("IntersectionObserver" in window)) {
-          items.forEach(function (el) {
-            el.classList.add("is-in");
-          });
-          return;
-        }
-        var observer = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-in");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
-        );
-        items.forEach(function (el) {
-          observer.observe(el);
-        });
-      })();
-    </script>
-    <script type="module" src="assets/js/core/entry.js"></script>
+    <script src="assets/js/landing.js?v=4.7.0" defer></script>
   </body>
 </html>
-
-<!-- BELIEVE IN GOD -->
-<!-- Created by Abdughafur - Believe GOD -->

@@ -1,5 +1,5 @@
 /* sw.js */
-var APP_VERSION = "4.6.2";
+var APP_VERSION = "4.6.3";
 var CACHE_NAME =
   "choryak-cache-v" + APP_VERSION.toLowerCase().replace(/\./g, "-");
 
@@ -46,6 +46,7 @@ var PRECACHE = [
   "./assets/js/core/app/features/navigation.js",
   "./assets/js/core/app/features/notes.js",
   "./assets/js/core/app/features/notifications.js",
+  "./assets/js/core/app/features/tasks.js",
   "./assets/js/core/app/features/profile.js",
   "./assets/js/core/app/features/recovery.js",
   "./assets/js/core/app/features/settings.js",
@@ -55,6 +56,7 @@ var PRECACHE = [
   "./assets/js/ui/toast.js",
   "./assets/js/notifications/notification-data.js",
   "./assets/js/notifications/notification-state.js",
+  "./assets/js/tasks/task-state.js",
   "./assets/js/utils/helpers.js"
 ];
 

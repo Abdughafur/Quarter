@@ -1,4 +1,5 @@
 import { qs, setChecked } from "../../../utils/helpers.js";
+import { normalizeRetentionDays } from "../../../tasks/task-state.js";
 
 export const settingsFeature = {
   setTheme(theme) {
@@ -114,6 +115,15 @@ export const settingsFeature = {
     setChecked("diagramToggle", this.settings.diagram);
     setChecked("minaiCalculatorToggle", this.settings.minaiCalculator);
     setChecked("minaiPercentToggle", this.settings.minaiPercent);
+    setChecked("taskAutoDeleteToggle", this.settings.taskAutoDelete === true);
+    const taskRetentionSelect = qs("taskRetentionSelect");
+    if (taskRetentionSelect) {
+      const retentionDays = normalizeRetentionDays(
+        this.settings.taskRetentionDays,
+      );
+      taskRetentionSelect.value = String(retentionDays);
+      taskRetentionSelect.disabled = this.settings.taskAutoDelete !== true;
+    }
     document.querySelectorAll(".theme-option").forEach((button) => {
       const selected = button.dataset.themeValue === themeSetting;
       button.classList.toggle("is-active", selected);

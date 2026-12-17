@@ -27,7 +27,7 @@
     <link rel="icon" href="assets/images/pics/logo.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/images/pics/logo.png" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="stylesheet" href="assets/css/app.css?v=4.6.2" />
+    <link rel="stylesheet" href="assets/css/app.css?v=4.6.3" />
   </head>
 
   <body data-theme="light">
@@ -254,6 +254,141 @@
             data-action="closeNotification"
           >
             Хуб
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      id="taskModal"
+      class="modal-backdrop task-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="taskModalTitle"
+    >
+      <div class="ios-modal task-modal">
+        <div class="task-modal-head">
+          <h3 id="taskModalTitle">Вазифаи нав</h3>
+          <button
+            class="task-modal-close"
+            type="button"
+            data-action="closeTaskModal"
+            aria-label="Пӯшидан"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <form id="taskForm" class="task-form" novalidate>
+          <label class="task-field">
+            <span class="task-field-label"
+              >Сарлавҳа <em aria-hidden="true">*</em></span
+            >
+            <input
+              id="taskTitleInput"
+              class="input-field"
+              type="text"
+              maxlength="120"
+              autocomplete="off"
+              placeholder="Масалан: Кори санҷишӣ"
+              aria-required="true"
+            />
+          </label>
+          <div class="task-form-row">
+            <label class="task-field">
+              <span class="task-field-label">Синф / гурӯҳ</span>
+              <input
+                id="taskClassInput"
+                class="input-field"
+                type="text"
+                maxlength="32"
+                autocomplete="off"
+                placeholder="Масалан: 10А"
+              />
+            </label>
+            <label class="task-field">
+              <span class="task-field-label"
+                >Сана <em aria-hidden="true">*</em></span
+              >
+              <input
+                id="taskDateInput"
+                class="input-field"
+                type="date"
+                min="1900-01-01"
+                max="2100-12-31"
+                aria-required="true"
+              />
+            </label>
+          </div>
+          <label class="task-field">
+            <span class="task-field-label">Тавсиф</span>
+            <textarea
+              id="taskDescriptionInput"
+              class="input-field task-textarea"
+              rows="3"
+              maxlength="600"
+              placeholder="Масалан: Санҷиши мавзӯъҳои гузашта."
+            ></textarea>
+          </label>
+          <label class="task-field">
+            <span class="task-field-label">Тафсилоти иловагӣ</span>
+            <input
+              id="taskDetailsInput"
+              class="input-field"
+              type="text"
+              maxlength="200"
+              autocomplete="off"
+              placeholder="Масалан: Озмоиши хаттӣ, 20 дақиқа"
+            />
+          </label>
+          <p id="taskFormError" class="task-form-error" role="alert" hidden></p>
+          <div class="modal-actions task-modal-actions">
+            <button
+              class="btn secondary"
+              type="button"
+              data-action="closeTaskModal"
+            >
+              Бекор кардан
+            </button>
+            <button class="btn" type="submit">Сабт кардан</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div
+      id="taskDeleteModal"
+      class="modal-backdrop task-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="taskDeleteTitle"
+      aria-describedby="taskDeleteMessage"
+    >
+      <div class="ios-modal task-delete-modal">
+        <h3 id="taskDeleteTitle">Нест кардани вазифа</h3>
+        <p id="taskDeleteMessage" class="task-delete-message"></p>
+        <div class="modal-actions task-modal-actions">
+          <button
+            id="taskDeleteCancelButton"
+            class="btn secondary"
+            type="button"
+            data-action="cancelTaskDelete"
+          >
+            Бекор кардан
+          </button>
+          <button
+            id="taskDeleteConfirmButton"
+            class="btn task-confirm-button"
+            type="button"
+            data-action="confirmTaskDelete"
+          >
+            Нест кардан
           </button>
         </div>
       </div>
@@ -578,6 +713,89 @@
         </div>
       </section>
 
+      <section id="tab-tasks" class="tab" aria-labelledby="tasksTitle">
+        <div class="tasks-header">
+          <div class="tasks-header-text">
+            <span class="tasks-kicker">Нақшаи корӣ</span>
+            <h2 id="tasksTitle" class="tasks-title">Вазифаҳо</h2>
+            <p id="tasksSummary" class="tasks-summary" aria-live="polite">
+              Ҳоло вазифа нест
+            </p>
+          </div>
+          <button
+            class="btn tasks-add-button"
+            type="button"
+            data-action="openTaskModal"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Вазифаи нав</span>
+          </button>
+        </div>
+        <div
+          class="task-tabs"
+          role="tablist"
+          aria-label="Бахшҳои вазифаҳо"
+        >
+          <button
+            class="task-tab is-active"
+            id="taskTabActive"
+            role="tab"
+            type="button"
+            aria-selected="true"
+            aria-controls="tasksList"
+            tabindex="0"
+            data-action="tasksFilter"
+            data-filter="active"
+          >
+            <span class="task-tab-label">Фаъол</span>
+            <span id="tasksCountActive" class="task-tab-count">0</span>
+          </button>
+          <button
+            class="task-tab"
+            id="taskTabFinished"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="tasksList"
+            tabindex="-1"
+            data-action="tasksFilter"
+            data-filter="finished"
+          >
+            <span class="task-tab-label">Анҷомшуда</span>
+            <span id="tasksCountFinished" class="task-tab-count">0</span>
+          </button>
+          <button
+            class="task-tab"
+            id="taskTabDeleted"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="tasksList"
+            tabindex="-1"
+            data-action="tasksFilter"
+            data-filter="deleted"
+          >
+            <span class="task-tab-label">Тозашуда</span>
+            <span id="tasksCountDeleted" class="task-tab-count">0</span>
+          </button>
+        </div>
+        <div
+          id="tasksList"
+          class="tasks-list"
+          role="tabpanel"
+          aria-live="polite"
+        ></div>
+      </section>
+
       <section id="tab-notes" class="tab" aria-labelledby="notesHeading">
         <div id="notesWorkspaceView" class="notes-workspace-view">
           <div class="notes-workspace">
@@ -838,6 +1056,41 @@
               Гузариш ба сана
             </button>
           </div>
+        </div>
+        <div
+          class="card calendar-tasks-card"
+          aria-labelledby="calendarTasksTitle"
+        >
+          <div class="calendar-tasks-header">
+            <div>
+              <span class="calendar-tasks-kicker">Нақшаи рӯз</span>
+              <h3 id="calendarTasksTitle">Вазифаҳои рӯз</h3>
+            </div>
+            <span id="calendarTasksCount" class="calendar-tasks-count"></span>
+          </div>
+          <div
+            id="calendarTasksList"
+            class="calendar-tasks-list"
+            aria-live="polite"
+          ></div>
+          <button
+            class="calendar-tasks-add"
+            type="button"
+            data-action="openTaskModal"
+            aria-label="Илова кардани вазифа барои рӯзи интихобшуда"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Илова кардан</span>
+          </button>
         </div>
         <div
           class="card calendar-lessons-card"
@@ -1662,6 +1915,44 @@
                 id="minaiPercentToggle"
                 data-action="toggleMinaiPercent"
               />
+            </label>
+          </div>
+
+          <div class="card settings-card">
+            <h4 class="settings-card-title">Вазифаҳо</h4>
+            <label class="setting-row">
+              <span class="setting-text">
+                <strong>Несткунии худкори вазифаҳои анҷомшуда</strong>
+                <span
+                  >Вазифаҳои анҷомшуда пас аз мӯҳлати интихобшуда худкор нест
+                  мешаванд</span
+                >
+              </span>
+              <input
+                type="checkbox"
+                id="taskAutoDeleteToggle"
+                aria-label="Несткунии худкори вазифаҳои анҷомшуда"
+              />
+            </label>
+            <label class="setting-row task-retention-row">
+              <span class="setting-text">
+                <strong>Мӯҳлати нигоҳдорӣ</strong>
+                <span
+                  >Вазифаҳои анҷомшуда пеш аз ин мӯҳлат нест карда намешаванд</span
+                >
+              </span>
+              <select
+                id="taskRetentionSelect"
+                class="input-field task-retention-select"
+                disabled
+                aria-label="Мӯҳлати нигоҳдории вазифаҳои анҷомшуда"
+              >
+                <option value="7">7 рӯз</option>
+                <option value="14">14 рӯз</option>
+                <option value="30" selected>30 рӯз</option>
+                <option value="60">60 рӯз</option>
+                <option value="90">90 рӯз</option>
+              </select>
             </label>
           </div>
         </div>
@@ -2850,6 +3141,27 @@
         </button>
 
         <button
+          class="nav-btn"
+          data-tab="tab-tasks"
+          aria-label="Вазифаҳо"
+          title="Вазифаҳо"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4" y="4" width="16" height="16" rx="4" />
+            <path d="M8 10.2l2.2 2.2L16 7" />
+            <path d="M8 16h5" />
+          </svg>
+        </button>
+
+        <button
           class="nav-btn advanced-tab"
           data-tab="tab-notes"
           aria-label="Ёддоштҳо"
@@ -3079,7 +3391,7 @@
 
     <script type="module" src="assets/js/core/entry.js"></script>
     <script type="module" src="assets/js/core/pwa.js?v=4.6.0"></script>
-    <script type="module" src="assets/js/core/app.js?v=4.6.2"></script>
+    <script type="module" src="assets/js/core/app.js?v=4.6.3"></script>
     <div
       id="developerPhotoLightbox"
       class="developer-photo-lightbox"

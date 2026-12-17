@@ -4,6 +4,13 @@ import {
   mergeNotificationStates,
   normalizeNotificationState,
 } from "../notifications/notification-state.js";
+import {
+  TASK_RETENTION_OPTIONS,
+  isDateKey,
+  mergeTasks,
+  normalizeRetentionDays,
+  normalizeTasks,
+} from "../tasks/task-state.js";
 
 const DB_NAME = "ChoryakDB";
 const DB_VERSION = 2;
@@ -54,6 +61,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   diagram: true,
   minaiCalculator: true,
   minaiPercent: true,
+  taskAutoDelete: false,
+  taskRetentionDays: 30,
 });
 
 export const DEFAULT_PCT = Object.freeze({
@@ -106,6 +115,8 @@ function normalizeSettings(value) {
         : Boolean(settings.diagram),
     minaiCalculator: settings.minaiCalculator !== false,
     minaiPercent: settings.minaiPercent !== false,
+    taskAutoDelete: settings.taskAutoDelete === true,
+    taskRetentionDays: normalizeRetentionDays(settings.taskRetentionDays),
   };
 }
 
@@ -338,6 +349,7 @@ function normalizeState(value) {
     notes: normalizeNotes(payload.notes ?? []),
     lessons: normalizeLessons(payload.lessons ?? null),
     notifications: normalizeNotificationState(payload.notifications ?? null),
+    tasks: normalizeTasks(payload.tasks ?? []),
   };
 }
 
@@ -377,6 +389,93 @@ function requireIntegerInRange(value, section, field, minimum, maximum) {
       `The backup contains an invalid ${section}.${field} value.`,
     );
   }
+}
+
+function validateBackupTasks(tasks) {
+  if (!Array.isArray(tasks) || tasks.length > 500) {
+    throw new Error("The backup contains invalid tasks data.");
+  }
+  const seenIds = new Set();
+  tasks.forEach((task, index) => {
+    if (!isPlainRecord(task)) {
+      throw new Error(`The backup contains an invalid task at row ${index + 1}.`);
+    }
+    if (
+      typeof task.title !== "string" ||
+      !task.title.trim() ||
+      task.title.length > 160
+    ) {
+      throw new Error(`The backup contains an invalid task at row ${index + 1}.`);
+    }
+    if (
+      task.id != null &&
+      ((typeof task.id !== "string" && typeof task.id !== "number") ||
+        String(task.id).trim().length > 128)
+    ) {
+      throw new Error(`The backup contains an invalid task id at row ${index + 1}.`);
+    }
+    if (task.id != null) {
+      const id = String(task.id).trim();
+      if (seenIds.has(id)) {
+        throw new Error(`The backup contains duplicate task ids.`);
+      }
+      seenIds.add(id);
+    }
+    if (
+      task.status != null &&
+      !["active", "finished", "deleted", "completed", "done"].includes(
+        task.status,
+      )
+    ) {
+      throw new Error(`The backup contains an invalid task status at row ${index + 1}.`);
+    }
+    if (
+      task.scheduledDate != null &&
+      (typeof task.scheduledDate !== "string" ||
+        !isDateKey(task.scheduledDate))
+    ) {
+      throw new Error(`The backup contains an invalid task date at row ${index + 1}.`);
+    }
+    if (
+      task.date != null &&
+      (typeof task.date !== "string" || !isDateKey(task.date))
+    ) {
+      throw new Error(`The backup contains an invalid task date at row ${index + 1}.`);
+    }
+    if (task.completed != null && typeof task.completed !== "boolean") {
+      throw new Error(`The backup contains an invalid task state at row ${index + 1}.`);
+    }
+    if (
+      task.deletedFrom != null &&
+      task.deletedFrom !== "" &&
+      !["active", "finished"].includes(task.deletedFrom)
+    ) {
+      throw new Error(`The backup contains an invalid task state at row ${index + 1}.`);
+    }
+    for (const field of ["description", "details", "className"]) {
+      if (
+        task[field] != null &&
+        (typeof task[field] !== "string" || task[field].length > 1000)
+      ) {
+        throw new Error(`The backup contains invalid task text at row ${index + 1}.`);
+      }
+    }
+    for (const field of [
+      "createdAt",
+      "updatedAt",
+      "completedAt",
+      "deletedAt",
+    ]) {
+      if (
+        task[field] != null &&
+        (typeof task[field] !== "number" ||
+          !Number.isFinite(task[field]) ||
+          task[field] < 0)
+      ) {
+        throw new Error(`The backup contains an invalid task time at row ${index + 1}.`);
+      }
+    }
+  });
 }
 
 function validateBackupSections(mapped, present) {
@@ -578,6 +677,7 @@ function validateBackupSections(mapped, present) {
       "diagram",
       "minaiCalculator",
       "minaiPercent",
+      "taskAutoDelete",
     ];
     if (
       booleanSettings.some(
@@ -585,10 +685,17 @@ function validateBackupSections(mapped, present) {
           settings[field] != null && typeof settings[field] !== "boolean",
       ) ||
       (settings.theme != null &&
-        !["light", "dark", "system"].includes(settings.theme))
+        !["light", "dark", "system"].includes(settings.theme)) ||
+      (settings.taskRetentionDays != null &&
+        !TASK_RETENTION_OPTIONS.includes(Number(settings.taskRetentionDays)))
     ) {
       throw new Error("The backup contains unsupported settings values.");
     }
+  }
+
+  if (present.has("tasks")) {
+    validateBackupTasks(mapped.tasks);
+    mapped.tasks = normalizeTasks(mapped.tasks);
   }
 
   if (present.has("notifications")) {
@@ -718,6 +825,7 @@ function getBackupSource(value) {
     notes: ["notes", "noteList"],
     lessons: ["lessons", "lessonSchedule"],
     notifications: ["notifications", "notificationState"],
+    tasks: ["tasks", "taskList"],
   };
   const mapped = {};
   const present = new Set();
@@ -877,6 +985,7 @@ export function inspectBackupData(value) {
       (total, schedule) => total + schedule.length,
       0,
     ),
+    tasks: state.tasks.length,
     schools: state.profile.schools.length,
     hasProfile: Boolean(
       state.profile.name && state.profile.surname && state.profile.school,
@@ -984,6 +1093,9 @@ export async function restoreBackupData(value, mode = "merge") {
       notifications: present.has("notifications")
         ? mergeNotificationStates(current.notifications, imported.notifications)
         : current.notifications,
+      tasks: present.has("tasks")
+        ? mergeTasks(current.tasks, imported.tasks)
+        : current.tasks,
     });
   }
 
@@ -999,6 +1111,7 @@ function readLegacyState() {
       info: safeParseStorage(`${prefix}_info`, null),
       profile: safeParseStorage(`${prefix}_profile`, null),
       lessons: safeParseStorage(`${prefix}_lessons`, null),
+      tasks: safeParseStorage(`${prefix}_tasks`, null),
     };
 
     const hasData = Object.values(candidate).some((value) => value != null);
@@ -1040,6 +1153,7 @@ function hasUserData(state) {
     state &&
       ((Array.isArray(state.grades) && state.grades.length > 0) ||
         (Array.isArray(state.notes) && state.notes.length > 0) ||
+        (Array.isArray(state.tasks) && state.tasks.length > 0) ||
         Object.values(state.profile || {}).some(Boolean) ||
         Number(state.pct?.total) > 0 ||
         Object.keys(state.lessons?.schools || {}).length > 0 ||
@@ -1251,9 +1365,18 @@ export async function loadState() {
     }
 
     const normalized = normalizeState(indexedState);
+    const hasLegacyTaskShape = (state) =>
+      Array.isArray(state?.tasks) &&
+      state.tasks.some(
+        (task) =>
+          Boolean(task) &&
+          (task.status === undefined ||
+            task.scheduledDate === undefined ||
+            task.calendarEventId === undefined ||
+            task.completed !== undefined),
+      );
     const hasOldTaskData =
-      Object.prototype.hasOwnProperty.call(indexedState, "tasks") ||
-      Object.prototype.hasOwnProperty.call(fallbackState || {}, "tasks");
+      hasLegacyTaskShape(indexedState) || hasLegacyTaskShape(fallbackState);
     if (hasOldTaskData || fallback.error) {
       await migrateStoredState(normalized);
     }
