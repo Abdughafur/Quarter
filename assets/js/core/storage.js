@@ -1,5 +1,9 @@
 /* storage.js */
 import { clamp, safeParseStorage, toInt, uid } from "../utils/helpers.js";
+import {
+  mergeNotificationStates,
+  normalizeNotificationState,
+} from "../notifications/notification-state.js";
 
 const DB_NAME = "ChoryakDB";
 const DB_VERSION = 2;
@@ -333,6 +337,7 @@ function normalizeState(value) {
     profile: normalizeProfile(payload.profile ?? null),
     notes: normalizeNotes(payload.notes ?? []),
     lessons: normalizeLessons(payload.lessons ?? null),
+    notifications: normalizeNotificationState(payload.notifications ?? null),
   };
 }
 
@@ -586,6 +591,10 @@ function validateBackupSections(mapped, present) {
     }
   }
 
+  if (present.has("notifications")) {
+    validateNotificationState(mapped.notifications);
+  }
+
   if (present.has("pct")) {
     const pct = mapped.pct;
     if (!isPlainRecord(pct)) {
@@ -637,6 +646,41 @@ function validateBackupSections(mapped, present) {
   }
 }
 
+function validateNotificationState(value) {
+  if (!isPlainRecord(value)) {
+    throw new Error("The backup contains invalid notifications data.");
+  }
+  if (value.version != null && value.version !== 1) {
+    throw new Error("The backup contains an unsupported notifications version.");
+  }
+  if (value.items == null) return;
+  if (!isPlainRecord(value.items)) {
+    throw new Error("The backup contains invalid notification items.");
+  }
+  const entries = Object.entries(value.items);
+  if (entries.length > 200) {
+    throw new Error("The backup contains too many notification states.");
+  }
+  for (const [id, entry] of entries) {
+    if (!id || id.length > 128 || !isPlainRecord(entry)) {
+      throw new Error("The backup contains an invalid notification state.");
+    }
+    for (const field of ["read", "cleared"]) {
+      if (entry[field] != null && typeof entry[field] !== "boolean") {
+        throw new Error("The backup contains invalid notification flags.");
+      }
+    }
+    for (const field of ["readAt", "clearedAt"]) {
+      if (
+        entry[field] != null &&
+        (!Number.isFinite(Number(entry[field])) || Number(entry[field]) < 0)
+      ) {
+        throw new Error("The backup contains invalid notification timestamps.");
+      }
+    }
+  }
+}
+
 function getBackupSource(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     throw new Error("The backup file must contain a JSON object.");
@@ -673,6 +717,7 @@ function getBackupSource(value) {
     profile: ["profile", "user", "teacher"],
     notes: ["notes", "noteList"],
     lessons: ["lessons", "lessonSchedule"],
+    notifications: ["notifications", "notificationState"],
   };
   const mapped = {};
   const present = new Set();
@@ -936,6 +981,9 @@ export async function restoreBackupData(value, mode = "merge") {
       lessons: present.has("lessons")
         ? mergeLessons(current.lessons, imported.lessons)
         : current.lessons,
+      notifications: present.has("notifications")
+        ? mergeNotificationStates(current.notifications, imported.notifications)
+        : current.notifications,
     });
   }
 

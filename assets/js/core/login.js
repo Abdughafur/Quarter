@@ -37,6 +37,7 @@ async function saveProfile(profile) {
     info: state.info,
     profile,
     notes: state.notes,
+    notifications: state.notifications,
   });
 }
 

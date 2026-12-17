@@ -110,6 +110,10 @@ export const navigationFeature = {
       ".note-item",
       ".notes-header",
       ".notes-list",
+      ".notifications-header",
+      ".notif-tabs",
+      ".notif-card",
+      ".notif-empty",
       ".mobile-subview-header",
       ".floating-add-note",
       ".floating-add-lesson",
@@ -206,6 +210,7 @@ export const navigationFeature = {
       .forEach((navButton) => navButton.classList.remove("active"));
 
     qs(id)?.classList.add("active");
+    if (id === "tab-notifications") this.onNotificationsEnter?.();
     this.animateTabContent(id);
     (button || document.querySelector(`[data-tab="${id}"]`))?.classList.add(
       "active",

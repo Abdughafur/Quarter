@@ -24,7 +24,7 @@
 |---|---|
 | `landing.html` | Public landing page. Redirects to `index.html` when a profile exists. |
 | `login.html` | Onboarding: theme choice, backup restore, name, avatar, up to 5 schools. |
-| `index.html` | Main app with 6 tabs: calculator, percent, notes, calendar, lessons, more. |
+| `index.html` | Main app with 7 tabs: calculator, percent, notifications, notes, calendar, lessons, more. |
 | `privacy.html` | Privacy and terms page (self-contained styles). |
 
 Routing is handled by `assets/js/core/entry.js`: no profile goes to `landing.html`; an existing profile goes to `index.html`.
@@ -58,16 +58,25 @@ ES modules with explicit imports. There is one module instance per file.
 | `assets/js/core/stats.js` | Grade statistics and MinAI progress insights. |
 | `assets/js/core/pwa.js` | Service worker registration, install prompt, online/offline state. |
 | `assets/js/core/login.js` | Onboarding flow, avatar, multi-school (max 5) and restore. |
-| `assets/js/core/app/features/*` | Feature modules: `calculator`, `notes`, `lessons`, `navigation`, `profile`, `recovery`, `settings`. |
+| `assets/js/core/app/features/*` | Feature modules: `calculator`, `notifications`, `notes`, `lessons`, `navigation`, `profile`, `recovery`, `settings`.
+| `assets/js/notifications/*` | Developer-defined notification content (`notification-data.js`) and pure state helpers (`notification-state.js`). |
 | `assets/js/ui/*` | Shared UI helpers: `chart`, `modal`, `toast`, `avatar-picker`. |
 | `assets/js/utils/helpers.js` | Small DOM and value helpers (`qs`, `clean`, `clamp`, `escapeHtml`, ...). |
+
+### Notifications
+
+- Notifications are messages written by developers in `assets/js/notifications/notification-data.js`. Users cannot create messages.
+- Each message has a stable `id`, `title`, `message`, `createdAt`, and optional `icon` and `action`.
+- Read and cleared state is saved by message `id` in the app state (`notifications`). New messages start as unread and do not duplicate saved entries.
+- The Notifications tab has three filters: unread, read, and cleared. Opening a message marks it read. Clearing moves it to the cleared list and keeps its content and read status. Cleared messages can be restored to their previous section.
+- Entering the Notifications tab does not mark messages as read.
 
 ### Data safety
 
 - Data stays on the device. No server calls, no accounts, no analytics.
 - Storage uses IndexedDB (`assets/js/core/storage.js`) and falls back to `localStorage`.
 - Backup files are JSON with an integrity check. Restore merges or replaces data without touching the schema.
-- The existing data schema and old backups remain compatible.
+- The existing data schema and old backups remain compatible. Notification state is optional in backups, so older backup files still restore.
 
 ### Offline and PWA
 

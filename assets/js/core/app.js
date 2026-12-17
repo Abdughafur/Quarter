@@ -15,6 +15,7 @@ import { navigationFeature } from "./app/features/navigation.js";
 import { settingsFeature } from "./app/features/settings.js";
 import { notesFeature } from "./app/features/notes.js";
 import { lessonsFeature } from "./app/features/lessons.js";
+import { notificationsFeature } from "./app/features/notifications.js";
 
 export const app = {
   ...recoveryFeature,
@@ -22,8 +23,9 @@ export const app = {
   ...calculatorFeature,
   ...navigationFeature,
   ...settingsFeature,
-  ...notesFeature,
+  ...  notesFeature,
   ...lessonsFeature,
+  ...notificationsFeature,
   grades: [],
   pct: { total: 0, counts: {} },
   settings: {},
@@ -41,6 +43,9 @@ export const app = {
   notes: [],
   lessons: { selectedSchool: "", schools: {} },
   lessonsSaveTimer: null,
+  notifications: { version: 1, items: {} },
+  notificationFilter: "unread",
+  notificationDetailId: null,
   calendarMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
   calendarSelectedDate: new Date(),
   calendarPickerYear: new Date().getFullYear(),
@@ -83,6 +88,7 @@ export const app = {
     this.settings = state.settings;
     this.notes = Array.isArray(state.notes) ? state.notes : [];
     this.lessons = state.lessons || {};
+    this.notifications = state.notifications || { version: 1, items: {} };
     this.activeNoteId = null;
 
     this.systemThemeQuery =
@@ -137,6 +143,7 @@ export const app = {
     }
 
     this.bind(state.info);
+    this.bindNotifications();
     this.bindBackupControls();
     this.bindLogoutSwipe();
     this.info = state.info || {};
@@ -170,6 +177,7 @@ export const app = {
     this.bindLessons();
     this.renderLessons();
     this.renderCalendar();
+    this.renderNotifications();
     this.bindCalendarSwipe();
 
     // initialize nav highlight and draggable behavior
@@ -768,6 +776,12 @@ export const app = {
       }
       if (actionButton)
         this.action(actionButton.dataset.action, actionButton.dataset);
+      if (event.target.closest(".notif-detail-link")) {
+        this.closeNotificationDetail();
+      }
+      if (event.target.id === "notificationModal") {
+        this.closeNotificationDetail();
+      }
       if (event.target.id === "shareModal") this.closeShareModal();
       if (event.target.id === "resultDetailsModal")
         this.closeResultDetailsModal();
@@ -808,6 +822,7 @@ export const app = {
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         document.getElementById("developerPhotoLightbox")?.classList.remove("open");
+        this.closeNotificationDetail();
         this.closeShareModal();
         this.closeResultDetailsModal();
         this.closeCalendarPicker();
@@ -1181,6 +1196,16 @@ export const app = {
       installPwaNow: () => this.installPwa(),
       navigateMobileMore: (payload) =>
         this.navigateFromMobileMore(payload?.targetTab),
+      notificationsFilter: (payload) =>
+        this.setNotificationFilter(payload?.notifFilter),
+      openNotification: (payload) =>
+        this.openNotificationDetail(payload?.notifId),
+      closeNotification: () => this.closeNotificationDetail(),
+      clearNotification: (payload) => this.clearNotification(payload?.notifId),
+      restoreNotification: (payload) =>
+        this.restoreNotification(payload?.notifId),
+      runNotificationAction: (payload) =>
+        this.runNotificationAction(payload?.notifId),
       openNoteModal: (payload) => this.openNoteEntry(payload?.noteId),
       closeNoteModal: () => this.closeNoteModal(),
       saveNote: () => this.saveNote(),
@@ -1213,6 +1238,7 @@ export const app = {
       profile: this.profile,
       notes: this.notes,
       lessons: this.lessons,
+      notifications: this.notifications,
     }).catch((error) => {
       console.error("Could not save app state.", error);
       if (!this.storageWarningShown) {

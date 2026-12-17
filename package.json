@@ -1,6 +1,6 @@
 {
   "name": "choryak",
-  "version": "4.6.1",
+  "version": "4.6.2",
   "private": true,
   "description": "Offline-friendly academic grade calculator and notes app",
   "scripts": {

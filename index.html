@@ -27,7 +27,7 @@
     <link rel="icon" href="assets/images/pics/logo.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/images/pics/logo.png" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="stylesheet" href="assets/css/app.css?v=4.6.1" />
+    <link rel="stylesheet" href="assets/css/app.css?v=4.6.2" />
   </head>
 
   <body data-theme="light">
@@ -190,6 +190,70 @@
           </button>
           <button class="btn" type="button" data-action="confirmDeleteNote">
             Бале
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      id="notificationModal"
+      class="modal-backdrop notification-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="notificationModalTitle"
+    >
+      <div class="ios-modal notif-detail-modal">
+        <div class="notif-detail-head">
+          <span
+            id="notificationModalIcon"
+            class="notif-icon"
+            aria-hidden="true"
+          ></span>
+          <button
+            id="notificationModalClose"
+            class="notif-detail-close"
+            type="button"
+            data-action="closeNotification"
+            aria-label="Пӯшидан"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <p id="notificationModalDate" class="notif-detail-date" hidden></p>
+        <h3 id="notificationModalTitle"></h3>
+        <p id="notificationModalMessage" class="notif-detail-message"></p>
+        <div
+          id="notificationModalAction"
+          class="notif-detail-action"
+          hidden
+        ></div>
+        <div class="notif-detail-actions">
+          <button
+            id="notificationModalClear"
+            class="btn secondary notif-detail-clear"
+            type="button"
+            data-action="clearNotification"
+          >
+            <span
+              class="notif-detail-action-icon"
+              aria-hidden="true"
+            ></span>
+            <span>Пок кардан</span>
+          </button>
+          <button
+            class="btn notif-detail-done"
+            type="button"
+            data-action="closeNotification"
+          >
+            Хуб
           </button>
         </div>
       </div>
@@ -595,6 +659,94 @@
               />
             </svg>
           </button>
+        </div>
+      </section>
+
+      <section
+        id="tab-notifications"
+        class="tab"
+        aria-labelledby="notificationsTitle"
+      >
+        <div class="notifications-shell">
+          <header class="notifications-header">
+            <div>
+              <p class="notifications-kicker">Чоряк</p>
+              <h2 id="notificationsTitle" class="notifications-title">
+                Огоҳиномаҳо
+              </h2>
+            </div>
+            <p
+              id="notificationsSummary"
+              class="notifications-summary"
+              aria-live="polite"
+            ></p>
+          </header>
+
+          <div
+            class="notif-tabs"
+            role="tablist"
+            aria-label="Филтри огоҳиномаҳо"
+          >
+            <button
+              id="notifTabUnread"
+              class="notif-tab is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="notificationsPanel"
+              aria-label="Хонданашуда: 0"
+              tabindex="0"
+              data-action="notificationsFilter"
+              data-notif-filter="unread"
+            >
+              <span>Нахонда</span>
+              <span class="notif-tab-count" aria-hidden="true">0</span>
+            </button>
+            <button
+              id="notifTabRead"
+              class="notif-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="notificationsPanel"
+              aria-label="Хондашуда: 0"
+              tabindex="-1"
+              data-action="notificationsFilter"
+              data-notif-filter="read"
+            >
+              <span>Хонда</span>
+              <span class="notif-tab-count" aria-hidden="true">0</span>
+            </button>
+            <button
+              id="notifTabCleared"
+              class="notif-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="notificationsPanel"
+              aria-label="Тозашуда: 0"
+              tabindex="-1"
+              data-action="notificationsFilter"
+              data-notif-filter="cleared"
+            >
+              <span>Тозашуда</span>
+              <span class="notif-tab-count" aria-hidden="true">0</span>
+            </button>
+          </div>
+
+          <div
+            id="notificationsPanel"
+            class="notif-panel"
+            role="tabpanel"
+            aria-labelledby="notifTabUnread"
+            tabindex="0"
+          >
+            <div
+              id="notificationsList"
+              class="notif-list"
+              aria-live="polite"
+            ></div>
+          </div>
         </div>
       </section>
 
@@ -2726,6 +2878,31 @@
 
         <button
           class="nav-btn"
+          data-tab="tab-notifications"
+          aria-label="Огоҳиномаҳо"
+          title="Огоҳиномаҳо"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span
+            id="notificationsNavBadge"
+            class="nav-notification-badge"
+            hidden
+          ></span>
+        </button>
+
+        <button
+          class="nav-btn"
           data-tab="tab-calendar"
           aria-label="Тақвим"
           title="Тақвим"
@@ -2902,7 +3079,7 @@
 
     <script type="module" src="assets/js/core/entry.js"></script>
     <script type="module" src="assets/js/core/pwa.js?v=4.6.0"></script>
-    <script type="module" src="assets/js/core/app.js?v=4.6.1"></script>
+    <script type="module" src="assets/js/core/app.js?v=4.6.2"></script>
     <div
       id="developerPhotoLightbox"
       class="developer-photo-lightbox"
