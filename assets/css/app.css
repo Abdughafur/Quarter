@@ -3872,6 +3872,93 @@ body.modal-open {
   cursor: pointer;
 }
 
+.grade-chart-modal-backdrop {
+  z-index: 2050;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.grade-chart-modal {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: min(82dvh, 520px);
+  overflow-y: auto;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 28px;
+  color: var(--text);
+  overscroll-behavior: contain;
+  animation: resultDetailsModalIn 0.22s var(--ease) both;
+}
+
+.grade-chart-modal-header {
+  padding-right: 40px;
+}
+
+.grade-chart-modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.grade-chart-modal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  height: 264px;
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card2);
+  overflow: hidden;
+}
+
+.grade-chart-modal-body > .chart-empty,
+.grade-chart-modal-body > .chart-viewport {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 760px) {
+  .grade-chart-modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+    background: rgba(6, 17, 28, 0.45);
+  }
+
+  .grade-chart-modal {
+    position: relative;
+    width: 100%;
+    max-height: 88dvh;
+    margin: 0;
+    padding: 26px 18px calc(22px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 28px 28px 0 0;
+    animation: avatarPickerSheetUp 0.34s cubic-bezier(0.22, 0.9, 0.24, 1) both;
+  }
+
+  .grade-chart-modal::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 40px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--muted);
+    opacity: 0.28;
+    transform: translateX(-50%);
+  }
+
+  .grade-chart-modal-body {
+    height: 248px;
+  }
+}
+
 .share-modal {
   position: relative;
   width: min(420px, 100%);
@@ -5486,19 +5573,26 @@ body.modal-open {
   }
 }
 
-#tab-home .hero > .export-action {
+#tab-home .minai-status-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+#tab-home .minai-status-card .export-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  justify-self: stretch;
+  flex: 1 1 0;
   width: auto;
   min-width: 0;
-  height: 44px;
-  min-height: 44px;
-  margin: 0 14px 14px;
-  padding: 0 16px;
+  height: 46px;
+  min-height: 46px;
+  margin: 0;
+  padding: 0;
   border: 1px solid var(--primary);
-  border-radius: 999px;
+  border-radius: 15px;
   background: var(--primary) !important;
   box-shadow: 0 6px 16px rgba(2, 132, 199, 0.18);
   color: var(--brand-contrast) !important;
@@ -5506,7 +5600,15 @@ body.modal-open {
   font-weight: 900;
 }
 
-#tab-home .hero > .export-action:disabled {
+#tab-home .minai-status-card .export-action svg,
+#tab-home .minai-status-card .chart-modal-toggle svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  display: block;
+}
+
+#tab-home .minai-status-card .export-action:disabled {
   border-color: var(--brand-border);
   background:
     linear-gradient(rgba(148, 163, 184, 0.3), rgba(148, 163, 184, 0.3)),
@@ -5517,23 +5619,24 @@ body.modal-open {
   cursor: not-allowed;
 }
 
+#tab-home .minai-status-card .chart-modal-toggle,
 #tab-home .minai-status-card .result-details-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  justify-self: stretch;
-  width: 100%;
+  flex: 1 1 0;
+  width: auto;
   min-width: 0;
-  height: 44px;
-  min-height: 44px;
+  height: 46px;
+  min-height: 46px;
   margin: 0;
-  padding: 0 14px;
+  padding: 0;
   border: 1px solid var(--brand-border);
-  border-radius: 999px;
+  border-radius: 15px;
   background: var(--primary);
   box-shadow: 0 8px 18px rgba(14, 165, 233, 0.16);
   color: var(--brand-contrast);
-  font-size: 0.8rem;
+  font-size: 1rem;
   font-weight: 900;
   touch-action: manipulation;
 }
@@ -5550,7 +5653,8 @@ body.modal-open {
   cursor: not-allowed;
 }
 
-#tab-home .hero > .export-action:active,
+#tab-home .minai-status-card .export-action:active,
+#tab-home .minai-status-card .chart-modal-toggle:active,
 #tab-home .minai-status-card .result-details-toggle:active {
   transform: none !important;
   background:
@@ -5559,7 +5663,8 @@ body.modal-open {
   color: var(--brand-contrast) !important;
 }
 
-#tab-home .hero > .export-action:focus-visible,
+#tab-home .minai-status-card .export-action:focus-visible,
+#tab-home .minai-status-card .chart-modal-toggle:focus-visible,
 #tab-home .minai-status-card .result-details-toggle:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
@@ -8917,7 +9022,8 @@ body.more-subview-open::after {
 }
 
 /* allow toggling diagram visibility via settings */
-[data-diagram="off"] .diagram-card {
+[data-diagram="off"] .diagram-card,
+[data-diagram="off"] .chart-modal-toggle {
   display: none !important;
 }
 
@@ -9177,7 +9283,7 @@ body.mobile-more-menu-open nav {
    Phones and tablets keep the floating bottom dock. */
 @media (min-width: 1025px) {
   body {
-    padding-left: 128px !important;
+    padding-left: calc(105px + env(safe-area-inset-left)) !important;
     padding-bottom: 32px !important;
   }
 
@@ -9185,32 +9291,37 @@ body.mobile-more-menu-open nav {
   body.more-subview-open .nav-dock,
   body.notes-detail-screen .nav-dock {
     position: fixed !important;
-    left: max(16px, env(safe-area-inset-left)) !important;
+    left: 0 !important;
     right: auto !important;
-    top: 50% !important;
-    bottom: auto !important;
+    top: 0 !important;
+    bottom: 0 !important;
     z-index: 1000;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-    justify-content: center !important;
-    gap: 8px !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
     box-sizing: border-box;
-    width: 106px !important;
+    width: calc(105px + env(safe-area-inset-left)) !important;
     max-width: none !important;
-    max-height: calc(100dvh - 32px);
-    padding: 10px 8px !important;
-    border: 1px solid var(--border);
-    border-radius: 28px;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    padding:
+      max(18px, env(safe-area-inset-top)) 8px
+      max(18px, env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left)) !important;
+    border: 0 !important;
+    border-right: 1px solid var(--border) !important;
+    border-radius: 0 !important;
     background: var(--card);
-    box-shadow:
-      0 20px 44px -24px rgba(2, 6, 23, 0.32),
-      0 2px 6px rgba(2, 6, 23, 0.04);
-    transform: translateY(-50%) !important;
+    box-shadow: none !important;
+    transform: none !important;
     opacity: 1 !important;
     pointer-events: auto !important;
     overflow-x: hidden;
     overflow-y: auto;
+    overscroll-behavior: contain;
     transition: none !important;
   }
 
@@ -9307,6 +9418,7 @@ body.mobile-more-menu-open nav {
 
   body .nav-dock > .mobile-more-trigger,
   body .nav-dock > .mobile-more-trigger[aria-expanded="true"] {
+    margin-top: auto !important;
     background: transparent !important;
     border: 0 !important;
     color: var(--muted) !important;
@@ -9334,7 +9446,8 @@ body.mobile-more-menu-open nav {
     position: absolute;
     top: 0;
     bottom: auto;
-    left: 0;
+    left: 50%;
+    margin-left: -44px;
     display: block;
     width: 88px;
     height: var(--nav-indicator-height, 64px);
@@ -9886,10 +9999,10 @@ body.mobile-more-menu-open .nav-dock > .mobile-more-trigger {
 }
 
 /* ---------- Export ---------- */
-#tab-home .hero > .export-action {
-  height: 48px;
-  min-height: 48px;
-  margin: 2px 22px 20px;
+#tab-home .minai-status-card .export-action {
+  height: 46px;
+  min-height: 46px;
+  margin: 0;
   border: 0;
   border-radius: 15px;
   background: linear-gradient(150deg, #0296dd, #0284c7 55%, #0369a1) !important;
@@ -9905,12 +10018,12 @@ body.mobile-more-menu-open .nav-dock > .mobile-more-trigger {
     transform 0.16s ease;
 }
 
-#tab-home .hero > .export-action:hover:not(:disabled) {
+#tab-home .minai-status-card .export-action:hover:not(:disabled) {
   filter: brightness(1.05);
   transform: translateY(-1px);
 }
 
-#tab-home .hero > .export-action:disabled {
+#tab-home .minai-status-card .export-action:disabled {
   background: var(--calc-disabled) !important;
   box-shadow: none !important;
   color: var(--calc-disabled-text) !important;
@@ -10002,20 +10115,27 @@ body.mobile-more-menu-open .nav-dock > .mobile-more-trigger {
   line-height: 1.5;
 }
 
+#tab-home .minai-status-card .chart-modal-toggle,
 #tab-home .minai-status-card .result-details-toggle {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
   height: 46px;
   min-height: 46px;
+  padding: 0;
   border: 0;
   border-radius: 15px;
   background: rgba(2, 132, 199, 0.1);
   box-shadow: none;
   color: var(--brand-deep);
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
   transition: background 0.16s ease;
 }
 
+#tab-home .minai-status-card .chart-modal-toggle:hover:not(:disabled),
 #tab-home .minai-status-card .result-details-toggle:hover:not(:disabled) {
   background: rgba(2, 132, 199, 0.16);
 }
@@ -10027,11 +10147,13 @@ body.mobile-more-menu-open .nav-dock > .mobile-more-trigger {
   cursor: not-allowed;
 }
 
+[data-theme="dark"] #tab-home .minai-status-card .chart-modal-toggle,
 [data-theme="dark"] #tab-home .minai-status-card .result-details-toggle {
   background: rgba(6, 182, 212, 0.16);
   color: #8fe3f6;
 }
 
+[data-theme="dark"] #tab-home .minai-status-card .chart-modal-toggle:hover:not(:disabled),
 [data-theme="dark"] #tab-home .minai-status-card .result-details-toggle:hover:not(:disabled) {
   background: rgba(6, 182, 212, 0.24);
 }
@@ -10082,10 +10204,6 @@ body.mobile-more-menu-open .nav-dock > .mobile-more-trigger {
   #tab-home .hero .hero-inner {
     padding: 10px 16px 16px;
     gap: 12px;
-  }
-
-  #tab-home .hero > .export-action {
-    margin: 2px 16px 16px;
   }
 
   #tab-home .diagram-card > .top {
@@ -10174,7 +10292,8 @@ body.mobile-more-menu-open .nav-dock > .mobile-more-trigger {
 
 @media (prefers-reduced-motion: reduce) {
   #tab-home .keypad .key,
-  #tab-home .hero > .export-action,
+  #tab-home .minai-status-card .export-action,
+  #tab-home .minai-status-card .chart-modal-toggle,
   #tab-home .minai-status-card .result-details-toggle {
     transition: none;
   }

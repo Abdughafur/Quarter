@@ -324,13 +324,29 @@ async function init() {
   const avatarFallback = qs("profileAvatarPreviewFallback");
   const toast = new Toast();
 
-  const draftAvatar = loginDraft.avatar || profile.avatar;
-  if (draftAvatar) profile.avatar = draftAvatar;
-  if (draftAvatar && avatarImg) {
-    avatarImg.src = draftAvatar;
+  const hasDraftAvatar = Object.prototype.hasOwnProperty.call(
+    loginDraft,
+    "avatar",
+  );
+  const draftAvatar = hasDraftAvatar ? loginDraft.avatar : profile.avatar;
+  profile.avatar = draftAvatar || "";
+  if (profile.avatar && avatarImg) {
+    avatarImg.src = profile.avatar;
     avatarImg.style.display = "block";
     if (avatarFallback) avatarFallback.style.display = "none";
   }
+
+  const clearSelectedAvatar = () => {
+    profile.avatar = "";
+    writeLoginDraft({ avatar: "" });
+    const avatarInput = qs("profileAvatarInput");
+    if (avatarInput) avatarInput.value = "";
+    if (avatarImg) {
+      avatarImg.removeAttribute("src");
+      avatarImg.style.display = "none";
+    }
+    if (avatarFallback) avatarFallback.style.display = "";
+  };
 
   function showNotice(message, type = "error") {
     toast.show(message, type === "success" ? 1600 : 3500);
@@ -549,7 +565,9 @@ async function init() {
     showProfileStep(profileNameStep);
   });
   qs("loginAvatarSkipButton")?.addEventListener("click", () => {
+    clearSelectedAvatar();
     updateProfileFullName();
+    updateProfileConfirm();
     showProfileStep(profileSchoolStep);
   });
   qs("loginAvatarContinueButton")?.addEventListener("click", () => {

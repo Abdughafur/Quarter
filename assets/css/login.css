@@ -303,6 +303,7 @@ main:not([hidden]) {
 .login-back-button:focus-visible,
 .login-backup-no:focus-visible,
 .login-backup-yes:focus-visible,
+.login-privacy-link:focus-visible,
 .login-theme-option:focus-within,
 .login-restore-file:focus-within {
   outline: 3px solid var(--ring);
@@ -700,6 +701,35 @@ body.login-design[data-theme="dark"] .login-avatar-actions .login-step-continue 
   font-size: clamp(1.32rem, 4.6vw, 1.58rem);
   line-height: 1.34;
   letter-spacing: -0.022em;
+}
+
+.login-privacy-link {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.16em;
+  border-radius: 4px;
+  transition:
+    color 0.18s ease,
+    text-decoration-color 0.18s ease;
+}
+
+.login-privacy-link:has(> .login-type-rest) {
+  text-decoration-color: transparent;
+}
+
+body.login-design[data-theme="dark"] .login-privacy-link {
+  color: #38bdf8;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .login-privacy-link:hover {
+    color: var(--brand-deep);
+  }
+  body.login-design[data-theme="dark"] .login-privacy-link:hover {
+    color: #7dd3fc;
+  }
 }
 
 .login-confirm-agreement {

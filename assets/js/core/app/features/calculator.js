@@ -98,6 +98,36 @@ export const calculatorFeature = {
     toggle?.focus();
   },
 
+  toggleGradeChartModal() {
+    const toggle = document.querySelector(".chart-modal-toggle");
+    const modal = qs("gradeChartModal");
+    if (!modal) return;
+
+    if (modal.classList.contains("open")) {
+      this.closeGradeChartModal();
+      return;
+    }
+
+    modal.classList.add("open");
+    toggle?.setAttribute("aria-expanded", "true");
+    const chartContainer = qs("gradeChart");
+    renderGradeChart(chartContainer, this.grades);
+    requestAnimationFrame(() => {
+      renderGradeChart(chartContainer, this.grades);
+    });
+    modal.querySelector(".result-details-modal-close")?.focus();
+  },
+
+  closeGradeChartModal() {
+    const modal = qs("gradeChartModal");
+    const toggle = document.querySelector(".chart-modal-toggle");
+    if (!modal?.classList.contains("open")) return;
+
+    modal.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+    toggle?.focus();
+  },
+
   keyboard(event) {
     const isInput = ["INPUT", "TEXTAREA"].includes(
       document.activeElement?.tagName,
@@ -133,9 +163,10 @@ export const calculatorFeature = {
     if (
       homeActive &&
       (key === "arrowleft" || key === "arrowright") &&
-      !document.querySelector(
-        ".modal-backdrop.open, .note-modal-backdrop.open, .avatar-picker-backdrop.open",
-      )
+      (qs("gradeChartModal")?.classList.contains("open") ||
+        !document.querySelector(
+          ".modal-backdrop.open, .note-modal-backdrop.open, .avatar-picker-backdrop.open",
+        ))
     ) {
       const chartViewport = qs("gradeChart")?.querySelector(".chart-viewport");
       if (chartViewport && chartViewport.scrollWidth > chartViewport.clientWidth + 1) {

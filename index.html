@@ -460,7 +460,9 @@
                 </button>
               </div>
             </div>
+          </div>
 
+          <div class="calculator-insights-column">
             <div class="hero">
               <div class="top"><span class="small">Натиҷаи чоряк</span></div>
 
@@ -546,24 +548,6 @@
 
                 </div>
               </div>
-              <button
-                class="btn export-action"
-                type="button"
-                data-action="downloadResult"
-                aria-label="Экспорт кардани натиҷа"
-                title="Экспорт кардани натиҷа"
-                disabled
-              >
-                <span>Экспорт</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="calculator-insights-column">
-            <div class="card compact-card diagram-card" id="gradeChart">
-              <div class="top">
-                <span class="small">Диаграмма</span>
-              </div>
             </div>
 
             <div
@@ -594,18 +578,70 @@
                   >
                 </div>
               </div>
-              <button
-                class="result-details-toggle"
-                type="button"
-                data-action="toggleResultDetails"
-                aria-controls="resultDetailsModal"
-                aria-haspopup="dialog"
-                aria-expanded="false"
-                aria-label="Дидани ҳисоб"
-                disabled
-              >
-                <span class="result-details-label">Дидани ҳисоб</span>
-              </button>
+              <div class="minai-status-actions">
+                <button
+                  class="btn export-action"
+                  type="button"
+                  data-action="downloadResult"
+                  aria-label="Экспорт кардани натиҷа"
+                  title="Экспорт кардани натиҷа"
+                  disabled
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3v12" />
+                    <path d="M7 10l5 5 5-5" />
+                    <path d="M5 19h14" />
+                  </svg>
+                </button>
+                <button
+                  class="chart-modal-toggle"
+                  type="button"
+                  data-action="toggleGradeChartModal"
+                  aria-controls="gradeChartModal"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-label="Дидани диаграмма"
+                  title="Дидани диаграмма"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 19h16" />
+                    <path d="M5 15l4-4 4 3 6-7" />
+                    <circle cx="5" cy="15" r="1.2" fill="currentColor" stroke="none" />
+                    <circle cx="9" cy="11" r="1.2" fill="currentColor" stroke="none" />
+                    <circle cx="13" cy="14" r="1.2" fill="currentColor" stroke="none" />
+                    <circle cx="19" cy="7" r="1.2" fill="currentColor" stroke="none" />
+                  </svg>
+                </button>
+                <button
+                  class="result-details-toggle"
+                  type="button"
+                  data-action="toggleResultDetails"
+                  aria-controls="resultDetailsModal"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-label="Дидани ҳисоб"
+                  title="Дидани ҳисоб"
+                  disabled
+                >
+                  <span class="result-details-label">?</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -2347,6 +2383,30 @@
           class="result-calculation-details"
           aria-live="polite"
         ></div>
+      </div>
+    </div>
+
+    <div
+      id="gradeChartModal"
+      class="modal-backdrop grade-chart-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="gradeChartModalTitle"
+    >
+      <div class="ios-modal grade-chart-modal">
+        <button
+          class="result-details-modal-close"
+          type="button"
+          data-action="closeGradeChartModal"
+          aria-label="Пӯшидан"
+        >
+          &times;
+        </button>
+        <div class="grade-chart-modal-header">
+          <span class="result-details-kicker">ТАҲЛИЛИ БАЛЛҲО</span>
+          <h3 id="gradeChartModalTitle">Диаграмма</h3>
+        </div>
+        <div class="grade-chart-modal-body" id="gradeChart"></div>
       </div>
     </div>
 

@@ -800,6 +800,8 @@ export const app = {
       if (event.target.id === "shareModal") this.closeShareModal();
       if (event.target.id === "resultDetailsModal")
         this.closeResultDetailsModal();
+      if (event.target.id === "gradeChartModal")
+        this.closeGradeChartModal();
       if (event.target.id === "calendarPickerModal") this.closeCalendarPicker();
       if (event.target.id === "lessonsModal") this.closeLessonsEditor();
       if (event.target.id === "backupExportModal") {
@@ -844,6 +846,7 @@ export const app = {
         this.closeNotificationDetail();
         this.closeShareModal();
         this.closeResultDetailsModal();
+        this.closeGradeChartModal();
         this.closeCalendarPicker();
         const lessonsModalOpen = qs("lessonsModal")?.classList.contains("open");
         if (
@@ -1161,6 +1164,8 @@ export const app = {
       toggleMinaiPercent: () => this.toggleMinaiPercent(payload),
       toggleResultDetails: () => this.toggleResultDetails(),
       closeResultDetailsModal: () => this.closeResultDetailsModal(),
+      toggleGradeChartModal: () => this.toggleGradeChartModal(),
+      closeGradeChartModal: () => this.closeGradeChartModal(),
       changeCalendarMonth: (payload) =>
         this.changeCalendarMonth(Number(payload.offset)),
       showCalendarToday: () => this.showCalendarToday(),
