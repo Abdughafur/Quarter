@@ -27,7 +27,7 @@
     <link rel="icon" href="assets/images/pics/logo.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/images/pics/logo.png" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="stylesheet" href="assets/css/app.css?v=4.8.1" />
+    <link rel="stylesheet" href="assets/css/app.css?v=4.9.2" />
   </head>
 
   <body data-theme="light">
@@ -237,15 +237,25 @@
         ></div>
         <div class="notif-detail-actions">
           <button
-            id="notificationModalClear"
+            id="notificationModalDelete"
             class="btn secondary notif-detail-clear"
             type="button"
-            data-action="clearNotification"
+            data-action="deleteNotification"
           >
-            <span
-              class="notif-detail-action-icon"
-              aria-hidden="true"
-            ></span>
+            <span class="notif-detail-action-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 7h14" />
+                <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" />
+                <path d="M7 7l.8 11.2A1.8 1.8 0 0 0 9.6 20h4.8a1.8 1.8 0 0 0 1.8-1.8L17 7" />
+              </svg>
+            </span>
             <span>Пок кардан</span>
           </button>
           <button
@@ -928,70 +938,13 @@
                 Огоҳиномаҳо
               </h2>
             </div>
-            <p
-              id="notificationsSummary"
-              class="notifications-summary"
-              aria-live="polite"
-            ></p>
           </header>
-
-          <div
-            class="notif-tabs"
-            role="tablist"
-            aria-label="Филтри огоҳиномаҳо"
-          >
-            <button
-              id="notifTabUnread"
-              class="notif-tab is-active"
-              type="button"
-              role="tab"
-              aria-selected="true"
-              aria-controls="notificationsPanel"
-              aria-label="Хонданашуда: 0"
-              tabindex="0"
-              data-action="notificationsFilter"
-              data-notif-filter="unread"
-            >
-              <span>Нахонда</span>
-              <span class="notif-tab-count" aria-hidden="true">0</span>
-            </button>
-            <button
-              id="notifTabRead"
-              class="notif-tab"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="notificationsPanel"
-              aria-label="Хондашуда: 0"
-              tabindex="-1"
-              data-action="notificationsFilter"
-              data-notif-filter="read"
-            >
-              <span>Хонда</span>
-              <span class="notif-tab-count" aria-hidden="true">0</span>
-            </button>
-            <button
-              id="notifTabCleared"
-              class="notif-tab"
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-controls="notificationsPanel"
-              aria-label="Тозашуда: 0"
-              tabindex="-1"
-              data-action="notificationsFilter"
-              data-notif-filter="cleared"
-            >
-              <span>Тозашуда</span>
-              <span class="notif-tab-count" aria-hidden="true">0</span>
-            </button>
-          </div>
 
           <div
             id="notificationsPanel"
             class="notif-panel"
-            role="tabpanel"
-            aria-labelledby="notifTabUnread"
+            role="region"
+            aria-label="Рӯйхати огоҳиномаҳо"
             tabindex="0"
           >
             <div
@@ -2937,6 +2890,30 @@
       <div class="ios-modal">
         <h3>Баромадан</h3>
 
+        <div class="logout-backup">
+          <div class="logout-backup-row">
+            <img
+              class="logout-backup-avatar"
+              src="assets/images/minai/ai.webp"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="logout-backup-bubble">
+              <span class="logout-backup-name">MinAI</span>
+              <p>Мехоҳед пеш аз баромадан нусхаи эҳтиётии маълумотатонро гиред?</p>
+            </div>
+          </div>
+          <button
+            class="btn secondary logout-backup-button"
+            type="button"
+            data-action="showLogoutBackup"
+          >
+            Нусхаи эҳтиётӣ гирифтан
+          </button>
+        </div>
+
         <p>
           Пас аз баромадан аз система ҳамаи маълумоти локалӣ ва танзимоти
           барнома аз ин дастгоҳ пурра пок мешаванд. Ин амал барқарор карда
@@ -3323,11 +3300,6 @@
             <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
             <path d="M13.73 21a2 2 0 0 1-3.46 0" />
           </svg>
-          <span
-            id="notificationsNavBadge"
-            class="nav-notification-badge"
-            hidden
-          ></span>
         </button>
 
         <button
@@ -3387,11 +3359,6 @@
           <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
           <path d="M13.73 21a2 2 0 0 1-3.46 0" />
         </svg>
-        <span
-          id="notificationsTabletBadge"
-          class="nav-notification-badge"
-          hidden
-        ></span>
       </button>
 
       <button
@@ -3453,6 +3420,26 @@
         aria-label="Бештар"
         hidden
       >
+        <button
+          type="button"
+          class="mobile-more-menu-option"
+          data-action="navigateMobileMore"
+          data-target-tab="tab-tasks"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4" y="4" width="16" height="16" rx="4" />
+            <path d="m8.5 12.2 2.4 2.4 4.6-4.9" />
+          </svg>
+          <span>Вазифаҳо</span>
+        </button>
         <button
           type="button"
           class="mobile-more-menu-option"
@@ -3535,7 +3522,7 @@
 
     <script type="module" src="assets/js/core/entry.js"></script>
     <script type="module" src="assets/js/core/pwa.js?v=4.6.0"></script>
-    <script type="module" src="assets/js/core/app.js?v=4.8.1"></script>
+    <script type="module" src="assets/js/core/app.js?v=4.9.2"></script>
     <div
       id="developerPhotoLightbox"
       class="developer-photo-lightbox"

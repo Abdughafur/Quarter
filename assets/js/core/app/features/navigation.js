@@ -89,6 +89,7 @@ export const navigationFeature = {
       tabId !== "tab-notes" &&
       tabId !== "tab-calendar" &&
       tabId !== "tab-lessons" &&
+      tabId !== "tab-tasks" &&
       tabId !== "tab-more"
     )
       return;
@@ -111,7 +112,6 @@ export const navigationFeature = {
       ".notes-header",
       ".notes-list",
       ".notifications-header",
-      ".notif-tabs",
       ".notif-card",
       ".notif-empty",
       ".tasks-header",

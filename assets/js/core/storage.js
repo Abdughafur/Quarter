@@ -757,8 +757,19 @@ function validateNotificationState(value) {
   if (!isPlainRecord(value)) {
     throw new Error("The backup contains invalid notifications data.");
   }
-  if (value.version != null && value.version !== 1) {
+  // Version 1 used `cleared`; normalizeNotificationState migrates it.
+  if (value.version != null && ![1, 2].includes(Number(value.version))) {
     throw new Error("The backup contains an unsupported notifications version.");
+  }
+  if (value.deleted != null) {
+    if (!Array.isArray(value.deleted) || value.deleted.length > 200) {
+      throw new Error("The backup contains invalid deleted notifications.");
+    }
+    for (const id of value.deleted) {
+      if (typeof id !== "string" || !id || id.length > 128) {
+        throw new Error("The backup contains an invalid deleted notification.");
+      }
+    }
   }
   if (value.items == null) return;
   if (!isPlainRecord(value.items)) {

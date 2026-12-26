@@ -68,10 +68,11 @@ ES modules with explicit imports. There is one module instance per file.
 
 - Notifications are messages written by developers in `assets/js/notifications/notification-data.js`. Users cannot create messages.
 - Each message has a stable `id`, `title`, `message`, `createdAt`, and optional `icon` and `action`.
-- Read and cleared state is saved by message `id` in the app state (`notifications`). New messages start as unread and do not duplicate saved entries.
+- Read state and deleted message ids are saved by message `id` in the app state (`notifications`). New messages start as unread and do not duplicate saved entries.
 - Tasks are stored in the app state (`tasks`) and are the single source of truth for calendar task events. Each task uses its `id` as `calendarEventId`; deleted tasks are hidden from the calendar.
 - Task sections are Active (`active`), Finished (`finished`), and Deleted (`deleted`). Deleting moves a task to Deleted with a confirmation; permanent deletion needs a second confirmation. Automatic deletion of finished tasks is off by default and uses a configurable retention period (7, 14, 30, 60, or 90 days) in Settings.
-- The Notifications tab has three filters: unread, read, and cleared. Opening a message marks it read. Clearing moves it to the cleared list and keeps its content and read status. Cleared messages can be restored to their previous section.
+- The Notifications tab shows one list of all messages, read and unread. Opening a message marks it read and keeps it in the list. Deleting a message removes it for good: it does not come back and it cannot be restored.
+- There are no unread count badges and no read/unread/deleted filters.
 - Entering the Notifications tab does not mark messages as read.
 
 ### Data safety

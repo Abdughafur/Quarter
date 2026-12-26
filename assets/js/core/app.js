@@ -17,6 +17,7 @@ import { notesFeature } from "./app/features/notes.js";
 import { lessonsFeature } from "./app/features/lessons.js";
 import { notificationsFeature } from "./app/features/notifications.js";
 import { tasksFeature } from "./app/features/tasks.js";
+import { normalizeNotificationState } from "../notifications/notification-state.js";
 
 // Put the drag badge on top of the given nav button, kept inside the dock.
 const positionNavDragLabel = (label, button) => {
@@ -54,14 +55,14 @@ export const app = {
   initialized: false,
   storageWarningShown: false,
   logoutInProgress: false,
+  reopenLogoutAfterBackup: false,
   logoutSwipeReset: null,
   pendingBackupData: null,
   mobileMorePreviousTab: null,
   notes: [],
   lessons: { selectedSchool: "", schools: {} },
   lessonsSaveTimer: null,
-  notifications: { version: 1, items: {} },
-  notificationFilter: "unread",
+  notifications: { version: 2, items: {}, deleted: [] },
   tasks: [],
   taskFilter: "active",
   editingTaskId: null,
@@ -110,7 +111,7 @@ export const app = {
     this.settings = state.settings;
     this.notes = Array.isArray(state.notes) ? state.notes : [];
     this.lessons = state.lessons || {};
-    this.notifications = state.notifications || { version: 1, items: {} };
+    this.notifications = normalizeNotificationState(state.notifications);
     this.tasks = Array.isArray(state.tasks) ? state.tasks : [];
     this.activeNoteId = null;
 
@@ -166,7 +167,6 @@ export const app = {
     }
 
     this.bind(state.info);
-    this.bindNotifications();
     this.bindTasks();
     this.bindBackupControls();
     this.bindLogoutSwipe();
@@ -1329,6 +1329,7 @@ export const app = {
       hideSubviews: () => this.showSubView("more-home-view"),
       showLogoutConfirm: () => this.showLogoutConfirm(),
       showBackupModal: () => this.showBackupModal(),
+      showLogoutBackup: () => this.showLogoutBackup(),
       closeBackupExportModal: () => this.closeBackupExportModal(),
       downloadBackup: () => this.downloadBackup(),
       showRestoreModal: () => this.showRestoreModal(),
@@ -1355,8 +1356,6 @@ export const app = {
       installPwaNow: () => this.installPwa(),
       navigateMobileMore: (payload) =>
         this.navigateFromMobileMore(payload?.targetTab),
-      notificationsFilter: (payload) =>
-        this.setNotificationFilter(payload?.notifFilter),
       openTaskModal: (payload) => this.openTaskModal(payload?.taskId || null),
       openTaskEdit: (payload) => this.openTaskModal(payload?.taskId || null),
       closeTaskModal: () => this.closeTaskModal(),
@@ -1374,9 +1373,8 @@ export const app = {
       openNotification: (payload) =>
         this.openNotificationDetail(payload?.notifId),
       closeNotification: () => this.closeNotificationDetail(),
-      clearNotification: (payload) => this.clearNotification(payload?.notifId),
-      restoreNotification: (payload) =>
-        this.restoreNotification(payload?.notifId),
+      deleteNotification: (payload) =>
+        this.deleteNotification(payload?.notifId),
       runNotificationAction: (payload) =>
         this.runNotificationAction(payload?.notifId),
       openNoteModal: (payload) => this.openNoteEntry(payload?.noteId),

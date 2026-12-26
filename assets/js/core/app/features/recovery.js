@@ -27,6 +27,19 @@ export const recoveryFeature = {
     this.tone(300, "sine", 0.04);
   },
 
+  /** MinAI offers a backup before logout. Only one modal stays open at a time. */
+  showLogoutBackup() {
+    this.reopenLogoutAfterBackup = true;
+    this.closeLogoutModal();
+    this.showBackupModal();
+  },
+
+  resumeLogoutAfterBackup() {
+    if (!this.reopenLogoutAfterBackup) return;
+    this.reopenLogoutAfterBackup = false;
+    qs("logoutModal")?.classList.add("open");
+  },
+
   bindLogoutSwipe() {
     const track = qs("logoutSwipeTrack");
     const thumb = track?.querySelector(".logout-swipe-thumb");
@@ -179,6 +192,7 @@ export const recoveryFeature = {
 
   closeBackupExportModal() {
     qs("backupExportModal")?.classList.remove("open");
+    this.resumeLogoutAfterBackup?.();
   },
 
   async downloadBackup() {

@@ -2,14 +2,10 @@ import { escapeHtml, qs } from "../../../utils/helpers.js";
 import { CALENDAR_MONTHS } from "../shared.js";
 import { getNotificationDefinitions } from "../../../notifications/notification-data.js";
 import {
-  NOTIFICATION_FILTERS,
-  clearNotificationState,
-  countNotifications,
+  deleteNotification as deleteNotificationState,
   getNotificationEntry,
-  getNotificationStatus,
   markNotificationRead,
   normalizeNotificationState,
-  restoreNotificationState,
 } from "../../../notifications/notification-state.js";
 
 const NOTIFICATION_ICONS = {
@@ -19,40 +15,31 @@ const NOTIFICATION_ICONS = {
   bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
 };
 
-const NOTIFICATION_ACTION_ICONS = {
-  clear:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M7 7l.8 11.2A1.8 1.8 0 0 0 9.6 20h4.8a1.8 1.8 0 0 0 1.8-1.8L17 7"/></svg>',
-  restore:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.3 6.3"/><path d="M4 5v5h5"/></svg>',
-};
+const NOTIFICATION_DELETE_ICON =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M7 7l.8 11.2A1.8 1.8 0 0 0 9.6 20h4.8a1.8 1.8 0 0 0 1.8-1.8L17 7"/></svg>';
 
 const NOTIFICATION_EMPTY_ICON =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 5-2.5 7-2.5 7h17S18 14 18 9"/><path d="M10 20h4"/></svg>';
 
-const NOTIFICATION_FILTER_LABELS = {
-  unread: { short: "Нахонда", full: "Хонданашуда" },
-  read: { short: "Хонда", full: "Хондашуда" },
-  cleared: { short: "Тозашуда", full: "Тозашуда" },
-};
-
-const NOTIFICATION_EMPTY_STATES = {
-  unread: {
-    title: "Ҳама чиз хонда шудааст",
-    text: "Ҳоло огоҳиномаи нав нест. Паёмҳои нав дар ҳамин ҷо пайдо мешаванд.",
-  },
-  read: {
-    title: "Ҳоло огоҳиномаи хондашуда нест",
-    text: "Огоҳинома пас аз кушодан ба ин бахш мегузарад.",
-  },
-  cleared: {
-    title: "Бахши тозашуда холӣ аст",
-    text: "Огоҳиномаҳое, ки шумо тоза мекунед, дар ин ҷо нигоҳ дошта мешаванд.",
-  },
+const NOTIFICATION_EMPTY_STATE = {
+  title: "Огоҳинома нест",
+  text: "Паёмҳои нав дар ҳамин ҷо пайдо мешаванд.",
 };
 
 export const notificationsFeature = {
   getNotificationList() {
     return getNotificationDefinitions();
+  },
+
+  getNotificationState() {
+    return normalizeNotificationState(this.notifications);
+  },
+
+  /** Every existing notification. Deleted ones are gone for good. */
+  getVisibleNotifications(state = this.getNotificationState()) {
+    return this.getNotificationList().filter(
+      (notification) => !state.deleted.includes(notification.id),
+    );
   },
 
   getNotificationIcon(name) {
@@ -66,28 +53,6 @@ export const notificationsFeature = {
     return `${date.getDate()} ${CALENDAR_MONTHS[date.getMonth()]} ${date.getFullYear()}`;
   },
 
-  bindNotifications() {
-    const tablist = document.querySelector(".notif-tabs");
-    if (!tablist || tablist.dataset.bound === "true") return;
-    tablist.dataset.bound = "true";
-    tablist.addEventListener("keydown", (event) => {
-      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-      const index = tabs.indexOf(document.activeElement);
-      if (index < 0) return;
-      let nextIndex = index;
-      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-      else if (event.key === "ArrowLeft")
-        nextIndex = (index - 1 + tabs.length) % tabs.length;
-      else if (event.key === "Home") nextIndex = 0;
-      else if (event.key === "End") nextIndex = tabs.length - 1;
-      else return;
-      event.preventDefault();
-      const nextTab = tabs[nextIndex];
-      this.setNotificationFilter(nextTab.dataset.notifFilter);
-      nextTab.focus();
-    });
-  },
-
   onNotificationsEnter() {
     // Entering the tab must not mark any notification as read.
     this.renderNotifications();
@@ -95,110 +60,28 @@ export const notificationsFeature = {
 
   renderNotifications() {
     const list = qs("notificationsList");
-    const notifications = this.getNotificationList();
-    const state = normalizeNotificationState(this.notifications);
-    const counts = countNotifications(
-      state,
-      notifications.map((notification) => notification.id),
-    );
-    const filter = NOTIFICATION_FILTERS.includes(this.notificationFilter)
-      ? this.notificationFilter
-      : "unread";
-    this.notificationFilter = filter;
-
-    document
-      .querySelectorAll('[data-action="notificationsFilter"]')
-      .forEach((tab) => {
-        const value = tab.dataset.notifFilter;
-        if (!NOTIFICATION_FILTERS.includes(value)) return;
-        const selected = value === filter;
-        tab.setAttribute("aria-selected", String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        tab.classList.toggle("is-active", selected);
-        const count = counts[value] ?? 0;
-        const countElement = tab.querySelector(".notif-tab-count");
-        if (countElement) countElement.textContent = String(count);
-        tab.setAttribute(
-          "aria-label",
-          `${NOTIFICATION_FILTER_LABELS[value].full}: ${count}`,
-        );
-      });
-
-    document
-      .querySelectorAll("#notificationsNavBadge, #notificationsTabletBadge")
-      .forEach((badge) => {
-        badge.textContent = counts.unread > 99 ? "99+" : String(counts.unread);
-        badge.hidden = counts.unread === 0;
-      });
-    document
-      .querySelectorAll(
-        '.nav-btn[data-tab="tab-notifications"], .tablet-notify-trigger',
-      )
-      .forEach((navButton) => {
-        navButton.classList.toggle("has-unread", counts.unread > 0);
-        navButton.setAttribute(
-          "aria-label",
-          counts.unread > 0
-            ? `Огоҳиномаҳо — ${counts.unread} хонданашуда`
-            : "Огоҳиномаҳо",
-        );
-      });
-    const summary = qs("notificationsSummary");
-    if (summary) {
-      summary.textContent = counts.unread
-        ? `${counts.unread} хонданашуда`
-        : counts.total
-          ? "Ҳама хонда шудаанд"
-          : "Огоҳинома нест";
-    }
-    const panel = qs("notificationsPanel");
-    const activeTab = document.querySelector(
-      `[data-action="notificationsFilter"][data-notif-filter="${filter}"]`,
-    );
-    if (panel && activeTab?.id) {
-      panel.setAttribute("aria-labelledby", activeTab.id);
-    }
-
     if (!list) return;
-    const visible = notifications.filter(
-      (notification) =>
-        getNotificationStatus(state, notification.id) === filter,
-    );
+    const state = this.getNotificationState();
+    const notifications = this.getVisibleNotifications(state);
 
-    if (!visible.length) {
-      const empty = NOTIFICATION_EMPTY_STATES[filter];
+    if (!notifications.length) {
       list.innerHTML = `
         <div class="notif-empty" role="status">
           <span class="notif-empty-icon" aria-hidden="true">${NOTIFICATION_EMPTY_ICON}</span>
-          <strong>${empty.title}</strong>
-          <p>${empty.text}</p>
+          <strong>${NOTIFICATION_EMPTY_STATE.title}</strong>
+          <p>${NOTIFICATION_EMPTY_STATE.text}</p>
         </div>`;
       return;
     }
 
-    list.innerHTML = visible
+    list.innerHTML = notifications
       .map((notification) => {
         const id = escapeHtml(notification.id);
         const title = escapeHtml(notification.title);
-        const status = getNotificationStatus(state, notification.id);
-        const entry = getNotificationEntry(state, notification.id);
-        const isUnread = status === "unread";
-        const isCleared = status === "cleared";
+        const isUnread = !getNotificationEntry(state, notification.id).read;
         const dateText = this.formatNotificationDate(notification.createdAt);
-        const actionLabel = isCleared ? "Барқарор кардан" : "Пок кардан";
-        const actionName = isCleared
-          ? "restoreNotification"
-          : "clearNotification";
-        const actionIcon = isCleared
-          ? NOTIFICATION_ACTION_ICONS.restore
-          : NOTIFICATION_ACTION_ICONS.clear;
-        const statusChip = isCleared
-          ? `<span class="notif-status-chip${entry.read ? " is-read" : " is-unread"}">${
-              entry.read ? "Хонда" : "Нахонда"
-            }</span>`
-          : "";
         return `
-          <article class="notif-card${isUnread ? " is-unread" : ""}${isCleared ? " is-cleared" : ""}">
+          <article class="notif-card${isUnread ? " is-unread" : ""}">
             <button
               class="notif-card-open"
               type="button"
@@ -222,17 +105,16 @@ export const notificationsFeature = {
                     ? `<time class="notif-date" datetime="${escapeHtml(notification.createdAt)}">${dateText}</time>`
                     : ""
                 }
-                ${statusChip}
               </span>
               <button
                 class="notif-card-action"
                 type="button"
-                data-action="${actionName}"
+                data-action="deleteNotification"
                 data-notif-id="${id}"
-                aria-label="${actionLabel}: ${title}"
+                aria-label="Пок кардан: ${title}"
               >
-                ${actionIcon}
-                <span>${actionLabel}</span>
+                ${NOTIFICATION_DELETE_ICON}
+                <span>Пок кардан</span>
               </button>
             </div>
           </article>`;
@@ -240,18 +122,12 @@ export const notificationsFeature = {
       .join("");
   },
 
-  setNotificationFilter(filter) {
-    if (!NOTIFICATION_FILTERS.includes(filter)) return;
-    this.notificationFilter = filter;
-    this.renderNotifications();
-    this.tone?.(520, "sine", 0.035);
-  },
-
   openNotificationDetail(id) {
     const notification = this.getNotificationList().find(
       (item) => item.id === id,
     );
     if (!notification) return;
+    if (this.getNotificationState().deleted.includes(id)) return;
     this.notificationDetailId = id;
 
     if (!getNotificationEntry(this.notifications, id).read) {
@@ -262,7 +138,6 @@ export const notificationsFeature = {
 
     const modal = qs("notificationModal");
     if (!modal) return;
-    const entry = getNotificationEntry(this.notifications, id);
     const dateText = this.formatNotificationDate(notification.createdAt);
 
     const icon = qs("notificationModalIcon");
@@ -278,23 +153,8 @@ export const notificationsFeature = {
       if (dateText) date.dateTime = notification.createdAt;
     }
 
-    const clearButton = qs("notificationModalClear");
-    if (clearButton) {
-      clearButton.dataset.notifId = id;
-      clearButton.dataset.action = entry.cleared
-        ? "restoreNotification"
-        : "clearNotification";
-      const label = clearButton.querySelector("span");
-      const text = entry.cleared ? "Барқарор кардан" : "Пок кардан";
-      if (label) label.textContent = text;
-      else clearButton.textContent = text;
-      const iconSlot = clearButton.querySelector(".notif-detail-action-icon");
-      if (iconSlot) {
-        iconSlot.innerHTML = entry.cleared
-          ? NOTIFICATION_ACTION_ICONS.restore
-          : NOTIFICATION_ACTION_ICONS.clear;
-      }
-    }
+    const deleteButton = qs("notificationModalDelete");
+    if (deleteButton) deleteButton.dataset.notifId = id;
 
     const actionSlot = qs("notificationModalAction");
     if (actionSlot) {
@@ -321,39 +181,34 @@ export const notificationsFeature = {
   closeNotificationDetail() {
     const modal = qs("notificationModal");
     const wasOpen = Boolean(modal?.classList.contains("open"));
+    const lastId = this.notificationDetailId;
     this.notificationDetailId = null;
     modal?.classList.remove("open");
-    if (wasOpen) {
-      setTimeout(() => {
-        document
-          .querySelector('.notif-tab[aria-selected="true"]')
-          ?.focus({ preventScroll: true });
-      }, 0);
-    }
+    if (!wasOpen) return;
+    setTimeout(() => {
+      const card = lastId
+        ? document.querySelector(
+            `[data-action="openNotification"][data-notif-id="${CSS.escape(lastId)}"]`,
+          )
+        : null;
+      const target =
+        card ||
+        qs("notificationsList") ||
+        document.querySelector('.nav-btn[data-tab="tab-notifications"]');
+      target?.focus?.({ preventScroll: true });
+    }, 0);
   },
 
-  clearNotification(id) {
+  deleteNotification(id) {
     const notification = this.getNotificationList().find(
       (item) => item.id === id,
     );
     if (!notification) return;
-    this.notifications = clearNotificationState(this.notifications, id);
+    this.notifications = deleteNotificationState(this.notifications, id);
     if (this.notificationDetailId === id) this.closeNotificationDetail();
     this.renderNotifications();
     void this.save();
-    this.toast.show("Огоҳинома тоза шуд.");
-  },
-
-  restoreNotification(id) {
-    const notification = this.getNotificationList().find(
-      (item) => item.id === id,
-    );
-    if (!notification) return;
-    this.notifications = restoreNotificationState(this.notifications, id);
-    if (this.notificationDetailId === id) this.closeNotificationDetail();
-    this.renderNotifications();
-    void this.save();
-    this.toast.show("Огоҳинома барқарор шуд.");
+    this.toast.show("Огоҳинома пок шуд.");
   },
 
   runNotificationAction(id) {
