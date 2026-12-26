@@ -124,23 +124,25 @@ export const notificationsFeature = {
         );
       });
 
-    const badge = qs("notificationsNavBadge");
-    if (badge) {
-      badge.textContent = counts.unread > 99 ? "99+" : String(counts.unread);
-      badge.hidden = counts.unread === 0;
-    }
-    const navButton = document.querySelector(
-      '.nav-btn[data-tab="tab-notifications"]',
-    );
-    if (navButton) {
-      navButton.classList.toggle("has-unread", counts.unread > 0);
-      navButton.setAttribute(
-        "aria-label",
-        counts.unread > 0
-          ? `Огоҳиномаҳо — ${counts.unread} хонданашуда`
-          : "Огоҳиномаҳо",
-      );
-    }
+    document
+      .querySelectorAll("#notificationsNavBadge, #notificationsTabletBadge")
+      .forEach((badge) => {
+        badge.textContent = counts.unread > 99 ? "99+" : String(counts.unread);
+        badge.hidden = counts.unread === 0;
+      });
+    document
+      .querySelectorAll(
+        '.nav-btn[data-tab="tab-notifications"], .tablet-notify-trigger',
+      )
+      .forEach((navButton) => {
+        navButton.classList.toggle("has-unread", counts.unread > 0);
+        navButton.setAttribute(
+          "aria-label",
+          counts.unread > 0
+            ? `Огоҳиномаҳо — ${counts.unread} хонданашуда`
+            : "Огоҳиномаҳо",
+        );
+      });
     const summary = qs("notificationsSummary");
     if (summary) {
       summary.textContent = counts.unread

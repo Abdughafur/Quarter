@@ -18,6 +18,21 @@ import { lessonsFeature } from "./app/features/lessons.js";
 import { notificationsFeature } from "./app/features/notifications.js";
 import { tasksFeature } from "./app/features/tasks.js";
 
+// Put the drag badge on top of the given nav button, kept inside the dock.
+const positionNavDragLabel = (label, button) => {
+  if (!label || !button) return;
+  const dock = label.parentElement;
+  if (!dock) return;
+  const buttonRect = button.getBoundingClientRect();
+  const dockRect = dock.getBoundingClientRect();
+  const half = label.offsetWidth / 2;
+  const center = buttonRect.left - dockRect.left + buttonRect.width / 2;
+  const min = half + 4;
+  const max = dockRect.width - half - 4;
+  const x = Math.max(min, Math.min(max, center));
+  label.style.setProperty("--nav-label-x", `${x}px`);
+};
+
 export const app = {
   ...recoveryFeature,
   ...profileFeature,
@@ -202,7 +217,20 @@ export const app = {
 
     const buttons = Array.from(nav.querySelectorAll(".nav-btn"));
     const moreTrigger = document.querySelector(".mobile-more-trigger");
-    const allButtons = moreTrigger ? [...buttons, moreTrigger] : buttons;
+    const bellTrigger = document.querySelector(".tablet-notify-trigger");
+    const allButtons = [buttons, moreTrigger, bellTrigger].flat().filter(Boolean);
+    const isTabletLayout = () =>
+      window.matchMedia("(min-width: 761px) and (max-width: 1024px)").matches;
+    // Tablet: one drag moves over both bars (icons, then bell and More).
+    const dockDragItems = () => {
+      const list = [...visibleButtons()];
+      if (isTabletLayout()) {
+        [bellTrigger, moreTrigger].forEach((item) => {
+          if (item && item.getClientRects().length) list.push(item);
+        });
+      }
+      return list;
+    };
     if (!buttons.length) return;
     const visibleButtons = () =>
       buttons.filter(
@@ -223,7 +251,7 @@ export const app = {
     let activeButton = nav.querySelector(".nav-btn.active") || buttons[0];
     const updateIndicator = (button) => {
       if (!indicator || !button) return;
-      if (button === moreTrigger) {
+      if (button === moreTrigger || button === bellTrigger) {
         indicator.style.opacity = "0";
         return;
       }
@@ -564,7 +592,7 @@ export const app = {
 
     const refreshButtonData = () => {
       navRect = nav.getBoundingClientRect();
-      buttonCenters = visibleButtons().map((button) => {
+      buttonCenters = dockDragItems().map((button) => {
         const rect = button.getBoundingClientRect();
         return {
           btn: button,
@@ -608,16 +636,53 @@ export const app = {
         console.warn("Navigation drag pointer capture failed.", error);
       }
     };
+    // Badge above the dock: shows the tab name during and after a drag.
+    const dragLabel = document.querySelector("#navDragLabel");
+    const labelNameOf = (button) => {
+      const target = button ? navigationTarget(button) : null;
+      return (
+        target?.dataset?.dragLabel ||
+        target?.getAttribute("aria-label") ||
+        target?.getAttribute("title") ||
+        ""
+      );
+    };
+    let dragLabelButton = null;
+    let dragLabelTimer = null;
+    const showDragLabel = (text, button) => {
+      if (!dragLabel || !text) return;
+      dragLabel.textContent = text;
+      dragLabel.hidden = false;
+      positionNavDragLabel(dragLabel, button);
+    };
+    const hideDragLabel = () => {
+      [bellTrigger, moreTrigger].forEach((item) =>
+        item?.classList.remove("is-drag-target"),
+      );
+      if (!dragLabel) return;
+      dragLabel.hidden = true;
+      dragLabel.textContent = "";
+    };
+    const updateDragLabel = (button) => {
+      if (!button || button === dragLabelButton) return;
+      dragLabelButton = button;
+      clearTimeout(dragLabelTimer);
+      showDragLabel(labelNameOf(button), button);
+      [bellTrigger, moreTrigger].forEach((item) =>
+        item?.classList.toggle("is-drag-target", item === button),
+      );
+    };
     const updateDrag = () => {
       pendingFrame = false;
       if (!dragging) return;
       moveIndicator(currentX);
+      updateDragLabel(nearestButton(currentX)?.btn);
     };
     const onPointerDown = (event) => {
       if (!canDrag()) return;
       if (this.isPanelLayout?.()) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
-      const button = event.target.closest(".nav-btn");
+      const button = event.target.closest(".nav-btn, .tablet-notify-trigger");
       if (
         !button ||
         (this.isPhoneLayout() && button.classList.contains("mobile-more-trigger"))
@@ -635,6 +700,8 @@ export const app = {
         pointerId = null;
         dragging = false;
         nav.classList.remove("is-dragging");
+        dragLabelButton = null;
+        hideDragLabel();
         updatePosition(nav.querySelector(".nav-btn.active") || buttons[0]);
         return;
       }
@@ -656,7 +723,10 @@ export const app = {
       pointerId = null;
       dragging = false;
       nav.classList.remove("is-dragging");
-      if (!wasDragging) return;
+      if (!wasDragging) {
+        dragLabelButton = null;
+        return;
+      }
 
       try {
         if (nav.hasPointerCapture?.(event.pointerId)) {
@@ -667,6 +737,8 @@ export const app = {
       }
 
       if (event.type === "pointercancel" || !canDrag()) {
+        dragLabelButton = null;
+        hideDragLabel();
         updatePosition(nav.querySelector(".nav-btn.active") || buttons[0]);
         return;
       }
@@ -680,19 +752,24 @@ export const app = {
       if (nearest.btn.dataset.tab) {
         this.nav(nearest.btn.dataset.tab, nearest.btn);
       }
+      dragLabelButton = null;
+      showDragLabel(labelNameOf(nearest.btn), nearest.btn);
+      clearTimeout(dragLabelTimer);
+      dragLabelTimer = setTimeout(hideDragLabel, 1100);
     };
 
+    const blockClickAfterDrag = (event) => {
+      if (!suppressNextClick) return;
+      suppressNextClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
     nav.addEventListener("pointerdown", onPointerDown);
-    nav.addEventListener(
-      "click",
-      (event) => {
-        if (!suppressNextClick) return;
-        suppressNextClick = false;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      },
-      true,
-    );
+    nav.addEventListener("click", blockClickAfterDrag, true);
+    if (bellTrigger) {
+      bellTrigger.addEventListener("pointerdown", onPointerDown);
+      bellTrigger.addEventListener("click", blockClickAfterDrag, true);
+    }
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("pointerup", onPointerUp);
     window.addEventListener("pointercancel", onPointerUp);

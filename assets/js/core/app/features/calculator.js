@@ -99,6 +99,11 @@ export const calculatorFeature = {
   },
 
   toggleGradeChartModal() {
+    if (!this.grades.length) {
+      this.toast.show("Аввал балл илова кунед.");
+      return;
+    }
+
     const toggle = document.querySelector(".chart-modal-toggle");
     const modal = qs("gradeChartModal");
     if (!modal) return;
@@ -477,6 +482,11 @@ export const calculatorFeature = {
     if (exportButton) {
       exportButton.disabled = !hasGrades;
       exportButton.setAttribute("aria-disabled", String(!hasGrades));
+    }
+    const chartToggle = document.querySelector(".chart-modal-toggle");
+    if (chartToggle) {
+      chartToggle.disabled = !hasGrades;
+      chartToggle.setAttribute("aria-disabled", String(!hasGrades));
     }
 
     const avgLarge = qs("avgLarge");
