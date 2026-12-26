@@ -9351,7 +9351,7 @@ body.mobile-more-menu-open nav {
    Phones and tablets keep the floating bottom dock. */
 @media (min-width: 1025px) {
   body {
-    padding-left: calc(105px + env(safe-area-inset-left)) !important;
+    padding-left: calc(73px + env(safe-area-inset-left)) !important;
     padding-bottom: 32px !important;
   }
 
@@ -9370,15 +9370,15 @@ body.mobile-more-menu-open nav {
     justify-content: flex-start !important;
     gap: 12px !important;
     box-sizing: border-box;
-    width: calc(105px + env(safe-area-inset-left)) !important;
+    width: calc(73px + env(safe-area-inset-left)) !important;
     max-width: none !important;
     height: 100vh !important;
     height: 100dvh !important;
     max-height: none !important;
     padding:
-      max(18px, env(safe-area-inset-top)) 8px
-      max(18px, env(safe-area-inset-bottom))
-      max(8px, env(safe-area-inset-left)) !important;
+      max(16px, env(safe-area-inset-top)) 12px
+      max(16px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left)) !important;
     border: 0 !important;
     border-right: 1px solid var(--border) !important;
     border-radius: 0 !important;
@@ -9405,7 +9405,7 @@ body.mobile-more-menu-open nav {
     height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
-    gap: 6px !important;
+    gap: 8px !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -9420,20 +9420,15 @@ body.mobile-more-menu-open nav {
     position: relative;
     flex: 0 0 auto !important;
     display: grid !important;
-    grid-template-rows: 24px auto;
-    grid-template-columns: 1fr;
-    align-content: center;
-    align-items: center;
-    justify-items: center;
-    gap: 4px;
+    place-items: center !important;
     box-sizing: border-box;
-    width: 88px !important;
-    min-width: 88px !important;
-    height: 64px !important;
-    min-height: 64px !important;
-    padding: 6px 4px !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 !important;
     border: 0 !important;
-    border-radius: 18px !important;
+    border-radius: 15px !important;
     background: transparent !important;
     color: var(--muted) !important;
     box-shadow: none !important;
@@ -9445,36 +9440,16 @@ body.mobile-more-menu-open nav {
       color 160ms ease !important;
   }
 
-  .nav-dock > nav .nav-btn::after,
-  .nav-dock > .mobile-more-trigger::after {
-    content: attr(aria-label);
-    display: block;
-    max-width: 82px;
-    overflow: hidden;
-    color: inherit;
-    font-size: 0.6rem;
-    font-weight: 700;
-    line-height: 1.1;
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    pointer-events: none;
-  }
-
-  .nav-dock > .mobile-more-trigger::after {
-    content: "Бештар";
-  }
-
   .nav-dock > nav .nav-btn svg,
   .nav-dock > .mobile-more-trigger svg {
-    width: 24px !important;
-    height: 24px !important;
-    max-width: 24px !important;
-    max-height: 24px !important;
+    width: 22px !important;
+    height: 22px !important;
+    max-width: 22px !important;
+    max-height: 22px !important;
   }
 
-  .nav-dock > nav .nav-btn:hover,
-  .nav-dock > .mobile-more-trigger:hover {
+  .nav-dock > nav .nav-btn:not(.active):hover,
+  .nav-dock > .mobile-more-trigger:not(.active):hover {
     background: var(--soft) !important;
     color: var(--primary) !important;
   }
@@ -9493,14 +9468,17 @@ body.mobile-more-menu-open nav {
     box-shadow: none !important;
   }
 
-  body .nav-dock > .mobile-more-trigger:hover {
+  body .nav-dock > .mobile-more-trigger:not(.active):hover {
     background: var(--soft) !important;
     color: var(--primary) !important;
   }
 
   body .nav-dock > .mobile-more-trigger.active,
   body.mobile-more-menu-open .nav-dock > .mobile-more-trigger {
-    background: #0284c7 !important;
+    background: linear-gradient(150deg, #0296dd, #0284c7 55%, #0369a1) !important;
+    box-shadow:
+      0 10px 22px -12px rgba(2, 132, 199, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
     color: #ffffff !important;
   }
 
@@ -9515,18 +9493,56 @@ body.mobile-more-menu-open nav {
     top: 0;
     bottom: auto;
     left: 50%;
-    margin-left: -44px;
+    margin-left: -24px;
     display: block;
-    width: 88px;
-    height: var(--nav-indicator-height, 64px);
-    border-radius: 18px;
-    background: #0284c7 !important;
-    box-shadow: none !important;
+    width: 48px;
+    height: var(--nav-indicator-height, 48px);
+    border-radius: 15px;
+    background: linear-gradient(150deg, #0296dd, #0284c7 55%, #0369a1) !important;
+    box-shadow:
+      0 10px 22px -12px rgba(2, 132, 199, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
     transform: translate3d(0, var(--nav-indicator-y, 0px), 0);
     transition:
       transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
       height 280ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
+  }
+
+  body[data-theme="light"] .nav-dock,
+  body[data-theme="light"].more-subview-open .nav-dock,
+  body[data-theme="light"].notes-detail-screen .nav-dock {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92),
+      rgba(242, 250, 255, 0.94)
+    );
+    border-right-color: rgba(2, 132, 199, 0.14) !important;
+    box-shadow: 10px 0 32px -24px rgba(2, 62, 105, 0.22) !important;
+  }
+
+  body[data-theme="light"] .nav-dock > nav .nav-btn,
+  body[data-theme="light"] .nav-dock > .mobile-more-trigger {
+    color: #5b6b87 !important;
+  }
+
+  body[data-theme="light"] .nav-dock > nav .nav-btn:not(.active):hover,
+  body[data-theme="light"] .nav-dock > .mobile-more-trigger:not(.active):hover {
+    background: rgba(2, 132, 199, 0.09) !important;
+    color: #0284c7 !important;
+  }
+
+  body[data-theme="light"] .nav-dock > nav .nav-btn.active,
+  body[data-theme="light"] .nav-dock > .mobile-more-trigger.active {
+    color: #ffffff !important;
+  }
+
+  body[data-theme="dark"] .nav-dock,
+  body[data-theme="dark"].more-subview-open .nav-dock,
+  body[data-theme="dark"].notes-detail-screen .nav-dock {
+    background: #07131f;
+    border-right-color: rgba(148, 199, 233, 0.14) !important;
+    box-shadow: none !important;
   }
 }
 
@@ -11852,13 +11868,13 @@ body.mobile-more-menu-open .nav-dock > .mobile-more-trigger {
 }
 
 @media (min-width: 1025px) {
-  .nav-dock > nav .nav-btn[data-tab="tab-notifications"]::after {
-    content: "Огоҳиномаҳо";
-  }
-
   .nav-notification-badge {
     top: 6px;
-    right: 14px;
+    right: 6px;
+  }
+
+  body[data-theme="light"] .nav-dock .nav-notification-badge {
+    box-shadow: 0 0 0 2px #f6fcff;
   }
 }
 
