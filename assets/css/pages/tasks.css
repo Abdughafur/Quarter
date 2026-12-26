@@ -1,0 +1,959 @@
+/* Чоряк — pages/tasks.css
+   Tasks tab: list, filters and task item states.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Page: tasks ===== */
+.nav-btn[data-tab="tab-tasks"] svg {
+  fill: none;
+  stroke: currentColor;
+}
+
+#tab-tasks {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-bottom: 24px;
+}
+
+.tasks-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 4px 14px;
+}
+
+.tasks-header-text {
+  min-width: 0;
+}
+
+.tasks-kicker {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--primary);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tasks-title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.6rem, 4vw, 2.05rem);
+  font-weight: 1000;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.tasks-summary {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.tasks-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.tasks-add-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.task-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--soft);
+}
+
+.task-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s var(--ease);
+}
+
+.task-tab:hover {
+  color: var(--text);
+}
+
+.task-tab:active {
+  transform: scale(0.98);
+}
+
+.task-tab:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.task-tab[aria-selected="true"] {
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] .task-tab[aria-selected="true"] {
+  box-shadow: none;
+}
+
+.task-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(2, 132, 199, 0.12);
+  color: var(--primary);
+  font-size: 0.64rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.tasks-list {
+  display: grid;
+  gap: 10px;
+}
+
+.task-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--card), var(--card2));
+  box-shadow: var(--shadow);
+  color: var(--text);
+  animation: taskCardIn 0.22s var(--ease) both;
+  transition:
+    border-color 0.18s ease,
+    opacity 0.18s ease;
+}
+
+[data-theme="dark"] .task-card {
+  background: #08131f;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.task-card.is-finished {
+  background: var(--soft);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .task-card.is-finished {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.task-card-main {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.task-deleted-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+}
+
+.task-deleted-mark svg {
+  width: 16px;
+  height: 16px;
+}
+
+.task-check {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  padding: 0;
+  border: 1.5px solid rgba(2, 132, 199, 0.45);
+  border-radius: 999px;
+  background: var(--card);
+  color: #fff;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s var(--ease);
+}
+
+.task-check:hover {
+  border-color: var(--primary);
+  transform: scale(1.04);
+}
+
+.task-check:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.task-check[aria-checked="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.task-check svg {
+  width: 15px;
+  height: 15px;
+}
+
+.task-check-sm {
+  width: 22px;
+  height: 22px;
+  margin-top: 0;
+}
+
+.task-check-sm svg {
+  width: 13px;
+  height: 13px;
+}
+
+.task-card-body {
+  min-width: 0;
+}
+
+.task-title {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.98rem;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.task-card.is-finished .task-title {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  color: var(--muted);
+}
+
+.task-card-deleted .task-title {
+  color: var(--muted);
+}
+
+.task-description {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.task-details {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.task-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 850;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.task-meta-pill svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+}
+
+.task-date-pill {
+  color: var(--primary);
+  border-color: rgba(2, 132, 199, 0.18);
+  background: rgba(2, 132, 199, 0.08);
+}
+
+.task-class-pill {
+  color: var(--text);
+  font-weight: 900;
+}
+
+.task-origin-pill {
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.16);
+}
+
+.task-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-left: 40px;
+}
+
+.task-card-deleted .task-card-actions {
+  justify-content: flex-start;
+}
+
+.task-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 900;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.task-text-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.task-text-btn:hover {
+  border-color: rgba(2, 132, 199, 0.3);
+  background: var(--soft);
+}
+
+.task-text-btn.is-danger {
+  color: var(--danger);
+  border-color: rgba(239, 68, 68, 0.22);
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.task-text-btn.is-danger:hover {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.task-text-btn:focus-visible,
+.task-icon-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.task-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.task-icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.task-icon-btn:hover {
+  color: var(--text);
+  background: var(--soft);
+  border-color: rgba(2, 132, 199, 0.26);
+}
+
+.task-icon-btn.is-danger:hover {
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.22);
+}
+
+.task-empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 34px 20px;
+  border: 1px dashed var(--border);
+  border-radius: 22px;
+  background: var(--soft);
+  text-align: center;
+}
+
+[data-theme="dark"] .task-empty {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.task-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 4px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--primary);
+}
+
+.task-empty-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.task-empty h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 950;
+}
+
+.task-empty p {
+  margin: 0;
+  max-width: 360px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.task-empty-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 0.78rem;
+}
+
+.task-empty-add svg {
+  width: 16px;
+  height: 16px;
+}
+
+@keyframes taskCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Task editor and confirmation modals */
+.task-modal-backdrop {
+  z-index: 2100;
+  align-items: center;
+}
+
+.task-modal,
+.task-delete-modal {
+  color: var(--text);
+}
+
+.task-modal {
+  width: min(500px, 100%);
+  padding: 20px;
+  border-radius: 28px;
+}
+
+.task-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.task-modal-head h3 {
+  font-size: 1.25rem;
+  font-weight: 1000;
+  letter-spacing: -0.02em;
+}
+
+.task-modal-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+
+.task-modal-close:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.task-modal-close:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.task-modal-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.task-form {
+  display: grid;
+  gap: 12px;
+}
+
+.task-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.task-field-label {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.task-field-label em {
+  color: var(--primary);
+  font-style: normal;
+}
+
+.task-form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.task-form .input-field {
+  min-height: 44px;
+  border-radius: 14px;
+  font-weight: 800;
+}
+
+.task-form .task-textarea {
+  min-height: 86px;
+  padding: 10px 12px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.task-form .input-field.is-invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+}
+
+.task-form-error {
+  margin: 0;
+  padding: 9px 12px;
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--danger);
+  font-size: 0.76rem;
+  font-weight: 850;
+  line-height: 1.4;
+}
+
+.task-form-error[hidden] {
+  display: none;
+}
+
+.task-modal-actions {
+  margin-top: 4px;
+  gap: 10px;
+}
+
+.task-modal-actions .btn {
+  min-height: 44px;
+  padding: 0 10px;
+}
+
+.task-confirm-button.is-danger {
+  background: #dc2626;
+  box-shadow: 0 12px 28px rgba(220, 38, 38, 0.22);
+}
+
+.task-delete-modal {
+  width: min(430px, 100%);
+  padding: 22px;
+  border-radius: 28px;
+}
+
+.task-delete-modal h3 {
+  font-weight: 1000;
+  letter-spacing: -0.02em;
+}
+
+.task-delete-modal .task-delete-message {
+  margin: 10px 0 0;
+  overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] .task-modal .input-field {
+  background: #0b1a29;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+/* Calendar task integration */
+.calendar-day-button {
+  position: relative;
+}
+
+.calendar-day-task-dot {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--muted);
+  opacity: 0.65;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.calendar-day-button.has-active-tasks .calendar-day-task-dot {
+  background: var(--primary);
+  opacity: 1;
+}
+
+.calendar-day-button.is-today .calendar-day-task-dot {
+  background: var(--primary);
+  opacity: 1;
+}
+
+.calendar-day-button.is-selected .calendar-day-task-dot,
+.calendar-day-button.is-today.is-selected .calendar-day-task-dot {
+  background: #ffffff;
+  opacity: 0.95;
+}
+
+#tab-calendar .calendar-tasks-card {
+  width: min(100%, 760px);
+  margin: 12px auto;
+  padding: 16px;
+}
+
+.calendar-tasks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.calendar-tasks-header > div {
+  min-width: 0;
+}
+
+.calendar-tasks-kicker {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--primary);
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.calendar-tasks-header h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.96rem;
+  font-weight: 950;
+  letter-spacing: -0.01em;
+}
+
+.calendar-tasks-count {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 850;
+}
+
+.calendar-tasks-list {
+  display: grid;
+  gap: 6px;
+}
+
+.calendar-tasks-empty {
+  margin: 0;
+  padding: 8px 0 2px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.calendar-task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--soft);
+}
+
+[data-theme="dark"] .calendar-task-item {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.calendar-task-item.is-finished {
+  opacity: 0.72;
+}
+
+.calendar-task-body {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.calendar-task-body:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.calendar-task-title {
+  font-size: 0.84rem;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.calendar-task-item.is-finished .calendar-task-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.calendar-task-meta {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.calendar-tasks-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--primary);
+  font-size: 0.74rem;
+  font-weight: 900;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.calendar-tasks-add:hover {
+  background: var(--soft);
+  border-color: rgba(2, 132, 199, 0.26);
+}
+
+.calendar-tasks-add:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.calendar-tasks-add svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Task auto-delete settings */
+#tab-more .task-retention-select {
+  flex: 0 0 auto;
+  width: 104px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--m-line);
+  border-radius: 12px;
+  background: var(--m-panel);
+  color: var(--m-ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+#tab-more .task-retention-select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#tab-more .task-retention-select:focus-visible {
+  outline: 2px solid var(--m-brand);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .tasks-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tasks-add-button {
+    min-height: 40px;
+    padding: 0 14px;
+  }
+
+  .task-tab {
+    min-height: 38px;
+    gap: 4px;
+    font-size: 0.72rem;
+  }
+
+  .task-tab-count {
+    min-width: 17px;
+    height: 17px;
+    font-size: 0.6rem;
+  }
+
+  .task-card {
+    padding: 14px 12px;
+    border-radius: 20px;
+  }
+
+  .task-card-main {
+    gap: 10px;
+  }
+
+  .task-card-actions {
+    gap: 4px;
+    padding-left: 38px;
+  }
+
+  .task-text-btn {
+    min-height: 32px;
+    padding: 0 9px;
+    font-size: 0.68rem;
+  }
+
+  .task-icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .task-meta-pill {
+    font-size: 0.66rem;
+  }
+
+  .task-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .task-modal {
+    padding: 18px 16px;
+    border-radius: 24px;
+  }
+
+  .task-delete-modal {
+    padding: 18px 16px;
+    border-radius: 24px;
+  }
+
+  .task-modal-actions .btn {
+    font-size: 0.82rem;
+  }
+
+  #tab-more .task-retention-select {
+    width: 92px;
+  }
+
+  .calendar-tasks-card {
+    padding: 14px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task-card {
+    animation: none;
+  }
+
+  .task-tab,
+  .task-check,
+  .task-text-btn,
+  .task-icon-btn {
+    transition: none;
+  }
+}
+
+/* ===== Design layer: login-unified app theme  =====

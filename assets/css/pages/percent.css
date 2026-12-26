@@ -1,0 +1,390 @@
+/* Чоряк — pages/percent.css
+   Percent tab: pupil total, grade columns and range summary.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Page: percent  ===== */
+.clear-percent-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: 100%;
+  margin: 14px auto 0;
+  min-height: 42px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f87171, #ef4444);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(220, 38, 38, 0.24);
+  border: none;
+  font-weight: 950;
+  letter-spacing: 0.02em;
+  padding: 0 18px;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease;
+}
+
+.percent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.percent-actions .clear-percent-btn {
+  margin: 0;
+}
+
+.percent-export-btn {
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 950;
+}
+
+.percent-minai-card {
+  margin: 0;
+}
+
+.percent-minai-card .percent-actions {
+  margin-top: 4px;
+}
+
+#tab-prosent .percent-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(260px, 360px);
+  gap: 18px;
+  align-items: start;
+}
+
+#tab-prosent .percent-board-card {
+  margin: 0;
+}
+
+#tab-prosent .percent-column + .percent-column {
+  padding-left: 0;
+  border-left: 0;
+}
+
+#tab-prosent .percent-table {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#tab-prosent .percent-minai-card {
+  align-self: stretch;
+  height: 100%;
+}
+
+.percent-export-fields {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.percent-export-fields label {
+  margin-top: 4px;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 850;
+}
+
+.percent-export-fields .input-field {
+  min-height: 42px;
+}
+
+#percentExportModal .percent-export-modal {
+  max-height: min(720px, calc(100dvh - 32px));
+  overflow-y: auto;
+}
+
+#tab-prosent .settings-title {
+  margin: 0 0 14px;
+  font-size: 1.65rem;
+  letter-spacing: 0;
+}
+
+#tab-prosent .input-row {
+  margin: 0 2px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 8px 20px rgba(14, 43, 77, 0.05);
+}
+
+#tab-prosent #pupilCountInput {
+  min-height: 42px;
+  padding-left: 42px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#tab-prosent .pupil-field-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  color: var(--primary);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+#tab-prosent .pupil-field-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+#tab-prosent .pupil-total-field {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+#tab-prosent .pupil-total-field .pupil-total-row {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 2px;
+  grid-template-columns: 1fr;
+}
+
+#tab-prosent .pupil-clear-btn {
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+#tab-prosent .percent-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: 18px;
+}
+
+#tab-prosent .percent-column {
+  min-width: 0;
+}
+
+.percent-table {
+  margin-top: 14px;
+  display: grid;
+  gap: 9px;
+}
+
+.percent-row {
+  display: grid;
+  grid-template-columns: 82px 1fr 70px;
+  gap: 9px;
+  align-items: center;
+  padding: 9px;
+  border: 1px solid var(--soft);
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 17px;
+}
+
+#tab-prosent .percent-row {
+  min-height: 66px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--card), var(--card2));
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.045);
+}
+
+#tab-prosent .percent-row:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Make the count inputs look like compact glass capsules */
+.percent-row .input-field {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 6px 14px rgba(2, 6, 23, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  text-align: center;
+  font-weight: 900;
+}
+
+#tab-prosent .percent-row .input-field {
+  min-height: 34px;
+  border-color: var(--border);
+  background: var(--card2);
+  box-shadow: none;
+}
+
+#tab-prosent .mini.two {
+  gap: 8px;
+  margin: 14px 2px 0 !important;
+}
+
+#tab-prosent .mini-stat {
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 8px 20px rgba(14, 43, 77, 0.05);
+}
+
+#tab-prosent .percent-range-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+@media (min-width: 1100px) {
+  body[data-active-tab="tab-prosent"] main.container {
+    max-width: 1480px;
+  }
+
+  #tab-prosent .percent-layout {
+    grid-template-columns: minmax(0, 1.65fr) minmax(260px, 360px);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  #tab-prosent .percent-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  #tab-prosent .percent-column + .percent-column {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  #tab-prosent .percent-range-summary {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 1099px) {
+  #tab-prosent .percent-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  #tab-prosent .percent-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  #tab-prosent .percent-columns {
+    gap: 8px;
+  }
+
+  #tab-prosent .percent-columns .percent-column .percent-table {
+    gap: 8px;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #tab-prosent .percent-row {
+    grid-template-columns: 76px minmax(0, 1fr) 58px;
+    gap: 8px;
+    min-height: 62px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--card), var(--card2));
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.045);
+  }
+
+  #tab-prosent .grade-title {
+    padding-left: 0;
+    border-left: 0;
+    font-size: 0.88rem;
+  }
+
+  #tab-prosent .grade-title span {
+    margin-top: 2px;
+    font-size: 0.62rem;
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+
+  #tab-prosent .percent-row .input-field {
+    min-width: 0;
+    min-height: 38px;
+    padding: 6px 8px;
+    border-radius: 12px;
+  }
+
+  #tab-prosent .pct-out {
+    min-width: 0;
+    padding: 7px 4px;
+    border-radius: 10px;
+    background: var(--soft);
+    font-size: 0.82rem;
+    text-align: center;
+  }
+
+  #tab-prosent .percent-board-card,
+  #tab-prosent .percent-minai-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #tab-prosent .percent-minai-card {
+    min-width: 0;
+  }
+}
+
+.percent-row .input-field:focus {
+  border-color: rgba(59, 130, 246, 0.9);
+  box-shadow: 0 8px 22px rgba(59, 130, 246, 0.12);
+}
+
+.grade-title {
+  font-size: 0.9rem;
+  font-weight: 1000;
+  line-height: 1.2;
+}
+
+.grade-title span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.pct-out {
+  text-align: right;
+  font-weight: 1000;
+  color: var(--primary);
+}
+
+/* ===== Page: MinAI cards  ===== */

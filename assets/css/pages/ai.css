@@ -1,0 +1,333 @@
+/* Чоряк — pages/ai.css
+   MinAI cards used on the home and percent tabs.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Page: MinAI cards  ===== */
+.ai-chat .input-field {
+  min-height: 42px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+}
+
+
+
+
+
+.ai-goal-row .input-field {
+  width: 92px;
+  min-height: 36px;
+  padding: 0 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* MinAI card tweaks */
+.minai-card {
+  text-align: center;
+  padding: 12px;
+}
+
+.minai-coming-soon {
+  display: grid;
+  gap: 10px;
+  padding: 18px 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--card), var(--card2));
+  text-align: center;
+  color: var(--text);
+}
+
+.minai-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  color: #17314a;
+  font-size: 1.1rem;
+  font-weight: 950;
+}
+
+.minai-card-heading img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(14, 165, 233, 0.14));
+}
+
+.minai-card-heading span {
+  line-height: 1.2;
+}
+
+.minai-coming-soon-title {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--text);
+}
+
+
+
+.minai-status-card {
+  text-align: left;
+}
+
+.minai-status-card .minai-coming-soon-title {
+  text-align: left;
+}
+
+.minai-status-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.minai-status-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(14, 165, 233, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.58);
+  color: #536a7c;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.minai-status-item strong {
+  color: #17314a;
+  font-size: 0.86rem;
+  font-weight: 900;
+  text-align: right;
+}
+
+.minai-status-progress {
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.minai-status-progress strong {
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-align: left;
+}
+
+.minai-status-message {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid rgba(14, 165, 233, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.58);
+  color: #536a7c;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+@media (max-width: 420px) {
+  .minai-status-list {
+    grid-template-columns: 1fr;
+  }
+
+  .minai-status-progress {
+    grid-column: auto;
+  }
+}
+
+[data-theme="dark"] .minai-card-heading {
+  color: var(--text);
+}
+
+
+
+[data-theme="dark"] .minai-status-item {
+  border-color: rgba(148, 196, 219, 0.14);
+  background: rgba(8, 20, 30, 0.48);
+  color: #a9c0cd;
+}
+
+[data-theme="dark"] .minai-status-item strong {
+  color: #edf9ff;
+}
+
+[data-theme="dark"] .minai-status-message {
+  border-color: rgba(148, 196, 219, 0.14);
+  background: rgba(8, 20, 30, 0.48);
+  color: #a9c0cd;
+}
+
+.minai-card .minai-media {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  padding: 6px 0;
+  /* allow the container to limit height but not force cropping */
+  max-height: 320px;
+}
+.minai-card .minai-media img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 420px) {
+  .minai-card .minai-media {
+    /* allow natural image proportions on very small screens */
+    max-height: none;
+  }
+  .minai-card .minai-media img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 160px;
+    display: block;
+  }
+}
+.minai-card .minai-title {
+  margin-top: 10px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.minai-chat-form .input-field {
+  min-height: 44px;
+  max-height: 130px;
+  resize: vertical;
+  border-radius: 13px;
+  font-size: 0.84rem;
+}
+
+
+
+
+
+
+
+@keyframes minaiMessageIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes minaiTyping {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+
+
+/* Quick question chips styling and layout */
+
+/* ===== Page: settings and subviews  ===== */

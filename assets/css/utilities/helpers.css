@@ -1,0 +1,181 @@
+/* Чоряк — utilities/helpers.css
+   Shared helpers and responsive navigation rules.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Utilities: helpers and responsive nav  ===== */
+*,
+*::before,
+*::after {
+  scrollbar-width: none !important;
+}
+
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* allow toggling diagram visibility via settings */
+[data-diagram="off"] .diagram-card,
+[data-diagram="off"] .chart-modal-toggle {
+  display: none !important;
+}
+
+nav {
+  width: fit-content !important;
+  max-width: calc(100vw - 32px);
+}
+
+@media (min-width: 761px) {
+  body {
+    padding-bottom: 104px;
+  }
+
+  .nav-dock {
+    right: auto;
+    bottom: 18px;
+    top: auto;
+    max-width: calc(100vw - 32px);
+  }
+
+  .nav-btn {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    flex-direction: row;
+    gap: 8px;
+    border-radius: 50%;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .nav-btn.active {
+    transform: none;
+  }
+
+  header,
+  .container {
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  header,
+  .container {
+    padding-inline: 12px;
+  }
+
+  .logo {
+    font-size: 1.68rem;
+  }
+
+
+
+  .input-row,
+  .mini,
+  .contact-grid,
+  .info-grid,
+  .modal-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .key {
+    height: 56px;
+  }
+
+  .percent-row {
+    grid-template-columns: 74px 1fr 64px;
+  }
+
+  .nav-dock {
+    left: 50%;
+    right: auto;
+    gap: 20px !important;
+  }
+
+  nav {
+    gap: 4px;
+  }
+
+  .nav-btn {
+    font-size: 0.6rem;
+  }
+}
+
+/* Keep nav buttons circular on all screen sizes instead of capsule-shaped */
+@media (max-width: 760px) {
+  nav {
+    width: fit-content !important;
+    max-width: calc(100vw - 16px);
+    border-radius: 999px !important;
+  }
+
+  .nav-btn {
+    border-radius: 50% !important;
+    height: 48px !important;
+    min-width: 48px !important;
+  }
+
+  /* slightly smaller on very small screens */
+}
+
+@media (max-width: 360px) {
+  nav .nav-btn {
+    height: 46px !important;
+  }
+}
+
+/* B25: preserve original mobile dock dimensions; move secondary tabs into More. */
+@media (max-width: 760px) {
+  .nav-dock {
+    box-sizing: border-box;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    width: auto !important;
+    max-width: none !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    transform: none !important;
+  }
+  .nav-dock > nav {
+    box-sizing: border-box;
+    flex: 0 0 auto !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    height: 64px !important;
+    padding: 8px !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+  }
+  .nav-dock > nav .nav-btn {
+    box-sizing: border-box;
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+  }
+  .nav-dock > .mobile-more-trigger {
+    box-sizing: border-box;
+    flex: 0 0 53px !important;
+    width: 53px !important;
+    min-width: 53px !important;
+    height: 53px !important;
+    min-height: 53px !important;
+  }
+  body.more-subview-open .nav-dock {
+    transform: translateY(calc(100% + 24px)) !important;
+  }
+}
+@media (max-width: 520px) {
+  .nav-dock > nav .nav-btn[data-tab="tab-tasks"],
+  .nav-dock > nav .nav-btn[data-tab="tab-notes"],
+  .nav-dock > nav .nav-btn[data-tab="tab-calendar"],
+  .nav-dock > nav .nav-btn[data-tab="tab-lessons"] {
+    display: none !important;
+  }
+}
+
+/* ===== Application shell refinements  ===== */

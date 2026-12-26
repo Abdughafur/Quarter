@@ -1,0 +1,275 @@
+/* Чоряк — layout/navigation-desktop.css
+   Laptop and desktop navigation panel (1025px and wider).
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ---------- Laptop / desktop navigation panel (1025px and wider) ----------
+   Phones and tablets keep the floating bottom dock. */
+@media (min-width: 1025px) {
+  body {
+    padding-left: calc(73px + env(safe-area-inset-left)) !important;
+    padding-bottom: 32px !important;
+  }
+
+  .nav-dock,
+  body.more-subview-open .nav-dock,
+  body.notes-detail-screen .nav-dock {
+    position: fixed !important;
+    left: 0 !important;
+    right: auto !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    z-index: 1000;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    box-sizing: border-box;
+    width: calc(73px + env(safe-area-inset-left)) !important;
+    max-width: none !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    padding:
+      max(16px, env(safe-area-inset-top)) 12px
+      max(16px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left)) !important;
+    border: 0 !important;
+    border-right: 1px solid var(--border) !important;
+    border-radius: 0 !important;
+    background: var(--card);
+    box-shadow: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transition: none !important;
+  }
+
+  .nav-dock > nav {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 8px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    touch-action: auto;
+  }
+
+  .nav-dock > nav .nav-btn,
+  .nav-dock > .mobile-more-trigger {
+    position: relative;
+    flex: 0 0 auto !important;
+    display: grid !important;
+    place-items: center !important;
+    box-sizing: border-box;
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 15px !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transform: none !important;
+    touch-action: auto;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease !important;
+  }
+
+  .nav-dock > nav .nav-btn svg,
+  .nav-dock > .mobile-more-trigger svg {
+    width: 22px !important;
+    height: 22px !important;
+    max-width: 22px !important;
+    max-height: 22px !important;
+  }
+
+  .nav-dock > nav .nav-btn:not(.active):hover,
+  .nav-dock > .mobile-more-trigger:not(.active):hover {
+    background: var(--soft) !important;
+    color: var(--primary) !important;
+  }
+
+  .nav-dock > nav .nav-btn.active {
+    background: transparent !important;
+    color: #ffffff !important;
+  }
+
+  body .nav-dock > .mobile-more-trigger,
+  body .nav-dock > .mobile-more-trigger[aria-expanded="true"] {
+    margin-top: auto !important;
+    background: transparent !important;
+    border: 0 !important;
+    color: var(--muted) !important;
+    box-shadow: none !important;
+  }
+
+  body .nav-dock > .mobile-more-trigger:not(.active):hover {
+    background: var(--soft) !important;
+    color: var(--primary) !important;
+  }
+
+  body .nav-dock > .mobile-more-trigger.active,
+  body.mobile-more-menu-open .nav-dock > .mobile-more-trigger {
+    background: linear-gradient(150deg, #0296dd, #0284c7 55%, #0369a1) !important;
+    box-shadow:
+      0 10px 22px -12px rgba(2, 132, 199, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+    color: #ffffff !important;
+  }
+
+  .nav-dock > nav .nav-btn:focus-visible,
+  .nav-dock > .mobile-more-trigger:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .nav-dock > nav .nav-active-indicator {
+    position: absolute;
+    top: 0;
+    bottom: auto;
+    left: 50%;
+    margin-left: -24px;
+    display: block;
+    width: 48px;
+    height: var(--nav-indicator-height, 48px);
+    border-radius: 15px;
+    background: linear-gradient(150deg, #0296dd, #0284c7 55%, #0369a1) !important;
+    box-shadow:
+      0 10px 22px -12px rgba(2, 132, 199, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+    transform: translate3d(0, var(--nav-indicator-y, 0px), 0);
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  body[data-theme="light"] .nav-dock,
+  body[data-theme="light"].more-subview-open .nav-dock,
+  body[data-theme="light"].notes-detail-screen .nav-dock {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92),
+      rgba(242, 250, 255, 0.94)
+    );
+    border-right-color: rgba(2, 132, 199, 0.14) !important;
+    box-shadow: 10px 0 32px -24px rgba(2, 62, 105, 0.22) !important;
+  }
+
+  body[data-theme="light"] .nav-dock > nav .nav-btn,
+  body[data-theme="light"] .nav-dock > .mobile-more-trigger {
+    color: #5b6b87 !important;
+  }
+
+  body[data-theme="light"] .nav-dock > nav .nav-btn:not(.active):hover,
+  body[data-theme="light"] .nav-dock > .mobile-more-trigger:not(.active):hover {
+    background: rgba(2, 132, 199, 0.09) !important;
+    color: #0284c7 !important;
+  }
+
+  body[data-theme="light"] .nav-dock > nav .nav-btn.active,
+  body[data-theme="light"] .nav-dock > .mobile-more-trigger.active {
+    color: #ffffff !important;
+  }
+
+  body[data-theme="dark"] .nav-dock,
+  body[data-theme="dark"].more-subview-open .nav-dock,
+  body[data-theme="dark"].notes-detail-screen .nav-dock {
+    background: #07131f;
+    border-right-color: rgba(148, 199, 233, 0.14) !important;
+    box-shadow: none !important;
+  }
+}
+
+
+/* Responsive workspace widths (base widths live in the container section) */
+@media (min-width: 1600px) {
+  body[data-active-tab="tab-home"] main.container,
+  body[data-active-tab="tab-prosent"] main.container {
+    max-width: 1480px;
+  }
+
+  body[data-active-tab="tab-more"] main.container {
+    max-width: 1440px;
+  }
+}
+
+/* Compact percentage actions and developer photo lightbox */
+@media (max-width: 760px) {
+  #tab-prosent .percent-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 8px;
+  }
+  #tab-prosent .percent-actions .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 8px;
+    font-size: clamp(0.72rem, 3vw, 0.82rem);
+    white-space: nowrap;
+  }
+}
+.developer-photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  background: rgba(2, 6, 23, 0.58);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
+  cursor: zoom-out;
+}
+.developer-photo-lightbox.open {
+  display: flex;
+  animation: fade 180ms ease both;
+}
+.developer-photo-lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(88vw, 560px);
+  max-height: 86dvh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+  cursor: default;
+}
+.dev-avatar-large .dev-avatar-photo { cursor: zoom-in; }
+
+
+/* Superseded by the login-unified design layer at the end of this stylesheet. */
+/* Keep percentage inputs crisp inside the board. */
+#tab-prosent .percent-row .input-field {
+  background: var(--field, var(--card2));
+  border-color: var(--line, var(--border));
+  color: var(--text);
+  box-shadow: none;
+  caret-color: var(--text);
+}
+
+/* ---------- Percent MinAI card (login-style actions) ---------- */

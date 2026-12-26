@@ -1,0 +1,18 @@
+/* Чоряк — utilities/accessibility.css
+   Reduced motion and accessibility rules.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Accessibility: reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Quarter27: profile menu, result card, logout backup prompt ===== */

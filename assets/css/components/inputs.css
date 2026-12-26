@@ -1,0 +1,71 @@
+/* Чоряк — components/inputs.css
+   Text, number and date inputs plus field rows.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Components: inputs  ===== */
+.input-field {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--card), var(--card2));
+  color: var(--text);
+  padding: 0 12px;
+  outline: none;
+  font-size: 0.92rem;
+  font-weight: 850;
+}
+
+.input-field::placeholder {
+  color: var(--muted);
+}
+
+.input-field:focus {
+  border-color: rgba(14, 165, 233, 0.45);
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.12);
+}
+
+.pupil-clear-btn {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.pupil-clear-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.pupil-clear-btn:active {
+  transform: scale(0.95);
+}
+
+.pupil-clear-btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pupil-clear-btn:hover {
+    border-color: var(--danger-soft-hover, rgba(239, 68, 68, 0.24));
+    background: var(--danger-soft, rgba(239, 68, 68, 0.09));
+    color: var(--danger);
+  }
+}
+
+/* ===== Components: switches  ===== */

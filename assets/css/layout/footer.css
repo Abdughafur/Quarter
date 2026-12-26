@@ -1,0 +1,14 @@
+/* Чоряк — layout/footer.css
+   Page footer area.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Layout: footer  ===== */
+.footer,
+footer {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* ===== Layout: navigation  ===== */

@@ -1,0 +1,198 @@
+/* Чоряк — layout/app-canvas.css
+   Login-unified theme layer: page canvas and typography.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Design layer: login-unified app theme  =====
+   Mirrors assets/css/login.css across every tab, control, button, input, and modal.
+   Brand: #0284c7 · deep #0369a1 · accent #06b6d4
+*/
+
+:root,
+[data-theme="light"] {
+  --brand: #0284c7;
+  --brand-deep: #0369a1;
+  --brand-strong: #0369a1;
+  --brand-light: #06b6d4;
+  --brand-accent: #06b6d4;
+  --brand-soft: rgba(2, 132, 199, 0.09);
+  --brand-soft-hover: rgba(2, 132, 199, 0.16);
+  --brand-border: rgba(2, 132, 199, 0.16);
+  --brand-contrast: #ffffff;
+  --primary: var(--brand);
+  --primary2: var(--brand-light);
+  --accent: var(--brand-light);
+
+  --bg: #edf4fb;
+  --bg2: #e2eef9;
+  --ink: #0b1b2b;
+  --text: #0b1b2b;
+  --muted: #586985;
+  --surface: #ffffff;
+  --surface-2: #f3f8fc;
+  --surface-well: #eef5fb;
+  --card: #ffffff;
+  --card2: #f3f8fc;
+  --field: #ffffff;
+  --placeholder: #93a6bb;
+  --line: rgba(11, 27, 43, 0.08);
+  --line-soft: rgba(2, 132, 199, 0.085);
+  --border: rgba(11, 27, 43, 0.075);
+  --soft: rgba(2, 132, 199, 0.075);
+  --ring: rgba(2, 132, 199, 0.18);
+  --ring-danger: rgba(239, 68, 68, 0.24);
+  --ok: #10b981;
+  --danger: #ef4444;
+  --danger-deep: #dc2626;
+  --danger-soft: rgba(239, 68, 68, 0.09);
+  --danger-soft-hover: rgba(239, 68, 68, 0.15);
+
+  --grad-primary: linear-gradient(150deg, #0296dd, #0284c7 55%, #0369a1);
+  --grad-danger: linear-gradient(150deg, #f87171, #ef4444 55%, #dc2626);
+  --shadow:
+    0 1px 2px rgba(11, 27, 43, 0.04),
+    0 10px 26px -12px rgba(2, 62, 115, 0.12);
+  --shadow-hero:
+    0 1px 2px rgba(11, 27, 43, 0.04),
+    0 14px 34px -14px rgba(2, 62, 115, 0.15),
+    0 30px 64px -32px rgba(2, 132, 199, 0.18);
+  --shadow-card-hover:
+    0 2px 4px rgba(11, 27, 43, 0.05),
+    0 16px 34px -14px rgba(2, 62, 115, 0.18);
+  --shadow-btn:
+    0 16px 32px -16px rgba(2, 132, 199, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  --shadow-btn-hover:
+    0 22px 40px -16px rgba(2, 132, 199, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --shadow-danger-btn:
+    0 16px 32px -16px rgba(220, 38, 38, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --shadow-modal: 0 40px 90px -40px rgba(0, 0, 0, 0.6);
+  --ease-login: cubic-bezier(0.22, 0.9, 0.24, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #030f1a;
+  --bg2: #061b2b;
+  --ink: #ecf5ff;
+  --text: #ecf5ff;
+  --muted: #98b2c9;
+  --surface: #0b2030;
+  --surface-2: #0e2638;
+  --surface-well: rgba(4, 16, 26, 0.56);
+  --card: #0b2030;
+  --card2: #0e2638;
+  --field: #0d2435;
+  --placeholder: #7a94aa;
+  --line: rgba(148, 199, 233, 0.14);
+  --line-soft: rgba(148, 199, 233, 0.09);
+  --border: rgba(148, 199, 233, 0.14);
+  --brand-soft: rgba(6, 182, 212, 0.13);
+  --brand-soft-hover: rgba(6, 182, 212, 0.22);
+  --brand-border: rgba(148, 199, 233, 0.22);
+  --soft: rgba(6, 182, 212, 0.11);
+  --ring: rgba(56, 189, 248, 0.24);
+  --ring-danger: rgba(248, 113, 113, 0.28);
+  --danger-soft: rgba(244, 63, 94, 0.15);
+  --danger-soft-hover: rgba(244, 63, 94, 0.24);
+  --shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 14px 32px -14px rgba(0, 0, 0, 0.62);
+  --shadow-hero:
+    0 1px 2px rgba(0, 0, 0, 0.38),
+    0 18px 42px -16px rgba(0, 0, 0, 0.72),
+    0 32px 68px -32px rgba(2, 132, 199, 0.24);
+  --shadow-card-hover:
+    0 2px 4px rgba(0, 0, 0, 0.42),
+    0 20px 40px -16px rgba(0, 0, 0, 0.74);
+}
+
+/* ---------- Page canvas & typography ---------- */
+body {
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  background: var(--bg);
+  font-family:
+    Inter, ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Layered ambient sky aurora (pure, calm, static, zero blur, zero dot-grid clutter) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 1;
+  background:
+    radial-gradient(64% 48% at 50% -10%, rgba(6, 182, 212, 0.22), transparent 68%),
+    radial-gradient(50% 42% at 2% 16%, rgba(2, 132, 199, 0.14), transparent 66%),
+    radial-gradient(46% 38% at 98% 22%, rgba(56, 189, 248, 0.16), transparent 66%),
+    radial-gradient(48% 42% at 10% 96%, rgba(20, 184, 166, 0.09), transparent 70%),
+    radial-gradient(52% 46% at 94% 92%, rgba(2, 132, 199, 0.13), transparent 70%),
+    linear-gradient(170deg, #f3f9ff 0%, #eaf3fb 52%, #e6f2fc 100%);
+}
+
+body::after {
+  content: none;
+}
+
+[data-theme="dark"] body,
+body[data-theme="dark"] {
+  background: var(--bg);
+}
+
+[data-theme="dark"] body::before,
+body[data-theme="dark"]::before {
+  opacity: 1;
+  background:
+    radial-gradient(66% 48% at 50% -12%, rgba(6, 182, 212, 0.2), transparent 68%),
+    radial-gradient(52% 44% at 4% 18%, rgba(2, 132, 199, 0.2), transparent 66%),
+    radial-gradient(44% 38% at 96% 24%, rgba(56, 189, 248, 0.12), transparent 66%),
+    radial-gradient(48% 40% at 10% 96%, rgba(16, 185, 129, 0.075), transparent 70%),
+    radial-gradient(56% 44% at 94% 90%, rgba(3, 105, 161, 0.26), transparent 72%),
+    linear-gradient(170deg, #030f1a 0%, #051827 52%, #071e2f 100%);
+}
+
+[data-theme="dark"] body::after,
+body[data-theme="dark"]::after {
+  content: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  letter-spacing: -0.025em;
+}
+
+.settings-title,
+.notes-page-title,
+.tasks-title,
+.notifications-title,
+.calendar-page-header h2,
+.lessons-page-header h2 {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+/* ---------- Core login-style buttons ---------- */

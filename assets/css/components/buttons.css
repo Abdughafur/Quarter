@@ -1,0 +1,111 @@
+/* Чоряк — components/buttons.css
+   Buttons, button variants and icon buttons.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Components: buttons  ===== */
+.btn {
+  min-height: 46px;
+  border-radius: 999px;
+  padding: 0 14px;
+  background: #0284c7;
+  color: white;
+  font-weight: 1000;
+  box-shadow: 0 12px 28px rgba(14, 165, 233, 0.24);
+  transition:
+    transform 0.16s var(--ease),
+    filter 0.16s ease;
+  transform-origin: center;
+  text-decoration: none;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn.secondary {
+  background: rgba(14, 165, 233, 0.12);
+  color: var(--text);
+  box-shadow: none;
+  border: 1px solid var(--border);
+}
+
+.contact-btn {
+  min-height: 42px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: white;
+  background: #0284c7;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 900;
+  box-shadow: 0 10px 20px rgba(14, 165, 233, 0.16);
+  transition:
+    transform 0.14s ease,
+    opacity 0.14s ease;
+}
+
+.contact-btn:active {
+  transform: scale(0.98);
+}
+
+.btn.export-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  min-width: 112px;
+  max-width: 100%;
+  color: #ffffff;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(142, 219, 240, 0.28);
+  box-shadow:
+    0 7px 16px rgba(2, 12, 22, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  font-weight: 900;
+  font-size: 0.76rem;
+  white-space: nowrap;
+  touch-action: manipulation;
+  user-select: none;
+  will-change: transform;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.12s ease;
+}
+
+.btn.export-action svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+}
+
+.btn.export-action span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn.export-action:active {
+  opacity: 0.96;
+}
+
+
+/* Disabled export button — no interaction */
+.btn.export-action:disabled,
+.btn.export-action:disabled:hover,
+.btn.export-action:disabled:active,
+.btn.export-action:disabled:focus {
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+    filter: none !important;
+}
+
+/* ===== Components: cards  ===== */

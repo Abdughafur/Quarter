@@ -1,0 +1,40 @@
+/* Чоряк — layout/grid.css
+   Grid and flexible row helpers for page layout.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Layout: grids  ===== */
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+
+
+
+
+
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* ===== Layout: container and tabs  ===== */

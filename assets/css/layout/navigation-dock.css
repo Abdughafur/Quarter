@@ -1,0 +1,171 @@
+/* Чоряк — layout/navigation-dock.css
+   Login-unified theme layer: navigation dock and floating action buttons.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ---------- Navigation dock (desktop panel + mobile dock) ---------- */
+@media (min-width: 1025px) {
+  body[data-theme="light"] .nav-dock,
+  body[data-theme="light"].more-subview-open .nav-dock,
+  body[data-theme="light"].notes-detail-screen .nav-dock {
+    background: linear-gradient(180deg, #ffffff, #f6fbff);
+    border-right: 1px solid var(--line) !important;
+    box-shadow: 10px 0 32px -26px rgba(2, 43, 77, 0.2) !important;
+  }
+
+  body[data-theme="dark"] .nav-dock,
+  body[data-theme="dark"].more-subview-open .nav-dock,
+  body[data-theme="dark"].notes-detail-screen .nav-dock {
+    background: #061826;
+    border-right: 1px solid var(--line) !important;
+    box-shadow: none !important;
+  }
+
+  .nav-dock > nav .nav-btn,
+  .nav-dock > .mobile-more-trigger {
+    border-radius: 15px !important;
+    color: var(--muted) !important;
+  }
+
+  .nav-dock > nav .nav-btn:not(.active):hover,
+  .nav-dock > .mobile-more-trigger:not(.active):hover {
+    background: var(--brand-soft) !important;
+    color: var(--brand) !important;
+  }
+
+  .nav-dock > nav .nav-active-indicator,
+  body .nav-dock > .mobile-more-trigger.active,
+  body.mobile-more-menu-open .nav-dock > .mobile-more-trigger {
+    border-radius: 15px !important;
+    background: var(--grad-primary) !important;
+    color: #ffffff !important;
+    box-shadow:
+      0 12px 24px -12px rgba(2, 132, 199, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+  }
+
+}
+
+@media (max-width: 760px) {
+  body[data-theme="light"] .nav-dock > nav,
+  body[data-theme="light"] .nav-dock > .mobile-more-trigger,
+  body[data-theme="light"] .nav-dock > .mobile-more-trigger.active,
+  body[data-theme="light"] .nav-dock > .mobile-more-trigger[aria-expanded="true"],
+  body[data-theme="light"].mobile-more-menu-open .nav-dock > .mobile-more-trigger {
+    background: var(--surface) !important;
+    border: 1px solid var(--line) !important;
+    color: var(--ink) !important;
+    box-shadow:
+      0 18px 40px -22px rgba(2, 43, 77, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  }
+
+  body[data-theme="dark"] .nav-dock > nav,
+  body[data-theme="dark"] .nav-dock > .mobile-more-trigger,
+  body[data-theme="dark"] .nav-dock > .mobile-more-trigger.active,
+  body[data-theme="dark"] .nav-dock > .mobile-more-trigger[aria-expanded="true"],
+  body[data-theme="dark"].mobile-more-menu-open .nav-dock > .mobile-more-trigger {
+    background: var(--surface) !important;
+    border: 1px solid var(--line) !important;
+    color: var(--ink) !important;
+    box-shadow:
+      0 20px 44px -22px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  }
+
+  .nav-dock > nav {
+    border-radius: 22px !important;
+  }
+
+  .nav-dock > nav .nav-btn {
+    border-radius: 15px !important;
+    color: var(--muted);
+  }
+
+  .nav-dock > nav .nav-btn.active {
+    color: #ffffff;
+  }
+
+  .nav-dock > nav .nav-active-indicator {
+    border-radius: 15px !important;
+    background: var(--grad-primary) !important;
+    box-shadow:
+      0 12px 24px -12px rgba(2, 132, 199, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  }
+
+  .nav-dock > .mobile-more-trigger {
+    border-radius: 18px !important;
+  }
+
+  .nav-dock > .mobile-more-trigger.active {
+    color: var(--brand) !important;
+  }
+
+  .mobile-more-menu {
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: 0 28px 64px -26px rgba(2, 27, 43, 0.45);
+  }
+
+  [data-theme="dark"] .mobile-more-menu {
+    box-shadow: 0 28px 64px -26px rgba(0, 0, 0, 0.85);
+  }
+
+  .mobile-more-menu-option {
+    border-radius: 14px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .mobile-more-menu-option:hover,
+  .mobile-more-menu-option:focus-visible,
+  .mobile-more-menu-option.active,
+  .mobile-more-menu-option.is-drag-selected {
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+    box-shadow: none;
+  }
+
+  [data-theme="dark"] .mobile-more-menu-option:hover,
+  [data-theme="dark"] .mobile-more-menu-option:focus-visible,
+  [data-theme="dark"] .mobile-more-menu-option.active,
+  [data-theme="dark"] .mobile-more-menu-option.is-drag-selected {
+    color: #8fe3f6;
+  }
+}
+
+/* ---------- Floating primary action buttons ---------- */
+#tab-notes .floating-add-note,
+#tab-lessons .floating-add-lesson,
+#tab-calendar .calendar-today-button {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  min-height: 58px;
+  border: 0;
+  border-radius: 19px;
+  background: var(--grad-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-btn);
+}
+
+#tab-calendar .calendar-today-day {
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+@media (max-width: 899px) {
+  #tab-notes .floating-add-note,
+  #tab-lessons .floating-add-lesson,
+  #tab-calendar .calendar-today-button {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    min-height: 54px;
+    border-radius: 17px;
+  }
+}
+
+/* ---------- Tab: Calculator (#tab-home) ---------- */

@@ -1,0 +1,580 @@
+/* Чоряк — pages/tab-craft.css
+   Visual hierarchy, tab craftsmanship and touch feedback.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ---------- 3-Tier Visual Hierarchy & Tab Craftsmanship ---------- */
+
+/* Level 1: Hero & featured showcase cards */
+#tab-home .hero,
+#tab-home .minai-status-card,
+#tab-prosent .percent-minai-card,
+#tab-calendar .calendar-shell,
+#tab-more #more-home-view .more-profile-summary {
+  border-radius: 28px;
+  border: 1px solid rgba(2, 132, 199, 0.12);
+  box-shadow: var(--shadow-hero), var(--surface-sheen);
+}
+
+[data-theme="dark"] #tab-home .hero,
+[data-theme="dark"] #tab-home .minai-status-card,
+[data-theme="dark"] #tab-prosent .percent-minai-card,
+[data-theme="dark"] #tab-calendar .calendar-shell,
+[data-theme="dark"] #tab-more #more-home-view .more-profile-summary {
+  border-color: rgba(148, 199, 233, 0.16);
+}
+
+/* Level 2: Standard content cards (clean crisp white / oceanic navy) */
+.card,
+#tab-prosent .percent-board-card,
+.task-card,
+.notif-card,
+#tab-notes .note-item,
+#tab-lessons .lessons-day-card,
+#tab-calendar .calendar-lessons-card,
+#tab-calendar .calendar-tasks-card,
+#tab-more #more-home-view .option-item,
+#tab-more .circle-action,
+#tab-more .settings-card,
+#tab-more .more-subview > .card {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow), var(--surface-sheen);
+}
+
+/* Tabular figures everywhere numbers live */
+#regularAvgUI,
+#examAvgUI,
+#preciseAvgUI,
+#avgLarge .large-number,
+.pct-out,
+#tab-prosent .mini-stat strong,
+.lesson-time,
+.calendar-lesson-time,
+.calendar-day-button,
+.task-tab-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calculator: open breathing Bento grid (drop awkward center divider line) */
+@media (min-width: 761px) {
+  #tab-home .calculator-insights-column {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+#tab-home .calculator-input-column > .card.compact-card:first-child {
+  border-radius: 26px;
+}
+
+#tab-home .calculator-input-column > .card.compact-card:has(.keypad) {
+  border: 1px solid var(--line-soft);
+  border-radius: 26px;
+  background: var(--surface-well);
+  box-shadow: inset 0 1px 2px rgba(2, 43, 77, 0.04);
+}
+
+[data-theme="dark"] #tab-home .calculator-input-column > .card.compact-card:has(.keypad) {
+  border-color: rgba(148, 199, 233, 0.1);
+  background: rgba(5, 18, 29, 0.72);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+/* Tactile raised hardware-like keypad buttons inside recessed tray */
+#tab-home .keypad .key {
+  border: 1px solid rgba(11, 27, 43, 0.075);
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 0 rgba(2, 43, 77, 0.06),
+    0 8px 16px -12px rgba(2, 43, 77, 0.22);
+}
+
+[data-theme="dark"] #tab-home .keypad .key {
+  border-color: rgba(148, 199, 233, 0.14);
+  background: #102a3d;
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.08),
+    0 2px 0 rgba(0, 0, 0, 0.35),
+    0 10px 18px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* Level 3: Clean recessed stat rows & MinAI items (NO outer drop shadow!) */
+#tab-home .hero .stat-row,
+#tab-home .hero.result-details-open .stat-row {
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: none;
+  padding: 10px 14px;
+}
+
+#tab-home .hero .stat-value strong {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+#tab-home .minai-status-card {
+  padding: 24px;
+  gap: 16px;
+}
+
+#tab-home .minai-status-list {
+  display: grid;
+  gap: 8px;
+}
+
+#tab-home .minai-status-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--surface-2);
+  box-shadow: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+#tab-home .minai-status-item.minai-status-progress {
+  display: block;
+  padding: 13px 15px;
+  line-height: 1.5;
+}
+
+#tab-home .minai-status-item strong {
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+#tab-home .minai-status-progress strong {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Percent tab: refined board, inset rows, pill percentages & KPI summary tiles */
+#tab-prosent .percent-board-card {
+  padding: 26px;
+  border-radius: 28px;
+}
+
+#tab-prosent .settings-title {
+  margin: 0 0 18px;
+  font-size: clamp(1.5rem, 2.3vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+#tab-prosent .input-row {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+  box-shadow: none;
+}
+
+#tab-prosent .input-row:focus-within {
+  background: var(--field);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+#tab-prosent .percent-table {
+  gap: 9px;
+}
+
+#tab-prosent .percent-row {
+  min-height: 62px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: none;
+}
+
+#tab-prosent .percent-row .input-field {
+  min-height: 40px;
+  border-radius: 12px;
+  background: var(--field);
+  font-size: 0.96rem;
+  font-weight: 650;
+}
+
+#tab-prosent .pct-out {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 62px;
+  min-height: 34px;
+  padding: 4px 9px;
+  border-radius: 11px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+[data-theme="dark"] #tab-prosent .pct-out {
+  color: #7dd3fc;
+}
+
+#tab-prosent .percent-range-summary {
+  gap: 12px;
+  margin-top: 18px;
+}
+
+#tab-prosent .mini-stat {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-height: 76px;
+  padding: 14px 18px;
+  border: 1px solid rgba(2, 132, 199, 0.14);
+  border-radius: 20px;
+  background:
+    radial-gradient(90% 80% at 100% 0%, rgba(6, 182, 212, 0.11), transparent 64%),
+    var(--surface-2);
+  box-shadow: none;
+}
+
+[data-theme="dark"] #tab-prosent .mini-stat {
+  border-color: rgba(148, 199, 233, 0.14);
+  background:
+    radial-gradient(90% 80% at 100% 0%, rgba(6, 182, 212, 0.14), transparent 64%),
+    rgba(4, 18, 29, 0.48);
+}
+
+#tab-prosent .mini-stat span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#tab-prosent .mini-stat strong {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--brand);
+}
+
+[data-theme="dark"] #tab-prosent .mini-stat strong {
+  color: #38bdf8;
+}
+
+#tab-prosent .percent-minai-card {
+  padding: 24px;
+  gap: 16px;
+}
+
+#tab-prosent .percent-minai-card .minai-status-message {
+  background: var(--surface-2);
+  border-color: var(--line-soft);
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+/* Tasks & Notifications: crisp breathing cards + unread accent strip */
+.task-card {
+  padding: 18px 20px;
+  border-radius: 22px;
+}
+
+.notif-card {
+  border-radius: 22px;
+}
+
+.notif-card.is-unread::before {
+  top: 14px;
+  bottom: 14px;
+  width: 3.5px;
+  border-radius: 0 4px 4px 0;
+  background: var(--grad-primary);
+}
+
+.notif-card-footer {
+  padding: 10px 16px 12px 18px;
+  border-top: 1px solid var(--line-soft);
+  background: rgba(2, 132, 199, 0.02);
+}
+
+[data-theme="dark"] .notif-card-footer {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.task-empty,
+.notif-empty,
+.lessons-empty-state {
+  padding: 46px 24px;
+  border: 1.5px dashed rgba(2, 132, 199, 0.28);
+  border-radius: 26px;
+}
+
+.task-empty-icon,
+.notif-empty-icon,
+.lessons-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  box-shadow: 0 12px 24px -14px rgba(2, 132, 199, 0.45);
+}
+
+/* Notes: elevated list cards & clean stationery detail panel */
+#tab-notes .note-item {
+  padding: 18px 20px;
+  border-radius: 22px;
+}
+
+#tab-notes .note-detail-panel {
+  border-radius: 28px;
+  box-shadow: var(--shadow), var(--surface-sheen);
+}
+
+/* Calendar: airy elevated centerpiece */
+#tab-calendar .calendar-shell {
+  padding: 26px;
+}
+
+#tab-calendar .calendar-weekdays {
+  margin-top: 20px;
+  padding: 10px 0;
+  border-bottom: 0;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+#tab-calendar .calendar-lesson-item,
+#tab-calendar .calendar-task-item,
+[data-theme="dark"] #tab-calendar .calendar-task-item {
+  box-shadow: none;
+}
+
+/* Lessons: structured day card header & crisp left time accent */
+#tab-lessons .lessons-day-card {
+  padding: 18px 20px;
+  border-radius: 24px;
+}
+
+#tab-lessons .lessons-day-header {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+#tab-lessons .lesson-row {
+  padding: 12px 14px;
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--brand);
+  border-radius: 14px;
+  background: var(--surface-2);
+  box-shadow: none;
+}
+
+/* More tab: harmonious brand icons (fix blue-circle-on-green/slate clash) */
+#tab-more #more-home-view .more-profile-avatar {
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 5px rgba(2, 132, 199, 0.18),
+    0 14px 28px -12px rgba(2, 132, 199, 0.55);
+}
+
+#tab-more #more-home-view .option-icon {
+  background: var(--grad-primary);
+  box-shadow: 0 10px 20px -12px rgba(2, 132, 199, 0.72);
+}
+
+#tab-more #more-home-view .option-item:nth-child(4) .option-icon {
+  background: linear-gradient(150deg, #0ea5e9, #0284c7 60%, #0369a1);
+  box-shadow: 0 10px 20px -12px rgba(2, 132, 199, 0.72);
+}
+
+#tab-more #more-home-view .option-item:nth-child(5) .option-icon {
+  background: var(--brand-soft);
+  box-shadow: none;
+}
+
+#tab-more #more-home-view .option-item:nth-child(5) .option-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+#tab-more #more-home-view .option-item {
+  border-radius: 22px;
+  padding: 16px 18px;
+}
+
+#tab-more .circle-action {
+  border-radius: 22px;
+}
+
+#tab-more .settings-card {
+  padding: 8px 22px;
+  border-radius: 24px;
+}
+
+#tab-more .settings-card .settings-card-title {
+  margin: 14px 0 4px;
+}
+
+#tab-more .settings-card .setting-row:last-child {
+  border-bottom: 0;
+}
+
+/* Mobile spacing & radius harmony */
+@media (max-width: 760px) {
+  #tab-home .hero,
+  #tab-home .minai-status-card,
+  #tab-prosent .percent-minai-card,
+  #tab-prosent .percent-board-card,
+  #tab-calendar .calendar-shell {
+    border-radius: 24px;
+  }
+
+  #tab-prosent .percent-board-card,
+  #tab-prosent .percent-minai-card,
+  #tab-home .minai-status-card,
+  #tab-calendar .calendar-shell {
+    padding: 18px;
+  }
+
+  #tab-prosent .mini-stat {
+    min-height: 68px;
+    padding: 12px 14px;
+    border-radius: 16px;
+  }
+
+  #tab-prosent .mini-stat strong {
+    font-size: 1.25rem;
+  }
+
+  #tab-lessons .lessons-day-card,
+  .task-card,
+  #tab-notes .note-item {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  #tab-more .settings-card {
+    padding: 6px 18px;
+    border-radius: 22px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .task-card:hover,
+  #tab-notes .note-item:hover,
+  #tab-lessons .lessons-day-card:hover {
+    border-color: rgba(2, 132, 199, 0.24);
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+@media (max-width: 760px) {
+  .card,
+  .hero,
+  .note-item,
+  .task-card,
+  .notif-card,
+  .lessons-day-card,
+  #tab-prosent .percent-board-card,
+  #tab-calendar .calendar-shell,
+  #tab-calendar .calendar-lessons-card,
+  #tab-calendar .calendar-tasks-card {
+    border-radius: 22px;
+  }
+
+  .ios-modal,
+  .note-modal,
+  .calendar-picker-modal,
+  .share-modal,
+  .grade-chart-modal,
+  .anniversary-modal {
+    border-radius: 28px 28px 0 0;
+  }
+
+  .task-modal,
+  .task-delete-modal,
+  .result-details-modal,
+  .notif-detail-modal,
+  .backup-modal {
+    border-radius: 26px;
+  }
+}
+
+@media (max-width: 420px) {
+  .btn,
+  .btn.secondary,
+  .modal-actions .btn,
+  .share-modal-actions .btn,
+  .notif-detail-actions .btn,
+  .lessons-editor-actions .btn,
+  .note-modal .btn,
+  .task-modal-actions .btn {
+    min-height: 48px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+  }
+
+  #tab-prosent .percent-minai-card .percent-actions .btn {
+    min-height: 50px;
+    border-radius: 16px;
+  }
+
+  .tasks-add-button {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.84rem;
+  }
+}
+
+/* ---------- Touch devices: mirror login.css active feedback ---------- */
+@media (hover: none), (pointer: coarse) {
+  .btn:not(.secondary):not(:disabled):active,
+  .anniversary-contact-btn:active,
+  .calendar-go-to-date:active,
+  .floating-add-note:active,
+  .floating-add-lesson:active,
+  .calendar-today-button:active {
+    filter: brightness(1.04);
+    transform: translateY(0) scale(0.99);
+    box-shadow: var(--shadow-btn-hover);
+  }
+
+  .btn.secondary:not(:disabled):active {
+    background: var(--surface-2);
+    border-color: rgba(2, 132, 199, 0.28);
+  }
+
+  .task-text-btn:active,
+  .task-icon-btn:active,
+  .calendar-icon-button:active,
+  .notif-card-action:active {
+    background: var(--surface-2);
+  }
+
+  .anniversary-modal-close:active,
+  .notif-detail-close:active,
+  .task-modal-close:active,
+  .note-modal-close:active,
+  .lessons-close-button:active,
+  .result-details-modal-close:active,
+  .share-modal-close:active,
+      .avatar-picker-close:active {
+    background: var(--brand-soft-hover);
+    color: var(--brand);
+  }
+}
+
+/* ---------- Profile edit modal & dynamic extra schools ---------- */

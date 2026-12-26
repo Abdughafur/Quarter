@@ -1,0 +1,43 @@
+/* Чоряк — components/badges.css
+   Badges and small pill labels.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Components: badges  ===== */
+.loader-logo,
+.app-icon,
+.big-app-icon,
+.dev-avatar {
+  display: grid;
+  place-items: center;
+  color: white;
+  font-weight: 1000;
+  background: #0284c7;
+  box-shadow:
+    0 16px 34px rgba(14, 165, 233, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+
+
+
+
+/* center AI badge inside card and keep capsule width consistent */
+.card > .ai-badge {
+  margin: 12px auto;
+  display: inline-flex;
+}
+
+
+
+/* light, cheap transitions for smooth feel on modern browsers, low cost on old ones */
+.btn,
+.ai-badge,
+.floating-add-note {
+  transition:
+    transform 160ms ease,
+    opacity 160ms ease;
+  will-change: transform, opacity;
+}
+
+/* ===== Page: calculator home  ===== */

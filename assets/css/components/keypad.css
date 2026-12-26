@@ -1,0 +1,93 @@
+/* Чоряк — components/keypad.css
+   Grade keypad keys.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Components: keypad  ===== */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.key {
+  height: 58px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.54),
+      rgba(255, 255, 255, 0.14)
+    ),
+    var(--card2);
+  font-size: 1.22rem;
+  font-weight: 1000;
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.06);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.key.clear,
+.key.back {
+  display: grid;
+  place-items: center;
+  line-height: 0;
+  color: #ffffff;
+  background: #ef4444;
+  border-color: #ef4444;
+  font-size: 0.9rem;
+  box-shadow: none;
+}
+
+.key.back svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  margin: 0;
+  color: #ffffff;
+}
+
+.key.clear:hover,
+.key.back:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.key.clear:active,
+.key.back:active {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  transform: scale(0.97);
+}
+
+.key.clear:focus-visible,
+.key.back:focus-visible {
+  outline: 3px solid rgba(239, 68, 68, 0.35);
+  outline-offset: 2px;
+}
+
+/* Keep keypad destructive controls identical in light and dark themes. */
+[data-theme="dark"] .key.clear,
+[data-theme="dark"] .key.back {
+  color: #ffffff;
+  background: #ef4444;
+  border-color: #ef4444;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .key.clear:hover,
+[data-theme="dark"] .key.back:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+[data-theme="dark"] .key.clear:active,
+[data-theme="dark"] .key.back:active {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+/* ===== Components: splash loader  ===== */

@@ -1,0 +1,102 @@
+/* Чоряк — layout/app-shell.css
+   App shell refinements and the lightweight rendering layer.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Application shell refinements  ===== */
+/* Tiny screen notice for the app (same behavior as login and landing). */
+.tiny-screen-warning {
+  display: none;
+}
+.tiny-screen-logo {
+  width: 56px;
+  max-width: 56px;
+  height: auto;
+}
+@media (max-width: 280px) {
+  .tiny-screen-warning {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    text-align: center;
+    background: var(--bg);
+  }
+  .tiny-screen-card {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    width: 100%;
+    max-width: 260px;
+    padding: 18px 14px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--card);
+  }
+  .tiny-screen-warning h1 {
+    margin: 4px 0 0;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  .tiny-screen-warning p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.74rem;
+    line-height: 1.45;
+  }
+  .tiny-screen-brand {
+    margin: 0;
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+}
+
+/* ---------- Lightweight rendering: skip blur on always-visible surfaces ---------- */
+.card,
+.hero,
+nav,
+.nav-dock {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.mobile-more-backdrop:not([hidden]) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: rgba(15, 23, 42, 0.18);
+}
+body.mobile-more-menu-open nav {
+  filter: none !important;
+}
+
+/* ---------- Олӣ (perfect) interface: always on; keep polish, drop expensive blur/layers ---------- */
+*,
+*::before,
+*::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.modal-backdrop {
+  background: rgba(2, 6, 23, 0.4);
+}
+[data-theme="dark"] .modal-backdrop {
+  background: rgba(0, 0, 0, 0.58);
+}
+* {
+  will-change: auto !important;
+}
+.nav-dock .nav-active-indicator {
+  will-change: transform !important;
+}
+.card,
+.hero,
+.modal,
+.ios-modal {
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* ---------- Laptop / desktop navigation panel (1025px and wider) ----------
