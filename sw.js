@@ -1,23 +1,20 @@
 /* sw.js */
-var APP_VERSION = "4.9.2";
+var APP_VERSION = "4.6B";
 var CACHE_NAME =
   "choryak-cache-v" + APP_VERSION.toLowerCase().replace(/\./g, "-");
 
 var PRECACHE = [
   "./",
   "./index.html",
-  "./landing.html",
   "./login.html",
   "./privacy.html",
   "./manifest.json",
   "./assets/css/app.css",
-  "./assets/css/landing.css",
   "./assets/css/login.css",
   "./assets/images/pics/logo.png",
   "./assets/images/pics/logo-192.png",
   "./assets/images/pics/abdughafur.webp",
   "./assets/images/pics/share-qr.svg",
-  "./assets/images/pics/mountain.webp",
   "./assets/images/avatars/01.jpeg",
   "./assets/images/avatars/02.jpeg",
   "./assets/images/avatars/03.jpeg",
@@ -203,11 +200,29 @@ self.addEventListener("install", function(event) {
       .then(function(cache) {
         return Promise.all(
           PRECACHE.map(function(url) {
-            return cache.add(url).catch(function(error) {
-              console.warn("Unable to precache:", url, error);
-            });
+            return cache.add(url).then(
+              function() {
+                return null;
+              },
+              function(error) {
+                return { url: url, error: error };
+              }
+            );
           })
-        );
+        ).then(function(results) {
+          var failed = results.filter(Boolean);
+          if (failed.length) {
+            var paths = failed.map(function(item) {
+              return item.url;
+            });
+            failed.forEach(function(item) {
+              console.error("Unable to precache:", item.url, item.error);
+            });
+            throw new Error(
+              "Critical precache failed for: " + paths.join(", ")
+            );
+          }
+        });
       })
       .then(function() {
         return self.skipWaiting();

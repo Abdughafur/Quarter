@@ -1,5 +1,5 @@
 /* login.js */
-/* Created by Abdughafur - ЧОРЯК v4.5.5 (Beta) */
+/* Created by Abdughafur - ЧОРЯК v4.6B */
 import { clean, qs, setInputValue } from "../utils/helpers.js";
 import {
   saveState,
@@ -1054,5 +1054,5 @@ void init().catch((error) => {
   );
 });
 
-/* Created by Abdughafur - ЧОРЯК v4.5.5 (Beta) */
+/* Created by Abdughafur - ЧОРЯК v4.6B */
 // Created by Abdughafur - Believe GOD
