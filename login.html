@@ -27,26 +27,28 @@
           <span>Торик</span>
         </label>
       </div>
-      <button type="button" class="login-primary-button" id="loginThemeContinueButton">Идома</button>
-      <button type="button" class="login-back-button" id="loginThemeBackButton" aria-label="Бозгашт">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
+      <div class="login-step-actions">
+        <button type="button" class="login-step-back" id="loginThemeBackButton" aria-label="Бозгашт">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button type="button" class="login-step-continue" id="loginThemeContinueButton">Идома</button>
+      </div>
       <img class="login-theme-robot" src="assets/images/minai/ai.webp" alt="Роботи Чоряк" loading="lazy" decoding="async" />
     </main>
 
     <main class="login-backup" id="loginBackup" hidden>
       <h1>Аз маъулмоти худ <br />нусха доред?</h1>
       <div class="login-backup-actions">
+        <button type="button" class="login-step-back" id="loginBackupBackButton" aria-label="Бозгашт">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
         <button type="button" class="login-backup-no" id="loginBackupNoButton">Не</button>
         <button type="button" class="login-backup-yes" id="loginBackupYesButton">Балe</button>
       </div>
-      <button type="button" class="login-back-button" id="loginBackupBackButton" aria-label="Бозгашт">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
       <img class="login-backup-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" loading="lazy" decoding="async" />
     </main>
 

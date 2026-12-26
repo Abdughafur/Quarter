@@ -317,18 +317,57 @@ main:not([hidden]) {
   animation: loginFloat 6.5s ease-in-out infinite;
 }
 
-/* ---------- Theme choice ---------- */
-.login-theme,
-.login-backup {
-  padding-top: 58px;
+/* ---------- Heading typewriter ---------- */
+.login-type-rest {
+  color: transparent;
+  user-select: none;
 }
 
-.login-theme .login-back-button,
-.login-backup .login-back-button {
-  position: absolute;
-  top: 0;
-  left: 0;
+.login-type-caret {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
 }
+
+.login-type-caret::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  bottom: -0.08em;
+  width: 2.5px;
+  height: 0.9em;
+  border-radius: 999px;
+  background: var(--brand);
+  animation: loginCaretBlink 0.72s steps(1, end) infinite;
+}
+
+.login-type-caret.is-done::after {
+  animation: loginCaretFade 0.45s ease forwards;
+}
+
+@keyframes loginCaretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes loginCaretFade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- Theme choice ---------- */
 
 .login-theme-options {
   display: grid;
@@ -415,11 +454,6 @@ main:not([hidden]) {
 .login-theme-option:has(input:checked) {
   border-color: var(--brand);
   box-shadow: 0 0 0 4px var(--ring);
-}
-
-.login-theme .login-primary-button,
-.login-backup .login-primary-button {
-  margin-top: 24px;
 }
 
 .login-theme-robot,
@@ -1098,10 +1132,6 @@ body.login-design[data-theme="dark"] .avatar-gallery-btn {
   .login-welcome-robot {
     width: min(238px, 66%);
     margin-top: 26px;
-  }
-  .login-theme,
-  .login-backup {
-    padding-top: 54px;
   }
   .login-step-field input {
     height: 58px;

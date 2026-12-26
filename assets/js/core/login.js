@@ -99,7 +99,206 @@ function sanitizeLettersOnly(event) {
   });
 }
 
+function splitGraphemes(text) {
+  if (typeof Intl !== "undefined" && typeof Intl.Segmenter === "function") {
+    return Array.from(
+      new Intl.Segmenter("tg", { granularity: "grapheme" }).segment(text),
+      (part) => part.segment,
+    );
+  }
+  return Array.from(text);
+}
+
+function getHeadingAriaText(heading) {
+  const clone = heading.cloneNode(true);
+  clone.querySelectorAll("br").forEach((br) => br.replaceWith(" "));
+  return (clone.textContent || "").replace(/\s+/g, " ").trim();
+}
+
+function createHeadingTypewriter() {
+  const prefersReducedMotion =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const activeSessions = new Map();
+
+  const createRestSpan = (text) => {
+    const span = document.createElement("span");
+    span.className = "login-type-rest";
+    span.setAttribute("aria-hidden", "true");
+    span.textContent = text;
+    return span;
+  };
+
+  const createCaretSpan = () => {
+    const span = document.createElement("span");
+    span.className = "login-type-caret";
+    span.setAttribute("aria-hidden", "true");
+    return span;
+  };
+
+  const replaceSlot = (slot, nodes) => {
+    if (
+      nodes.length === slot.mounted.length &&
+      nodes.every((node, index) => node === slot.mounted[index])
+    ) {
+      return;
+    }
+    const first = slot.mounted[0];
+    const parent = first?.parentNode;
+    if (!parent) return;
+    const fragment = document.createDocumentFragment();
+    nodes.forEach((node) => fragment.appendChild(node));
+    parent.insertBefore(fragment, first);
+    slot.mounted.forEach((node) => node.remove());
+    slot.mounted = nodes;
+  };
+
+  const restoreHeading = (heading) => {
+    if (!heading) return;
+    const session = activeSessions.get(heading);
+    if (!session) return;
+    if (session.timer) window.clearTimeout(session.timer);
+    if (session.caretTimer) window.clearTimeout(session.caretTimer);
+    session.slots.forEach((slot) => {
+      slot.originalNode.nodeValue = slot.fullText;
+      replaceSlot(slot, [slot.originalNode]);
+    });
+    if (session.hadAriaLabel) {
+      heading.setAttribute("aria-label", session.prevAriaLabel);
+    } else {
+      heading.removeAttribute("aria-label");
+    }
+    activeSessions.delete(heading);
+  };
+
+  const cancel = (section) => {
+    const heading = section?.querySelector(":scope > h1");
+    restoreHeading(heading);
+  };
+
+  const play = (section) => {
+    const heading = section?.querySelector(":scope > h1");
+    if (!heading || section.hidden) return;
+    restoreHeading(heading);
+    if (prefersReducedMotion) return;
+
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    const slots = [];
+    let current = walker.nextNode();
+    while (current) {
+      const fullText = current.nodeValue || "";
+      if (fullText.length > 0) {
+        slots.push({
+          originalNode: current,
+          fullText,
+          chars: splitGraphemes(fullText),
+          mounted: [current],
+        });
+      }
+      current = walker.nextNode();
+    }
+
+    const totalChars = slots.reduce((sum, slot) => sum + slot.chars.length, 0);
+    const totalVisible = slots.reduce(
+      (sum, slot) =>
+        sum + slot.chars.filter((char) => !/\s/u.test(char)).length,
+      0,
+    );
+    if (!totalChars || !totalVisible) return;
+
+    const charDelay = Math.max(
+      14,
+      Math.min(34, Math.round(1350 / totalVisible)),
+    );
+    const hadAriaLabel = heading.hasAttribute("aria-label");
+    const prevAriaLabel = heading.getAttribute("aria-label") || "";
+    heading.setAttribute("aria-label", getHeadingAriaText(heading));
+
+    slots.forEach((slot) => {
+      replaceSlot(slot, [createRestSpan(slot.fullText)]);
+    });
+
+    const session = {
+      slots,
+      timer: 0,
+      caretTimer: 0,
+      hadAriaLabel,
+      prevAriaLabel,
+    };
+    activeSessions.set(heading, session);
+
+    let slotIndex = 0;
+    let charIndex = 0;
+    let revealed = 0;
+
+    const tick = () => {
+      if (activeSessions.get(heading) !== session) return;
+
+      while (
+        slotIndex < slots.length &&
+        charIndex >= slots[slotIndex].chars.length
+      ) {
+        replaceSlot(slots[slotIndex], [slots[slotIndex].originalNode]);
+        slotIndex += 1;
+        charIndex = 0;
+      }
+
+      if (slotIndex >= slots.length) return;
+
+      const slot = slots[slotIndex];
+      charIndex += 1;
+      revealed += 1;
+
+      const ch = slot.chars[charIndex - 1];
+      const head = slot.chars.slice(0, charIndex).join("");
+      const tail = slot.chars.slice(charIndex).join("");
+      const caret = createCaretSpan();
+      const isDone = revealed >= totalChars;
+      if (isDone) caret.classList.add("is-done");
+
+      const nextNodes = [];
+      if (head) nextNodes.push(document.createTextNode(head));
+      nextNodes.push(caret);
+      if (tail) nextNodes.push(createRestSpan(tail));
+      replaceSlot(slot, nextNodes);
+
+      if (isDone) {
+        session.caretTimer = window.setTimeout(
+          () => restoreHeading(heading),
+          480,
+        );
+        return;
+      }
+
+      let delay = /\s/u.test(ch) ? 0 : charDelay;
+      if (ch === "." || ch === "?" || ch === "!") {
+        delay += 45;
+      }
+      session.timer = window.setTimeout(tick, delay);
+    };
+
+    const initialCaret = createCaretSpan();
+    const firstSlot = slots[0];
+    replaceSlot(firstSlot, [initialCaret, createRestSpan(firstSlot.fullText)]);
+    session.timer = window.setTimeout(tick, 80);
+  };
+
+  return { play, cancel };
+}
+
 async function init() {
+  const headingTypewriter = createHeadingTypewriter();
+  const initialRestore =
+    new URLSearchParams(window.location.search).get("restore") === "1";
+  const initialDraft = readLoginDraft();
+  const initialWelcome = qs("loginWelcome");
+  let welcomeStarted = false;
+  if (!initialRestore && !initialDraft.step && initialWelcome && !initialWelcome.hidden) {
+    headingTypewriter.play(initialWelcome);
+    welcomeStarted = true;
+  }
+
   bindModalInteractionLock();
   const profile = await loadProfile();
   const loginDraft = readLoginDraft();
@@ -182,6 +381,12 @@ async function init() {
     }
   };
   const updateProfileFullName = () => {
+    [
+      profileSchoolStep,
+      profileAvatarStep,
+      profileOtherSchoolStep,
+      profileConfirmStep,
+    ].forEach((section) => headingTypewriter.cancel(section));
     const name = clean(profileNameInput?.value || "");
     const surname = clean(profileSurnameInput?.value || "");
     const fullName = [name, surname].filter(Boolean).join(" ");
@@ -469,6 +674,36 @@ async function init() {
       if (backupSetup) backupSetup.hidden = true;
       restoreModal.hidden = false;
     }
+  }
+
+  const loginScreens = Array.from(document.querySelectorAll("main"));
+  const screenVisibility = new Map(
+    loginScreens.map((section) => [section, !section.hidden]),
+  );
+  const screenObserver = new MutationObserver(() => {
+    loginScreens.forEach((section) => {
+      const isVisible = !section.hidden;
+      const wasVisible = screenVisibility.get(section);
+      if (isVisible === wasVisible) return;
+      screenVisibility.set(section, isVisible);
+      if (isVisible) {
+        headingTypewriter.play(section);
+      } else {
+        headingTypewriter.cancel(section);
+      }
+    });
+  });
+  loginScreens.forEach((section) => {
+    screenObserver.observe(section, {
+      attributes: true,
+      attributeFilter: ["hidden"],
+    });
+    if (!section.hidden && !(section === initialWelcome && welcomeStarted)) {
+      headingTypewriter.play(section);
+    }
+  });
+  if (initialWelcome?.hidden) {
+    headingTypewriter.cancel(initialWelcome);
   }
 
   restoreFileInput?.addEventListener("change", async (event) => {
