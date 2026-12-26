@@ -662,10 +662,9 @@ async function init() {
   profileSurnameInput?.addEventListener("input", updateProfileFullName);
   qs("cancelLoginRestore")?.addEventListener("click", closeRestoreModal);
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeRestoreModal();
-  });
-  restoreModal?.addEventListener("click", (event) => {
-    if (event.target === restoreModal) closeRestoreModal();
+    if (event.key === "Escape" && restoreModal && !restoreModal.hidden) {
+      closeRestoreModal();
+    }
   });
   if (new URLSearchParams(window.location.search).get("restore") === "1") {
     if (restoreModal) {

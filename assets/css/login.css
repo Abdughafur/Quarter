@@ -121,7 +121,8 @@ body.login-design[data-theme="dark"]::before {
 .login-welcome,
 .login-theme,
 .login-backup,
-.login-profile-step {
+.login-profile-step,
+.login-restore {
   position: relative;
   width: min(440px, 100%);
   display: flex;
@@ -251,11 +252,18 @@ main:not([hidden]) {
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
   transition:
     transform 0.18s ease,
-    filter 0.18s ease;
+    filter 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.login-step-continue:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .login-step-continue:hover {
+  .login-step-continue:hover:not(:disabled) {
     filter: brightness(1.04);
     transform: translateY(-1px);
   }
@@ -295,8 +303,6 @@ main:not([hidden]) {
 .login-back-button:focus-visible,
 .login-backup-no:focus-visible,
 .login-backup-yes:focus-visible,
-.login-restore-back:focus-visible,
-.login-restore-continue:focus-visible,
 .login-theme-option:focus-within,
 .login-restore-file:focus-within {
   outline: 3px solid var(--ring);
@@ -732,38 +738,14 @@ body.login-design[data-theme="dark"] .login-avatar-actions .login-step-continue 
   border-radius: 18px;
 }
 
-/* ---------- Restore modal ---------- */
-.login-restore:not([hidden]) {
-  position: fixed;
-  z-index: 500;
-  top: 50%;
-  left: 50%;
-  translate: -50% -50%;
-  width: min(440px, calc(100% - 28px));
-  max-height: calc(100% - 28px);
-  overflow-y: auto;
-  padding: 28px;
-  border-radius: 30px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  box-shadow:
-    0 0 0 100vmax rgba(6, 17, 28, 0.52),
-    0 50px 100px -40px rgba(0, 0, 0, 0.7);
-  animation: loginModalIn 0.4s cubic-bezier(0.22, 0.9, 0.24, 1) both;
-}
-
-.login-restore h1 {
-  font-size: clamp(1.45rem, 5vw, 1.8rem);
-  line-height: 1.16;
-}
-
+/* ---------- Restore step ---------- */
 .login-restore-file {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 92px;
-  margin-top: 22px;
+  min-height: 96px;
+  margin-top: 26px;
   padding: 16px 20px;
   overflow: hidden;
   border-radius: 18px;
@@ -808,6 +790,10 @@ body.login-design[data-theme="dark"] .login-restore-file {
   color: var(--muted);
 }
 
+.login-restore-status:empty {
+  display: none;
+}
+
 .login-restore-status[data-state="success"] {
   color: #0f9d72;
 }
@@ -824,64 +810,13 @@ body.login-design[data-theme="dark"] .login-restore-status[data-state="error"] {
   color: #f87171;
 }
 
-.login-restore-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.login-restore-back,
-.login-restore-continue {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 1 1 0;
-  min-height: 54px;
-  padding: 0 18px;
-  border-radius: 16px;
-  font-size: 0.92rem;
-  font-weight: 600;
-  transition:
-    filter 0.18s ease,
-    background 0.18s ease,
-    opacity 0.18s ease;
-}
-
-.login-restore-back {
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .login-restore-back:hover {
-    background: var(--surface-2);
-  }
-}
-
-.login-restore-continue {
-  background: var(--brand);
-  color: #ffffff;
-  box-shadow: 0 14px 28px -16px rgba(2, 132, 199, 0.8);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .login-restore-continue:hover:not(:disabled) {
-    filter: brightness(1.06);
-  }
-}
-
-.login-restore-continue:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
 .login-restore-robot {
   display: block;
-  width: min(104px, 34%);
-  margin: 20px auto 0;
-  filter: drop-shadow(0 18px 20px rgba(2, 132, 199, 0.24));
+  width: min(150px, 42%);
+  margin: 30px auto 0;
+  opacity: 0.95;
+  filter: drop-shadow(0 22px 24px rgba(2, 132, 199, 0.2));
+  animation: loginFloat 8s ease-in-out infinite;
 }
 
 /* ---------- Avatar picker (injected by avatar-picker.js) ---------- */
@@ -1149,13 +1084,10 @@ body.login-design[data-theme="dark"] .avatar-gallery-btn {
   }
   .login-step-robot,
   .login-theme-robot,
-  .login-backup-robot {
+  .login-backup-robot,
+  .login-restore-robot {
     width: min(118px, 38%);
     margin-top: 24px;
-  }
-  .login-restore:not([hidden]) {
-    padding: 22px;
-    border-radius: 26px;
   }
   .login-profile-avatar-preview {
     width: 128px;
@@ -1197,7 +1129,8 @@ body.login-design[data-theme="dark"] .avatar-gallery-btn {
   }
   .login-step-robot,
   .login-theme-robot,
-  .login-backup-robot {
+  .login-backup-robot,
+  .login-restore-robot {
     display: none;
   }
 }
@@ -1418,7 +1351,7 @@ body.login-design[data-theme="dark"] .avatar-gallery-btn {
     transform: translateX(-1px);
     background: var(--surface-2);
   }
-  .login-step-continue:active {
+  .login-step-continue:active:not(:disabled) {
     filter: brightness(1.04);
     transform: translateY(-1px);
   }
@@ -1448,12 +1381,6 @@ body.login-design[data-theme="dark"] .avatar-gallery-btn {
   .login-restore-file:active {
     border-color: var(--brand);
     background: rgba(2, 132, 199, 0.14);
-  }
-  .login-restore-back:active {
-    background: var(--surface-2);
-  }
-  .login-restore-continue:active:not(:disabled) {
-    filter: brightness(1.06);
   }
   .login-design .avatar-picker-close:active {
     background: rgba(2, 132, 199, 0.14);

@@ -174,9 +174,13 @@
         <input id="loginRestoreFileInput" type="file" accept=".json,application/json" />
       </label>
       <p id="loginRestoreStatus" class="login-restore-status" role="status" aria-live="polite"></p>
-      <div class="login-restore-actions">
-        <button class="login-restore-back" id="cancelLoginRestore" type="button">Ба қафо</button>
-        <button class="login-restore-continue" id="confirmLoginRestore" type="button" disabled>Идома</button>
+      <div class="login-step-actions">
+        <button type="button" class="login-step-back" id="cancelLoginRestore" aria-label="Бозгашт">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button type="button" class="login-step-continue" id="confirmLoginRestore" disabled>Идома</button>
       </div>
       <img class="login-restore-robot" src="assets/images/minai/search.webp" alt="Роботи Чоряк" loading="lazy" decoding="async" />
     </main>
