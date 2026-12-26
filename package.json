@@ -1,8 +1,9 @@
 {
   "name": "choryak",
-  "version": "4.5.5",
+  "version": "4.6.0-B",
   "private": true,
-  "description": "Offline-friendly academic grade calculator and notes app",
+  "description": "Quarter (Чоряк) — offline-first quarterly grade calculator for teachers",
+  "homepage": "https://abdughafur.github.io/Quarter/",
   "scripts": {
     "start": "python3 -m http.server 4173",
     "serve": "python3 -m http.server 4173",

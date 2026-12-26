@@ -1,0 +1,44 @@
+/* Choryak Design System — stack layout primitive (vertical flow) */
+
+.ch-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-stack-gap, var(--ch-space-4));
+  min-width: 0;
+}
+
+.ch-stack--xs {
+  --ch-stack-gap: var(--ch-space-1);
+}
+
+.ch-stack--sm {
+  --ch-stack-gap: var(--ch-space-2);
+}
+
+.ch-stack--md {
+  --ch-stack-gap: var(--ch-space-4);
+}
+
+.ch-stack--lg {
+  --ch-stack-gap: var(--ch-space-6);
+}
+
+.ch-stack--xl {
+  --ch-stack-gap: var(--ch-space-10);
+}
+
+.ch-stack--center {
+  align-items: center;
+}
+
+.ch-stack--start {
+  align-items: flex-start;
+}
+
+.ch-stack--end {
+  align-items: flex-end;
+}
+
+.ch-stack--stretch {
+  align-items: stretch;
+}

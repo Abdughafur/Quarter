@@ -1,4 +1,9 @@
-/* percent.css */
+/* Чоряк — pages/percent.css
+   Percent tab: pupil total, grade columns and range summary.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Page: percent  ===== */
 .clear-percent-btn {
   display: flex;
   align-items: center;
@@ -146,27 +151,24 @@
   height: 22px;
 }
 
+#tab-prosent .pupil-total-field {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+#tab-prosent .pupil-total-field .pupil-total-row {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 2px;
+  grid-template-columns: 1fr;
+}
+
 #tab-prosent .pupil-clear-btn {
-  display: none;
-  width: 30px;
-  height: 30px;
-  right: 11px;
-  background: var(--soft);
+  border-radius: 16px;
+  background: var(--surface);
   color: var(--muted);
-  transform: translateY(-50%);
-}
-
-#tab-prosent #pupilCountInput:not(:placeholder-shown) + .pupil-clear-btn {
-  display: inline-grid;
-}
-
-#tab-prosent .pupil-clear-btn svg {
-  width: 17px;
-  height: 17px;
-}
-
-#tab-prosent .pupil-clear-btn:active {
-  transform: translateY(-50%) scale(0.92);
 }
 
 #tab-prosent .percent-columns {
@@ -384,4 +386,5 @@
   font-weight: 1000;
   color: var(--primary);
 }
-/* Created by Abdughafur - Believe GOD */
+
+/* ===== Page: MinAI cards  ===== */

@@ -1,4 +1,9 @@
-/* header.css */
+/* Чоряк — layout/header.css
+   Page header and title area.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Layout: header  ===== */
 header {
   max-width: 560px;
   margin: 0 auto;
@@ -9,29 +14,11 @@ header {
   gap: 12px;
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
 
-.app-icon {
-  width: 56px;
-  height: 56px;
-  min-width: 56px;
-  min-height: 56px;
-  border-radius: 18px;
-  flex: 0 0 auto;
-  overflow: hidden;
-}
 
-.app-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
+
+
+
 
 .version {
   display: none;
@@ -64,4 +51,5 @@ header {
     display: none;
   }
 }
-/* Created by Abdughafur - Believe GOD */
+
+/* ===== Layout: footer  ===== */

@@ -11,13 +11,13 @@ async function route() {
   const profileReady = hasProfile(state.profile);
 
   if (!profileReady) {
-    if (currentPage !== "landing.html" && currentPage !== "login.html") {
-      window.location.replace("landing.html");
+    if (currentPage !== "login.html") {
+      window.location.replace("login.html");
     }
     return;
   }
 
-  if (currentPage === "landing.html" || currentPage === "login.html") {
+  if (currentPage !== "index.html") {
     window.location.replace("index.html");
   }
 }

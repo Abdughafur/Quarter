@@ -1,4 +1,9 @@
-/* toast.css */
+/* Чоряк — components/toast.css
+   Toast notifications.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Components: toast  ===== */
 #toast {
   position: fixed;
   top: 18px;
@@ -46,4 +51,5 @@
   text-align: center;
   transform: translateX(-50%);
 }
-/* Created by Abdughafur - Believe GOD */
+
+/* ===== Components: charts  ===== */

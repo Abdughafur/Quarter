@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Settings pattern</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Settings pattern</h1>
+        <p class="ch-text-muted">Settings groups that compose switch, segmented control and button components.</p>
+      </header>
+      <div class="ch-settings">
+  <section class="ch-settings__group">
+    <header class="ch-settings__header">
+      <h2 class="ch-settings__title">Appearance</h2>
+      <p class="ch-settings__subtitle">Choose how the app looks on this device.</p>
+    </header>
+    <div class="ch-settings__list">
+      <div class="ch-setting-row">
+        <div class="ch-setting-row__text">
+          <span class="ch-setting-row__label">Theme</span>
+          <span class="ch-setting-row__description">Light, dark or follow the system.</span>
+        </div>
+        <div class="ch-setting-row__control">
+          <div class="ch-segmented" role="group" aria-label="Theme">
+            <button class="ch-segmented__option" type="button" aria-pressed="true">Light</button>
+            <button class="ch-segmented__option" type="button" aria-pressed="false">Dark</button>
+            <button class="ch-segmented__option" type="button" aria-pressed="false">System</button>
+          </div>
+        </div>
+      </div>
+      <div class="ch-setting-row">
+        <div class="ch-setting-row__text">
+          <span class="ch-setting-row__label">Sound effects</span>
+          <span class="ch-setting-row__description">Play a short tone when a grade is added.</span>
+        </div>
+        <div class="ch-setting-row__control">
+          <label class="ch-switch">
+            <input class="ch-switch__input" type="checkbox" role="switch" checked />
+            <span class="ch-switch__track" aria-hidden="true"><span class="ch-switch__thumb"></span></span>
+            <span class="ch-visually-hidden">Sound effects</span>
+          </label>
+        </div>
+      </div>
+      <div class="ch-setting-row">
+        <div class="ch-setting-row__text">
+          <span class="ch-setting-row__label">Vibration</span>
+          <span class="ch-setting-row__description">Vibrate on supported phones.</span>
+        </div>
+        <div class="ch-setting-row__control">
+          <label class="ch-switch">
+            <input class="ch-switch__input" type="checkbox" role="switch" />
+            <span class="ch-switch__track" aria-hidden="true"><span class="ch-switch__thumb"></span></span>
+            <span class="ch-visually-hidden">Vibration</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="ch-settings__group">
+    <header class="ch-settings__header">
+      <h2 class="ch-settings__title">Data</h2>
+    </header>
+    <div class="ch-settings__list">
+      <div class="ch-setting-row">
+        <div class="ch-setting-row__text">
+          <span class="ch-setting-row__label">Backup</span>
+          <span class="ch-setting-row__description">Export all grades and notes to a JSON file.</span>
+        </div>
+        <div class="ch-setting-row__control">
+          <button class="ch-button ch-button--sm" type="button">Export</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+    </main>
+  </body>
+</html>

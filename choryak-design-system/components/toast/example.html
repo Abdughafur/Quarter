@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Toast</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Toast</h1>
+        <p class="ch-text-muted">Short, non-blocking status message that appears in a fixed region at the top or bottom of the screen.</p>
+      </header>
+      <div class="ch-toast-region" style="position: static; transform: none; width: 100%">
+  <div class="ch-toast" role="status">
+    <span class="ch-toast__icon" aria-hidden="true">✓</span>
+    <div class="ch-toast__content">
+      <span class="ch-toast__title">Saved</span>
+      <span class="ch-toast__message">Your grades were saved on this device.</span>
+    </div>
+    <button class="ch-toast__close" type="button" aria-label="Dismiss notification">×</button>
+  </div>
+  <div class="ch-toast ch-toast--success" role="status">
+    <span class="ch-toast__icon" aria-hidden="true">✓</span>
+    <div class="ch-toast__content">
+      <span class="ch-toast__title">Backup exported</span>
+      <span class="ch-toast__message">The backup file is ready in your downloads.</span>
+    </div>
+  </div>
+  <div class="ch-toast ch-toast--danger" role="alert">
+    <span class="ch-toast__icon" aria-hidden="true">!</span>
+    <div class="ch-toast__content">
+      <span class="ch-toast__title">Restore failed</span>
+      <span class="ch-toast__message">The backup file is damaged or incomplete.</span>
+    </div>
+  </div>
+</div>
+    </main>
+    
+  </body>
+</html>

@@ -1,0 +1,75 @@
+/*! Choryak Design System v1.0.0 — component: spinner
+ * MIT License · https://github.com/Abdughafur/Quarter
+ * Generated file. Edit the source files and run "npm run build". */
+
+/* ---- Component: spinner ---- */
+
+/* Choryak Design System — Spinner */
+
+.ch-spinner {
+  --ch-spinner-size: 1.5rem;
+  --ch-spinner-width: 2.5px;
+  --ch-spinner-color: var(--ch-color-primary);
+  --ch-spinner-track: var(--ch-color-primary-soft);
+
+  display: inline-block;
+  flex: none;
+  width: var(--ch-spinner-size);
+  height: var(--ch-spinner-size);
+  border: var(--ch-spinner-width) solid var(--ch-spinner-track);
+  border-top-color: var(--ch-spinner-color);
+  border-radius: 50%;
+  animation: ch-spinner-rotate 0.75s linear infinite;
+  vertical-align: middle;
+}
+
+.ch-spinner-label {
+  margin-left: var(--ch-space-2);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-semibold);
+  vertical-align: middle;
+}
+
+@keyframes ch-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Choryak Design System — Spinner sizes and colors */
+
+.ch-spinner--sm {
+  --ch-spinner-size: 1rem;
+  --ch-spinner-width: 2px;
+}
+
+.ch-spinner--lg {
+  --ch-spinner-size: 2.25rem;
+  --ch-spinner-width: 3px;
+}
+
+.ch-spinner--xl {
+  --ch-spinner-size: 3rem;
+  --ch-spinner-width: 4px;
+}
+
+.ch-spinner--success {
+  --ch-spinner-color: var(--ch-color-success);
+  --ch-spinner-track: var(--ch-color-success-soft);
+}
+
+.ch-spinner--warning {
+  --ch-spinner-color: var(--ch-color-warning);
+  --ch-spinner-track: var(--ch-color-warning-soft);
+}
+
+.ch-spinner--danger {
+  --ch-spinner-color: var(--ch-color-danger);
+  --ch-spinner-track: var(--ch-color-danger-soft);
+}
+
+.ch-spinner--current {
+  --ch-spinner-color: currentColor;
+  --ch-spinner-track: transparent;
+}

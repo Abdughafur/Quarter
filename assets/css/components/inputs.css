@@ -1,4 +1,9 @@
-/* inputs.css */
+/* Чоряк — components/inputs.css
+   Text, number and date inputs plus field rows.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Components: inputs  ===== */
 .input-field {
   width: 100%;
   min-height: 44px;
@@ -22,22 +27,45 @@
 }
 
 .pupil-clear-btn {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: 999px;
-  background: rgba(0,0,0,0.06);
-  color: var(--text);
+  flex: 0 0 auto;
   display: inline-grid;
   place-items: center;
-  font-size: 18px;
+  width: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--muted);
   cursor: pointer;
-  transition: transform 160ms ease, background-color 160ms ease;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
 }
 
-.pupil-clear-btn:active { transform: translateY(-50%) scale(0.96); }
-/* Created by Abdughafur - Believe GOD */
+.pupil-clear-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.pupil-clear-btn:active {
+  transform: scale(0.95);
+}
+
+.pupil-clear-btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pupil-clear-btn:hover {
+    border-color: var(--danger-soft-hover, rgba(239, 68, 68, 0.24));
+    background: var(--danger-soft, rgba(239, 68, 68, 0.09));
+    color: var(--danger);
+  }
+}
+
+/* ===== Components: switches  ===== */

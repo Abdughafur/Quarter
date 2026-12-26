@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Select</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Select</h1>
+        <p class="ch-text-muted">Native select control styled to match the input component, with a custom chevron.</p>
+      </header>
+      <div class="ch-field">
+  <label class="ch-field__label" for="ch-select-school">School</label>
+  <div class="ch-select-wrap">
+    <select class="ch-select" id="ch-select-school">
+      <option value="">Choose a school</option>
+      <option value="7">School 7</option>
+      <option value="12" selected>School 12</option>
+    </select>
+  </div>
+  <p class="ch-field__hint">You can change this later in Settings.</p>
+</div>
+<div class="ch-field">
+  <label class="ch-field__label" for="ch-select-size">Small select</label>
+  <div class="ch-select-wrap">
+    <select class="ch-select ch-select--sm" id="ch-select-size">
+      <option>Term 1</option>
+      <option>Term 2</option>
+    </select>
+  </div>
+</div>
+<div class="ch-field">
+  <label class="ch-field__label" for="ch-select-disabled">Disabled</label>
+  <div class="ch-select-wrap">
+    <select class="ch-select" id="ch-select-disabled" disabled>
+      <option>Locked option</option>
+    </select>
+  </div>
+</div>
+    </main>
+  </body>
+</html>

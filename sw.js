@@ -1,16 +1,65 @@
 /* sw.js */
-var APP_VERSION = "4.5.5";
+var APP_VERSION = "4.6B";
 var CACHE_NAME =
   "choryak-cache-v" + APP_VERSION.toLowerCase().replace(/\./g, "-");
 
 var PRECACHE = [
   "./",
   "./index.html",
-  "./landing.html",
   "./login.html",
   "./privacy.html",
   "./manifest.json",
+  "./assets/css/app.css",
+  "./assets/css/foundations/reset.css",
+  "./assets/css/foundations/tokens.css",
+  "./assets/css/foundations/themes.css",
+  "./assets/css/foundations/base.css",
+  "./assets/css/foundations/typography.css",
+  "./assets/css/utilities/animations.css",
+  "./assets/css/layout/grid.css",
+  "./assets/css/layout/container.css",
+  "./assets/css/layout/header.css",
+  "./assets/css/layout/footer.css",
+  "./assets/css/layout/navigation.css",
+  "./assets/css/components/buttons.css",
+  "./assets/css/components/cards.css",
+  "./assets/css/components/inputs.css",
+  "./assets/css/components/switches.css",
+  "./assets/css/components/modals.css",
+  "./assets/css/components/avatar-picker.css",
+  "./assets/css/components/toast.css",
+  "./assets/css/components/charts.css",
+  "./assets/css/components/keypad.css",
+  "./assets/css/components/loader.css",
+  "./assets/css/components/badges.css",
+  "./assets/css/pages/home.css",
+  "./assets/css/pages/calendar.css",
+  "./assets/css/pages/lessons.css",
+  "./assets/css/pages/percent.css",
+  "./assets/css/pages/ai.css",
+  "./assets/css/pages/settings.css",
+  "./assets/css/utilities/helpers.css",
+  "./assets/css/layout/app-shell.css",
+  "./assets/css/layout/navigation-desktop.css",
+  "./assets/css/pages/percent-actions.css",
+  "./assets/css/pages/home-design.css",
+  "./assets/css/pages/more.css",
+  "./assets/css/pages/notifications.css",
+  "./assets/css/pages/tasks.css",
+  "./assets/css/layout/app-canvas.css",
+  "./assets/css/components/controls.css",
+  "./assets/css/layout/navigation-dock.css",
+  "./assets/css/pages/tabs.css",
+  "./assets/css/components/modals-sheets.css",
+  "./assets/css/utilities/motion.css",
+  "./assets/css/pages/tab-craft.css",
+  "./assets/css/components/profile-edit.css",
+  "./assets/css/components/design-refresh.css",
+  "./assets/css/utilities/accessibility.css",
+  "./assets/css/utilities/overrides.css",
+  "./assets/css/login.css",
   "./assets/images/pics/logo.png",
+  "./assets/images/pics/logo-192.png",
   "./assets/images/pics/abdughafur.webp",
   "./assets/images/pics/share-qr.svg",
   "./assets/images/avatars/01.jpeg",
@@ -23,70 +72,36 @@ var PRECACHE = [
   "./assets/images/avatars/08.jpeg",
   "./assets/images/avatars/09.jpeg",
   "./assets/images/avatars/10.jpeg",
-  "./assets/css/main.css",
-  "./assets/css/core/reset.css",
-  "./assets/css/core/variables.css",
-  "./assets/css/core/base.css",
-  "./assets/css/core/typography.css",
-  "./assets/css/core/animations.css",
-  "./assets/css/themes/light.css",
-  "./assets/css/themes/dark.css",
-  "./assets/css/themes/glass.css",
-  "./assets/css/layout/grid.css",
-  "./assets/css/layout/container.css",
-  "./assets/css/layout/header.css",
-  "./assets/css/layout/footer.css",
-  "./assets/css/layout/navigation.css",
-  "./assets/css/components/buttons.css",
-  "./assets/css/components/cards.css",
-  "./assets/css/components/inputs.css",
-  "./assets/css/components/switches.css",
-  "./assets/css/components/modal.css",
-  "./assets/css/components/toast.css",
-  "./assets/css/components/charts.css",
-  "./assets/css/components/keypad.css",
-  "./assets/css/components/loader.css",
-  "./assets/css/components/badges.css",
-  "./assets/css/components/context-menu.css",
-  "./assets/css/pages/home.css",
-  "./assets/css/pages/calendar.css",
-  "./assets/css/pages/lessons.css",
-  "./assets/css/pages/percent.css",
-  "./assets/css/pages/ai.css",
-  "./assets/css/pages/settings.css",
-  "./assets/css/pages/login.css",
-  "./assets/css/pages/landing.css",
-  "./assets/css/utilities/spacing.css",
-  "./assets/css/utilities/colors.css",
-  "./assets/css/utilities/shadows.css",
-  "./assets/css/utilities/radius.css",
-  "./assets/css/utilities/helpers.css",
-  "./assets/js/core/app.js",
-  "./assets/js/core/entry.js",
-  "./assets/js/core/login.js",
-  "./assets/js/core/backup.js",
-  "./assets/js/core/storage.js",
-  "./assets/js/core/app/shared.js",
-  "./assets/js/core/app/features/recovery.js",
-  "./assets/js/core/app/features/profile.js",
-  "./assets/js/core/app/features/calculator.js",
-  "./assets/js/core/app/features/navigation.js",
-  "./assets/js/core/app/features/settings.js",
-  "./assets/js/core/app/features/notes.js",
-  "./assets/js/core/app/features/lessons.js",
-  "./assets/js/core/stats.js",
-  "./assets/js/core/pwa.js",
-  "./assets/js/ui/toast.js",
-  "./assets/js/ui/modal.js",
-  "./assets/js/ui/chart.js",
-  "./assets/js/ui/avatar-picker.js",
-  "./assets/js/utils/helpers.js",
   "./assets/images/minai/ai.webp",
   "./assets/images/minai/hello.webp",
   "./assets/images/minai/search.webp",
   "./assets/images/minai/write.webp",
   "./assets/images/minai/smile.webp",
-  "./assets/images/pics/mountain.webp"
+  "./assets/js/core/app.js",
+  "./assets/js/core/backup.js",
+  "./assets/js/core/entry.js",
+  "./assets/js/core/login.js",
+  "./assets/js/core/pwa.js",
+  "./assets/js/core/stats.js",
+  "./assets/js/core/storage.js",
+  "./assets/js/core/app/shared.js",
+  "./assets/js/core/app/features/calculator.js",
+  "./assets/js/core/app/features/lessons.js",
+  "./assets/js/core/app/features/navigation.js",
+  "./assets/js/core/app/features/notes.js",
+  "./assets/js/core/app/features/notifications.js",
+  "./assets/js/core/app/features/tasks.js",
+  "./assets/js/core/app/features/profile.js",
+  "./assets/js/core/app/features/recovery.js",
+  "./assets/js/core/app/features/settings.js",
+  "./assets/js/ui/avatar-picker.js",
+  "./assets/js/ui/chart.js",
+  "./assets/js/ui/modal.js",
+  "./assets/js/ui/toast.js",
+  "./assets/js/notifications/notification-data.js",
+  "./assets/js/notifications/notification-state.js",
+  "./assets/js/tasks/task-state.js",
+  "./assets/js/utils/helpers.js"
 ];
 
 function isSameOrigin(request) {
@@ -230,7 +245,31 @@ self.addEventListener("install", function(event) {
     caches
       .open(CACHE_NAME)
       .then(function(cache) {
-        return cache.addAll(PRECACHE);
+        return Promise.all(
+          PRECACHE.map(function(url) {
+            return cache.add(url).then(
+              function() {
+                return null;
+              },
+              function(error) {
+                return { url: url, error: error };
+              }
+            );
+          })
+        ).then(function(results) {
+          var failed = results.filter(Boolean);
+          if (failed.length) {
+            var paths = failed.map(function(item) {
+              return item.url;
+            });
+            failed.forEach(function(item) {
+              console.error("Unable to precache:", item.url, item.error);
+            });
+            throw new Error(
+              "Critical precache failed for: " + paths.join(", ")
+            );
+          }
+        });
       })
       .then(function() {
         return self.skipWaiting();
@@ -287,4 +326,3 @@ self.addEventListener("fetch", function(event) {
   event.respondWith(staleWhileRevalidate(event.request, event));
 });
 // Created by Abdughafur - Believe GOD
-

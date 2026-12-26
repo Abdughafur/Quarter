@@ -1,0 +1,90 @@
+/* Choryak Design System — Switch */
+
+.ch-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ch-space-3);
+  min-height: 2.125rem;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-base);
+  font-weight: var(--ch-weight-semibold);
+  line-height: var(--ch-leading-snug);
+  cursor: pointer;
+  user-select: none;
+}
+
+.ch-switch__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ch-switch__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  width: 3.625rem;
+  height: 2.125rem;
+  padding: 2px;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-full);
+  background: rgba(148, 163, 184, 0.35);
+  transition:
+    background-color var(--ch-duration-moderate) var(--ch-ease-standard),
+    border-color var(--ch-duration-moderate) var(--ch-ease-standard);
+}
+
+.ch-switch__thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffff, #eef2ff);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  transition:
+    transform var(--ch-duration-moderate) var(--ch-ease-spring),
+    width var(--ch-duration-base) var(--ch-ease-standard);
+}
+
+.ch-switch__input:checked + .ch-switch__track {
+  border-color: var(--ch-color-primary);
+  background: var(--ch-color-primary);
+}
+
+.ch-switch__input:checked + .ch-switch__track .ch-switch__thumb {
+  transform: translateX(1.5rem);
+}
+
+.ch-switch:active .ch-switch__thumb {
+  width: 2.0625rem;
+}
+
+.ch-switch__input:focus-visible + .ch-switch__track {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-switch__input:disabled + .ch-switch__track {
+  opacity: 0.5;
+}
+
+.ch-switch:has(.ch-switch__input:disabled) {
+  color: var(--ch-color-text-subtle);
+  cursor: not-allowed;
+}
+
+.ch-switch__label {
+  min-width: 0;
+}
+
+.ch-switch__description {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-regular);
+}

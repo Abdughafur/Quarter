@@ -1,0 +1,454 @@
+/*! Choryak Design System v1.0.0 — patterns
+ * MIT License · https://github.com/Abdughafur/Quarter
+ * Generated file. Edit the source files and run "npm run build". */
+
+/* ---- Patterns: ..\patterns\forms\forms.css ---- */
+/* Choryak Design System — Forms pattern
+   Composes fields, inputs, selects, checkboxes and buttons. */
+
+.ch-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-5);
+  width: 100%;
+  min-width: 0;
+}
+
+.ch-form__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ch-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ch-fieldset > legend {
+  margin-bottom: var(--ch-space-1);
+  padding: 0;
+}
+
+.ch-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ch-space-4);
+  min-width: 0;
+}
+
+.ch-form-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ch-form__full {
+  grid-column: 1 / -1;
+}
+
+.ch-form__hint {
+  margin: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ch-space-2);
+  padding-top: var(--ch-space-2);
+}
+
+.ch-form__actions--split {
+  justify-content: space-between;
+}
+
+@media (max-width: 640px) {
+  .ch-form-grid,
+  .ch-form-grid--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ch-form__actions {
+    justify-content: stretch;
+  }
+
+  .ch-form__actions .ch-button {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---- Patterns: ..\patterns\settings\settings.css ---- */
+/* Choryak Design System — Settings pattern
+   Composes cards, setting rows, switches, segmented controls and buttons. */
+
+.ch-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-4);
+  width: 100%;
+  min-width: 0;
+}
+
+.ch-settings__group {
+  overflow: hidden;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-card);
+  background: linear-gradient(
+    180deg,
+    var(--ch-color-surface),
+    var(--ch-color-surface-2)
+  );
+  box-shadow: var(--ch-shadow-sm);
+}
+
+.ch-settings__header {
+  padding: var(--ch-space-4) var(--ch-space-4) var(--ch-space-2);
+}
+
+.ch-settings__title {
+  margin: 0;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-md);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-settings__subtitle {
+  margin: var(--ch-space-1) 0 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-settings__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.ch-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ch-space-4);
+  padding: var(--ch-space-3) var(--ch-space-4);
+  border-top: 1px solid var(--ch-color-border-subtle);
+}
+
+.ch-setting-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.ch-setting-row__label {
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-sm);
+  font-weight: var(--ch-weight-bold);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-setting-row__description {
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-setting-row__control {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-2);
+  flex: none;
+}
+
+.ch-setting-row--stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ch-space-2);
+}
+
+.ch-setting-row--stack .ch-setting-row__control {
+  width: 100%;
+}
+
+.ch-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: var(--ch-space-1);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-color-surface-2);
+}
+
+.ch-segmented__option {
+  min-height: 2rem;
+  padding: 0 var(--ch-space-3);
+  border: 0;
+  border-radius: var(--ch-radius-full);
+  background: transparent;
+  color: var(--ch-color-text-muted);
+  font-family: inherit;
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-heavy);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--ch-transition-fast),
+    background-color var(--ch-transition-fast),
+    box-shadow var(--ch-transition-fast);
+}
+
+.ch-segmented__option:hover {
+  color: var(--ch-color-text);
+}
+
+.ch-segmented__option:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-segmented__option[aria-pressed="true"],
+.ch-segmented__option[aria-checked="true"],
+.ch-segmented__option.is-active {
+  color: var(--ch-color-primary-contrast);
+  background: var(--ch-color-primary);
+  box-shadow: var(--ch-shadow-brand);
+}
+
+.ch-segmented--full {
+  display: flex;
+  width: 100%;
+}
+
+.ch-segmented--full .ch-segmented__option {
+  flex: 1 1 0;
+}
+
+@media (max-width: 520px) {
+  .ch-setting-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ---- Patterns: ..\patterns\page-header\page-header.css ---- */
+/* Choryak Design System — Page header pattern */
+
+.ch-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ch-space-4);
+  width: 100%;
+  padding-bottom: var(--ch-space-4);
+  border-bottom: 1px solid var(--ch-color-border-subtle);
+}
+
+.ch-page-header__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-1-5);
+  min-width: 0;
+}
+
+.ch-page-header__eyebrow {
+  color: var(--ch-color-primary-emphasis);
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-black);
+  letter-spacing: var(--ch-tracking-wider);
+  text-transform: uppercase;
+}
+
+.ch-page-header__title {
+  margin: 0;
+  color: var(--ch-color-text);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-tight);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-page-header__description {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ch-space-2);
+}
+
+.ch-page-header--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ch-page-header--center .ch-page-header__main {
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .ch-page-header {
+    align-items: flex-start;
+  }
+}
+
+/* ---- Patterns: ..\patterns\empty-pages\empty-pages.css ---- */
+/* Choryak Design System — Empty pages pattern
+   Page-level wrapper for first-run, no-results and empty sections.
+   The example composes the ch-empty-state component inside. */
+
+.ch-empty-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-4);
+  width: 100%;
+  min-height: min(60vh, 34rem);
+  padding: var(--ch-space-10) var(--ch-space-4);
+  text-align: center;
+}
+
+.ch-empty-page__eyebrow {
+  color: var(--ch-color-primary-emphasis);
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-black);
+  letter-spacing: var(--ch-tracking-wider);
+  text-transform: uppercase;
+}
+
+.ch-empty-page__title {
+  margin: 0;
+  color: var(--ch-color-text);
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-tight);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-empty-page__description {
+  max-width: 34rem;
+  margin: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-base);
+  line-height: var(--ch-leading-relaxed);
+}
+
+.ch-empty-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ch-space-2);
+  margin-top: var(--ch-space-2);
+}
+
+.ch-empty-page__card {
+  width: 100%;
+  max-width: 36rem;
+}
+
+/* ---- Patterns: ..\patterns\confirmation\confirmation.css ---- */
+/* Choryak Design System — Confirmation pattern
+   Content layout for a destructive or important confirmation.
+   Use it inside the dialog or modal component. */
+
+.ch-confirmation {
+  --ch-confirmation-accent: var(--ch-color-primary);
+  --ch-confirmation-accent-soft: var(--ch-color-primary-soft);
+  text-align: center;
+}
+
+.ch-confirmation--danger {
+  --ch-confirmation-accent: var(--ch-color-danger-emphasis);
+  --ch-confirmation-accent-soft: var(--ch-color-danger-soft);
+}
+
+.ch-confirmation--warning {
+  --ch-confirmation-accent: var(--ch-color-warning-emphasis);
+  --ch-confirmation-accent-soft: var(--ch-color-warning-soft);
+}
+
+.ch-confirmation__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 0 auto var(--ch-space-3);
+  border-radius: 50%;
+  background: var(--ch-confirmation-accent-soft);
+  color: var(--ch-confirmation-accent);
+  font-size: 1.5rem;
+  font-weight: var(--ch-weight-black);
+  line-height: 1;
+}
+
+.ch-confirmation__title {
+  margin: 0;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-xl);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-confirmation__text {
+  max-width: 30rem;
+  margin: var(--ch-space-2) auto 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-relaxed);
+}
+
+.ch-confirmation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ch-space-2);
+  width: 100%;
+}
+
+.ch-confirmation__detail {
+  margin-top: var(--ch-space-3);
+  padding: var(--ch-space-3);
+  border-radius: var(--ch-radius-md);
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  line-height: var(--ch-leading-normal);
+  text-align: left;
+}
+
+.ch-confirmation .ch-dialog__footer {
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .ch-confirmation__actions {
+    flex-direction: column-reverse;
+  }
+
+  .ch-confirmation__actions .ch-button {
+    width: 100%;
+  }
+}

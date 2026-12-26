@@ -1,0 +1,34 @@
+/* Choryak Design System — Badge */
+
+.ch-badge {
+  --ch-badge-bg: var(--ch-color-primary-soft);
+  --ch-badge-fg: var(--ch-color-primary-emphasis);
+  --ch-badge-border: transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-1-5);
+  min-height: 1.5rem;
+  padding: 0.1875rem 0.625rem;
+  border: 1px solid var(--ch-badge-border);
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-badge-bg);
+  color: var(--ch-badge-fg);
+  font-family: inherit;
+  font-size: var(--ch-text-2xs);
+  font-weight: var(--ch-weight-black);
+  line-height: 1.2;
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.ch-badge__dot {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}

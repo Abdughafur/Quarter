@@ -1,0 +1,112 @@
+/*! Choryak Design System v1.0.0 — component: table
+ * MIT License · https://github.com/Abdughafur/Quarter
+ * Generated file. Edit the source files and run "npm run build". */
+
+/* ---- Component: table ---- */
+
+/* Choryak Design System — Table */
+
+.ch-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-lg);
+  background: var(--ch-color-surface);
+  -webkit-overflow-scrolling: touch;
+}
+
+.ch-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-table caption {
+  padding: var(--ch-space-3) var(--ch-space-4);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-bold);
+  letter-spacing: var(--ch-tracking-wide);
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.ch-table th {
+  padding: var(--ch-space-3) var(--ch-space-4);
+  border-bottom: 1px solid var(--ch-color-border);
+  background: var(--ch-color-surface-inset);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-black);
+  letter-spacing: var(--ch-tracking-wide);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ch-table td {
+  padding: var(--ch-space-3) var(--ch-space-4);
+  border-bottom: 1px solid var(--ch-color-border-subtle);
+  vertical-align: middle;
+}
+
+.ch-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ch-table tbody tr:hover {
+  background: var(--ch-color-surface-hover);
+}
+
+.ch-table__num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ch-table__strong {
+  font-weight: var(--ch-weight-bold);
+}
+
+.ch-table__muted {
+  color: var(--ch-color-text-muted);
+}
+
+/* Choryak Design System — Table variants and sizes */
+
+.ch-table--striped tbody tr:nth-child(even) {
+  background: var(--ch-color-soft);
+}
+
+.ch-table--compact th,
+.ch-table--compact td {
+  padding: var(--ch-space-2) var(--ch-space-3);
+}
+
+.ch-table--lg th,
+.ch-table--lg td {
+  padding: var(--ch-space-4) var(--ch-space-5);
+}
+
+.ch-table--lg {
+  font-size: var(--ch-text-base);
+}
+
+.ch-table--plain .ch-table-wrap,
+.ch-table-wrap--plain {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ch-table--sticky-head th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.ch-table--fixed {
+  table-layout: fixed;
+}

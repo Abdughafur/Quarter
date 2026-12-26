@@ -1,0 +1,33 @@
+/* Choryak Design System — Dropdown positions and widths */
+
+.ch-dropdown--end .ch-dropdown__menu {
+  left: auto;
+  right: 0;
+}
+
+.ch-dropdown--up .ch-dropdown__menu {
+  top: auto;
+  bottom: calc(100% + var(--ch-space-1-5));
+}
+
+.ch-dropdown--full {
+  display: block;
+  width: 100%;
+}
+
+.ch-dropdown--full .ch-dropdown__trigger {
+  width: 100%;
+}
+
+.ch-dropdown--full .ch-dropdown__menu {
+  width: 100%;
+  max-width: none;
+}
+
+.ch-dropdown--sm .ch-dropdown__menu {
+  min-width: 10rem;
+}
+
+.ch-dropdown--lg .ch-dropdown__menu {
+  min-width: 16rem;
+}

@@ -1,0 +1,91 @@
+/* Choryak Design System — Date picker
+   Requires calendar component styles. */
+
+.ch-date-picker {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-1-5);
+  min-width: 0;
+}
+
+.ch-date-picker__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.ch-date-picker__control .ch-input {
+  padding-right: 2.875rem;
+}
+
+.ch-date-picker__toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.375rem;
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ch-color-text-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background-color var(--ch-transition-fast),
+    color var(--ch-transition-fast);
+}
+
+.ch-date-picker__toggle:hover {
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text);
+}
+
+.ch-date-picker__toggle:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-date-picker__toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.ch-date-picker__panel {
+  position: absolute;
+  top: calc(100% + var(--ch-space-2));
+  left: 0;
+  z-index: 300;
+  display: none;
+  width: min(22rem, calc(100vw - 2rem));
+  max-width: 100%;
+  padding: var(--ch-space-2);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-card);
+  background: var(--ch-color-surface-elevated);
+  box-shadow: var(--ch-shadow-lg);
+}
+
+.ch-date-picker:focus-within .ch-date-picker__panel,
+.ch-date-picker.is-open .ch-date-picker__panel,
+.ch-date-picker__panel.is-open {
+  display: block;
+}
+
+.ch-date-picker__panel .ch-calendar {
+  max-width: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ch-date-picker__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ch-space-2);
+  padding: var(--ch-space-2) var(--ch-space-1) var(--ch-space-1);
+}

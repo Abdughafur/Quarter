@@ -1,4 +1,5 @@
-import { qs, setChecked, setText } from "../../../utils/helpers.js";
+import { qs, setChecked } from "../../../utils/helpers.js";
+import { normalizeRetentionDays } from "../../../tasks/task-state.js";
 
 export const settingsFeature = {
   setTheme(theme) {
@@ -42,15 +43,6 @@ export const settingsFeature = {
       const toggle = qs("diagramToggle");
       this.settings.diagram = toggle ? toggle.checked : !this.settings.diagram;
     }
-    this.applySettings();
-    this.save();
-  },
-
-  setUiKit(value) {
-    const level = String(value || "");
-    if (!["low", "medium", "perfect"].includes(level)) return;
-
-    this.settings.uiKit = level;
     this.applySettings();
     this.save();
   },
@@ -110,7 +102,6 @@ export const settingsFeature = {
     if (root) {
       root.dataset.theme = theme;
       root.dataset.diagram = diagram;
-      root.dataset.uiKit = this.settings.uiKit || "medium";
       root.dataset.minaiCalculator = this.settings.minaiCalculator
         ? "on"
         : "off";
@@ -124,20 +115,15 @@ export const settingsFeature = {
     setChecked("diagramToggle", this.settings.diagram);
     setChecked("minaiCalculatorToggle", this.settings.minaiCalculator);
     setChecked("minaiPercentToggle", this.settings.minaiPercent);
-    const uiKitLevel = ["low", "medium", "perfect"].includes(
-      this.settings.uiKit,
-    )
-      ? this.settings.uiKit
-      : "medium";
-    const uiKitLabels = {
-      low: "Сабук",
-      medium: "Миёна",
-      perfect: "Олӣ",
-    };
-    document.querySelectorAll('input[name="uiKitLevel"]').forEach((input) => {
-      input.checked = input.value === uiKitLevel;
-    });
-    setText("uiKitValue", uiKitLabels[uiKitLevel]);
+    setChecked("taskAutoDeleteToggle", this.settings.taskAutoDelete === true);
+    const taskRetentionSelect = qs("taskRetentionSelect");
+    if (taskRetentionSelect) {
+      const retentionDays = normalizeRetentionDays(
+        this.settings.taskRetentionDays,
+      );
+      taskRetentionSelect.value = String(retentionDays);
+      taskRetentionSelect.disabled = this.settings.taskAutoDelete !== true;
+    }
     document.querySelectorAll(".theme-option").forEach((button) => {
       const selected = button.dataset.themeValue === themeSetting;
       button.classList.toggle("is-active", selected);
@@ -164,6 +150,4 @@ export const settingsFeature = {
         theme === "dark" ? "black-translucent" : "default",
       );
   },
-
-
 };

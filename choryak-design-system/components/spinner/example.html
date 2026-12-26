@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Spinner</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Spinner</h1>
+        <p class="ch-text-muted">Small rotating indicator for short loading states and busy buttons.</p>
+      </header>
+      <div class="ch-cluster ch-cluster--lg">
+  <span class="ch-spinner ch-spinner--sm" role="status" aria-label="Loading"></span>
+  <span class="ch-spinner" role="status" aria-label="Loading"></span>
+  <span class="ch-spinner ch-spinner--lg ch-spinner--success" role="status" aria-label="Saving"></span>
+  <span class="ch-spinner ch-spinner--lg ch-spinner--danger" role="status" aria-label="Error"></span>
+</div>
+<p class="ch-cluster">
+  <span class="ch-spinner ch-spinner--sm" aria-hidden="true"></span>
+  <span class="ch-spinner-label">Loading classes...</span>
+</p>
+<p class="ch-cluster">
+  <button class="ch-button ch-button--secondary" type="button" aria-busy="true">Saving</button>
+</p>
+    </main>
+    
+  </body>
+</html>

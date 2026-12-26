@@ -1,67 +1,130 @@
+/* Чоряк — components/switches.css
+   Toggle switch styling for checkboxes.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Components: switches  ===== */
 /* ==========================================
-   Base Switch Styles (Clean & Modern)
+   Base Switch Styles (Clean, Modern, Drag-ready)
    ========================================== */
 input[type="checkbox"] {
+  --switch-thumb-x: 0px;
   appearance: none;
   -webkit-appearance: none;
-  width: 58px;
-  height: 34px;
-  flex: 0 0 58px;
-  border-radius: 999px;
-  background: rgba(148, 163, 184, 0.35);
-  border: 1px solid var(--border);
   position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  width: 52px;
+  height: 30px;
+  flex: 0 0 52px;
+  margin: 0;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(148, 163, 184, 0.3);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
   cursor: pointer;
   outline: none;
-  transition: background 0.25s ease;
   touch-action: pan-y;
   user-select: none;
-  --switch-thumb-x: 2px;
+  -webkit-user-select: none;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+[data-theme="dark"] input[type="checkbox"] {
+  border-color: rgba(148, 199, 233, 0.18);
+  background: rgba(148, 199, 233, 0.16);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 input[type="checkbox"]::before {
   content: "";
   position: absolute;
-  width: 28px;
-  height: 28px;
   top: 2px;
   left: 2px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: linear-gradient(145deg, #fff, #eef2ff);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.2s ease;
-  transform: translateX(var(--switch-thumb-x));
+  background: #ffffff;
+  box-shadow:
+    0 2px 6px rgba(2, 12, 27, 0.22),
+    0 1px 1px rgba(2, 12, 27, 0.08);
+  transform: translate3d(var(--switch-thumb-x), 0, 0);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.16s ease,
+    box-shadow 0.18s ease;
 }
 
 input[type="checkbox"]:checked {
-  --switch-thumb-x: 26px;
-  background: #0284c7;
+  --switch-thumb-x: 22px;
 }
 
-input[type="checkbox"]:active::before {
-  width: 33px; /* Elastic squeeze effect on click */
+input[type="checkbox"]:checked:not(.is-drag-off),
+input[type="checkbox"].is-drag-on {
+  border-color: transparent;
+  background: linear-gradient(150deg, #0296dd, #0284c7 55%, #0369a1);
+  box-shadow:
+    0 6px 14px -8px rgba(2, 132, 199, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+input[type="checkbox"]:not(:checked):not(.is-dragging):active::before {
+  width: 28px;
+}
+
+input[type="checkbox"]:checked:not(.is-dragging):active::before {
+  width: 28px;
+  transform: translate3d(18px, 0, 0);
+}
+
+input[type="checkbox"].is-dragging::before {
+  transition: none;
+  box-shadow:
+    0 4px 10px rgba(2, 12, 27, 0.28),
+    0 1px 2px rgba(2, 12, 27, 0.1);
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 3px solid rgba(2, 132, 199, 0.28);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"]:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  input[type="checkbox"]:not(:checked):not(:disabled):not(.is-drag-on):hover {
+    border-color: rgba(2, 132, 199, 0.32);
+    background: rgba(148, 163, 184, 0.38);
+  }
+  [data-theme="dark"] input[type="checkbox"]:not(:checked):not(:disabled):not(.is-drag-on):hover {
+    border-color: rgba(56, 189, 248, 0.34);
+    background: rgba(148, 199, 233, 0.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  input[type="checkbox"],
+  input[type="checkbox"]::before {
+    transition: none;
+  }
 }
 
 /* ==========================================
    Variant 1: Minimalist Dark
    ========================================== */
-input[type="checkbox"].switch-minimal {
-  background: rgba(15, 23, 42, 0.4);
-}
 
-input[type="checkbox"].switch-minimal:checked {
-  background: var(--primary);
-}
+
+
 
 /* ==========================================
    Variant 2: Accent Style
    ========================================== */
-input[type="checkbox"].switch-accent {
-  background: rgba(51, 65, 85, 0.3);
-}
 
-input[type="checkbox"].switch-accent:checked {
-  --switch-thumb-x: 26px;
-  background: #0284c7;
-}
-/* Created by Abdughafur - Believe GOD */
+/* ===== Components: modals  ===== */

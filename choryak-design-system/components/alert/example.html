@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Alert</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Alert</h1>
+        <p class="ch-text-muted">Inline message block for information, success, warning and error states with optional icon, title and action.</p>
+      </header>
+      <div class="ch-stack">
+  <div class="ch-alert ch-alert--info" role="status">
+    <span class="ch-alert__icon" aria-hidden="true">i</span>
+    <div class="ch-alert__content">
+      <span class="ch-alert__title">Offline mode</span>
+      <span class="ch-alert__message">The app works without internet. Data stays on this device.</span>
+    </div>
+  </div>
+  <div class="ch-alert ch-alert--success" role="status">
+    <span class="ch-alert__icon" aria-hidden="true">✓</span>
+    <div class="ch-alert__content">
+      <span class="ch-alert__title">Backup restored</span>
+      <span class="ch-alert__message">12 classes and 48 notes were added.</span>
+    </div>
+  </div>
+  <div class="ch-alert ch-alert--warning" role="status">
+    <span class="ch-alert__icon" aria-hidden="true">!</span>
+    <div class="ch-alert__content">
+      <span class="ch-alert__title">Low storage</span>
+      <span class="ch-alert__message">Export a backup before you clear browser data.</span>
+    </div>
+  </div>
+  <div class="ch-alert ch-alert--danger" role="alert">
+    <span class="ch-alert__icon" aria-hidden="true">×</span>
+    <div class="ch-alert__content">
+      <span class="ch-alert__title">Invalid file</span>
+      <span class="ch-alert__message">The selected file is not a Choryak backup.</span>
+    </div>
+    <button class="ch-alert__close" type="button" aria-label="Dismiss alert">×</button>
+  </div>
+</div>
+    </main>
+    
+  </body>
+</html>

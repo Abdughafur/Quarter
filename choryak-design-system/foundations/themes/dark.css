@@ -1,0 +1,64 @@
+/* Choryak Design System — dark theme
+   Applies to data-ch-theme="dark" and legacy data-theme="dark". */
+
+[data-theme="dark"],
+[data-ch-theme="dark"] {
+  color-scheme: dark;
+
+  --ch-color-bg: #02060f;
+  --ch-color-bg-2: #06111d;
+  --ch-color-bg-radial-1: transparent;
+  --ch-color-bg-radial-2: transparent;
+  --ch-color-bg-radial-3: transparent;
+
+  --ch-color-surface: #07131f;
+  --ch-color-surface-2: #0d1f2f;
+  --ch-color-surface-elevated: #0b1b2b;
+  --ch-color-surface-inset: rgba(255, 255, 255, 0.035);
+  --ch-color-surface-hover: #102536;
+
+  --ch-color-border: rgba(255, 255, 255, 0.08);
+  --ch-color-border-strong: rgba(255, 255, 255, 0.18);
+  --ch-color-border-subtle: rgba(255, 255, 255, 0.05);
+
+  --ch-color-text: #e8f7ff;
+  --ch-color-text-muted: #8fa9bf;
+  --ch-color-text-subtle: #6f8aa1;
+  --ch-color-text-inverse: #07131f;
+
+  --ch-color-primary: #0284c7;
+  --ch-color-primary-strong: #0369a1;
+  --ch-color-primary-soft: rgba(6, 182, 212, 0.12);
+  --ch-color-primary-border: rgba(6, 182, 212, 0.22);
+  --ch-color-primary-contrast: #ffffff;
+  --ch-color-accent: #06b6d4;
+  --ch-color-accent-soft: rgba(6, 182, 212, 0.16);
+
+  --ch-color-soft: rgba(255, 255, 255, 0.06);
+  --ch-color-selection: rgba(34, 211, 238, 0.25);
+  --ch-color-overlay: rgba(0, 0, 0, 0.48);
+  --ch-color-focus-ring: rgba(34, 211, 238, 0.5);
+  --ch-color-input-bg: rgba(10, 16, 24, 0.94);
+  --ch-color-input-border: rgba(255, 255, 255, 0.08);
+  --ch-color-skeleton-shine: rgba(255, 255, 255, 0.08);
+
+  --ch-color-primary-emphasis: #7dd3fc;
+  --ch-color-success: #10b981;
+  --ch-color-success-soft: rgba(16, 185, 129, 0.16);
+  --ch-color-success-emphasis: #34d399;
+  --ch-color-warning: #f59e0b;
+  --ch-color-warning-soft: rgba(245, 158, 11, 0.16);
+  --ch-color-warning-emphasis: #fbbf24;
+  --ch-color-danger: #ef4444;
+  --ch-color-danger-soft: rgba(239, 68, 68, 0.18);
+  --ch-color-danger-emphasis: #f87171;
+  --ch-color-info: #0ea5e9;
+  --ch-color-info-soft: rgba(14, 165, 233, 0.16);
+  --ch-color-info-emphasis: #38bdf8;
+
+  --ch-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --ch-shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.24);
+  --ch-shadow-md: 0 10px 24px rgba(0, 0, 0, 0.22);
+  --ch-shadow-lg: 0 10px 24px rgba(0, 0, 0, 0.22);
+  --ch-shadow-xl: 0 18px 46px rgba(0, 0, 0, 0.34);
+}

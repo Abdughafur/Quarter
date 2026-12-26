@@ -1,0 +1,106 @@
+/*! Choryak Design System v1.0.0 — component: progress
+ * MIT License · https://github.com/Abdughafur/Quarter
+ * Generated file. Edit the source files and run "npm run build". */
+
+/* ---- Component: progress ---- */
+
+/* Choryak Design System — Progress */
+
+.ch-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-1-5);
+  width: 100%;
+  min-width: 0;
+}
+
+.ch-progress__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ch-space-2);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-bold);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-progress__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ch-progress__value {
+  flex: none;
+  color: var(--ch-color-text);
+  font-weight: var(--ch-weight-heavy);
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-progress__bar {
+  position: relative;
+  width: 100%;
+  height: var(--ch-progress-height, 0.5rem);
+  overflow: hidden;
+  border-radius: var(--ch-radius-full);
+  background: var(--ch-color-soft);
+}
+
+.ch-progress__fill {
+  display: block;
+  width: var(--ch-progress-value, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ch-progress-color, var(--ch-color-primary));
+  transition: width var(--ch-duration-moderate) var(--ch-ease-standard);
+}
+
+.ch-progress--indeterminate .ch-progress__fill {
+  width: 35%;
+  animation: ch-progress-slide 1.2s var(--ch-ease-standard) infinite;
+}
+
+@keyframes ch-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* Choryak Design System — Progress sizes and colors */
+
+.ch-progress--sm {
+  --ch-progress-height: 0.25rem;
+}
+
+.ch-progress--lg {
+  --ch-progress-height: 0.75rem;
+}
+
+.ch-progress--xl {
+  --ch-progress-height: 1rem;
+}
+
+.ch-progress--success {
+  --ch-progress-color: var(--ch-color-success);
+}
+
+.ch-progress--warning {
+  --ch-progress-color: var(--ch-color-warning);
+}
+
+.ch-progress--danger {
+  --ch-progress-color: var(--ch-color-danger);
+}
+
+.ch-progress--info {
+  --ch-progress-color: var(--ch-color-info);
+}
+
+.ch-progress--secondary {
+  --ch-progress-color: var(--ch-color-accent);
+}

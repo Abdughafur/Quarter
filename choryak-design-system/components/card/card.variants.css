@@ -1,0 +1,72 @@
+/* Choryak Design System — Card variants and sizes */
+
+.ch-card--interactive {
+  transition:
+    transform var(--ch-duration-base) var(--ch-ease-standard),
+    box-shadow var(--ch-duration-base) var(--ch-ease-standard),
+    border-color var(--ch-duration-base) var(--ch-ease-standard);
+}
+
+.ch-card--interactive:hover {
+  border-color: var(--ch-color-border-strong);
+  box-shadow: var(--ch-shadow-xl);
+  transform: translateY(-2px);
+}
+
+.ch-card--interactive:focus-within {
+  border-color: var(--ch-color-primary-border);
+}
+
+.ch-card--flat {
+  --ch-card-shadow: none;
+}
+
+.ch-card--outline {
+  --ch-card-bg: transparent;
+  --ch-card-shadow: none;
+}
+
+.ch-card--brand {
+  --ch-card-border: var(--ch-color-primary-border);
+  --ch-card-bg: linear-gradient(
+    145deg,
+    var(--ch-color-primary),
+    var(--ch-color-primary-strong)
+  );
+  --ch-card-shadow: var(--ch-shadow-brand);
+  color: var(--ch-color-primary-contrast);
+}
+
+.ch-card--brand .ch-card__title,
+.ch-card--brand .ch-card__description {
+  color: var(--ch-color-primary-contrast);
+}
+
+.ch-card--brand .ch-card__description {
+  opacity: 0.82;
+}
+
+.ch-card--brand .ch-card__footer {
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+
+.ch-card--sm {
+  --ch-card-padding: var(--ch-space-3);
+  --ch-card-radius: var(--ch-radius-lg);
+}
+
+.ch-card--sm .ch-card__title {
+  font-size: var(--ch-text-md);
+}
+
+.ch-card--lg {
+  --ch-card-padding: var(--ch-space-6);
+}
+
+.ch-card--lg .ch-card__title {
+  font-size: var(--ch-text-2xl);
+}
+
+.ch-card--stretch {
+  height: 100%;
+}

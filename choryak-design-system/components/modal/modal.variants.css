@@ -1,0 +1,35 @@
+/* Choryak Design System — Modal sizes and layouts */
+
+.ch-modal--sm .ch-modal__dialog {
+  max-width: 22rem;
+}
+
+.ch-modal--lg .ch-modal__dialog {
+  max-width: 44rem;
+}
+
+.ch-modal--xl .ch-modal__dialog {
+  max-width: 56rem;
+}
+
+.ch-modal--center {
+  align-items: center;
+}
+
+.ch-modal--sheet .ch-modal__dialog {
+  border-radius: var(--ch-radius-modal) var(--ch-radius-modal) 0 0;
+}
+
+@media (max-width: 640px) {
+  .ch-modal--center .ch-modal__dialog {
+    border-radius: var(--ch-radius-modal);
+  }
+}
+
+.ch-modal__dialog--scroll-body {
+  max-height: min(44rem, calc(100dvh - 2rem));
+}
+
+.ch-modal--flush .ch-modal__body {
+  padding-top: 0;
+}

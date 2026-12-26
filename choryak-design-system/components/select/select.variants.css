@@ -1,0 +1,15 @@
+/* Choryak Design System — Select sizes */
+
+.ch-select--sm {
+  min-height: 2.25rem;
+  padding-left: var(--ch-space-2-5);
+  border-radius: var(--ch-radius-sm);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-select--lg {
+  min-height: 3.25rem;
+  padding-left: var(--ch-space-5);
+  border-radius: var(--ch-radius-lg);
+  font-size: var(--ch-text-md);
+}

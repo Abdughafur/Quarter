@@ -1,4 +1,9 @@
-/* settings.css */
+/* Чоряк — pages/settings.css
+   More tab: option list, subviews, settings and about pages.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Page: settings and subviews  ===== */
 .settings-title {
   margin: 0 0 12px;
   font-size: 1.18rem;
@@ -210,109 +215,32 @@ body.more-subview-open::after {
   color: var(--text);
 }
 
-.ui-kit-control {
-  display: grid;
-  gap: 10px;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
 
-.ui-kit-control legend {
-  display: block;
-  width: 100%;
-  margin: 0 0 4px;
-  padding: 0;
-  color: var(--text);
-  font-size: 0.96rem;
-  font-weight: 900;
-}
 
-.ui-kit-description {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.45;
-}
 
-.ui-kit-options {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  min-width: 0;
-}
 
-.ui-kit-option {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-width: 0;
-  min-height: 46px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--card2);
-  color: var(--text);
-  font-size: 0.78rem;
-  font-weight: 850;
-  text-align: center;
-  cursor: pointer;
-}
 
-.ui-kit-option input {
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  accent-color: var(--primary);
-}
 
-.ui-kit-option:focus-within {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
 
-.ui-kit-value {
-  display: block;
-  min-height: 1.2em;
-  color: var(--primary);
-  font-size: 0.8rem;
-  font-weight: 950;
-}
 
-@media (max-width: 380px) {
-  .ui-kit-options {
-    grid-template-columns: minmax(0, 1fr);
-  }
 
-  .ui-kit-option {
-    justify-content: flex-start;
-    padding-inline: 12px;
-  }
-}
+
+
+
+
+
+
+
+
 
 [data-minai-calculator="off"] #tab-home .minai-status-card,
 [data-minai-percent="off"] #tab-prosent .percent-minai-card {
   display: none !important;
 }
 
-[data-ui-kit="low"] *,
-[data-ui-kit="low"] *::before,
-[data-ui-kit="low"] *::after {
-  animation: none !important;
-  transition: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: none !important;
-  filter: none !important;
-  scroll-behavior: auto !important;
-}
 
-[data-ui-kit="low"] :active:not(nav):not(.pupil-clear-btn) {
-  transform: none !important;
-}
+
+
 
 #more-shortcuts-view > .card {
   padding: 18px;
@@ -1040,14 +968,9 @@ body.more-subview-open::after {
   display: block;
 }
 
-.avatar-upload-btn {
-  padding: 10px 14px;
-  min-height: auto;
-}
 
-.avatar-upload-btn input[type="file"] {
-  display: none;
-}
+
+
 
 .back-nav {
   display: flex;
@@ -1383,49 +1306,15 @@ body.more-subview-open::after {
   }
 }
 
-[data-ui-kit="low"] #more-home-view .more-profile-summary,
-[data-ui-kit="medium"] #more-home-view .more-profile-summary,
-[data-ui-kit="low"] #more-home-view .more-options-container,
-[data-ui-kit="medium"] #more-home-view .more-options-container,
-[data-ui-kit="low"] #more-home-view .option-list,
-[data-ui-kit="medium"] #more-home-view .option-list,
-[data-ui-kit="low"] #more-home-view .more-actions-row,
-[data-ui-kit="medium"] #more-home-view .more-actions-row {
-  background: transparent;
-}
 
-[data-ui-kit="low"] #more-home-view .more-profile-summary,
-[data-ui-kit="medium"] #more-home-view .more-profile-summary,
-[data-ui-kit="low"] #more-home-view .option-item,
-[data-ui-kit="medium"] #more-home-view .option-item,
-[data-ui-kit="low"] #more-home-view .circle-action,
-[data-ui-kit="medium"] #more-home-view .circle-action {
-  background: transparent !important;
-  box-shadow: none !important;
-}
 
-[data-ui-kit="low"] #more-home-view .more-options-container,
-[data-ui-kit="medium"] #more-home-view .more-options-container,
-[data-ui-kit="low"] #more-home-view .more-profile-summary,
-[data-ui-kit="medium"] #more-home-view .more-profile-summary,
-[data-ui-kit="low"] #more-home-view .option-item,
-[data-ui-kit="medium"] #more-home-view .option-item,
-[data-ui-kit="low"] #more-home-view .circle-action,
-[data-ui-kit="medium"] #more-home-view .circle-action {
-  border-color: var(--border);
-}
 
-[data-ui-kit="low"] #more-home-view .more-profile-avatar,
-[data-ui-kit="medium"] #more-home-view .more-profile-avatar,
-[data-ui-kit="low"] #more-home-view .option-icon,
-[data-ui-kit="medium"] #more-home-view .option-icon {
-  background: var(--primary);
-}
 
-[data-ui-kit="medium"] #more-home-view .option-item,
-[data-ui-kit="medium"] #more-home-view .circle-action {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08)) !important;
-}
+
+
+
+
+
 
 [data-theme="dark"] #more-home-view > .card {
   border: 0;
@@ -1560,32 +1449,10 @@ body.more-subview-open::after {
   margin-bottom: 24px;
   padding: 0 10px;
 }
-.dev-stats-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin-bottom: 24px;
-}
-.dev-stat-box {
-  background: linear-gradient(180deg, var(--card), var(--card2));
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 10px 6px;
-  text-align: center;
-}
-.dev-stat-box strong {
-  display: block;
-  font-size: 0.84rem;
-  color: var(--text);
-  font-weight: 950;
-  margin-bottom: 2px;
-}
-.dev-stat-box span {
-  display: block;
-  font-size: 0.68rem;
-  color: var(--muted);
-  font-weight: 800;
-}
+
+
+
+
 .contact-section {
   margin-top: 20px;
 }
@@ -1622,4 +1489,5 @@ body.more-subview-open::after {
   margin: 0 !important;
   flex: 0 0 auto;
 }
-/* Created by Abdughafur - Believe GOD */
+
+/* ===== Utilities: helpers and responsive nav  ===== */

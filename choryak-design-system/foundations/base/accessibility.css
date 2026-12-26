@@ -1,0 +1,60 @@
+/* Choryak Design System — accessibility helpers */
+
+.ch-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ch-skip-link {
+  position: fixed;
+  top: var(--ch-space-3);
+  left: var(--ch-space-3);
+  z-index: 10000;
+  padding: var(--ch-space-2) var(--ch-space-4);
+  border-radius: var(--ch-radius-full);
+  color: var(--ch-color-primary-contrast);
+  background: var(--ch-color-primary);
+  font-weight: var(--ch-weight-heavy);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--ch-transition-fast);
+}
+
+.ch-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--ch-color-primary-contrast);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="ch-"],
+  [class*=" ch-"],
+  [class^="ch-"]::before,
+  [class^="ch-"]::after,
+  [class*=" ch-"]::before,
+  [class*=" ch-"]::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .ch-button,
+  .ch-input,
+  .ch-select,
+  .ch-textarea,
+  .ch-badge,
+  .ch-card {
+    border: 1px solid CanvasText;
+  }
+}

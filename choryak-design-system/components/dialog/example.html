@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Dialog</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Dialog</h1>
+        <p class="ch-text-muted">Native `<dialog>` element with a styled backdrop. Use `showModal()` for built-in focus trapping and Escape handling.</p>
+      </header>
+      <dialog class="ch-dialog" open aria-labelledby="ch-dialog-demo-title">
+  <div class="ch-dialog__header">
+    <div>
+      <h2 class="ch-dialog__title" id="ch-dialog-demo-title">Restore backup</h2>
+      <p class="ch-dialog__description">Choose how to apply the saved data.</p>
+    </div>
+    <form method="dialog">
+      <button class="ch-dialog__close" aria-label="Close dialog">×</button>
+    </form>
+  </div>
+  <div class="ch-dialog__body">
+    <p>Merge keeps current records and adds missing ones. Replace removes current records first.</p>
+  </div>
+  <form method="dialog" class="ch-dialog__footer">
+    <button class="ch-button ch-button--secondary" value="cancel">Cancel</button>
+    <button class="ch-button ch-button--secondary" value="merge">Merge</button>
+    <button class="ch-button ch-button--danger" value="replace">Replace</button>
+  </form>
+</dialog>
+    </main>
+    
+  </body>
+</html>

@@ -1,0 +1,575 @@
+/* Чоряк — components/design-refresh.css
+   v4.7 design refresh: flat surfaces, hairlines and light shadows.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* =====================================================================
+   Design refresh (v4.7) — calmer, premium look with a light paint cost.
+   Flat surfaces, hairline borders, small shadows. No extra blur layers,
+   so old phones and laptops stay fast.
+   ===================================================================== */
+
+/* Softer page background: one light glow, no grid overlay. */
+[data-theme="light"] body {
+  background:
+    radial-gradient(
+      120% 60% at 50% -10%,
+      rgba(14, 165, 233, 0.1),
+      transparent 62%
+    ),
+    linear-gradient(180deg, #f6fafe 0%, #ecf3fa 58%, #e5eef8 100%);
+}
+
+body::before,
+body.more-subview-open::before,
+body.more-subview-open::after {
+  display: none;
+}
+
+/* Surfaces: flat white panels with a hairline border and a small shadow. */
+.card,
+.hero {
+  background: #ffffff;
+  border: 1px solid rgba(11, 27, 43, 0.08);
+  border-radius: 22px;
+  box-shadow:
+    0 1px 2px rgba(11, 27, 43, 0.05),
+    0 12px 26px -20px rgba(2, 62, 115, 0.3);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.card::before,
+.hero::before {
+  display: none;
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .hero {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+/* Small surfaces inside cards: no inner glow, no lift. */
+[data-theme="light"] .stat-row,
+[data-theme="light"] .stat-icon,
+[data-theme="light"] .mini-stat,
+[data-theme="light"] .shortcut-card {
+  background: #f6f9fd;
+  border: 1px solid rgba(11, 27, 43, 0.06);
+  box-shadow: none;
+}
+
+[data-theme="light"] .stat-icon.book,
+[data-theme="light"] .stat-icon.pencil,
+[data-theme="light"] .stat-icon.target {
+  border: 0;
+}
+
+/* Desktop panel: flat column, straight hairline, quiet icons. */
+@media (min-width: 1025px) {
+  body[data-theme="light"] .nav-dock,
+  body[data-theme="light"].more-subview-open .nav-dock,
+  body[data-theme="light"].notes-detail-screen .nav-dock {
+    background: #ffffff !important;
+    border-right: 1px solid rgba(11, 27, 43, 0.07) !important;
+    box-shadow: 1px 0 0 rgba(255, 255, 255, 0.6) !important;
+  }
+
+  body[data-theme="dark"] .nav-dock,
+  body[data-theme="dark"].more-subview-open .nav-dock,
+  body[data-theme="dark"].notes-detail-screen .nav-dock {
+    background: #071726 !important;
+    border-right: 1px solid var(--line) !important;
+  }
+
+  /* Let the nav fill the panel height so the last buttons sit at the bottom. */
+  .nav-dock > nav {
+    flex: 1 1 auto !important;
+    padding-bottom: 4px !important;
+  }
+
+  /* Notifications move below the icons, just above the More button. */
+  .nav-dock > nav .nav-btn[data-tab="tab-notifications"] {
+    order: 10;
+    margin-top: auto !important;
+  }
+
+  .nav-dock > nav .nav-btn[data-tab="tab-notifications"]::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 10px;
+    right: 10px;
+    height: 1px;
+    background: var(--line-soft, rgba(11, 27, 43, 0.08));
+    pointer-events: none;
+  }
+
+  /* More button keeps its place under notifications. */
+  body .nav-dock > .mobile-more-trigger,
+  body .nav-dock > .mobile-more-trigger[aria-expanded="true"] {
+    margin-top: 4px !important;
+  }
+
+  .nav-dock > nav .nav-active-indicator {
+    background: var(--brand) !important;
+    box-shadow:
+      0 8px 18px -10px rgba(2, 132, 199, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  }
+
+  body .nav-dock > .mobile-more-trigger.active,
+  body.mobile-more-menu-open .nav-dock > .mobile-more-trigger {
+    background: var(--brand) !important;
+    box-shadow:
+      0 8px 18px -10px rgba(2, 132, 199, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  }
+}
+
+/* Calculator tab: every surface follows one card style. */
+#tab-home .card,
+#tab-home .hero,
+#tab-home .minai-status-card,
+#tab-home .calculator-input-column > .card.compact-card,
+#tab-home .calculator-input-column > .card.compact-card:has(.keypad) {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid rgba(11, 27, 43, 0.08) !important;
+  border-radius: 22px !important;
+  box-shadow:
+    0 1px 2px rgba(11, 27, 43, 0.05),
+    0 12px 26px -20px rgba(2, 62, 115, 0.3) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-theme="dark"] #tab-home .card,
+[data-theme="dark"] #tab-home .hero,
+[data-theme="dark"] #tab-home .minai-status-card,
+[data-theme="dark"] #tab-home .calculator-input-column > .card.compact-card,
+[data-theme="dark"]
+  #tab-home
+  .calculator-input-column
+  > .card.compact-card:has(.keypad) {
+  background: var(--surface) !important;
+  background-image: none !important;
+  border-color: var(--line) !important;
+  box-shadow: none !important;
+}
+
+/* More tab subviews: the back button sits in the page, above the content. */
+#tab-more .mobile-subview-header {
+  width: auto;
+  grid-template-columns: auto;
+  justify-content: start;
+  margin: 0 0 14px;
+}
+
+#tab-more .mobile-subview-header .btn-back,
+#tab-more .mobile-subview-header .btn-back.is-dragging {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--brand-border);
+  border-radius: 14px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 0;
+  box-shadow: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+#tab-more .mobile-subview-header .btn-back svg {
+  width: 22px;
+  height: 22px;
+}
+
+#tab-more .mobile-subview-header .btn-back:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #tab-more .mobile-subview-header .btn-back:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+  }
+}
+
+@media (min-width: 761px) {
+  #tab-more .mobile-subview-header {
+    position: static;
+    margin: 0 0 16px;
+    z-index: auto;
+  }
+
+  #tab-more .more-subview.active:not(#more-home-view) {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  #tab-more .mobile-subview-header {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    left: 14px;
+    z-index: 801;
+    margin: 0;
+  }
+}
+
+/* Chart button is not available before the first grade. */
+#tab-home .minai-status-card .chart-modal-toggle:disabled,
+#tab-home .minai-status-card .chart-modal-toggle:disabled:hover {
+  border-color: var(--line);
+  background: var(--soft);
+  color: var(--muted);
+  box-shadow: none;
+  opacity: 1;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Tablet dock: rounded corners instead of circles. */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .nav-dock > nav {
+    border-radius: 24px !important;
+  }
+
+  .nav-dock > nav .nav-btn {
+    border-radius: 16px !important;
+  }
+
+  .nav-dock > nav .nav-active-indicator {
+    border-radius: 16px !important;
+  }
+
+  .nav-dock > nav .nav-btn.active {
+    border-radius: 16px !important;
+  }
+
+  .nav-dock > .mobile-more-trigger,
+  .nav-dock > .mobile-more-trigger.active,
+  .mobile-more-menu-open .nav-dock > .mobile-more-trigger {
+    border-radius: 18px !important;
+  }
+}
+
+/* Tablet dock: notifications sit outside the nav, on the left of More. */
+.tablet-notify-trigger {
+  display: none;
+}
+
+/* Tablet: the icons, the bell and More share one navbar. */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .nav-dock {
+    gap: 8px !important;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: 0 12px 32px -22px rgba(2, 43, 77, 0.45);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .nav-dock > nav {
+    height: auto !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .nav-dock > .tablet-notify-trigger,
+  .nav-dock > .mobile-more-trigger {
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
+  .nav-dock > .tablet-notify-trigger.active,
+  .nav-dock > .tablet-notify-trigger[aria-current="page"],
+  body.mobile-more-menu-open .nav-dock > .mobile-more-trigger,
+  .nav-dock > .mobile-more-trigger.active {
+    background: var(--brand) !important;
+    color: #ffffff !important;
+    box-shadow:
+      0 8px 18px -10px rgba(2, 132, 199, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1024px) {
+  .nav-dock > nav .nav-btn[data-tab="tab-notifications"] {
+    display: none !important;
+  }
+
+  .nav-dock > .tablet-notify-trigger {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 53px;
+    min-width: 53px;
+    height: 53px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--card);
+    color: var(--muted);
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.12);
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .nav-dock > .tablet-notify-trigger svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .nav-dock > .tablet-notify-trigger:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  body[data-active-tab="tab-notifications"] .tablet-notify-trigger {
+    border-color: var(--brand) !important;
+    background: var(--brand) !important;
+    color: #ffffff !important;
+  }
+
+  body[data-active-tab="tab-notifications"] .nav-dock > nav .nav-active-indicator {
+    opacity: 0 !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body:not([data-active-tab="tab-notifications"])
+    .nav-dock
+    > .tablet-notify-trigger:hover {
+    background: var(--soft);
+    color: var(--primary);
+  }
+}
+
+/* Tablet: the result card stacks so its rows stay readable. */
+@media (min-width: 761px) and (max-width: 1024px) {
+  #tab-home .hero .hero-inner {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 12px;
+  }
+
+  #tab-home .hero .score-tile {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #tab-home .hero .large {
+    min-height: 120px;
+  }
+
+  #tab-home .hero .stat-row,
+  #tab-home .hero.result-details-open .stat-row {
+    min-width: 0;
+  }
+
+  #tab-home .hero .stat-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Tablet: two bars side by side. Bar 1 holds the icons.
+   Bar 2 sits to its right and holds the bell and More. */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .nav-dock,
+  body.more-subview-open .nav-dock,
+  body[data-active-tab] .nav-dock {
+    display: grid !important;
+    grid-template-columns: max-content auto auto;
+    align-items: center;
+    gap: 10px;
+    width: max-content !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Bar 1: the main navbar with the icons. */
+  .nav-dock > nav {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    width: max-content !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 64px;
+    gap: 8px !important;
+    padding: 8px !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 24px !important;
+    background: var(--surface) !important;
+    box-shadow: 0 12px 32px -22px rgba(2, 43, 77, 0.45) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Bar 2: same style as bar 1, right of it. */
+  .nav-dock::before {
+    content: "";
+    grid-column: 2 / 4;
+    grid-row: 1;
+    align-self: stretch;
+    justify-self: stretch;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: 0 12px 32px -22px rgba(2, 43, 77, 0.45);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .nav-dock > .tablet-notify-trigger,
+  .nav-dock > .mobile-more-trigger {
+    z-index: 1;
+    justify-self: center;
+    width: 48px !important;
+    min-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 16px !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
+  .nav-dock > .tablet-notify-trigger {
+    grid-column: 2;
+    grid-row: 1;
+    margin-left: 8px !important;
+  }
+
+  .nav-dock > .mobile-more-trigger {
+    grid-column: 3;
+    grid-row: 1;
+    margin-right: 8px !important;
+  }
+
+  .nav-dock > .tablet-notify-trigger.active,
+  .nav-dock > .tablet-notify-trigger[aria-current="page"],
+  body[data-active-tab="tab-notifications"] .nav-dock > .tablet-notify-trigger,
+  .nav-dock > .mobile-more-trigger.active,
+  body.mobile-more-menu-open .nav-dock > .mobile-more-trigger,
+  body[data-active-tab="tab-more"] .nav-dock > .mobile-more-trigger {
+    background: var(--brand) !important;
+    color: #ffffff !important;
+    box-shadow:
+      0 8px 18px -10px rgba(2, 132, 199, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  }
+
+  /* The item under the finger during a drag. */
+  .nav-dock > .tablet-notify-trigger.is-drag-target,
+  .nav-dock > .mobile-more-trigger.is-drag-target {
+    background: var(--brand-soft) !important;
+    color: var(--brand) !important;
+  }
+}
+
+/* Small name badge above the dock. It shows the tab name during a drag
+   and slides to the button under the finger. */
+.nav-drag-label {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  transform: translateX(calc(var(--nav-label-x, 0px) - 50%));
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -12px rgba(2, 132, 199, 0.85);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.nav-drag-label[hidden] {
+  display: none;
+}
+
+/* Desktop: the calendar takes one column; tasks and MinAI take the other. */
+@media (min-width: 1025px) {
+  body[data-active-tab="tab-calendar"] main.container {
+    max-width: 1240px;
+  }
+
+  #tab-calendar.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+    gap: 20px;
+  }
+
+  #tab-calendar .calendar-shell {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 100%;
+    margin: 0;
+  }
+
+  #tab-calendar .calendar-tasks-card {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    margin: 0;
+  }
+
+  #tab-calendar .calendar-lessons-card {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/* ===== Accessibility: reduced motion ===== */

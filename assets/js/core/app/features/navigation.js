@@ -9,6 +9,10 @@ export const navigationFeature = {
     return window.matchMedia("(max-width: 520px)").matches;
   },
 
+  isPanelLayout() {
+    return window.matchMedia("(min-width: 1025px)").matches;
+  },
+
   toggleMobileMoreMenu() {
     const menu = qs("mobileMoreMenu");
     const trigger = document.querySelector(".mobile-more-trigger");
@@ -85,6 +89,7 @@ export const navigationFeature = {
       tabId !== "tab-notes" &&
       tabId !== "tab-calendar" &&
       tabId !== "tab-lessons" &&
+      tabId !== "tab-tasks" &&
       tabId !== "tab-more"
     )
       return;
@@ -106,6 +111,13 @@ export const navigationFeature = {
       ".note-item",
       ".notes-header",
       ".notes-list",
+      ".notifications-header",
+      ".notif-card",
+      ".notif-empty",
+      ".tasks-header",
+      ".task-tabs",
+      ".task-card",
+      ".task-empty",
       ".mobile-subview-header",
       ".floating-add-note",
       ".floating-add-lesson",
@@ -153,8 +165,12 @@ export const navigationFeature = {
         : aRect.left - bRect.left;
     });
 
-    const maxDelay = items.length > 1 ? 350 : 0;
-    tab.style.setProperty("--tab-enter-duration", `${1000 - maxDelay}ms`);
+    const animationTotal = 520;
+    const maxDelay = items.length > 1 ? 120 : 0;
+    tab.style.setProperty(
+      "--tab-enter-duration",
+      `${animationTotal - maxDelay}ms`,
+    );
     items.forEach((item, index) => {
       const delay =
         items.length > 1
@@ -174,7 +190,7 @@ export const navigationFeature = {
         });
         tab.style.removeProperty("--tab-enter-duration");
         tabAnimationTimers.delete(tab);
-      }, 1000),
+      }, 560),
     );
   },
 
@@ -198,6 +214,8 @@ export const navigationFeature = {
       .forEach((navButton) => navButton.classList.remove("active"));
 
     qs(id)?.classList.add("active");
+    if (id === "tab-notifications") this.onNotificationsEnter?.();
+    if (id === "tab-tasks") this.onTasksEnter?.();
     this.animateTabContent(id);
     (button || document.querySelector(`[data-tab="${id}"]`))?.classList.add(
       "active",
@@ -230,6 +248,14 @@ export const navigationFeature = {
     const today = new Date();
     const dateKey = (date) =>
       `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
+    const tasksByDate = new Map();
+    (Array.isArray(this.tasks) ? this.tasks : []).forEach((task) => {
+      if (!task || task.status === "deleted" || !task.scheduledDate) return;
+      const list = tasksByDate.get(task.scheduledDate);
+      if (list) list.push(task);
+      else tasksByDate.set(task.scheduledDate, [task]);
+    });
 
     const monthName = CALENDAR_MONTHS[month];
     monthLabel.textContent = `${monthName[0].toUpperCase()}${monthName.slice(1)}`;
@@ -278,6 +304,22 @@ export const navigationFeature = {
       if (key === dateKey(today)) button.classList.add("is-today");
       if (key === dateKey(selected)) button.classList.add("is-selected");
       if ((firstWeekday + day - 1) % 7 >= 5) button.classList.add("is-weekend");
+      const dayTasks = tasksByDate.get(key) || [];
+      if (dayTasks.length) {
+        const activeCount = dayTasks.filter(
+          (task) => task.status === "active",
+        ).length;
+        button.classList.add("has-tasks");
+        if (activeCount > 0) button.classList.add("has-active-tasks");
+        button.setAttribute(
+          "aria-label",
+          `${this.formatCalendarDate(date)} — ${dayTasks.length} вазифа${activeCount > 0 ? `, ${activeCount} фаъол` : ""}`,
+        );
+        const dot = document.createElement("span");
+        dot.className = "calendar-day-task-dot";
+        dot.setAttribute("aria-hidden", "true");
+        button.append(dot);
+      }
       cell.append(button);
       fragment.append(cell);
     }
@@ -297,6 +339,7 @@ export const navigationFeature = {
     }
     this.renderCalendarPicker();
     this.renderCalendarLessons();
+    this.renderCalendarTasks?.();
   },
 
   renderCalendarLessons() {

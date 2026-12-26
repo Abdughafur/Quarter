@@ -1,0 +1,63 @@
+/*! Choryak Design System v1.0.0 — component: breadcrumb
+ * MIT License · https://github.com/Abdughafur/Quarter
+ * Generated file. Edit the source files and run "npm run build". */
+
+/* ---- Component: breadcrumb ---- */
+
+/* Choryak Design System — Breadcrumb */
+
+.ch-breadcrumb {
+  min-width: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-snug);
+}
+
+.ch-breadcrumb__list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ch-space-1-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ch-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ch-space-1-5);
+  min-width: 0;
+}
+
+.ch-breadcrumb__item + .ch-breadcrumb__item::before {
+  content: "/";
+  color: var(--ch-color-text-subtle);
+  font-weight: var(--ch-weight-regular);
+}
+
+.ch-breadcrumb__link {
+  border-radius: var(--ch-radius-xs);
+  color: var(--ch-color-text-muted);
+  font-weight: var(--ch-weight-semibold);
+  text-decoration: none;
+  transition: color var(--ch-transition-fast);
+}
+
+.ch-breadcrumb__link:hover {
+  color: var(--ch-color-primary);
+}
+
+.ch-breadcrumb__link:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-breadcrumb__current {
+  max-width: 18rem;
+  overflow: hidden;
+  color: var(--ch-color-text);
+  font-weight: var(--ch-weight-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

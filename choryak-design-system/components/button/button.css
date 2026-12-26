@@ -1,0 +1,96 @@
+/* Choryak Design System — Button */
+
+.ch-button {
+  --ch-button-bg: var(--ch-color-primary);
+  --ch-button-fg: var(--ch-color-primary-contrast);
+  --ch-button-border: transparent;
+  --ch-button-shadow: var(--ch-shadow-brand);
+  --ch-button-height: 2.875rem;
+  --ch-button-padding-x: var(--ch-space-4);
+  --ch-button-radius: var(--ch-radius-pill);
+  --ch-button-font-size: var(--ch-text-sm);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-2);
+  min-height: var(--ch-button-height);
+  padding: 0 var(--ch-button-padding-x);
+  border: 1px solid var(--ch-button-border);
+  border-radius: var(--ch-button-radius);
+  background: var(--ch-button-bg);
+  color: var(--ch-button-fg);
+  box-shadow: var(--ch-button-shadow);
+  font-family: inherit;
+  font-size: var(--ch-button-font-size);
+  font-weight: var(--ch-weight-heavy);
+  line-height: 1;
+  letter-spacing: var(--ch-tracking-tight);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--ch-duration-fast) var(--ch-ease-standard),
+    background-color var(--ch-duration-fast) var(--ch-ease-standard),
+    border-color var(--ch-duration-fast) var(--ch-ease-standard),
+    box-shadow var(--ch-duration-fast) var(--ch-ease-standard),
+    opacity var(--ch-duration-fast) var(--ch-ease-standard);
+}
+
+.ch-button:hover {
+  filter: brightness(1.06);
+}
+
+.ch-button:active {
+  transform: scale(0.96);
+}
+
+.ch-button:focus-visible {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ch-button[disabled],
+.ch-button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+  box-shadow: none;
+}
+
+.ch-button[aria-busy="true"],
+.ch-button.is-loading {
+  color: transparent;
+  cursor: progress;
+  pointer-events: none;
+}
+
+.ch-button[aria-busy="true"]::after,
+.ch-button.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid var(--ch-button-fg);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ch-button-spin 0.7s linear infinite;
+}
+
+.ch-button svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+@keyframes ch-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

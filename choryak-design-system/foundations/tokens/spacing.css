@@ -1,0 +1,29 @@
+/* Choryak Design System — spacing tokens (4px base grid) */
+
+:root {
+  --ch-space-0: 0;
+  --ch-space-px: 1px;
+  --ch-space-0-5: 0.125rem;
+  --ch-space-1: 0.25rem;
+  --ch-space-1-5: 0.375rem;
+  --ch-space-2: 0.5rem;
+  --ch-space-2-5: 0.625rem;
+  --ch-space-3: 0.75rem;
+  --ch-space-3-5: 0.875rem;
+  --ch-space-4: 1rem;
+  --ch-space-5: 1.25rem;
+  --ch-space-6: 1.5rem;
+  --ch-space-7: 1.75rem;
+  --ch-space-8: 2rem;
+  --ch-space-10: 2.5rem;
+  --ch-space-12: 3rem;
+  --ch-space-16: 4rem;
+  --ch-space-20: 5rem;
+  --ch-space-24: 6rem;
+
+  --ch-container-sm: 720px;
+  --ch-container-md: 960px;
+  --ch-container-lg: 1120px;
+  --ch-container-xl: 1360px;
+  --ch-gutter: clamp(1rem, 4vw, 2rem);
+}

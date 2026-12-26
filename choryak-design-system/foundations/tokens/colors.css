@@ -1,0 +1,56 @@
+/* Choryak Design System — color primitives
+   Raw palette values. Use semantic tokens from themes/*.css in components. */
+
+:root {
+  --ch-palette-white: #ffffff;
+  --ch-palette-black: #000000;
+
+  --ch-palette-sky-50: #f0f9ff;
+  --ch-palette-sky-100: #e0f2fe;
+  --ch-palette-sky-200: #bae6fd;
+  --ch-palette-sky-300: #7dd3fc;
+  --ch-palette-sky-400: #38bdf8;
+  --ch-palette-sky-500: #0ea5e9;
+  --ch-palette-sky-600: #0284c7;
+  --ch-palette-sky-700: #0369a1;
+  --ch-palette-sky-800: #075985;
+  --ch-palette-sky-900: #0c4a6e;
+  --ch-palette-sky-950: #082f49;
+
+  --ch-palette-cyan-300: #67e8f9;
+  --ch-palette-cyan-400: #22d3ee;
+  --ch-palette-cyan-500: #06b6d4;
+  --ch-palette-cyan-600: #0891b2;
+
+  --ch-palette-slate-50: #f8fafc;
+  --ch-palette-slate-100: #f1f5f9;
+  --ch-palette-slate-200: #e2e8f0;
+  --ch-palette-slate-300: #cbd5e1;
+  --ch-palette-slate-400: #94a3b8;
+  --ch-palette-slate-500: #64748b;
+  --ch-palette-slate-600: #475569;
+  --ch-palette-slate-700: #334155;
+  --ch-palette-slate-800: #1e293b;
+  --ch-palette-slate-900: #0f172a;
+  --ch-palette-slate-950: #020617;
+
+  --ch-palette-green-400: #34d399;
+  --ch-palette-green-500: #10b981;
+  --ch-palette-green-600: #059669;
+  --ch-palette-amber-400: #fbbf24;
+  --ch-palette-amber-500: #f59e0b;
+  --ch-palette-red-400: #f87171;
+  --ch-palette-red-500: #ef4444;
+  --ch-palette-red-600: #dc2626;
+
+  --ch-palette-navy-950: #02060f;
+  --ch-palette-navy-900: #06111d;
+  --ch-palette-navy-800: #07131f;
+  --ch-palette-navy-700: #0d1f2f;
+  --ch-palette-navy-600: #0b2231;
+
+  /* Brand aliases for consumers that only need the base brand color. */
+  --ch-color-brand: var(--ch-palette-sky-600);
+  --ch-color-brand-strong: var(--ch-palette-sky-700);
+  --ch-color-brand-accent: var(--ch-palette-cyan-500);
+}

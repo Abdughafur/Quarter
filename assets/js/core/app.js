@@ -1,21 +1,38 @@
 /* app.js */
-import { loadState, saveState } from "./storage.js?v=4.5.5";
+import { loadState, saveState } from "./storage.js";
 import { Toast } from "../ui/toast.js";
 import {
   bindModalInteractionLock,
   hasOpenModal,
-  isInsideOpenModal,
   initAnniversaryBadge,
   initAnniversaryModal,
-} from "../ui/modal.js?v=4.5.5";
+} from "../ui/modal.js";
 import { clamp, clean, qs, setInputValue, whenReady } from "../utils/helpers.js";
 import { recoveryFeature } from "./app/features/recovery.js";
-import { profileFeature } from "./app/features/profile.js?v=4.5.5";
-import { calculatorFeature } from "./app/features/calculator.js?v=4.5.5";
-import { navigationFeature } from "./app/features/navigation.js?v=4.5.5";
-import { settingsFeature } from "./app/features/settings.js?v=4.5.5";
-import { notesFeature } from "./app/features/notes.js?v=4.5.5";
-import { lessonsFeature } from "./app/features/lessons.js?v=4.5.5";
+import { profileFeature } from "./app/features/profile.js";
+import { calculatorFeature } from "./app/features/calculator.js";
+import { navigationFeature } from "./app/features/navigation.js";
+import { settingsFeature } from "./app/features/settings.js";
+import { notesFeature } from "./app/features/notes.js";
+import { lessonsFeature } from "./app/features/lessons.js";
+import { notificationsFeature } from "./app/features/notifications.js";
+import { tasksFeature } from "./app/features/tasks.js";
+import { normalizeNotificationState } from "../notifications/notification-state.js";
+
+// Put the drag badge on top of the given nav button, kept inside the dock.
+const positionNavDragLabel = (label, button) => {
+  if (!label || !button) return;
+  const dock = label.parentElement;
+  if (!dock) return;
+  const buttonRect = button.getBoundingClientRect();
+  const dockRect = dock.getBoundingClientRect();
+  const half = label.offsetWidth / 2;
+  const center = buttonRect.left - dockRect.left + buttonRect.width / 2;
+  const min = half + 4;
+  const max = dockRect.width - half - 4;
+  const x = Math.max(min, Math.min(max, center));
+  label.style.setProperty("--nav-label-x", `${x}px`);
+};
 
 export const app = {
   ...recoveryFeature,
@@ -23,8 +40,10 @@ export const app = {
   ...calculatorFeature,
   ...navigationFeature,
   ...settingsFeature,
-  ...notesFeature,
+  ...  notesFeature,
   ...lessonsFeature,
+  ...notificationsFeature,
+  ...tasksFeature,
   grades: [],
   pct: { total: 0, counts: {} },
   settings: {},
@@ -36,12 +55,20 @@ export const app = {
   initialized: false,
   storageWarningShown: false,
   logoutInProgress: false,
+  reopenLogoutAfterBackup: false,
   logoutSwipeReset: null,
   pendingBackupData: null,
   mobileMorePreviousTab: null,
   notes: [],
   lessons: { selectedSchool: "", schools: {} },
   lessonsSaveTimer: null,
+  notifications: { version: 2, items: {}, deleted: [] },
+  tasks: [],
+  taskFilter: "active",
+  editingTaskId: null,
+  taskPendingDeleteId: null,
+  taskDeleteMode: "",
+  notificationDetailId: null,
   calendarMonth: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
   calendarSelectedDate: new Date(),
   calendarPickerYear: new Date().getFullYear(),
@@ -84,23 +111,10 @@ export const app = {
     this.settings = state.settings;
     this.notes = Array.isArray(state.notes) ? state.notes : [];
     this.lessons = state.lessons || {};
+    this.notifications = normalizeNotificationState(state.notifications);
+    this.tasks = Array.isArray(state.tasks) ? state.tasks : [];
     this.activeNoteId = null;
 
-    document.addEventListener(
-      "pointerdown",
-      (event) => {
-        if (
-          this.settings.uiKit !== "perfect" &&
-          !event.target.closest(
-            ".theme-options, .ui-kit-options, #profileMenu, .block, .nav-btn, .mobile-more-menu, .logout-swipe-track",
-          ) &&
-          !isInsideOpenModal(event.target)
-        ) {
-          event.stopImmediatePropagation();
-        }
-      },
-      true,
-    );
     this.systemThemeQuery =
       typeof window.matchMedia === "function"
         ? window.matchMedia("(prefers-color-scheme: dark)")
@@ -122,9 +136,9 @@ export const app = {
       const reducedMotion = window.matchMedia?.(
         "(prefers-reduced-motion: reduce)",
       ).matches;
-      const progressDelay = reducedMotion ? 80 : 1800;
-      const progressDuration = reducedMotion ? 160 : 1050;
-      splashDuration = reducedMotion ? 500 : 3000;
+      const progressDelay = reducedMotion ? 80 : 250;
+      const progressDuration = reducedMotion ? 160 : 800;
+      splashDuration = reducedMotion ? 500 : 1400;
 
       requestAnimationFrame(() => splash.classList.add("showing"));
       if (progress) {
@@ -148,11 +162,12 @@ export const app = {
         setTimeout(() => {
           splash.classList.add("hide");
           splash.setAttribute("aria-hidden", "true");
-        }, 420);
+        }, 360);
       }, splashDuration);
     }
 
     this.bind(state.info);
+    this.bindTasks();
     this.bindBackupControls();
     this.bindLogoutSwipe();
     this.info = state.info || {};
@@ -181,11 +196,14 @@ export const app = {
     this.buildKeypad();
     this.buildPercentRows();
     this.applySettings();
+    if (this.cleanupExpiredTasks()) void this.save();
     this.updateAll();
     this.renderNotes();
     this.bindLessons();
     this.renderLessons();
+    this.renderTasks();
     this.renderCalendar();
+    this.renderNotifications();
     this.bindCalendarSwipe();
 
     // initialize nav highlight and draggable behavior
@@ -199,7 +217,20 @@ export const app = {
 
     const buttons = Array.from(nav.querySelectorAll(".nav-btn"));
     const moreTrigger = document.querySelector(".mobile-more-trigger");
-    const allButtons = moreTrigger ? [...buttons, moreTrigger] : buttons;
+    const bellTrigger = document.querySelector(".tablet-notify-trigger");
+    const allButtons = [buttons, moreTrigger, bellTrigger].flat().filter(Boolean);
+    const isTabletLayout = () =>
+      window.matchMedia("(min-width: 761px) and (max-width: 1024px)").matches;
+    // Tablet: one drag moves over both bars (icons, then bell and More).
+    const dockDragItems = () => {
+      const list = [...visibleButtons()];
+      if (isTabletLayout()) {
+        [bellTrigger, moreTrigger].forEach((item) => {
+          if (item && item.getClientRects().length) list.push(item);
+        });
+      }
+      return list;
+    };
     if (!buttons.length) return;
     const visibleButtons = () =>
       buttons.filter(
@@ -217,15 +248,30 @@ export const app = {
         : button;
 
     const indicator = nav.querySelector(".nav-active-indicator");
+    let activeButton = nav.querySelector(".nav-btn.active") || buttons[0];
     const updateIndicator = (button) => {
       if (!indicator || !button) return;
-      if (button === moreTrigger) {
+      if (button === moreTrigger || button === bellTrigger) {
         indicator.style.opacity = "0";
         return;
       }
       indicator.style.opacity = "";
       const navRect = nav.getBoundingClientRect();
       const buttonRect = button.getBoundingClientRect();
+      if (this.isPanelLayout?.()) {
+        const paddingTop =
+          Number.parseFloat(getComputedStyle(nav).paddingTop) || 0;
+        const indicatorTop = navRect.top + nav.clientTop + paddingTop;
+        indicator.style.setProperty(
+          "--nav-indicator-y",
+          `${buttonRect.top - indicatorTop}px`,
+        );
+        indicator.style.setProperty(
+          "--nav-indicator-height",
+          `${buttonRect.height}px`,
+        );
+        return;
+      }
       const paddingLeft =
         Number.parseFloat(getComputedStyle(nav).paddingLeft) || 0;
       const indicatorOrigin = navRect.left + nav.clientLeft + paddingLeft;
@@ -241,6 +287,7 @@ export const app = {
     };
     const updatePosition = (button) => {
       const target = navigationTarget(button);
+      activeButton = target;
       allButtons.forEach((item) => {
         const selected = item === target;
         item.classList.toggle("active", selected);
@@ -545,7 +592,7 @@ export const app = {
 
     const refreshButtonData = () => {
       navRect = nav.getBoundingClientRect();
-      buttonCenters = visibleButtons().map((button) => {
+      buttonCenters = dockDragItems().map((button) => {
         const rect = button.getBoundingClientRect();
         return {
           btn: button,
@@ -589,24 +636,53 @@ export const app = {
         console.warn("Navigation drag pointer capture failed.", error);
       }
     };
+    // Badge above the dock: shows the tab name during and after a drag.
+    const dragLabel = document.querySelector("#navDragLabel");
+    const labelNameOf = (button) => {
+      const target = button ? navigationTarget(button) : null;
+      return (
+        target?.dataset?.dragLabel ||
+        target?.getAttribute("aria-label") ||
+        target?.getAttribute("title") ||
+        ""
+      );
+    };
+    let dragLabelButton = null;
+    let dragLabelTimer = null;
+    const showDragLabel = (text, button) => {
+      if (!dragLabel || !text) return;
+      dragLabel.textContent = text;
+      dragLabel.hidden = false;
+      positionNavDragLabel(dragLabel, button);
+    };
+    const hideDragLabel = () => {
+      [bellTrigger, moreTrigger].forEach((item) =>
+        item?.classList.remove("is-drag-target"),
+      );
+      if (!dragLabel) return;
+      dragLabel.hidden = true;
+      dragLabel.textContent = "";
+    };
+    const updateDragLabel = (button) => {
+      if (!button || button === dragLabelButton) return;
+      dragLabelButton = button;
+      clearTimeout(dragLabelTimer);
+      showDragLabel(labelNameOf(button), button);
+      [bellTrigger, moreTrigger].forEach((item) =>
+        item?.classList.toggle("is-drag-target", item === button),
+      );
+    };
     const updateDrag = () => {
       pendingFrame = false;
       if (!dragging) return;
       moveIndicator(currentX);
-      if (document.documentElement.dataset.uiKit === "low") {
-        const target = nearestButton(currentX)?.btn;
-        allButtons.forEach((button) => {
-          button.classList.toggle("drag-target", button === target);
-        });
-      }
-    };
-    const clearDragTargets = () => {
-      allButtons.forEach((button) => button.classList.remove("drag-target"));
+      updateDragLabel(nearestButton(currentX)?.btn);
     };
     const onPointerDown = (event) => {
       if (!canDrag()) return;
+      if (this.isPanelLayout?.()) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
-      const button = event.target.closest(".nav-btn");
+      const button = event.target.closest(".nav-btn, .tablet-notify-trigger");
       if (
         !button ||
         (this.isPhoneLayout() && button.classList.contains("mobile-more-trigger"))
@@ -624,7 +700,8 @@ export const app = {
         pointerId = null;
         dragging = false;
         nav.classList.remove("is-dragging");
-        clearDragTargets();
+        dragLabelButton = null;
+        hideDragLabel();
         updatePosition(nav.querySelector(".nav-btn.active") || buttons[0]);
         return;
       }
@@ -646,8 +723,10 @@ export const app = {
       pointerId = null;
       dragging = false;
       nav.classList.remove("is-dragging");
-      clearDragTargets();
-      if (!wasDragging) return;
+      if (!wasDragging) {
+        dragLabelButton = null;
+        return;
+      }
 
       try {
         if (nav.hasPointerCapture?.(event.pointerId)) {
@@ -658,6 +737,8 @@ export const app = {
       }
 
       if (event.type === "pointercancel" || !canDrag()) {
+        dragLabelButton = null;
+        hideDragLabel();
         updatePosition(nav.querySelector(".nav-btn.active") || buttons[0]);
         return;
       }
@@ -671,26 +752,36 @@ export const app = {
       if (nearest.btn.dataset.tab) {
         this.nav(nearest.btn.dataset.tab, nearest.btn);
       }
+      dragLabelButton = null;
+      showDragLabel(labelNameOf(nearest.btn), nearest.btn);
+      clearTimeout(dragLabelTimer);
+      dragLabelTimer = setTimeout(hideDragLabel, 1100);
     };
 
+    const blockClickAfterDrag = (event) => {
+      if (!suppressNextClick) return;
+      suppressNextClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
     nav.addEventListener("pointerdown", onPointerDown);
-    nav.addEventListener(
-      "click",
-      (event) => {
-        if (!suppressNextClick) return;
-        suppressNextClick = false;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-      },
-      true,
-    );
+    nav.addEventListener("click", blockClickAfterDrag, true);
+    if (bellTrigger) {
+      bellTrigger.addEventListener("pointerdown", onPointerDown);
+      bellTrigger.addEventListener("click", blockClickAfterDrag, true);
+    }
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("pointerup", onPointerUp);
     window.addEventListener("pointercancel", onPointerUp);
-    window.addEventListener("resize", () => {
-      const selected = nav.querySelector(".nav-btn.active") || buttons[0];
-      updateIndicator(selected);
-    });
+    const refreshActiveIndicator = () => {
+      const selected =
+        activeButton || nav.querySelector(".nav-btn.active") || buttons[0];
+      updateIndicator(navigationTarget(selected));
+    };
+    window.addEventListener("resize", refreshActiveIndicator);
+    window
+      .matchMedia("(min-width: 1025px)")
+      .addEventListener?.("change", refreshActiveIndicator);
   },
 
   bind(info = {}) {
@@ -773,9 +864,21 @@ export const app = {
       }
       if (actionButton)
         this.action(actionButton.dataset.action, actionButton.dataset);
+      if (event.target.closest(".notif-detail-link")) {
+        this.closeNotificationDetail();
+      }
+      if (event.target.id === "notificationModal") {
+        this.closeNotificationDetail();
+      }
+      if (event.target.id === "taskModal") this.closeTaskModal();
+      if (event.target.id === "taskDeleteModal") {
+        this.closeTaskDeleteModal();
+      }
       if (event.target.id === "shareModal") this.closeShareModal();
       if (event.target.id === "resultDetailsModal")
         this.closeResultDetailsModal();
+      if (event.target.id === "gradeChartModal")
+        this.closeGradeChartModal();
       if (event.target.id === "calendarPickerModal") this.closeCalendarPicker();
       if (event.target.id === "lessonsModal") this.closeLessonsEditor();
       if (event.target.id === "backupExportModal") {
@@ -813,8 +916,14 @@ export const app = {
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         document.getElementById("developerPhotoLightbox")?.classList.remove("open");
+        if (qs("taskDeleteModal")?.classList.contains("open")) {
+          this.closeTaskDeleteModal();
+        }
+        this.closeTaskModal();
+        this.closeNotificationDetail();
         this.closeShareModal();
         this.closeResultDetailsModal();
+        this.closeGradeChartModal();
         this.closeCalendarPicker();
         const lessonsModalOpen = qs("lessonsModal")?.classList.contains("open");
         if (
@@ -905,11 +1014,6 @@ export const app = {
     window.addEventListener("pagehide", () => this.flushNoteAutosave());
     this.bindSwitches();
     this.bindThemeSelector();
-    document.querySelectorAll('input[name="uiKitLevel"]').forEach((input) => {
-      input.addEventListener("change", () => {
-        if (input.checked) this.setUiKit(input.value);
-      });
-    });
   },
 
   bindThemeSelector() {
@@ -995,7 +1099,7 @@ export const app = {
   bindSwitches() {
     const switches = Array.from(
       document.querySelectorAll(
-        "#soundToggle, #vibrationToggle, #fsToggle, #diagramToggle, #minaiCalculatorToggle, #minaiPercentToggle",
+        "#soundToggle, #vibrationToggle, #fsToggle, #diagramToggle, #minaiCalculatorToggle, #minaiPercentToggle, #taskAutoDeleteToggle",
       ),
     );
 
@@ -1007,13 +1111,35 @@ export const app = {
       let moved = false;
       let ignoreChange = false;
       let suppressClick = false;
+      let suppressTimer = 0;
+      let maxTravel = 22;
+      let lastThumbX = 0;
 
       const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-      const updateThumb = (x) => {
-        input.style.setProperty("--switch-thumb-x", `${clamp(x, 0, 26)}px`);
+      const measureTravel = () => {
+        const computed = getComputedStyle(input);
+        const borderX =
+          (Number.parseFloat(computed.borderLeftWidth) || 0) +
+          (Number.parseFloat(computed.borderRightWidth) || 0);
+        const innerWidth = Math.max(
+          0,
+          input.getBoundingClientRect().width - borderX,
+        );
+        return Math.max(0, innerWidth - 24 - 4);
+      };
+      const setVisualState = (thumbX) => {
+        input.style.setProperty("--switch-thumb-x", `${thumbX}px`);
+        const isPreviewOn = thumbX >= maxTravel / 2;
+        input.classList.toggle("is-drag-on", isPreviewOn);
+        input.classList.toggle("is-drag-off", !isPreviewOn);
+      };
+      const resetDragState = () => {
+        input.classList.remove("is-dragging", "is-drag-on", "is-drag-off");
+        input.style.removeProperty("--switch-thumb-x");
       };
 
       const onPointerDown = (event) => {
+        if (input.disabled) return;
         if (event.pointerType === "mouse" && event.button !== 0) return;
         dragging = true;
         pointerId = event.pointerId;
@@ -1022,44 +1148,69 @@ export const app = {
         moved = false;
         suppressClick = false;
         ignoreChange = false;
-        input.setPointerCapture?.(pointerId);
+        maxTravel = measureTravel() || 22;
+        lastThumbX = startChecked ? maxTravel : 0;
+        try {
+          input.setPointerCapture?.(pointerId);
+        } catch {}
       };
-
-      let lastThumbX = 0;
 
       const onPointerMove = (event) => {
         if (!dragging || event.pointerId !== pointerId) return;
         const delta = event.clientX - startX;
-        if (Math.abs(delta) < 10) return;
-        moved = true;
-        suppressClick = true;
-        const base = startChecked ? 26 : 0;
-        lastThumbX = clamp(base + delta, 0, 26);
-        updateThumb(lastThumbX);
+        if (!moved && Math.abs(delta) < 4) return;
+        if (!moved) {
+          moved = true;
+          input.classList.add("is-dragging");
+        }
+        const base = startChecked ? maxTravel : 0;
+        lastThumbX = clamp(base + delta, 0, maxTravel);
+        setVisualState(lastThumbX);
       };
 
-      const onPointerUp = (event) => {
+      const finishDrag = (event, cancelled = false) => {
         if (!dragging || event.pointerId !== pointerId) return;
         dragging = false;
-        input.releasePointerCapture?.(pointerId);
-        input.style.removeProperty("--switch-thumb-x");
+        const activePointerId = pointerId;
+        pointerId = null;
+        try {
+          if (input.hasPointerCapture?.(activePointerId)) {
+            input.releasePointerCapture?.(activePointerId);
+          }
+        } catch {}
 
-        if (!moved) {
+        const wasMoved = moved;
+        moved = false;
+        resetDragState();
+
+        if (!wasMoved || cancelled) {
           suppressClick = false;
+          if (suppressTimer) {
+            window.clearTimeout(suppressTimer);
+            suppressTimer = 0;
+          }
           return;
         }
 
-        event.preventDefault();
-        moved = false;
+        if (event.cancelable) event.preventDefault();
+        suppressClick = true;
+        if (suppressTimer) window.clearTimeout(suppressTimer);
+        suppressTimer = window.setTimeout(() => {
+          suppressClick = false;
+          suppressTimer = 0;
+        }, 120);
 
-        const trackMidpoint = 13; // half of the thumb movement range (0..26)
-        const nextChecked = lastThumbX >= trackMidpoint;
-
+        const nextChecked = lastThumbX >= maxTravel / 2;
         if (nextChecked !== input.checked) {
-          ignoreChange = true;
           input.checked = nextChecked;
           const actionName = input.dataset.action;
-          if (actionName) this.action(actionName, nextChecked);
+          if (actionName) {
+            this.action(actionName, nextChecked);
+          } else {
+            ignoreChange = true;
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+            ignoreChange = false;
+          }
         }
       };
 
@@ -1068,6 +1219,10 @@ export const app = {
           event.preventDefault();
           event.stopPropagation();
           suppressClick = false;
+          if (suppressTimer) {
+            window.clearTimeout(suppressTimer);
+            suppressTimer = 0;
+          }
         }
       });
 
@@ -1083,9 +1238,13 @@ export const app = {
 
       input.addEventListener("pointerdown", onPointerDown);
       input.addEventListener("pointermove", onPointerMove);
-      input.addEventListener("pointerup", onPointerUp);
-      input.addEventListener("pointercancel", onPointerUp);
-      input.addEventListener("lostpointercapture", onPointerUp);
+      input.addEventListener("pointerup", (event) => finishDrag(event, false));
+      input.addEventListener("pointercancel", (event) =>
+        finishDrag(event, true),
+      );
+      input.addEventListener("lostpointercapture", (event) =>
+        finishDrag(event, true),
+      );
     });
   },
 
@@ -1137,6 +1296,8 @@ export const app = {
       toggleMinaiPercent: () => this.toggleMinaiPercent(payload),
       toggleResultDetails: () => this.toggleResultDetails(),
       closeResultDetailsModal: () => this.closeResultDetailsModal(),
+      toggleGradeChartModal: () => this.toggleGradeChartModal(),
+      closeGradeChartModal: () => this.closeGradeChartModal(),
       changeCalendarMonth: (payload) =>
         this.changeCalendarMonth(Number(payload.offset)),
       showCalendarToday: () => this.showCalendarToday(),
@@ -1168,6 +1329,7 @@ export const app = {
       hideSubviews: () => this.showSubView("more-home-view"),
       showLogoutConfirm: () => this.showLogoutConfirm(),
       showBackupModal: () => this.showBackupModal(),
+      showLogoutBackup: () => this.showLogoutBackup(),
       closeBackupExportModal: () => this.closeBackupExportModal(),
       downloadBackup: () => this.downloadBackup(),
       showRestoreModal: () => this.showRestoreModal(),
@@ -1179,6 +1341,9 @@ export const app = {
       openProfileNameModal: () => this.openProfileNameModal(),
       closeProfileNameModal: () => this.closeProfileNameModal(),
       saveProfileName: () => this.saveProfileName(),
+      addProfileSchoolRow: () => this.addProfileSchoolRow(),
+      cancelSchoolDelete: () => this.cancelSchoolDelete(),
+      confirmSchoolDelete: () => this.confirmSchoolDelete(),
       showLogoutFinalConfirm: () => this.showLogoutFinalConfirm(),
       cancelLogout: () => this.closeLogoutModal(),
       cancelLogoutFinal: () => this.closeLogoutFinalModal(),
@@ -1191,6 +1356,27 @@ export const app = {
       installPwaNow: () => this.installPwa(),
       navigateMobileMore: (payload) =>
         this.navigateFromMobileMore(payload?.targetTab),
+      openTaskModal: (payload) => this.openTaskModal(payload?.taskId || null),
+      openTaskEdit: (payload) => this.openTaskModal(payload?.taskId || null),
+      closeTaskModal: () => this.closeTaskModal(),
+      toggleTask: (payload) => this.toggleTask(payload?.taskId),
+      restoreTask: (payload) => this.restoreTask(payload?.taskId),
+      requestDeleteTask: (payload) =>
+        this.requestDeleteTask(payload?.taskId),
+      requestPurgeTask: (payload) =>
+        this.requestPurgeTask(payload?.taskId),
+      confirmTaskDelete: () => this.confirmTaskDelete(),
+      cancelTaskDelete: () => this.cancelTaskDelete(),
+      changeTaskRetention: (payload) =>
+        this.setTaskRetention(payload?.taskRetention),
+      tasksFilter: (payload) => this.setTaskFilter(payload?.filter),
+      openNotification: (payload) =>
+        this.openNotificationDetail(payload?.notifId),
+      closeNotification: () => this.closeNotificationDetail(),
+      deleteNotification: (payload) =>
+        this.deleteNotification(payload?.notifId),
+      runNotificationAction: (payload) =>
+        this.runNotificationAction(payload?.notifId),
       openNoteModal: (payload) => this.openNoteEntry(payload?.noteId),
       closeNoteModal: () => this.closeNoteModal(),
       saveNote: () => this.saveNote(),
@@ -1223,6 +1409,8 @@ export const app = {
       profile: this.profile,
       notes: this.notes,
       lessons: this.lessons,
+      notifications: this.notifications,
+      tasks: this.tasks,
     }).catch((error) => {
       console.error("Could not save app state.", error);
       if (!this.storageWarningShown) {

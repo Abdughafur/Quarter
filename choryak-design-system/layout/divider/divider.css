@@ -1,0 +1,43 @@
+/* Choryak Design System — divider layout primitive */
+
+.ch-divider {
+  width: 100%;
+  height: 1px;
+  margin-block: var(--ch-divider-space, var(--ch-space-4));
+  border: 0;
+  background: var(--ch-color-border);
+}
+
+.ch-divider--vertical {
+  width: 1px;
+  height: auto;
+  align-self: stretch;
+  margin-block: 0;
+  margin-inline: var(--ch-divider-space, var(--ch-space-4));
+}
+
+.ch-divider--strong {
+  background: var(--ch-color-border-strong);
+}
+
+.ch-divider--labelled {
+  display: flex;
+  align-items: center;
+  gap: var(--ch-space-3);
+  height: auto;
+  margin-block: var(--ch-divider-space, var(--ch-space-4));
+  background: none;
+  color: var(--ch-color-text-subtle);
+  font-size: var(--ch-text-xs);
+  font-weight: var(--ch-weight-bold);
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+}
+
+.ch-divider--labelled::before,
+.ch-divider--labelled::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--ch-color-border);
+}

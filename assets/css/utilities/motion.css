@@ -1,0 +1,418 @@
+/* Чоряк — utilities/motion.css
+   Card ambiance, smooth motion and soft GPU-only animations.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ---------- Card ambiance & silk-smooth motion (GPU-only, zero blur) ---------- */
+:root {
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --surface-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --surface-glow-brand:
+    radial-gradient(92% 72% at 100% 0%, rgba(6, 182, 212, 0.11), transparent 60%),
+    radial-gradient(64% 54% at 0% 100%, rgba(2, 132, 199, 0.055), transparent 62%);
+  --surface-glow-calm:
+    radial-gradient(88% 58% at 50% 0%, rgba(56, 189, 248, 0.085), transparent 64%);
+  --surface-glow-teal:
+    radial-gradient(85% 65% at 100% 0%, rgba(20, 184, 166, 0.095), transparent 62%),
+    radial-gradient(70% 60% at 0% 100%, rgba(2, 132, 199, 0.05), transparent 64%);
+}
+
+[data-theme="dark"] {
+  --surface-sheen: inset 0 1px 0 rgba(186, 230, 253, 0.08);
+  --surface-glow-brand:
+    radial-gradient(92% 72% at 100% 0%, rgba(6, 182, 212, 0.15), transparent 60%),
+    radial-gradient(64% 54% at 0% 100%, rgba(2, 132, 199, 0.1), transparent 62%);
+  --surface-glow-calm:
+    radial-gradient(88% 58% at 50% 0%, rgba(56, 189, 248, 0.1), transparent 64%);
+  --surface-glow-teal:
+    radial-gradient(85% 65% at 100% 0%, rgba(20, 184, 166, 0.12), transparent 62%),
+    radial-gradient(70% 60% at 0% 100%, rgba(2, 132, 199, 0.09), transparent 64%);
+}
+
+/* Specular top highlight on crisp card surfaces */
+.card,
+.hero,
+.note-item,
+.task-card,
+.notif-card,
+.lessons-day-card,
+#tab-prosent .percent-board-card,
+#tab-calendar .calendar-shell,
+#tab-calendar .calendar-lessons-card,
+#tab-calendar .calendar-tasks-card,
+#tab-more .more-subview > .card,
+#tab-more .settings-card,
+#tab-more #more-home-view .option-item,
+#tab-more .circle-action {
+  box-shadow: var(--shadow), var(--surface-sheen);
+}
+
+/* Harmonious corner-aurora backdrops per hero & feature card */
+#tab-home .hero {
+  background: var(--surface-glow-brand), var(--surface);
+}
+
+#tab-home .calculator-input-column > .card.compact-card:has(.keypad) {
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(2, 132, 199, 0.05), transparent 68%),
+    #f2f9ff;
+}
+
+[data-theme="dark"] #tab-home .calculator-input-column > .card.compact-card:has(.keypad) {
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(6, 182, 212, 0.08), transparent 68%),
+    #081b28;
+}
+
+#tab-home .hero .score-tile {
+  background:
+    radial-gradient(86% 76% at 24% 12%, rgba(6, 182, 212, 0.17), transparent 68%),
+    radial-gradient(76% 68% at 88% 92%, rgba(2, 132, 199, 0.1), transparent 70%),
+    var(--surface-2);
+}
+
+[data-theme="dark"] #tab-home .hero .score-tile {
+  background:
+    radial-gradient(86% 76% at 24% 12%, rgba(6, 182, 212, 0.2), transparent 68%),
+    radial-gradient(76% 68% at 88% 92%, rgba(2, 132, 199, 0.14), transparent 70%),
+    rgba(255, 255, 255, 0.035);
+}
+
+#tab-home .minai-status-card,
+#tab-prosent .percent-minai-card {
+  background: var(--surface-glow-teal), var(--surface);
+}
+
+#tab-prosent .percent-board-card {
+  background: var(--surface-glow-calm), var(--surface);
+}
+
+#tab-calendar .calendar-shell {
+  background: var(--surface-glow-calm), var(--surface);
+}
+
+#tab-calendar .calendar-lessons-card,
+#tab-calendar .calendar-tasks-card {
+  background: var(--surface-glow-brand), var(--surface);
+}
+
+#tab-lessons .lessons-day-card {
+  background:
+    linear-gradient(180deg, rgba(2, 132, 199, 0.035), transparent 52%),
+    var(--surface);
+}
+
+[data-theme="dark"] #tab-lessons .lessons-day-card {
+  background:
+    linear-gradient(180deg, rgba(56, 189, 248, 0.055), transparent 52%),
+    var(--surface);
+}
+
+#tab-notes .note-detail-panel {
+  background:
+    radial-gradient(80% 50% at 100% 0%, rgba(6, 182, 212, 0.065), transparent 62%),
+    #fcfeff;
+}
+
+[data-theme="dark"] #tab-notes .note-detail-panel {
+  background:
+    radial-gradient(80% 50% at 100% 0%, rgba(6, 182, 212, 0.09), transparent 62%),
+    #0a202f;
+}
+
+#tab-more #more-home-view .more-profile-summary {
+  background: var(--surface-glow-brand), var(--surface);
+  box-shadow: var(--shadow), var(--surface-sheen);
+}
+
+#tab-more .about-overview,
+#tab-more .install-screen-overview {
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(2, 132, 199, 0.06), transparent 65%),
+    var(--surface-2);
+}
+
+[data-theme="dark"] #tab-more .about-overview,
+[data-theme="dark"] #tab-more .install-screen-overview {
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(6, 182, 212, 0.09), transparent 65%),
+    var(--surface-2);
+}
+
+.task-empty,
+.notif-empty,
+.lessons-empty-state {
+  background:
+    radial-gradient(60% 60% at 50% 24%, rgba(6, 182, 212, 0.09), transparent 72%),
+    var(--surface-2);
+}
+
+[data-theme="dark"] .task-empty,
+[data-theme="dark"] .notif-empty,
+[data-theme="dark"] .lessons-empty-state {
+  background:
+    radial-gradient(60% 60% at 50% 24%, rgba(6, 182, 212, 0.12), transparent 72%),
+    rgba(11, 34, 49, 0.72);
+}
+
+/* Soft luminous sheen inside dialogs & sheets */
+.ios-modal,
+.note-modal,
+.calendar-picker-modal,
+.lessons-editor,
+.task-modal,
+.task-delete-modal,
+.notif-detail-modal,
+.result-details-modal,
+.grade-chart-modal,
+.share-modal,
+.backup-modal,
+.anniversary-modal {
+  background: var(--surface-glow-brand), var(--surface);
+  box-shadow: var(--shadow-modal), var(--surface-sheen);
+}
+
+/* Desktop panel & mobile dock gentle sheen matching canvas */
+@media (min-width: 1025px) {
+  body[data-theme="light"] .nav-dock,
+  body[data-theme="light"].more-subview-open .nav-dock,
+  body[data-theme="light"].notes-detail-screen .nav-dock {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, #f1f9ff 100%);
+  }
+
+  body[data-theme="dark"] .nav-dock,
+  body[data-theme="dark"].more-subview-open .nav-dock,
+  body[data-theme="dark"].notes-detail-screen .nav-dock {
+    background:
+      linear-gradient(180deg, #061826 0%, #051420 100%);
+  }
+}
+
+/* ---------- Soft, GPU-only animations (transform + opacity only) ---------- */
+.btn,
+.btn.export-action,
+.contact-btn,
+.anniversary-contact-btn,
+.calendar-go-to-date,
+.btn-back,
+.calendar-icon-button,
+.task-text-btn,
+.task-icon-btn,
+.notif-card-action,
+.lessons-school-tab,
+.lesson-edit-button,
+.floating-add-note,
+.floating-add-lesson,
+.calendar-today-button,
+.task-tab,
+.calendar-day-button {
+  transition:
+    transform 240ms var(--ease-soft),
+    opacity 200ms var(--ease-soft),
+    background-color 220ms var(--ease-soft),
+    border-color 220ms var(--ease-soft),
+    color 200ms var(--ease-soft);
+}
+
+#tab-home .keypad .key {
+  transition:
+    transform 180ms var(--ease-soft),
+    background-color 180ms var(--ease-soft),
+    border-color 180ms var(--ease-soft);
+}
+
+#tab-home .keypad .key:active {
+  transform: translate3d(0, 0, 0) scale(0.955);
+}
+
+.btn:active:not(:disabled),
+.anniversary-contact-btn:active,
+.calendar-go-to-date:active,
+.floating-add-note:active,
+.floating-add-lesson:active,
+.calendar-today-button:active {
+  transform: translate3d(0, 0, 0) scale(0.975);
+}
+
+.nav-dock > nav .nav-active-indicator {
+  transition: transform 340ms var(--ease-soft), height 320ms var(--ease-soft);
+}
+
+.modal-backdrop.open {
+  animation: fade 220ms var(--ease-soft) both;
+}
+
+.modal-backdrop.open > .ios-modal,
+.note-modal-backdrop.open > .note-modal {
+  animation: modalIn 320ms var(--ease-soft) both;
+}
+
+@media (max-width: 760px) {
+  .modal-backdrop.open > .calendar-picker-modal,
+  .modal-backdrop.open > .share-modal,
+  .modal-backdrop.open > .grade-chart-modal,
+  .modal-backdrop.open > .anniversary-modal,
+  .note-modal-backdrop.open > .note-modal {
+    animation: softSheetUp 360ms var(--ease-soft) both;
+  }
+}
+
+@keyframes softSheetUp {
+  from {
+    opacity: 0.7;
+    transform: translate3d(0, 36px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes moreViewIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes notif-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes taskCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes calendar-slide-next {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes calendar-slide-previous {
+  from {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes mobile-more-menu-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes resultDetailsModalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes anniversaryModalIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+#tab-more .more-subview.active {
+  animation: moreViewIn 340ms var(--ease-soft) both;
+}
+
+.task-card,
+.notif-card,
+#tab-lessons .lessons-day-card,
+#tab-notes .note-item {
+  animation: taskCardIn 320ms var(--ease-soft) both;
+}
+
+/* Subtle short stagger (capped at 140ms so lists feel light, never slow) */
+.task-card:nth-child(2),
+.notif-card:nth-child(2),
+#tab-lessons .lessons-day-card:nth-child(2),
+#tab-notes .note-item:nth-child(2) {
+  animation-delay: 28ms;
+}
+
+.task-card:nth-child(3),
+.notif-card:nth-child(3),
+#tab-lessons .lessons-day-card:nth-child(3),
+#tab-notes .note-item:nth-child(3) {
+  animation-delay: 56ms;
+}
+
+.task-card:nth-child(4),
+.notif-card:nth-child(4),
+#tab-lessons .lessons-day-card:nth-child(4),
+#tab-notes .note-item:nth-child(4) {
+  animation-delay: 84ms;
+}
+
+.task-card:nth-child(5),
+.notif-card:nth-child(5),
+#tab-lessons .lessons-day-card:nth-child(5),
+#tab-notes .note-item:nth-child(5) {
+  animation-delay: 112ms;
+}
+
+.task-card:nth-child(n + 6),
+.notif-card:nth-child(n + 6),
+#tab-lessons .lessons-day-card:nth-child(n + 6),
+#tab-notes .note-item:nth-child(n + 6) {
+  animation-delay: 140ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #tab-more #more-home-view .option-item:hover,
+  #tab-more #more-home-view .more-profile-summary:hover,
+  #tab-more .circle-action:hover,
+  #tab-more #more-about-view .about-action:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+/* Ensure subtle dot-grid stays disabled */
+/* ---------- 3-Tier Visual Hierarchy & Tab Craftsmanship ---------- */

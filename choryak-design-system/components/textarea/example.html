@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Textarea</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Textarea</h1>
+        <p class="ch-text-muted">Multi-line text field for notes, descriptions and long messages.</p>
+      </header>
+      <div class="ch-field">
+  <label class="ch-field__label" for="ch-textarea-note">Lesson note</label>
+  <textarea class="ch-textarea" id="ch-textarea-note" placeholder="Write a short note about the lesson..."></textarea>
+  <p class="ch-field__hint">Use at least 10 characters for a useful note.</p>
+</div>
+<div class="ch-field">
+  <label class="ch-field__label" for="ch-textarea-small">Small textarea</label>
+  <textarea class="ch-textarea ch-textarea--sm" id="ch-textarea-small">Short message</textarea>
+</div>
+<div class="ch-field">
+  <label class="ch-field__label" for="ch-textarea-disabled">Disabled</label>
+  <textarea class="ch-textarea" id="ch-textarea-disabled" disabled>This field is locked.</textarea>
+</div>
+    </main>
+  </body>
+</html>

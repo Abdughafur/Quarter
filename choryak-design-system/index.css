@@ -1,0 +1,7 @@
+/* Choryak Design System — full entry point
+   Import this file to get foundations, layout, components, patterns and utilities. */
+@import url("./foundations/index.css");
+@import url("./layout/index.css");
+@import url("./components/index.css");
+@import url("./patterns/index.css");
+@import url("./utilities/index.css");

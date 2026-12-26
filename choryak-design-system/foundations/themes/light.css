@@ -1,0 +1,66 @@
+/* Choryak Design System — light theme (default)
+   Applies to :root and to any element with data-ch-theme="light".
+   The legacy data-theme attribute is also supported for Quarter27. */
+
+:root,
+[data-theme="light"],
+[data-ch-theme="light"] {
+  color-scheme: light;
+
+  --ch-color-bg: #eaf9ff;
+  --ch-color-bg-2: #d7f1ff;
+  --ch-color-bg-radial-1: rgba(14, 165, 233, 0.18);
+  --ch-color-bg-radial-2: rgba(14, 165, 233, 0.12);
+  --ch-color-bg-radial-3: rgba(14, 165, 233, 0.1);
+
+  --ch-color-surface: rgba(255, 255, 255, 0.98);
+  --ch-color-surface-2: rgba(239, 250, 255, 0.94);
+  --ch-color-surface-elevated: #ffffff;
+  --ch-color-surface-inset: #f7fcff;
+  --ch-color-surface-hover: #f1faff;
+
+  --ch-color-border: rgba(14, 165, 233, 0.18);
+  --ch-color-border-strong: rgba(14, 165, 233, 0.34);
+  --ch-color-border-subtle: rgba(14, 165, 233, 0.1);
+
+  --ch-color-text: #0f172a;
+  --ch-color-text-muted: #475569;
+  --ch-color-text-subtle: #64748b;
+  --ch-color-text-inverse: #f8fafc;
+
+  --ch-color-primary: #0284c7;
+  --ch-color-primary-strong: #0369a1;
+  --ch-color-primary-soft: rgba(2, 132, 199, 0.1);
+  --ch-color-primary-border: rgba(2, 132, 199, 0.2);
+  --ch-color-primary-contrast: #ffffff;
+  --ch-color-accent: #06b6d4;
+  --ch-color-accent-soft: rgba(6, 182, 212, 0.12);
+
+  --ch-color-soft: rgba(14, 165, 233, 0.08);
+  --ch-color-selection: rgba(2, 132, 199, 0.18);
+  --ch-color-overlay: rgba(2, 6, 23, 0.28);
+  --ch-color-focus-ring: rgba(2, 132, 199, 0.45);
+  --ch-color-input-bg: #ffffff;
+  --ch-color-input-border: rgba(14, 165, 233, 0.2);
+  --ch-color-skeleton-shine: rgba(255, 255, 255, 0.6);
+
+  --ch-color-primary-emphasis: #0369a1;
+  --ch-color-success: #10b981;
+  --ch-color-success-soft: rgba(16, 185, 129, 0.12);
+  --ch-color-success-emphasis: #047857;
+  --ch-color-warning: #f59e0b;
+  --ch-color-warning-soft: rgba(245, 158, 11, 0.14);
+  --ch-color-warning-emphasis: #b45309;
+  --ch-color-danger: #ef4444;
+  --ch-color-danger-soft: rgba(239, 68, 68, 0.12);
+  --ch-color-danger-emphasis: #dc2626;
+  --ch-color-info: #0ea5e9;
+  --ch-color-info-soft: rgba(14, 165, 233, 0.12);
+  --ch-color-info-emphasis: #0369a1;
+
+  --ch-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ch-shadow-sm: 0 4px 10px rgba(15, 23, 42, 0.06);
+  --ch-shadow-md: 0 12px 26px rgba(15, 23, 42, 0.08);
+  --ch-shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.08);
+  --ch-shadow-xl: 0 32px 80px rgba(15, 23, 42, 0.14);
+}

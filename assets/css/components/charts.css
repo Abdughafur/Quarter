@@ -1,16 +1,9 @@
-/* charts.css */
+/* Чоряк — components/charts.css
+   Grade chart component.
+   Load order is defined in app.css. Do not reorder.
+*/
 
-.trend-axis {
-  flex: 0 0 30px;
-  width: 30px;
-  min-width: 30px;
-  max-width: 30px;
-  height: 100%;
-  background: var(--card);
-  border-right: 1px solid rgba(100, 116, 139, 0.16);
-  z-index: 1;
-}
-
+/* ===== Components: charts  ===== */
 .chart-viewport {
   min-width: 0;
   width: 0;
@@ -180,4 +173,5 @@
     font-size: 12px;
   }
 }
-/* Created by Abdughafur - Believe GOD */
+
+/* ===== Components: keypad  ===== */

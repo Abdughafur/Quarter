@@ -1,0 +1,827 @@
+/* Чоряк — pages/tabs.css
+   Login-unified theme layer: per-tab styling for all eight tabs.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ---------- Tab: Calculator (#tab-home) ---------- */
+#tab-home .minai-status-card .export-action {
+  min-height: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--grad-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-btn);
+  font-weight: 600;
+}
+
+#tab-home .minai-status-card .chart-modal-toggle,
+#tab-home .minai-status-card .result-details-toggle {
+  min-height: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+[data-theme="dark"] #tab-home .minai-status-card .chart-modal-toggle,
+[data-theme="dark"] #tab-home .minai-status-card .result-details-toggle {
+  color: #8fe3f6;
+}
+
+#tab-home .minai-status-card .chart-modal-toggle:active:not(:disabled),
+#tab-home .minai-status-card .result-details-toggle:active:not(:disabled) {
+  background: var(--brand-soft-hover);
+  transform: scale(0.98);
+}
+
+#tab-home .minai-status-card .export-action:disabled,
+#tab-home .minai-status-card .result-details-toggle:disabled {
+  background: var(--calc-disabled);
+  color: var(--calc-disabled-text);
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* ---------- Tab: Percent (#tab-prosent) ---------- */
+#tab-prosent .percent-board-card {
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+#tab-prosent .input-row {
+  padding: 6px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: var(--field);
+  box-shadow: inset 0 1px 2px rgba(11, 27, 43, 0.03);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+#tab-prosent .input-row:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+#tab-prosent #pupilCountInput {
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+#tab-prosent .percent-row {
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  background: var(--surface-2);
+  box-shadow: none;
+}
+
+#tab-prosent .percent-row:last-child {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+#tab-prosent .percent-row .input-field {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 13px;
+  background: var(--field);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+#tab-prosent .percent-row .input-field:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+#tab-prosent .grade-title {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+#tab-prosent .grade-title span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+#tab-prosent .pct-out {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+[data-theme="dark"] #tab-prosent .pct-out {
+  color: #38bdf8;
+}
+
+#tab-prosent .mini-stat {
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: none;
+}
+
+#tab-prosent .percent-minai-card .percent-export-btn,
+#tab-prosent .percent-minai-card .clear-percent-btn {
+  min-height: 54px;
+  border-radius: 18px;
+  font-weight: 600;
+}
+
+/* ---------- Tab: Tasks (#tab-tasks) ---------- */
+.tasks-kicker {
+  color: var(--brand);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.tasks-summary {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.tasks-add-button {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.task-tabs {
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--soft);
+}
+
+.task-tab {
+  min-height: 42px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.task-tab[aria-selected="true"],
+[data-theme="dark"] .task-tab[aria-selected="true"] {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--brand-deep);
+  box-shadow: 0 8px 18px -12px rgba(2, 43, 77, 0.45);
+}
+
+[data-theme="dark"] .task-tab[aria-selected="true"] {
+  color: #8fe3f6;
+  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.7);
+}
+
+.task-tab-count {
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .task-tab-count {
+  color: #8fe3f6;
+}
+
+.task-tab[aria-selected="true"] .task-tab-count {
+  background: var(--grad-primary);
+  color: #ffffff;
+}
+
+.task-card {
+  border-radius: 22px;
+}
+
+.task-card.is-finished,
+[data-theme="dark"] .task-card.is-finished {
+  border-color: var(--line-soft);
+  background: var(--surface-2);
+  box-shadow: none;
+}
+
+.task-check {
+  border: 1.5px solid rgba(2, 132, 199, 0.42);
+  background: var(--field);
+}
+
+.task-check[aria-checked="true"] {
+  border-color: transparent;
+  background: var(--grad-primary);
+  box-shadow: 0 6px 14px -8px rgba(2, 132, 199, 0.8);
+}
+
+.task-title {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.task-description,
+.task-details {
+  font-weight: 400;
+}
+
+.task-meta-pill {
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-weight: 500;
+}
+
+.task-date-pill {
+  border-color: rgba(2, 132, 199, 0.16);
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+}
+
+[data-theme="dark"] .task-date-pill {
+  color: #8fe3f6;
+}
+
+.task-text-btn,
+.task-icon-btn {
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.task-icon-btn {
+  width: 36px;
+  height: 36px;
+  color: var(--muted);
+}
+
+.task-text-btn.is-danger {
+  border-color: rgba(239, 68, 68, 0.22);
+  background: var(--danger-soft);
+  color: #dc2626;
+}
+
+[data-theme="dark"] .task-text-btn.is-danger {
+  color: #fca5a5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .task-text-btn:hover,
+  .task-icon-btn:hover {
+    background: var(--surface-2);
+    border-color: rgba(2, 132, 199, 0.28);
+    color: var(--brand-deep);
+  }
+
+  [data-theme="dark"] .task-text-btn:hover,
+  [data-theme="dark"] .task-icon-btn:hover {
+    color: #8fe3f6;
+  }
+
+  .task-text-btn.is-danger:hover,
+  .task-icon-btn.is-danger:hover {
+    background: var(--danger-soft-hover);
+    border-color: rgba(239, 68, 68, 0.36);
+    color: #dc2626;
+  }
+
+  [data-theme="dark"] .task-text-btn.is-danger:hover,
+  [data-theme="dark"] .task-icon-btn.is-danger:hover {
+    color: #fecaca;
+  }
+}
+
+.task-empty,
+[data-theme="dark"] .task-empty,
+.notif-empty,
+[data-theme="dark"] .notif-empty,
+.lessons-empty-state {
+  border: 1.5px dashed rgba(2, 132, 199, 0.34);
+  border-radius: 24px;
+  background: var(--surface-2);
+}
+
+.task-empty h3,
+.notif-empty strong,
+.lessons-empty-state h3 {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.task-empty p,
+.notif-empty p,
+.lessons-empty-state p {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.task-empty-icon,
+.notif-empty-icon,
+.lessons-empty-icon {
+  border: 0;
+  border-radius: 16px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.task-empty-add {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* ---------- Tab: Notes (#tab-notes) ---------- */
+#tab-notes .notes-search {
+  min-height: 54px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  background: var(--field);
+  box-shadow: inset 0 1px 2px rgba(11, 27, 43, 0.03);
+}
+
+#tab-notes .notes-search:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+#tab-notes .notes-search-glyph {
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+#tab-notes .notes-search input {
+  font-weight: 500;
+}
+
+#tab-notes .notes-search kbd {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+#tab-notes .note-item {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+#tab-notes .note-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+#tab-notes .note-item-title {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+#tab-notes .note-item-body,
+#tab-notes .note-time {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+#tab-notes .note-detail-panel {
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+#tab-notes .note-detail-back {
+  display: inline-grid;
+  place-items: center;
+  min-width: 42px;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+#tab-notes .note-toolbar-btn {
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+#tab-notes .note-toolbar-delete {
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  background: var(--danger-soft);
+  color: #dc2626;
+  box-shadow: none;
+}
+
+[data-theme="dark"] #tab-notes .note-toolbar-delete {
+  color: #fca5a5;
+}
+
+#tab-notes .note-detail-title {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+#tab-notes .note-detail-body {
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* ---------- Tab: Notifications (#tab-notifications) ---------- */
+.notifications-kicker {
+  color: var(--brand);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.notifications-summary {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.notif-card {
+  border-radius: 22px;
+}
+
+.notif-card.is-unread,
+[data-theme="dark"] .notif-card.is-unread {
+  border-color: rgba(2, 132, 199, 0.3);
+}
+
+.notif-card:hover,
+[data-theme="dark"] .notif-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.notif-icon,
+[data-theme="dark"] .notif-icon {
+  border: 0;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.notif-title {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.notif-card:not(.is-unread) .notif-title {
+  font-weight: 600;
+}
+
+.notif-message,
+.notif-date {
+  font-weight: 400;
+}
+
+.notif-card-action {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notif-card-action:hover {
+    border-color: rgba(239, 68, 68, 0.3);
+    background: var(--danger-soft);
+    color: #dc2626;
+  }
+
+  [data-theme="dark"] .notif-card-action:hover {
+    color: #fca5a5;
+  }
+}
+
+/* ---------- Tab: Calendar (#tab-calendar) ---------- */
+#tab-calendar .calendar-shell,
+#tab-calendar .calendar-lessons-card,
+#tab-calendar .calendar-tasks-card {
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.calendar-selected-date {
+  font-weight: 500;
+}
+
+.calendar-month-label {
+  border-radius: 12px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.calendar-year-label {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.calendar-icon-button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: none;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .calendar-icon-button:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: rgba(2, 132, 199, 0.28);
+  }
+}
+
+.calendar-go-to-date {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.calendar-weekdays {
+  border-bottom-color: var(--line-soft);
+  font-weight: 600;
+}
+
+.calendar-day-button {
+  border-radius: 14px;
+  font-weight: 500;
+}
+
+.calendar-day-button.is-today {
+  border: 1.5px solid var(--brand);
+  color: var(--brand);
+  font-weight: 650;
+}
+
+.calendar-day-button.is-selected {
+  border-color: transparent;
+  background: var(--grad-primary);
+  color: #ffffff;
+  font-weight: 650;
+  box-shadow: 0 10px 20px -12px rgba(2, 132, 199, 0.8);
+}
+
+.calendar-day-button.is-selected.is-weekend {
+  background: var(--grad-danger);
+  box-shadow: 0 10px 20px -12px rgba(220, 38, 38, 0.72);
+}
+
+.calendar-lesson-item,
+.calendar-task-item,
+[data-theme="dark"] .calendar-task-item {
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.calendar-lesson-details strong,
+.calendar-task-title {
+  font-weight: 600;
+}
+
+.calendar-lesson-details span,
+.calendar-task-meta,
+.calendar-tasks-count,
+.calendar-tasks-empty {
+  font-weight: 400;
+}
+
+.calendar-lessons-weekday {
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .calendar-lessons-weekday {
+  color: #8fe3f6;
+}
+
+.calendar-lesson-time {
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .calendar-lesson-time {
+  color: #8fe3f6;
+}
+
+.calendar-tasks-add {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .calendar-tasks-add {
+  color: #8fe3f6;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .calendar-tasks-add:hover {
+    background: var(--brand-soft-hover);
+  }
+}
+
+.calendar-picker-option {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.calendar-picker-option[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--grad-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-btn);
+}
+
+/* ---------- Tab: Lessons (#tab-lessons) ---------- */
+.lessons-page-header p {
+  font-weight: 400;
+}
+
+.lessons-school-tab {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.lessons-school-tab.is-active,
+[data-theme="light"] .lessons-school-tab.is-active {
+  border-color: transparent;
+  background: var(--grad-primary);
+  color: #ffffff;
+  box-shadow: 0 10px 20px -12px rgba(2, 132, 199, 0.78);
+}
+
+.lessons-day-card {
+  border-radius: 24px;
+}
+
+.lessons-day-header h3 {
+  font-weight: 700;
+}
+
+.lesson-row {
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.lesson-time {
+  color: var(--brand);
+  font-weight: 650;
+}
+
+.lesson-details strong {
+  font-weight: 600;
+}
+
+.lesson-details span {
+  font-weight: 400;
+}
+
+.lesson-edit-button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .lesson-edit-button {
+  color: #8fe3f6;
+}
+
+/* ---------- Tab: More (#tab-more) ---------- */
+#tab-more {
+  --m-ink: var(--ink);
+  --m-muted: var(--muted);
+  --m-panel: var(--surface);
+  --m-panel-2: var(--surface-2);
+  --m-line: var(--line);
+  --m-line-soft: var(--line-soft);
+  --m-soft: var(--brand-soft);
+  --m-shadow: var(--shadow);
+}
+
+#tab-more #more-home-view .data-backup-actions .btn {
+  min-height: 54px;
+  border-radius: 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+#tab-more #more-home-view .data-backup-actions .btn.secondary {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+#tab-more .btn-back,
+#tab-more #more-settings-view .back-nav .btn-back,
+#tab-more .mobile-subview-header .btn-back,
+#tab-more .mobile-subview-header .btn-back.is-dragging {
+  min-height: 42px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+#tab-more .profile-menu-toggle {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+#tab-more .install-screen-action {
+  min-height: 56px;
+  border-radius: 18px;
+  background: var(--grad-primary);
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-btn);
+}
+
+#tab-more #more-developer-view .contact-btn {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+[data-theme="dark"] #tab-more #more-developer-view .contact-btn {
+  color: #8fe3f6;
+}
+
+#tab-more .profile-menu-item-danger {
+  color: #dc2626;
+}
+
+[data-theme="dark"] #tab-more .profile-menu-item-danger {
+  color: #fca5a5;
+}
+
+/* ---------- Modals & sheets (login avatar-picker-modal style) ---------- */

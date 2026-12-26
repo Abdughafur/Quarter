@@ -1,0 +1,37 @@
+/* Чоряк — foundations/reset.css
+   Reset: box sizing, tap highlight, form typography inheritance.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Reset  ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+/* ===== Design tokens  ===== */

@@ -1,0 +1,214 @@
+/*! Choryak Design System v1.0.0 — utilities
+ * MIT License · https://github.com/Abdughafur/Quarter
+ * Generated file. Edit the source files and run "npm run build". */
+
+/* ---- Utilities: ..\utilities\display.css ---- */
+/* Choryak Design System — display utilities */
+
+.ch-block { display: block; }
+.ch-inline { display: inline; }
+.ch-inline-block { display: inline-block; }
+.ch-flex { display: flex; }
+.ch-inline-flex { display: inline-flex; }
+.ch-grid-display { display: grid; }
+.ch-hidden { display: none; }
+
+.ch-flex-col { flex-direction: column; }
+.ch-flex-row { flex-direction: row; }
+.ch-flex-wrap { flex-wrap: wrap; }
+.ch-flex-nowrap { flex-wrap: nowrap; }
+.ch-flex-1 { flex: 1 1 0%; }
+.ch-grow { flex-grow: 1; }
+.ch-shrink-0 { flex-shrink: 0; }
+
+.ch-items-start { align-items: flex-start; }
+.ch-items-center { align-items: center; }
+.ch-items-end { align-items: flex-end; }
+.ch-items-stretch { align-items: stretch; }
+.ch-self-start { align-self: flex-start; }
+.ch-self-center { align-self: center; }
+.ch-self-end { align-self: flex-end; }
+
+.ch-justify-start { justify-content: flex-start; }
+.ch-justify-center { justify-content: center; }
+.ch-justify-end { justify-content: flex-end; }
+.ch-justify-between { justify-content: space-between; }
+
+.ch-relative { position: relative; }
+.ch-absolute { position: absolute; }
+.ch-sticky { position: sticky; }
+.ch-overflow-hidden { overflow: hidden; }
+.ch-overflow-auto { overflow: auto; }
+.ch-w-full { width: 100%; }
+.ch-h-full { height: 100%; }
+.ch-min-w-0 { min-width: 0; }
+
+@media (max-width: 640px) {
+  .ch-hide-sm { display: none; }
+}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  .ch-hide-md { display: none; }
+}
+
+@media (min-width: 961px) {
+  .ch-hide-lg { display: none; }
+}
+
+/* ---- Utilities: ..\utilities\spacing.css ---- */
+/* Choryak Design System — spacing utilities */
+
+.ch-m-0 { margin: var(--ch-space-0); }
+.ch-m-1 { margin: var(--ch-space-1); }
+.ch-m-2 { margin: var(--ch-space-2); }
+.ch-m-3 { margin: var(--ch-space-3); }
+.ch-m-4 { margin: var(--ch-space-4); }
+.ch-m-5 { margin: var(--ch-space-5); }
+.ch-m-6 { margin: var(--ch-space-6); }
+.ch-m-8 { margin: var(--ch-space-8); }
+.ch-m-10 { margin: var(--ch-space-10); }
+.ch-m-12 { margin: var(--ch-space-12); }
+.ch-m-auto { margin: auto; }
+.ch-mx-auto { margin-inline: auto; }
+.ch-mt-0 { margin-top: var(--ch-space-0); }
+.ch-mt-1 { margin-top: var(--ch-space-1); }
+.ch-mt-2 { margin-top: var(--ch-space-2); }
+.ch-mt-3 { margin-top: var(--ch-space-3); }
+.ch-mt-4 { margin-top: var(--ch-space-4); }
+.ch-mt-6 { margin-top: var(--ch-space-6); }
+.ch-mt-8 { margin-top: var(--ch-space-8); }
+.ch-mb-0 { margin-bottom: var(--ch-space-0); }
+.ch-mb-1 { margin-bottom: var(--ch-space-1); }
+.ch-mb-2 { margin-bottom: var(--ch-space-2); }
+.ch-mb-3 { margin-bottom: var(--ch-space-3); }
+.ch-mb-4 { margin-bottom: var(--ch-space-4); }
+.ch-mb-6 { margin-bottom: var(--ch-space-6); }
+.ch-mb-8 { margin-bottom: var(--ch-space-8); }
+.ch-ml-auto { margin-left: auto; }
+.ch-mr-auto { margin-right: auto; }
+
+.ch-p-0 { padding: var(--ch-space-0); }
+.ch-p-1 { padding: var(--ch-space-1); }
+.ch-p-2 { padding: var(--ch-space-2); }
+.ch-p-3 { padding: var(--ch-space-3); }
+.ch-p-4 { padding: var(--ch-space-4); }
+.ch-p-5 { padding: var(--ch-space-5); }
+.ch-p-6 { padding: var(--ch-space-6); }
+.ch-p-8 { padding: var(--ch-space-8); }
+.ch-px-0 { padding-inline: var(--ch-space-0); }
+.ch-px-1 { padding-inline: var(--ch-space-1); }
+.ch-px-2 { padding-inline: var(--ch-space-2); }
+.ch-px-3 { padding-inline: var(--ch-space-3); }
+.ch-px-4 { padding-inline: var(--ch-space-4); }
+.ch-px-6 { padding-inline: var(--ch-space-6); }
+.ch-px-8 { padding-inline: var(--ch-space-8); }
+.ch-py-0 { padding-block: var(--ch-space-0); }
+.ch-py-1 { padding-block: var(--ch-space-1); }
+.ch-py-2 { padding-block: var(--ch-space-2); }
+.ch-py-3 { padding-block: var(--ch-space-3); }
+.ch-py-4 { padding-block: var(--ch-space-4); }
+.ch-py-6 { padding-block: var(--ch-space-6); }
+.ch-py-8 { padding-block: var(--ch-space-8); }
+.ch-pt-0 { padding-top: var(--ch-space-0); }
+.ch-pt-2 { padding-top: var(--ch-space-2); }
+.ch-pt-4 { padding-top: var(--ch-space-4); }
+.ch-pb-2 { padding-bottom: var(--ch-space-2); }
+.ch-pb-4 { padding-bottom: var(--ch-space-4); }
+
+.ch-gap-0 { gap: var(--ch-space-0); }
+.ch-gap-1 { gap: var(--ch-space-1); }
+.ch-gap-2 { gap: var(--ch-space-2); }
+.ch-gap-3 { gap: var(--ch-space-3); }
+.ch-gap-4 { gap: var(--ch-space-4); }
+.ch-gap-5 { gap: var(--ch-space-5); }
+.ch-gap-6 { gap: var(--ch-space-6); }
+.ch-gap-8 { gap: var(--ch-space-8); }
+
+/* ---- Utilities: ..\utilities\typography.css ---- */
+/* Choryak Design System — typography utilities */
+
+.ch-text-2xs { font-size: var(--ch-text-2xs); }
+.ch-text-xs { font-size: var(--ch-text-xs); }
+.ch-text-sm { font-size: var(--ch-text-sm); }
+.ch-text-base { font-size: var(--ch-text-base); }
+.ch-text-md { font-size: var(--ch-text-md); }
+.ch-text-lg { font-size: var(--ch-text-lg); }
+.ch-text-xl { font-size: var(--ch-text-xl); }
+.ch-text-2xl { font-size: var(--ch-text-2xl); }
+.ch-text-3xl { font-size: var(--ch-text-3xl); }
+
+.ch-font-normal { font-weight: var(--ch-weight-regular); }
+.ch-font-medium { font-weight: var(--ch-weight-medium); }
+.ch-font-semibold { font-weight: var(--ch-weight-semibold); }
+.ch-font-bold { font-weight: var(--ch-weight-bold); }
+.ch-font-heavy { font-weight: var(--ch-weight-heavy); }
+.ch-font-black { font-weight: var(--ch-weight-black); }
+
+.ch-text-left { text-align: left; }
+.ch-text-center { text-align: center; }
+.ch-text-right { text-align: right; }
+
+.ch-uppercase {
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+}
+
+.ch-tracking-tight { letter-spacing: var(--ch-tracking-tight); }
+.ch-tracking-wide { letter-spacing: var(--ch-tracking-wide); }
+.ch-leading-none { line-height: var(--ch-leading-none); }
+.ch-leading-tight { line-height: var(--ch-leading-tight); }
+.ch-leading-snug { line-height: var(--ch-leading-snug); }
+.ch-leading-normal { line-height: var(--ch-leading-normal); }
+.ch-leading-relaxed { line-height: var(--ch-leading-relaxed); }
+
+.ch-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ch-underline { text-decoration: underline; }
+.ch-no-underline { text-decoration: none; }
+.ch-italic { font-style: italic; }
+
+/* ---- Utilities: ..\utilities\colors.css ---- */
+/* Choryak Design System — semantic color utilities */
+
+.ch-text-primary { color: var(--ch-color-primary); }
+.ch-text-default { color: var(--ch-color-text); }
+.ch-text-muted { color: var(--ch-color-text-muted); }
+.ch-text-subtle { color: var(--ch-color-text-subtle); }
+.ch-text-inverse { color: var(--ch-color-text-inverse); }
+.ch-text-success { color: var(--ch-color-success); }
+.ch-text-warning { color: var(--ch-color-warning); }
+.ch-text-danger { color: var(--ch-color-danger); }
+.ch-text-info { color: var(--ch-color-info); }
+
+.ch-bg-page { background-color: var(--ch-color-bg); }
+.ch-bg-surface { background-color: var(--ch-color-surface); }
+.ch-bg-surface-2 { background-color: var(--ch-color-surface-2); }
+.ch-bg-elevated { background-color: var(--ch-color-surface-elevated); }
+.ch-bg-inset { background-color: var(--ch-color-surface-inset); }
+.ch-bg-primary { background-color: var(--ch-color-primary); color: var(--ch-color-primary-contrast); }
+.ch-bg-primary-soft { background-color: var(--ch-color-primary-soft); }
+.ch-bg-success-soft { background-color: var(--ch-color-success-soft); }
+.ch-bg-warning-soft { background-color: var(--ch-color-warning-soft); }
+.ch-bg-danger-soft { background-color: var(--ch-color-danger-soft); }
+.ch-bg-info-soft { background-color: var(--ch-color-info-soft); }
+
+.ch-border { border: 1px solid var(--ch-color-border); }
+.ch-border-strong { border: 1px solid var(--ch-color-border-strong); }
+.ch-border-primary { border: 1px solid var(--ch-color-primary-border); }
+.ch-border-0 { border: 0; }
+
+.ch-radius-none { border-radius: var(--ch-radius-none); }
+.ch-radius-sm { border-radius: var(--ch-radius-sm); }
+.ch-radius-md { border-radius: var(--ch-radius-md); }
+.ch-radius-lg { border-radius: var(--ch-radius-lg); }
+.ch-radius-xl { border-radius: var(--ch-radius-xl); }
+.ch-radius-full { border-radius: var(--ch-radius-full); }
+
+.ch-shadow-none { box-shadow: none; }
+.ch-shadow-sm { box-shadow: var(--ch-shadow-sm); }
+.ch-shadow-md { box-shadow: var(--ch-shadow-md); }
+.ch-shadow-lg { box-shadow: var(--ch-shadow-lg); }

@@ -1,0 +1,36 @@
+/* Choryak Design System — Spinner sizes and colors */
+
+.ch-spinner--sm {
+  --ch-spinner-size: 1rem;
+  --ch-spinner-width: 2px;
+}
+
+.ch-spinner--lg {
+  --ch-spinner-size: 2.25rem;
+  --ch-spinner-width: 3px;
+}
+
+.ch-spinner--xl {
+  --ch-spinner-size: 3rem;
+  --ch-spinner-width: 4px;
+}
+
+.ch-spinner--success {
+  --ch-spinner-color: var(--ch-color-success);
+  --ch-spinner-track: var(--ch-color-success-soft);
+}
+
+.ch-spinner--warning {
+  --ch-spinner-color: var(--ch-color-warning);
+  --ch-spinner-track: var(--ch-color-warning-soft);
+}
+
+.ch-spinner--danger {
+  --ch-spinner-color: var(--ch-color-danger);
+  --ch-spinner-track: var(--ch-color-danger-soft);
+}
+
+.ch-spinner--current {
+  --ch-spinner-color: currentColor;
+  --ch-spinner-track: transparent;
+}

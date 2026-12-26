@@ -1,0 +1,59 @@
+/* Choryak Design System — Empty state */
+
+.ch-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ch-space-3);
+  width: 100%;
+  padding: var(--ch-space-8) var(--ch-space-4);
+  color: var(--ch-color-text-muted);
+  text-align: center;
+}
+
+.ch-empty-state__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 5rem;
+  height: 5rem;
+  overflow: hidden;
+  border-radius: var(--ch-radius-lg);
+  background: var(--ch-color-primary-soft);
+  color: var(--ch-color-primary);
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.ch-empty-state__icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ch-empty-state__title {
+  margin: 0;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-lg);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-empty-state__description {
+  max-width: 32rem;
+  margin: 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-normal);
+}
+
+.ch-empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ch-space-2);
+  margin-top: var(--ch-space-1);
+}

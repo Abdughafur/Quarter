@@ -1,0 +1,56 @@
+/* Choryak Design System — Navbar variants */
+
+.ch-navbar--sticky {
+  position: sticky;
+  top: 0;
+  -webkit-backdrop-filter: blur(var(--ch-blur-md));
+  backdrop-filter: blur(var(--ch-blur-md));
+}
+
+.ch-navbar--transparent {
+  border-bottom-color: transparent;
+  background: transparent;
+}
+
+.ch-navbar--brand {
+  border-bottom-color: transparent;
+  background: linear-gradient(
+    120deg,
+    var(--ch-color-primary),
+    var(--ch-color-primary-strong)
+  );
+  color: var(--ch-color-primary-contrast);
+}
+
+.ch-navbar--brand .ch-navbar__brand,
+.ch-navbar--brand .ch-navbar__link {
+  color: var(--ch-color-primary-contrast);
+}
+
+.ch-navbar--brand .ch-navbar__link:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.ch-navbar--brand .ch-navbar__link[aria-current="page"],
+.ch-navbar--brand .ch-navbar__link.is-active {
+  color: var(--ch-color-primary);
+  background: #ffffff;
+}
+
+.ch-navbar--compact .ch-navbar__inner {
+  min-height: 3rem;
+}
+
+.ch-navbar--centered .ch-navbar__menu {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 768px) {
+  .ch-navbar--centered .ch-navbar__menu {
+    position: absolute;
+    left: 0;
+    transform: none;
+  }
+}

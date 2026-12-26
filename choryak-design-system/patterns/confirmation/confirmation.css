@@ -1,0 +1,83 @@
+/* Choryak Design System — Confirmation pattern
+   Content layout for a destructive or important confirmation.
+   Use it inside the dialog or modal component. */
+
+.ch-confirmation {
+  --ch-confirmation-accent: var(--ch-color-primary);
+  --ch-confirmation-accent-soft: var(--ch-color-primary-soft);
+  text-align: center;
+}
+
+.ch-confirmation--danger {
+  --ch-confirmation-accent: var(--ch-color-danger-emphasis);
+  --ch-confirmation-accent-soft: var(--ch-color-danger-soft);
+}
+
+.ch-confirmation--warning {
+  --ch-confirmation-accent: var(--ch-color-warning-emphasis);
+  --ch-confirmation-accent-soft: var(--ch-color-warning-soft);
+}
+
+.ch-confirmation__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 0 auto var(--ch-space-3);
+  border-radius: 50%;
+  background: var(--ch-confirmation-accent-soft);
+  color: var(--ch-confirmation-accent);
+  font-size: 1.5rem;
+  font-weight: var(--ch-weight-black);
+  line-height: 1;
+}
+
+.ch-confirmation__title {
+  margin: 0;
+  color: var(--ch-color-text);
+  font-size: var(--ch-text-xl);
+  font-weight: var(--ch-weight-black);
+  line-height: var(--ch-leading-snug);
+  letter-spacing: var(--ch-tracking-tight);
+}
+
+.ch-confirmation__text {
+  max-width: 30rem;
+  margin: var(--ch-space-2) auto 0;
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-sm);
+  line-height: var(--ch-leading-relaxed);
+}
+
+.ch-confirmation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ch-space-2);
+  width: 100%;
+}
+
+.ch-confirmation__detail {
+  margin-top: var(--ch-space-3);
+  padding: var(--ch-space-3);
+  border-radius: var(--ch-radius-md);
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text-muted);
+  font-size: var(--ch-text-xs);
+  line-height: var(--ch-leading-normal);
+  text-align: left;
+}
+
+.ch-confirmation .ch-dialog__footer {
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .ch-confirmation__actions {
+    flex-direction: column-reverse;
+  }
+
+  .ch-confirmation__actions .ch-button {
+    width: 100%;
+  }
+}

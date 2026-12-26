@@ -1,0 +1,32 @@
+/* Choryak Design System — container layout primitive */
+
+.ch-container {
+  width: 100%;
+  max-width: var(--ch-container-width, var(--ch-container-lg));
+  margin-inline: auto;
+  padding-inline: var(--ch-gutter);
+}
+
+.ch-container--sm {
+  --ch-container-width: var(--ch-container-sm);
+}
+
+.ch-container--md {
+  --ch-container-width: var(--ch-container-md);
+}
+
+.ch-container--lg {
+  --ch-container-width: var(--ch-container-lg);
+}
+
+.ch-container--xl {
+  --ch-container-width: var(--ch-container-xl);
+}
+
+.ch-container--fluid {
+  --ch-container-width: none;
+}
+
+.ch-container--narrow {
+  --ch-container-width: 640px;
+}

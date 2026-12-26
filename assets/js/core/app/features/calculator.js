@@ -3,9 +3,9 @@ import {
   getPerformanceInsights,
   gradeLabel,
   GRADE_LABELS,
-} from "../../stats.js?v=4.5.5";
-import { buildKeypad, buildPercentRows, renderGradeBlocks, renderGradeChart } from "../../../ui/chart.js?v=4.5.5";
-import { closeInfoModal, openInfoModal } from "../../../ui/modal.js?v=4.5.5";
+} from "../../stats.js";
+import { buildKeypad, buildPercentRows, renderGradeBlocks, renderGradeChart } from "../../../ui/chart.js";
+import { closeInfoModal, openInfoModal } from "../../../ui/modal.js";
 import { clean, clamp, escapeHtml, qs, roundRect, setChecked, setInputValue, setText, toInt, uid } from "../../../utils/helpers.js";
 import { canvasToPngBlob } from "../shared.js";
 
@@ -98,6 +98,41 @@ export const calculatorFeature = {
     toggle?.focus();
   },
 
+  toggleGradeChartModal() {
+    if (!this.grades.length) {
+      this.toast.show("Аввал балл илова кунед.");
+      return;
+    }
+
+    const toggle = document.querySelector(".chart-modal-toggle");
+    const modal = qs("gradeChartModal");
+    if (!modal) return;
+
+    if (modal.classList.contains("open")) {
+      this.closeGradeChartModal();
+      return;
+    }
+
+    modal.classList.add("open");
+    toggle?.setAttribute("aria-expanded", "true");
+    const chartContainer = qs("gradeChart");
+    renderGradeChart(chartContainer, this.grades);
+    requestAnimationFrame(() => {
+      renderGradeChart(chartContainer, this.grades);
+    });
+    modal.querySelector(".result-details-modal-close")?.focus();
+  },
+
+  closeGradeChartModal() {
+    const modal = qs("gradeChartModal");
+    const toggle = document.querySelector(".chart-modal-toggle");
+    if (!modal?.classList.contains("open")) return;
+
+    modal.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+    toggle?.focus();
+  },
+
   keyboard(event) {
     const isInput = ["INPUT", "TEXTAREA"].includes(
       document.activeElement?.tagName,
@@ -133,9 +168,10 @@ export const calculatorFeature = {
     if (
       homeActive &&
       (key === "arrowleft" || key === "arrowright") &&
-      !document.querySelector(
-        ".modal-backdrop.open, .note-modal-backdrop.open, .avatar-picker-backdrop.open",
-      )
+      (qs("gradeChartModal")?.classList.contains("open") ||
+        !document.querySelector(
+          ".modal-backdrop.open, .note-modal-backdrop.open, .avatar-picker-backdrop.open",
+        ))
     ) {
       const chartViewport = qs("gradeChart")?.querySelector(".chart-viewport");
       if (chartViewport && chartViewport.scrollWidth > chartViewport.clientWidth + 1) {
@@ -446,6 +482,11 @@ export const calculatorFeature = {
     if (exportButton) {
       exportButton.disabled = !hasGrades;
       exportButton.setAttribute("aria-disabled", String(!hasGrades));
+    }
+    const chartToggle = document.querySelector(".chart-modal-toggle");
+    if (chartToggle) {
+      chartToggle.disabled = !hasGrades;
+      chartToggle.setAttribute("aria-disabled", String(!hasGrades));
     }
 
     const avgLarge = qs("avgLarge");

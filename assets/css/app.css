@@ -1,0 +1,56 @@
+/* app.css — Чоряк (Quarter) application entry stylesheet
+   Loaded by index.html as assets/css/app.css?v=4.6B.
+   This file holds no rules. It imports the modules in cascade order:
+   foundations -> layout -> components -> pages -> utilities -> late theme layers.
+   The order is the original single-file order, so specificity and source order
+   stay the same. Do not reorder these imports without checking every page.
+   Copyright (c) 2026 Abdughafur. All rights reserved.
+*/
+
+@import url("./foundations/reset.css?v=4.6B");
+@import url("./foundations/tokens.css?v=4.6B");
+@import url("./foundations/themes.css?v=4.6B");
+@import url("./foundations/base.css?v=4.6B");
+@import url("./foundations/typography.css?v=4.6B");
+@import url("./utilities/animations.css?v=4.6B");
+@import url("./layout/grid.css?v=4.6B");
+@import url("./layout/container.css?v=4.6B");
+@import url("./layout/header.css?v=4.6B");
+@import url("./layout/footer.css?v=4.6B");
+@import url("./layout/navigation.css?v=4.6B");
+@import url("./components/buttons.css?v=4.6B");
+@import url("./components/cards.css?v=4.6B");
+@import url("./components/inputs.css?v=4.6B");
+@import url("./components/switches.css?v=4.6B");
+@import url("./components/modals.css?v=4.6B");
+@import url("./components/avatar-picker.css?v=4.6B");
+@import url("./components/toast.css?v=4.6B");
+@import url("./components/charts.css?v=4.6B");
+@import url("./components/keypad.css?v=4.6B");
+@import url("./components/loader.css?v=4.6B");
+@import url("./components/badges.css?v=4.6B");
+@import url("./pages/home.css?v=4.6B");
+@import url("./pages/calendar.css?v=4.6B");
+@import url("./pages/lessons.css?v=4.6B");
+@import url("./pages/percent.css?v=4.6B");
+@import url("./pages/ai.css?v=4.6B");
+@import url("./pages/settings.css?v=4.6B");
+@import url("./utilities/helpers.css?v=4.6B");
+@import url("./layout/app-shell.css?v=4.6B");
+@import url("./layout/navigation-desktop.css?v=4.6B");
+@import url("./pages/percent-actions.css?v=4.6B");
+@import url("./pages/home-design.css?v=4.6B");
+@import url("./pages/more.css?v=4.6B");
+@import url("./pages/notifications.css?v=4.6B");
+@import url("./pages/tasks.css?v=4.6B");
+@import url("./layout/app-canvas.css?v=4.6B");
+@import url("./components/controls.css?v=4.6B");
+@import url("./layout/navigation-dock.css?v=4.6B");
+@import url("./pages/tabs.css?v=4.6B");
+@import url("./components/modals-sheets.css?v=4.6B");
+@import url("./utilities/motion.css?v=4.6B");
+@import url("./pages/tab-craft.css?v=4.6B");
+@import url("./components/profile-edit.css?v=4.6B");
+@import url("./components/design-refresh.css?v=4.6B");
+@import url("./utilities/accessibility.css?v=4.6B");
+@import url("./utilities/overrides.css?v=4.6B");

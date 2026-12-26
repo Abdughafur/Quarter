@@ -42,11 +42,6 @@ export function setText(id, value) {
   if (el) el.textContent = String(value);
 }
 
-export function setHtml(id, value) {
-  const el = qs(id);
-  if (el) el.innerHTML = String(value);
-}
-
 export function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>'"]/g, (character) => {
     const entities = {

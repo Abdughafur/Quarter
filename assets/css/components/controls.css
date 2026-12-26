@@ -1,0 +1,275 @@
+/* Чоряк — components/controls.css
+   Login-unified theme layer: buttons, close buttons, surfaces and inputs.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ---------- Core login-style buttons ---------- */
+.btn,
+.btn.export-action,
+.contact-btn,
+.anniversary-contact-btn,
+.calendar-go-to-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--grad-primary);
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: var(--shadow-btn);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    opacity 0.18s ease;
+}
+
+.btn.secondary,
+[data-theme="dark"] .btn.secondary {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  filter: none;
+}
+
+.btn.clear-percent-btn,
+.btn.task-confirm-button.is-danger {
+  background: var(--grad-danger);
+  color: #ffffff;
+  border: 0;
+  box-shadow: var(--shadow-danger-btn);
+}
+
+.btn:focus-visible,
+.contact-btn:focus-visible,
+.anniversary-contact-btn:focus-visible,
+.btn-back:focus-visible,
+.note-detail-back:focus-visible,
+.calendar-icon-button:focus-visible,
+.calendar-today-button:focus-visible,
+.calendar-go-to-date:focus-visible,
+.calendar-month-label:focus-visible,
+.calendar-year-label:focus-visible,
+.calendar-picker-option:focus-visible,
+.calendar-tasks-add:focus-visible,
+.task-tab:focus-visible,
+.task-check:focus-visible,
+.task-text-btn:focus-visible,
+.task-icon-btn:focus-visible,
+.notif-card-action:focus-visible,
+.lessons-school-tab:focus-visible,
+.lesson-edit-button:focus-visible,
+.floating-add-note:focus-visible,
+.floating-add-lesson:focus-visible,
+.profile-menu-toggle:focus-visible,
+.anniversary-modal-close:focus-visible,
+.notif-detail-close:focus-visible,
+.task-modal-close:focus-visible,
+.note-modal-close:focus-visible,
+.lessons-close-button:focus-visible,
+.result-details-modal-close:focus-visible,
+.share-modal-close:focus-visible,
+.avatar-picker-close:focus-visible,
+.pupil-clear-btn:focus-visible,
+.nav-dock > nav .nav-btn:focus-visible,
+.nav-dock > .mobile-more-trigger:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.btn.clear-percent-btn:focus-visible,
+.btn.task-confirm-button.is-danger:focus-visible {
+  outline: 3px solid var(--ring-danger);
+  outline-offset: 2px;
+}
+
+.btn:active:not(:disabled),
+.anniversary-contact-btn:active,
+.calendar-go-to-date:active,
+.floating-add-note:active,
+.floating-add-lesson:active,
+.calendar-today-button:active {
+  transform: translateY(0) scale(0.99);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(.secondary):not(:disabled):hover,
+  .anniversary-contact-btn:hover,
+  .calendar-go-to-date:hover,
+  .floating-add-note:hover,
+  .floating-add-lesson:hover,
+  .calendar-today-button:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-btn-hover);
+  }
+
+  .btn.clear-percent-btn:hover,
+  .btn.task-confirm-button.is-danger:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+    box-shadow:
+      0 22px 38px -16px rgba(220, 38, 38, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  }
+
+  .btn.secondary:not(:disabled):hover,
+  [data-theme="dark"] .btn.secondary:not(:disabled):hover {
+    background: var(--surface-2);
+    border-color: rgba(2, 132, 199, 0.28);
+    filter: none;
+    transform: none;
+  }
+
+  [data-theme="dark"] .btn.secondary:not(:disabled):hover {
+    border-color: rgba(56, 189, 248, 0.34);
+  }
+}
+
+/* ---------- Modal close buttons (login avatar-picker-close style) ---------- */
+.anniversary-modal-close,
+.notif-detail-close,
+.task-modal-close,
+.note-modal-close,
+.lessons-close-button,
+.result-details-modal-close,
+.share-modal-close,
+.avatar-picker-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--muted);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: none;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .anniversary-modal-close:hover,
+  .notif-detail-close:hover,
+  .task-modal-close:hover,
+  .note-modal-close:hover,
+  .lessons-close-button:hover,
+  .result-details-modal-close:hover,
+  .share-modal-close:hover,
+  .avatar-picker-close:hover {
+    background: var(--brand-soft-hover);
+    color: var(--brand);
+    transform: none;
+  }
+}
+
+/* ---------- Core surfaces & inputs ---------- */
+.card,
+.hero,
+.note-item,
+.task-card,
+.notif-card,
+.lessons-day-card,
+[data-theme="dark"] .card,
+[data-theme="dark"] .hero,
+[data-theme="dark"] .note-card,
+[data-theme="dark"] .note-item,
+[data-theme="dark"] .task-card,
+[data-theme="dark"] .notif-card,
+[data-theme="dark"] .lessons-day-card {
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.card::before,
+.hero::before,
+[data-theme="dark"] .card::before,
+[data-theme="dark"] .hero::before {
+  display: none;
+}
+
+.input-field,
+[data-theme="dark"] .input-field,
+.calendar-date-part,
+.lessons-field .input-field,
+.task-form .input-field,
+.note-modal-body > .input-field,
+#tab-notes .note-detail-title-input,
+#tab-notes .note-detail-body-input,
+#tab-more .task-retention-select {
+  min-height: 50px;
+  padding: 0 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 0.96rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 2px rgba(11, 27, 43, 0.03);
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.input-field::placeholder,
+[data-theme="dark"] .input-field::placeholder,
+.note-detail-title-input::placeholder,
+.note-detail-body-input::placeholder,
+#tab-notes .notes-search input::placeholder {
+  color: var(--placeholder);
+  font-weight: 400;
+}
+
+.input-field:focus,
+[data-theme="dark"] .input-field:focus,
+.calendar-date-part:focus-visible,
+.lessons-field .input-field:focus,
+.task-form .input-field:focus,
+.note-modal-body > .input-field:focus,
+#tab-notes .note-detail-title-input:focus,
+#tab-notes .note-detail-body-input:focus,
+#tab-more .task-retention-select:focus-visible {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+.task-form .task-textarea,
+.note-body-input,
+#tab-notes .note-detail-body-input {
+  padding: 13px 16px;
+  line-height: 1.55;
+}
+
+/* ---------- Navigation dock (desktop panel + mobile dock) ---------- */

@@ -1,0 +1,42 @@
+/* Choryak Design System — typography tokens */
+
+:root {
+  --ch-font-sans:
+    Inter, ui-rounded, -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI", sans-serif;
+  --ch-font-display: var(--ch-font-sans);
+  --ch-font-mono:
+    ui-monospace, "SF Mono", "Cascadia Code", "Segoe UI Mono", Consolas,
+    monospace;
+
+  --ch-text-2xs: 0.6875rem;
+  --ch-text-xs: 0.75rem;
+  --ch-text-sm: 0.8125rem;
+  --ch-text-base: 0.9375rem;
+  --ch-text-md: 1rem;
+  --ch-text-lg: 1.125rem;
+  --ch-text-xl: 1.25rem;
+  --ch-text-2xl: 1.5rem;
+  --ch-text-3xl: 1.875rem;
+  --ch-text-4xl: 2.35rem;
+  --ch-text-5xl: 3rem;
+
+  --ch-weight-regular: 400;
+  --ch-weight-medium: 500;
+  --ch-weight-semibold: 600;
+  --ch-weight-bold: 700;
+  --ch-weight-heavy: 800;
+  --ch-weight-black: 900;
+
+  --ch-leading-none: 1;
+  --ch-leading-tight: 1.1;
+  --ch-leading-snug: 1.25;
+  --ch-leading-normal: 1.5;
+  --ch-leading-relaxed: 1.65;
+
+  --ch-tracking-tight: -0.02em;
+  --ch-tracking-snug: -0.01em;
+  --ch-tracking-normal: 0;
+  --ch-tracking-wide: 0.04em;
+  --ch-tracking-wider: 0.08em;
+}

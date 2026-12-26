@@ -1,0 +1,68 @@
+/* Choryak Design System — Tooltip positions */
+
+[data-ch-tooltip][data-ch-tooltip-pos="bottom"]::after {
+  top: calc(100% + 0.5rem);
+  bottom: auto;
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="bottom"]::before {
+  top: calc(100% + 0.0625rem);
+  bottom: auto;
+  border-top-color: transparent;
+  border-bottom-color: var(--ch-color-text);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="bottom"]:hover::after,
+[data-ch-tooltip][data-ch-tooltip-pos="bottom"]:hover::before,
+[data-ch-tooltip][data-ch-tooltip-pos="bottom"]:focus-visible::after,
+[data-ch-tooltip][data-ch-tooltip-pos="bottom"]:focus-visible::before {
+  transform: translate(-50%, 0);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="left"]::after {
+  top: 50%;
+  right: calc(100% + 0.5rem);
+  bottom: auto;
+  left: auto;
+  transform: translate(0.25rem, -50%);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="left"]::before {
+  top: 50%;
+  right: calc(100% + 0.0625rem);
+  bottom: auto;
+  left: auto;
+  border-top-color: transparent;
+  border-left-color: var(--ch-color-text);
+  transform: translate(0.25rem, -50%);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="left"]:hover::after,
+[data-ch-tooltip][data-ch-tooltip-pos="left"]:hover::before,
+[data-ch-tooltip][data-ch-tooltip-pos="left"]:focus-visible::after,
+[data-ch-tooltip][data-ch-tooltip-pos="left"]:focus-visible::before {
+  transform: translate(0, -50%);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="right"]::after {
+  top: 50%;
+  bottom: auto;
+  left: calc(100% + 0.5rem);
+  transform: translate(-0.25rem, -50%);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="right"]::before {
+  top: 50%;
+  bottom: auto;
+  left: calc(100% + 0.0625rem);
+  border-top-color: transparent;
+  border-right-color: var(--ch-color-text);
+  transform: translate(-0.25rem, -50%);
+}
+
+[data-ch-tooltip][data-ch-tooltip-pos="right"]:hover::after,
+[data-ch-tooltip][data-ch-tooltip-pos="right"]:hover::before,
+[data-ch-tooltip][data-ch-tooltip-pos="right"]:focus-visible::after,
+[data-ch-tooltip][data-ch-tooltip-pos="right"]:focus-visible::before {
+  transform: translate(0, -50%);
+}

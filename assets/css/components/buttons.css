@@ -1,4 +1,9 @@
-/* buttons.css */
+/* Чоряк — components/buttons.css
+   Buttons, button variants and icon buttons.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Components: buttons  ===== */
 .btn {
   min-height: 46px;
   border-radius: 999px;
@@ -103,5 +108,4 @@
     filter: none !important;
 }
 
-
-/* Created by Abdughafur - Believe GOD */
+/* ===== Components: cards  ===== */

@@ -1,3 +1,9 @@
+/* Чоряк — pages/lessons.css
+   Lessons tab: school tabs and week grid.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Page: lessons  ===== */
 #tab-lessons {
   width: min(100%, 1080px);
   margin-inline: auto;
@@ -381,3 +387,5 @@ body[data-theme="dark"] .lessons-field input[type="time"] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ===== Page: percent  ===== */

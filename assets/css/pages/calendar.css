@@ -1,3 +1,9 @@
+/* Чоряк — pages/calendar.css
+   Calendar tab: grid, pickers and day tasks.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Page: calendar  ===== */
 #tab-calendar .calendar-shell {
   width: min(100%, 760px);
   margin-inline: auto;
@@ -748,3 +754,5 @@
     transition-duration: 1ms;
   }
 }
+
+/* ===== Page: lessons  ===== */

@@ -1,4 +1,9 @@
-/* container.css */
+/* Чоряк — layout/container.css
+   App container, tab panels and tab switching states.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Layout: container and tabs  ===== */
 .container {
   max-width: 560px;
   margin: 0 auto;
@@ -14,18 +19,18 @@
 }
 
 .tab-entering .tab-enter-item {
-  animation: tab-content-enter var(--tab-enter-duration, 1000ms) var(--ease)
-    var(--tab-enter-delay, 0ms) both;
+  animation: tab-content-enter var(--tab-enter-duration, 420ms)
+    cubic-bezier(0.22, 1, 0.36, 1) var(--tab-enter-delay, 0ms) both;
 }
 
 @keyframes tab-content-enter {
   from {
     opacity: 0;
-    transform: translateY(-14px);
+    transform: translate3d(0, 10px, 0) scale(0.992);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -56,4 +61,5 @@
     width: min(100% - 120px, 1480px);
   }
 }
-/* Created by Abdughafur - Believe GOD */
+
+/* ===== Layout: header  ===== */

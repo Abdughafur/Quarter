@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Empty state</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Empty state</h1>
+        <p class="ch-text-muted">Friendly placeholder for empty lists, search results and first-run screens, with optional icon, title, text and actions.</p>
+      </header>
+      <div class="ch-empty-state ch-empty-state--card">
+  <span class="ch-empty-state__icon" aria-hidden="true">✎</span>
+  <h2 class="ch-empty-state__title">No grades yet</h2>
+  <p class="ch-empty-state__description">Enter the first grade with the keypad. The quarter result will appear here.</p>
+  <div class="ch-empty-state__actions">
+    <button class="ch-button" type="button">Add grade</button>
+    <button class="ch-button ch-button--ghost" type="button">How it works</button>
+  </div>
+</div>
+<div class="ch-empty-state ch-empty-state--compact ch-empty-state--inline">
+  <span class="ch-empty-state__icon ch-empty-state--brand" aria-hidden="true">✓</span>
+  <div>
+    <h3 class="ch-empty-state__title">All tasks done</h3>
+    <p class="ch-empty-state__description">Nothing needs your attention today.</p>
+  </div>
+  <div class="ch-empty-state__actions">
+    <button class="ch-button ch-button--sm ch-button--secondary" type="button">View archive</button>
+  </div>
+</div>
+    </main>
+    
+  </body>
+</html>

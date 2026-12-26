@@ -1,0 +1,470 @@
+/* Чоряк — components/profile-edit.css
+   Profile edit modal and dynamic extra schools.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ---------- Profile edit modal & dynamic extra schools ---------- */
+#profileNameModal {
+  align-items: center;
+  z-index: 2150;
+}
+
+.profile-edit-modal {
+  width: min(500px, 100%);
+  max-height: min(88dvh, 720px);
+  overflow-y: auto;
+  padding: 24px;
+  overscroll-behavior: contain;
+}
+
+.profile-edit-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.profile-edit-head h3 {
+  margin: 0;
+  font-size: 1.32rem;
+}
+
+.profile-edit-head p {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+}
+
+.profile-edit-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--muted);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1;
+  box-shadow: none;
+  transition:
+    background-color 200ms var(--ease-soft),
+    color 200ms var(--ease-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-edit-close:hover {
+    background: var(--brand-soft-hover);
+    color: var(--brand);
+  }
+}
+
+.profile-edit-close:focus-visible,
+.profile-add-school-btn:focus-visible,
+.profile-school-delete-btn:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.profile-school-delete-btn:focus-visible {
+  outline-color: var(--ring-danger);
+}
+
+.profile-name-fields {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.profile-name-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.profile-school-fields {
+  display: grid;
+  gap: 14px;
+}
+
+.profile-school-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.profile-school-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.profile-school-label strong {
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.profile-school-label span {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.profile-extra-schools-section {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.profile-extra-schools-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.profile-extra-schools-count {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .profile-extra-schools-count {
+  color: #8fe3f6;
+}
+
+.profile-extra-schools-list {
+  display: grid;
+  gap: 10px;
+}
+
+.profile-extra-schools-list:empty {
+  display: none;
+}
+
+.profile-extra-school-row {
+  animation: taskCardIn 240ms var(--ease-soft) both;
+}
+
+.profile-extra-school-input-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 50px;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-school-delete-btn {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 1px solid rgba(239, 68, 68, 0.24);
+  border-radius: 16px;
+  background: var(--danger-soft);
+  color: #dc2626;
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-soft),
+    border-color 200ms var(--ease-soft),
+    transform 180ms var(--ease-soft);
+}
+
+.profile-school-delete-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+[data-theme="dark"] .profile-school-delete-btn {
+  border-color: rgba(248, 113, 113, 0.28);
+  color: #fca5a5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-school-delete-btn:hover {
+    background: var(--danger-soft-hover);
+    border-color: rgba(239, 68, 68, 0.42);
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+.profile-school-delete-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.96);
+}
+
+.profile-add-school-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1.5px dashed rgba(2, 132, 199, 0.4);
+  border-radius: 16px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-soft),
+    border-color 200ms var(--ease-soft),
+    transform 180ms var(--ease-soft);
+}
+
+.profile-add-school-btn[hidden] {
+  display: none !important;
+}
+
+.profile-add-school-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+[data-theme="dark"] .profile-add-school-btn {
+  border-color: rgba(56, 189, 248, 0.42);
+  color: #8fe3f6;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile-add-school-btn:hover {
+    background: var(--brand-soft-hover);
+    border-color: var(--brand);
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+.profile-add-school-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.985);
+}
+
+#profileNameModal .input-field.is-invalid,
+[data-theme="dark"] #profileNameModal .input-field.is-invalid {
+  border-color: var(--danger);
+  background: rgba(239, 68, 68, 0.045);
+  box-shadow: 0 0 0 4px var(--ring-danger);
+}
+
+[data-theme="dark"] #profileNameModal .input-field.is-invalid {
+  background: rgba(244, 63, 94, 0.09);
+}
+
+.profile-edit-error {
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  border: 1px solid rgba(239, 68, 68, 0.24);
+  border-radius: 14px;
+  background: var(--danger-soft);
+  color: #b91c1c;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.profile-edit-error[hidden] {
+  display: none;
+}
+
+[data-theme="dark"] .profile-edit-error {
+  border-color: rgba(248, 113, 113, 0.28);
+  color: #fecaca;
+}
+
+.profile-edit-actions {
+  margin-top: 18px;
+}
+
+/* School delete confirmation modal */
+.school-delete-backdrop {
+  align-items: center;
+  z-index: 2600;
+}
+
+.school-delete-modal {
+  width: min(460px, 100%);
+  max-height: min(86dvh, 640px);
+  overflow-y: auto;
+  padding: 24px;
+  overscroll-behavior: contain;
+}
+
+.school-delete-head {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.school-delete-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  background: var(--danger-soft);
+  color: #dc2626;
+}
+
+.school-delete-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+[data-theme="dark"] .school-delete-icon {
+  color: #fca5a5;
+}
+
+.school-delete-head h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.school-delete-head p {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+}
+
+.school-delete-data-box {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  background: var(--surface-2);
+}
+
+.school-delete-summary-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.school-delete-summary-item strong {
+  font-weight: 700;
+}
+
+.school-delete-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.school-delete-dot--danger {
+  background: var(--danger);
+}
+
+.school-delete-lessons-list {
+  display: grid;
+  gap: 6px;
+  max-height: 210px;
+  margin: 2px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.school-delete-lesson-item {
+  display: grid;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--danger);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.school-delete-lesson-item strong {
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.school-delete-lesson-item span {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.school-delete-more,
+.school-delete-empty-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.school-delete-actions {
+  margin-top: 18px;
+}
+
+.btn.school-delete-confirm-btn {
+  border: 0;
+  background: var(--grad-danger);
+  color: #ffffff;
+  box-shadow: var(--shadow-danger-btn);
+}
+
+.btn.school-delete-confirm-btn:focus-visible {
+  outline: 3px solid var(--ring-danger);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn.school-delete-confirm-btn:hover {
+    filter: brightness(1.04);
+    transform: translate3d(0, -1px, 0);
+    box-shadow:
+      0 22px 38px -16px rgba(220, 38, 38, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  }
+}
+
+@media (max-width: 520px) {
+  .profile-edit-modal,
+  .school-delete-modal {
+    padding: 20px 18px;
+    border-radius: 26px;
+  }
+
+  .profile-name-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-extra-school-input-wrap {
+    grid-template-columns: minmax(0, 1fr) 48px;
+  }
+
+  .profile-school-delete-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+}
+
+/* =====================================================================

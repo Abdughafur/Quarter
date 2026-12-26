@@ -1,4 +1,9 @@
-/* home.css */
+/* Чоряк — pages/home.css
+   Calculator tab: layout, grade blocks and result card.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Page: calculator home  ===== */
 #tab-home .hero > .top,
 #tab-home .diagram-card > .top {
   text-align: center;
@@ -222,11 +227,7 @@
   overflow: hidden;
 }
 
-.grades-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+
 
 .grades-toggle {
   display: inline-grid;
@@ -411,12 +412,7 @@
   }
 }
 
-.gradient-text {
-  color: #0284c7;
-  background: none;
-  -webkit-text-fill-color: currentColor;
-  animation: none;
-}
+
 
 .actions {
   display: grid;
@@ -460,8 +456,6 @@
     border-left: 1px solid var(--border);
   }
 }
-
-/* Created by Abdughafur - Believe GOD */
 
 @media (max-width: 520px) {
   #tab-home .calculator-input-column > .card.compact-card:first-child {
@@ -518,19 +512,26 @@
   }
 }
 
-#tab-home .hero > .export-action {
+#tab-home .minai-status-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+#tab-home .minai-status-card .export-action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  justify-self: stretch;
+  flex: 1 1 0;
   width: auto;
   min-width: 0;
-  height: 44px;
-  min-height: 44px;
-  margin: 0 14px 14px;
-  padding: 0 16px;
+  height: 46px;
+  min-height: 46px;
+  margin: 0;
+  padding: 0;
   border: 1px solid var(--primary);
-  border-radius: 999px;
+  border-radius: 15px;
   background: var(--primary) !important;
   box-shadow: 0 6px 16px rgba(2, 132, 199, 0.18);
   color: var(--brand-contrast) !important;
@@ -538,7 +539,15 @@
   font-weight: 900;
 }
 
-#tab-home .hero > .export-action:disabled {
+#tab-home .minai-status-card .export-action svg,
+#tab-home .minai-status-card .chart-modal-toggle svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  display: block;
+}
+
+#tab-home .minai-status-card .export-action:disabled {
   border-color: var(--brand-border);
   background:
     linear-gradient(rgba(148, 163, 184, 0.3), rgba(148, 163, 184, 0.3)),
@@ -549,23 +558,24 @@
   cursor: not-allowed;
 }
 
+#tab-home .minai-status-card .chart-modal-toggle,
 #tab-home .minai-status-card .result-details-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  justify-self: stretch;
-  width: 100%;
+  flex: 1 1 0;
+  width: auto;
   min-width: 0;
-  height: 44px;
-  min-height: 44px;
+  height: 46px;
+  min-height: 46px;
   margin: 0;
-  padding: 0 14px;
+  padding: 0;
   border: 1px solid var(--brand-border);
-  border-radius: 999px;
+  border-radius: 15px;
   background: var(--primary);
   box-shadow: 0 8px 18px rgba(14, 165, 233, 0.16);
   color: var(--brand-contrast);
-  font-size: 0.8rem;
+  font-size: 1rem;
   font-weight: 900;
   touch-action: manipulation;
 }
@@ -582,17 +592,11 @@
   cursor: not-allowed;
 }
 
-#tab-home .hero > .export-action:active,
-#tab-home .minai-status-card .result-details-toggle:active {
-  transform: none !important;
-  background:
-    linear-gradient(rgba(148, 163, 184, 0.16), rgba(148, 163, 184, 0.16)),
-    var(--primary) !important;
-  color: var(--brand-contrast) !important;
+#tab-home .minai-status-card .export-action:focus-visible,
+#tab-home .minai-status-card .chart-modal-toggle:focus-visible,
+#tab-home .minai-status-card .result-details-toggle:focus-visible {
+  outline: 3px solid var(--ring, rgba(2, 132, 199, 0.22));
+  outline-offset: 2px;
 }
 
-#tab-home .hero > .export-action:focus-visible,
-#tab-home .minai-status-card .result-details-toggle:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
+/* ===== Page: calendar  ===== */

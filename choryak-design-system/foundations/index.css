@@ -1,0 +1,4 @@
+/* Choryak Design System — foundations (tokens + themes + base) */
+@import url("./tokens/index.css");
+@import url("./themes/index.css");
+@import url("./base/index.css");

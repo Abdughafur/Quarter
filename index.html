@@ -27,7 +27,7 @@
     <link rel="icon" href="assets/images/pics/logo.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/images/pics/logo.png" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="stylesheet" href="assets/css/main.css?v=4.5.5" />
+    <link rel="stylesheet" href="assets/css/app.css?v=4.6B" />
   </head>
 
   <body data-theme="light">
@@ -120,6 +120,14 @@
       aria-hidden="true"
     >
       <div class="ios-modal anniversary-modal">
+        <button
+          id="anniversaryModalClose"
+          class="anniversary-modal-close"
+          type="button"
+          aria-label="Пӯшонидани равзана"
+        >
+          ×
+        </button>
         <div class="anniversary-modal-layout">
           <div class="anniversary-portrait">
             <img
@@ -156,13 +164,6 @@
               </svg>
               <span>Тамос барои идея</span>
             </a>
-            <button
-              id="anniversaryModalClose"
-              class="anniversary-modal-dismiss"
-              type="button"
-            >
-              Бастан
-            </button>
           </div>
         </div>
       </div>
@@ -193,6 +194,215 @@
         </div>
       </div>
     </div>
+    <div
+      id="notificationModal"
+      class="modal-backdrop notification-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="notificationModalTitle"
+    >
+      <div class="ios-modal notif-detail-modal">
+        <div class="notif-detail-head">
+          <span
+            id="notificationModalIcon"
+            class="notif-icon"
+            aria-hidden="true"
+          ></span>
+          <button
+            id="notificationModalClose"
+            class="notif-detail-close"
+            type="button"
+            data-action="closeNotification"
+            aria-label="Пӯшидан"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <p id="notificationModalDate" class="notif-detail-date" hidden></p>
+        <h3 id="notificationModalTitle"></h3>
+        <p id="notificationModalMessage" class="notif-detail-message"></p>
+        <div
+          id="notificationModalAction"
+          class="notif-detail-action"
+          hidden
+        ></div>
+        <div class="notif-detail-actions">
+          <button
+            id="notificationModalDelete"
+            class="btn secondary notif-detail-clear"
+            type="button"
+            data-action="deleteNotification"
+          >
+            <span class="notif-detail-action-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 7h14" />
+                <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" />
+                <path d="M7 7l.8 11.2A1.8 1.8 0 0 0 9.6 20h4.8a1.8 1.8 0 0 0 1.8-1.8L17 7" />
+              </svg>
+            </span>
+            <span>Пок кардан</span>
+          </button>
+          <button
+            class="btn notif-detail-done"
+            type="button"
+            data-action="closeNotification"
+          >
+            Хуб
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      id="taskModal"
+      class="modal-backdrop task-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="taskModalTitle"
+    >
+      <div class="ios-modal task-modal">
+        <div class="task-modal-head">
+          <h3 id="taskModalTitle">Вазифаи нав</h3>
+          <button
+            class="task-modal-close"
+            type="button"
+            data-action="closeTaskModal"
+            aria-label="Пӯшидан"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <form id="taskForm" class="task-form" novalidate>
+          <label class="task-field">
+            <span class="task-field-label"
+              >Сарлавҳа <em aria-hidden="true">*</em></span
+            >
+            <input
+              id="taskTitleInput"
+              class="input-field"
+              type="text"
+              maxlength="120"
+              autocomplete="off"
+              placeholder="Масалан: Кори санҷишӣ"
+              aria-required="true"
+            />
+          </label>
+          <div class="task-form-row">
+            <label class="task-field">
+              <span class="task-field-label">Синф / гурӯҳ</span>
+              <input
+                id="taskClassInput"
+                class="input-field"
+                type="text"
+                maxlength="32"
+                autocomplete="off"
+                placeholder="Масалан: 10А"
+              />
+            </label>
+            <label class="task-field">
+              <span class="task-field-label"
+                >Сана <em aria-hidden="true">*</em></span
+              >
+              <input
+                id="taskDateInput"
+                class="input-field"
+                type="date"
+                min="1900-01-01"
+                max="2100-12-31"
+                aria-required="true"
+              />
+            </label>
+          </div>
+          <label class="task-field">
+            <span class="task-field-label">Тавсиф</span>
+            <textarea
+              id="taskDescriptionInput"
+              class="input-field task-textarea"
+              rows="3"
+              maxlength="600"
+              placeholder="Масалан: Санҷиши мавзӯъҳои гузашта."
+            ></textarea>
+          </label>
+          <label class="task-field">
+            <span class="task-field-label">Тафсилоти иловагӣ</span>
+            <input
+              id="taskDetailsInput"
+              class="input-field"
+              type="text"
+              maxlength="200"
+              autocomplete="off"
+              placeholder="Масалан: Озмоиши хаттӣ, 20 дақиқа"
+            />
+          </label>
+          <p id="taskFormError" class="task-form-error" role="alert" hidden></p>
+          <div class="modal-actions task-modal-actions">
+            <button
+              class="btn secondary"
+              type="button"
+              data-action="closeTaskModal"
+            >
+              Бекор кардан
+            </button>
+            <button class="btn" type="submit">Сабт кардан</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div
+      id="taskDeleteModal"
+      class="modal-backdrop task-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="taskDeleteTitle"
+      aria-describedby="taskDeleteMessage"
+    >
+      <div class="ios-modal task-delete-modal">
+        <h3 id="taskDeleteTitle">Нест кардани вазифа</h3>
+        <p id="taskDeleteMessage" class="task-delete-message"></p>
+        <div class="modal-actions task-modal-actions">
+          <button
+            id="taskDeleteCancelButton"
+            class="btn secondary"
+            type="button"
+            data-action="cancelTaskDelete"
+          >
+            Бекор кардан
+          </button>
+          <button
+            id="taskDeleteConfirmButton"
+            class="btn task-confirm-button"
+            type="button"
+            data-action="confirmTaskDelete"
+          >
+            Нест кардан
+          </button>
+        </div>
+      </div>
+    </div>
 
     <main class="container">
       <section id="tab-home" class="tab active">
@@ -204,8 +414,7 @@
                   <img
                     src="assets/images/minai/smile.webp"
                     alt=""
-                    aria-hidden="true"
-                  />
+                    aria-hidden="true" loading="lazy" decoding="async" />
                   <span>Ҳоло ягон балл ворид нашудааст</span>
                 </div>
               </div>
@@ -261,7 +470,9 @@
                 </button>
               </div>
             </div>
+          </div>
 
+          <div class="calculator-insights-column">
             <div class="hero">
               <div class="top"><span class="small">Натиҷаи чоряк</span></div>
 
@@ -276,8 +487,7 @@
                     class="result-empty-illustration"
                     src="assets/images/minai/hello.webp"
                     alt=""
-                    aria-hidden="true"
-                  />
+                    aria-hidden="true" loading="lazy" decoding="async" />
                 </div>
 
                 <div class="stats-stack">
@@ -348,24 +558,6 @@
 
                 </div>
               </div>
-              <button
-                class="btn export-action"
-                type="button"
-                data-action="downloadResult"
-                aria-label="Экспорт кардани натиҷа"
-                title="Экспорт кардани натиҷа"
-                disabled
-              >
-                <span>Экспорт</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="calculator-insights-column">
-            <div class="card compact-card diagram-card" id="gradeChart">
-              <div class="top">
-                <span class="small">Диаграмма</span>
-              </div>
             </div>
 
             <div
@@ -376,8 +568,7 @@
                 <img
                   src="assets/images/minai/ai.webp"
                   alt=""
-                  aria-hidden="true"
-                />
+                  aria-hidden="true" loading="lazy" decoding="async" />
                 <span>MinAI</span>
               </div>
               <h3 class="minai-status-title">Таҳлили пешравӣ</h3>
@@ -397,18 +588,70 @@
                   >
                 </div>
               </div>
-              <button
-                class="result-details-toggle"
-                type="button"
-                data-action="toggleResultDetails"
-                aria-controls="resultDetailsModal"
-                aria-haspopup="dialog"
-                aria-expanded="false"
-                aria-label="Дидани ҳисоб"
-                disabled
-              >
-                <span class="result-details-label">Дидани ҳисоб</span>
-              </button>
+              <div class="minai-status-actions">
+                <button
+                  class="btn export-action"
+                  type="button"
+                  data-action="downloadResult"
+                  aria-label="Экспорт кардани натиҷа"
+                  title="Экспорт кардани натиҷа"
+                  disabled
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3v12" />
+                    <path d="M7 10l5 5 5-5" />
+                    <path d="M5 19h14" />
+                  </svg>
+                </button>
+                <button
+                  class="chart-modal-toggle"
+                  type="button"
+                  data-action="toggleGradeChartModal"
+                  aria-controls="gradeChartModal"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-label="Дидани диаграмма"
+                  title="Дидани диаграмма"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 19h16" />
+                    <path d="M5 15l4-4 4 3 6-7" />
+                    <circle cx="5" cy="15" r="1.2" fill="currentColor" stroke="none" />
+                    <circle cx="9" cy="11" r="1.2" fill="currentColor" stroke="none" />
+                    <circle cx="13" cy="14" r="1.2" fill="currentColor" stroke="none" />
+                    <circle cx="19" cy="7" r="1.2" fill="currentColor" stroke="none" />
+                  </svg>
+                </button>
+                <button
+                  class="result-details-toggle"
+                  type="button"
+                  data-action="toggleResultDetails"
+                  aria-controls="resultDetailsModal"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-label="Дидани ҳисоб"
+                  title="Дидани ҳисоб"
+                  disabled
+                >
+                  <span class="result-details-label">?</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -418,10 +661,8 @@
         <div class="percent-layout">
           <div class="percent-board-card">
             <h3 id="percentTitle" class="settings-title">Фоизҳо</h3>
-            <div
-              class="input-row pupil-total-row"
-              style="grid-template-columns: 1fr; position: relative"
-            >
+            <div class="pupil-total-field">
+              <div class="input-row pupil-total-row">
               <span class="pupil-field-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
                   <path
@@ -438,7 +679,8 @@
                 min="0"
                 max="100"
                 placeholder="Шумораи умумии хонандагон, максимум 100"
-              />
+                />
+              </div>
               <button
                 class="pupil-clear-btn"
                 type="button"
@@ -446,13 +688,13 @@
                 data-action="clearPupilCount"
                 aria-label="Тоза кардани шумораи хонандагон"
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path
-                    d="m7 7 10 10M17 7 7 17"
-                    fill="none"
+                    d="M4 7h16M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M6.5 7l.7 11.2A2 2 0 0 0 9.2 20h5.6a2 2 0 0 0 2-1.8L17.5 7M10 11v5M14 11v5"
                     stroke="currentColor"
-                    stroke-width="2.2"
+                    stroke-width="1.8"
                     stroke-linecap="round"
+                    stroke-linejoin="round"
                   />
                 </svg>
               </button>
@@ -484,8 +726,7 @@
               <img
                 src="assets/images/minai/ai.webp"
                 alt=""
-                aria-hidden="true"
-              />
+                aria-hidden="true" loading="lazy" decoding="async" />
               <span>MinAI</span>
             </div>
             <h3 class="minai-coming-soon-title">Сатҳи таҳсили синф</h3>
@@ -515,6 +756,89 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <section id="tab-tasks" class="tab" aria-labelledby="tasksTitle">
+        <div class="tasks-header">
+          <div class="tasks-header-text">
+            <span class="tasks-kicker">Нақшаи корӣ</span>
+            <h2 id="tasksTitle" class="tasks-title">Вазифаҳо</h2>
+            <p id="tasksSummary" class="tasks-summary" aria-live="polite">
+              Ҳоло вазифа нест
+            </p>
+          </div>
+          <button
+            class="btn tasks-add-button"
+            type="button"
+            data-action="openTaskModal"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Вазифаи нав</span>
+          </button>
+        </div>
+        <div
+          class="task-tabs"
+          role="tablist"
+          aria-label="Бахшҳои вазифаҳо"
+        >
+          <button
+            class="task-tab is-active"
+            id="taskTabActive"
+            role="tab"
+            type="button"
+            aria-selected="true"
+            aria-controls="tasksList"
+            tabindex="0"
+            data-action="tasksFilter"
+            data-filter="active"
+          >
+            <span class="task-tab-label">Фаъол</span>
+            <span id="tasksCountActive" class="task-tab-count">0</span>
+          </button>
+          <button
+            class="task-tab"
+            id="taskTabFinished"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="tasksList"
+            tabindex="-1"
+            data-action="tasksFilter"
+            data-filter="finished"
+          >
+            <span class="task-tab-label">Анҷомшуда</span>
+            <span id="tasksCountFinished" class="task-tab-count">0</span>
+          </button>
+          <button
+            class="task-tab"
+            id="taskTabDeleted"
+            role="tab"
+            type="button"
+            aria-selected="false"
+            aria-controls="tasksList"
+            tabindex="-1"
+            data-action="tasksFilter"
+            data-filter="deleted"
+          >
+            <span class="task-tab-label">Тозашуда</span>
+            <span id="tasksCountDeleted" class="task-tab-count">0</span>
+          </button>
+        </div>
+        <div
+          id="tasksList"
+          class="tasks-list"
+          role="tabpanel"
+          aria-live="polite"
+        ></div>
       </section>
 
       <section id="tab-notes" class="tab" aria-labelledby="notesHeading">
@@ -598,6 +922,37 @@
               />
             </svg>
           </button>
+        </div>
+      </section>
+
+      <section
+        id="tab-notifications"
+        class="tab"
+        aria-labelledby="notificationsTitle"
+      >
+        <div class="notifications-shell">
+          <header class="notifications-header">
+            <div>
+              <p class="notifications-kicker">Чоряк</p>
+              <h2 id="notificationsTitle" class="notifications-title">
+                Огоҳиномаҳо
+              </h2>
+            </div>
+          </header>
+
+          <div
+            id="notificationsPanel"
+            class="notif-panel"
+            role="region"
+            aria-label="Рӯйхати огоҳиномаҳо"
+            tabindex="0"
+          >
+            <div
+              id="notificationsList"
+              class="notif-list"
+              aria-live="polite"
+            ></div>
+          </div>
         </div>
       </section>
 
@@ -691,6 +1046,41 @@
           </div>
         </div>
         <div
+          class="card calendar-tasks-card"
+          aria-labelledby="calendarTasksTitle"
+        >
+          <div class="calendar-tasks-header">
+            <div>
+              <span class="calendar-tasks-kicker">Нақшаи рӯз</span>
+              <h3 id="calendarTasksTitle">Вазифаҳои рӯз</h3>
+            </div>
+            <span id="calendarTasksCount" class="calendar-tasks-count"></span>
+          </div>
+          <div
+            id="calendarTasksList"
+            class="calendar-tasks-list"
+            aria-live="polite"
+          ></div>
+          <button
+            class="calendar-tasks-add"
+            type="button"
+            data-action="openTaskModal"
+            aria-label="Илова кардани вазифа барои рӯзи интихобшуда"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Илова кардан</span>
+          </button>
+        </div>
+        <div
           class="card calendar-lessons-card"
           aria-labelledby="calendarLessonsTitle"
         >
@@ -699,8 +1089,7 @@
               <img
                 src="assets/images/minai/ai.webp"
                 alt=""
-                aria-hidden="true"
-              />
+                aria-hidden="true" loading="lazy" decoding="async" />
               <div>
                 <span>MinAI</span>
                 <h3 id="calendarLessonsTitle">Дарсҳои рӯз</h3>
@@ -1314,8 +1703,7 @@
                   onerror="
                     this.style.display = 'none';
                     this.previousElementSibling.style.display = 'block';
-                  "
-                />
+                  " loading="lazy" decoding="async" />
               </div>
               <h2 class="dev-name">Абдуғафур Хуҷзода</h2>
               <p class="dev-title">Таҳиягари барномаи «Чоряк»</p>
@@ -1492,32 +1880,6 @@
             </label>
           </div>
 
-          <div class="card settings-card ui-kit-settings-card">
-            <fieldset class="ui-kit-control">
-              <legend class="settings-card-title">Сатҳи интерфейс</legend>
-              <p id="uiKitDescription" class="ui-kit-description">
-                Барои мутобиқ кардани барнома ба суръати дастгоҳ
-              </p>
-              <div class="ui-kit-options">
-                <label class="ui-kit-option">
-                  <input type="radio" name="uiKitLevel" value="low" />
-                  <span>Сабук</span>
-                </label>
-                <label class="ui-kit-option">
-                  <input type="radio" name="uiKitLevel" value="medium" />
-                  <span>Миёна</span>
-                </label>
-                <label class="ui-kit-option">
-                  <input type="radio" name="uiKitLevel" value="perfect" />
-                  <span>Олӣ</span>
-                </label>
-              </div>
-              <output id="uiKitValue" class="ui-kit-value" aria-live="polite"
-                >Миёна</output
-              >
-            </fieldset>
-          </div>
-
           <div class="card settings-card">
             <h4 class="settings-card-title">MinAI</h4>
             <label class="setting-row">
@@ -1541,6 +1903,44 @@
                 id="minaiPercentToggle"
                 data-action="toggleMinaiPercent"
               />
+            </label>
+          </div>
+
+          <div class="card settings-card">
+            <h4 class="settings-card-title">Вазифаҳо</h4>
+            <label class="setting-row">
+              <span class="setting-text">
+                <strong>Несткунии худкори вазифаҳои анҷомшуда</strong>
+                <span
+                  >Вазифаҳои анҷомшуда пас аз мӯҳлати интихобшуда худкор нест
+                  мешаванд</span
+                >
+              </span>
+              <input
+                type="checkbox"
+                id="taskAutoDeleteToggle"
+                aria-label="Несткунии худкори вазифаҳои анҷомшуда"
+              />
+            </label>
+            <label class="setting-row task-retention-row">
+              <span class="setting-text">
+                <strong>Мӯҳлати нигоҳдорӣ</strong>
+                <span
+                  >Вазифаҳои анҷомшуда пеш аз ин мӯҳлат нест карда намешаванд</span
+                >
+              </span>
+              <select
+                id="taskRetentionSelect"
+                class="input-field task-retention-select"
+                disabled
+                aria-label="Мӯҳлати нигоҳдории вазифаҳои анҷомшуда"
+              >
+                <option value="7">7 рӯз</option>
+                <option value="14">14 рӯз</option>
+                <option value="30" selected>30 рӯз</option>
+                <option value="60">60 рӯз</option>
+                <option value="90">90 рӯз</option>
+              </select>
             </label>
           </div>
         </div>
@@ -1666,11 +2066,11 @@
             <h3 class="settings-title">Дар бораи барнома</h3>
             <div class="app-info about-app-info">
               <div class="big-app-icon">
-                <img src="assets/images/pics/logo.png" alt="Нишонаи Чоряк" />
+                <img src="assets/images/pics/logo.png" alt="Нишонаи Чоряк" loading="lazy" decoding="async" />
               </div>
               <div class="about">
                 <p class="about-app-name"><strong>Чоряк</strong></p>
-                <p><strong>Нусха:</strong> v4.5.5 (Бета)</p>
+                <p><strong>Нусха:</strong> v4.6B</p>
                 <p><strong>Таҳиягар:</strong> Abdughafur (Абдуғафур)</p>
               </div>
             </div>
@@ -1682,7 +2082,7 @@
                 барои ҳамаи омӯзгорон ройгон пешниҳод мегардад.
               </p>
               <p>
-                Айни замон барнома дар нусхаи v4.5.5 (Бета) қарор дорад. Дар ин
+                Айни замон барнома дар нусхаи v4.6B қарор дорад. Дар ин
                 нусха ба устуворӣ, функсияҳои нав ва кори барнома диққати махсус
                 дода шудааст. Системаи барнома аз ҷониби мутахассисон ва
                 корбарон санҷида шудааст. Фунскияҳои асосии барнома дуруст кор
@@ -1692,7 +2092,7 @@
                 Агар хурдтарин хатогиро пайдо кунед ё барои беҳтар кардани
                 «Чоряк» идея дошта бошед, ба бахши «Таҳиягар» гузаред ва
                 мустақиман бо таҳиягари барнома тамос гиред. Зеро ба зуди
-                версияи навбатии S (Stable) таҳия мешавад (v4.6S). Агар ягон
+                версияи навбатии S (Stable) таҳия мешавад. Агар ягон
                 фикру ақида доред метавонед нависед, идеяи шумо коркард ва
                 аҳаммият дода мешавад. Мақсади мо осон кардани кори шумост.
                 <br />
@@ -1923,7 +2323,7 @@
           &times;
         </button>
         <div class="result-details-header">
-          <img src="assets/images/minai/ai.webp" alt="MinAI" />
+          <img src="assets/images/minai/ai.webp" alt="MinAI" loading="lazy" decoding="async" />
           <div class="result-details-heading">
             <span class="result-details-kicker">MINAI · ҲИСОБ</span>
             <h3 id="resultDetailsModalTitle">Натиҷаи чоряк</h3>
@@ -1935,6 +2335,30 @@
           class="result-calculation-details"
           aria-live="polite"
         ></div>
+      </div>
+    </div>
+
+    <div
+      id="gradeChartModal"
+      class="modal-backdrop grade-chart-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="gradeChartModalTitle"
+    >
+      <div class="ios-modal grade-chart-modal">
+        <button
+          class="result-details-modal-close"
+          type="button"
+          data-action="closeGradeChartModal"
+          aria-label="Пӯшидан"
+        >
+          &times;
+        </button>
+        <div class="grade-chart-modal-header">
+          <span class="result-details-kicker">ТАҲЛИЛИ БАЛЛҲО</span>
+          <h3 id="gradeChartModalTitle">Диаграмма</h3>
+        </div>
+        <div class="grade-chart-modal-body" id="gradeChart"></div>
       </div>
     </div>
 
@@ -1954,7 +2378,7 @@
         >
           &times;
         </button>
-        <span class="share-modal-kicker">Чоряк · v4.5.5 (Бета)</span>
+        <span class="share-modal-kicker">Чоряк · v4.6B</span>
         <h3 id="shareModalTitle">Мубодилаи барнома</h3>
         <p>Рамзи QR-ро скан кунед ё пайвандро фиристед.</p>
         <div class="share-qr-frame">
@@ -2466,6 +2890,30 @@
       <div class="ios-modal">
         <h3>Баромадан</h3>
 
+        <div class="logout-backup">
+          <div class="logout-backup-row">
+            <img
+              class="logout-backup-avatar"
+              src="assets/images/minai/ai.webp"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="logout-backup-bubble">
+              <span class="logout-backup-name">MinAI</span>
+              <p>Мехоҳед пеш аз баромадан нусхаи эҳтиётии маълумотатонро гиред?</p>
+            </div>
+          </div>
+          <button
+            class="btn secondary logout-backup-button"
+            type="button"
+            data-action="showLogoutBackup"
+          >
+            Нусхаи эҳтиётӣ гирифтан
+          </button>
+        </div>
+
         <p>
           Пас аз баромадан аз система ҳамаи маълумоти локалӣ ва танзимоти
           барнома аз ин дастгоҳ пурра пок мешаванд. Ин амал барқарор карда
@@ -2499,24 +2947,54 @@
       aria-modal="true"
       aria-labelledby="profileNameModalTitle"
     >
-      <div class="ios-modal">
-        <h3 id="profileNameModalTitle">Таҳрири профил</h3>
-        <p>Ном ва рақамҳои мактабҳои худро нав кунед.</p>
+      <div class="ios-modal profile-edit-modal">
+        <div class="profile-edit-head">
+          <div>
+            <h3 id="profileNameModalTitle">Таҳрири профил</h3>
+            <p>Ном, насаб ва рақамҳои мактабҳои худро нав кунед.</p>
+          </div>
+          <button
+            class="profile-edit-close"
+            type="button"
+            data-action="closeProfileNameModal"
+            aria-label="Пӯшидан"
+          >
+            ×
+          </button>
+        </div>
         <div class="profile-name-fields">
-          <input
-            id="profileEditNameInput"
-            class="input-field"
-            type="text"
-            autocomplete="given-name"
-            placeholder="Ном"
-          />
-          <input
-            id="profileEditSurnameInput"
-            class="input-field"
-            type="text"
-            autocomplete="family-name"
-            placeholder="Насаб"
-          />
+          <div class="profile-name-row">
+            <label class="profile-school-field" for="profileEditNameInput">
+              <span class="profile-school-label">
+                <strong>Ном</strong>
+                <span>Ҳатмӣ</span>
+              </span>
+              <input
+                id="profileEditNameInput"
+                class="input-field"
+                type="text"
+                autocomplete="given-name"
+                maxlength="32"
+                placeholder="Ном"
+                required
+              />
+            </label>
+            <label class="profile-school-field" for="profileEditSurnameInput">
+              <span class="profile-school-label">
+                <strong>Насаб</strong>
+                <span>Ҳатмӣ</span>
+              </span>
+              <input
+                id="profileEditSurnameInput"
+                class="input-field"
+                type="text"
+                autocomplete="family-name"
+                maxlength="32"
+                placeholder="Насаб"
+                required
+              />
+            </label>
+          </div>
           <div class="profile-school-fields">
             <label
               class="profile-school-field profile-school-field-primary"
@@ -2538,73 +3016,48 @@
                 required
               />
             </label>
-            <label class="profile-school-field" for="profileEditSchool2Input">
-              <span class="profile-school-label">
-                <strong>Мактаби иловагӣ</strong>
-                <span>Ихтиёрӣ</span>
-              </span>
-              <input
-                id="profileEditSchool2Input"
-                class="input-field"
-                type="text"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="4"
-                autocomplete="off"
-                placeholder="Рақами мактаби дуюм"
-              />
-            </label>
-            <label class="profile-school-field" for="profileEditSchool3Input">
-              <span class="profile-school-label">
-                <strong>Мактаби иловагӣ</strong>
-                <span>Ихтиёрӣ</span>
-              </span>
-              <input
-                id="profileEditSchool3Input"
-                class="input-field"
-                type="text"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="4"
-                autocomplete="off"
-                placeholder="Рақами мактаби сеюм"
-              />
-            </label>
-            <label class="profile-school-field" for="profileEditSchool4Input">
-              <span class="profile-school-label">
-                <strong>Мактаби иловагӣ</strong>
-                <span>Ихтиёрӣ</span>
-              </span>
-              <input
-                id="profileEditSchool4Input"
-                class="input-field"
-                type="text"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="4"
-                autocomplete="off"
-                placeholder="Рақами мактаби чорум"
-              />
-            </label>
-            <label class="profile-school-field" for="profileEditSchool5Input">
-              <span class="profile-school-label">
-                <strong>Мактаби иловагӣ</strong>
-                <span>Ихтиёрӣ</span>
-              </span>
-              <input
-                id="profileEditSchool5Input"
-                class="input-field"
-                type="text"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="4"
-                autocomplete="off"
-                placeholder="Рақами мактаби панҷум"
-              />
-            </label>
+
+            <div class="profile-extra-schools-section">
+              <div class="profile-extra-schools-head">
+                <span>Мактабҳои иловагӣ</span>
+                <span
+                  id="profileExtraSchoolsCount"
+                  class="profile-extra-schools-count"
+                  >0 / 4</span
+                >
+              </div>
+              <div
+                id="profileExtraSchoolsList"
+                class="profile-extra-schools-list"
+              ></div>
+              <button
+                id="addProfileSchoolButton"
+                class="profile-add-school-btn"
+                type="button"
+                data-action="addProfileSchoolRow"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span>Илова кардани мактаб</span>
+              </button>
+            </div>
           </div>
         </div>
-        <div class="modal-actions">
+        <p
+          id="profileEditError"
+          class="profile-edit-error"
+          role="alert"
+          hidden
+        ></p>
+        <div class="modal-actions profile-edit-actions">
           <button
             class="btn secondary"
             type="button"
@@ -2614,6 +3067,58 @@
           </button>
           <button class="btn" type="button" data-action="saveProfileName">
             Сабти профил
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="schoolDeleteConfirmModal"
+      class="modal-backdrop school-delete-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="schoolDeleteTitle"
+      aria-describedby="schoolDeleteMessage"
+    >
+      <div class="ios-modal school-delete-modal">
+        <div class="school-delete-head">
+          <span class="school-delete-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18" />
+              <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <path d="M10 11v6M14 11v6" />
+            </svg>
+          </span>
+          <div>
+            <h3 id="schoolDeleteTitle">Пок кардани мактаб</h3>
+            <p id="schoolDeleteMessage"></p>
+          </div>
+        </div>
+        <div id="schoolDeleteDataBox" class="school-delete-data-box"></div>
+        <div class="modal-actions school-delete-actions">
+          <button
+            id="schoolDeleteCancelButton"
+            class="btn secondary"
+            type="button"
+            data-action="cancelSchoolDelete"
+          >
+            Бекор кардан
+          </button>
+          <button
+            id="schoolDeleteConfirmButton"
+            class="btn school-delete-confirm-btn"
+            type="button"
+            data-action="confirmSchoolDelete"
+          >
+            Пок кардан
           </button>
         </div>
       </div>
@@ -2670,8 +3175,7 @@
         <img
           class="tiny-screen-logo"
           src="assets/images/pics/logo.png"
-          alt=""
-        />
+          alt="" loading="lazy" decoding="async" />
         <p class="tiny-screen-brand">Чоряк</p>
         <h1 id="tinyScreenTitle">Экрани шумо хеле хурд аст</h1>
         <p class="tiny-screen-message">
@@ -2685,6 +3189,7 @@
 
     <div id="mobileMoreBackdrop" class="mobile-more-backdrop" hidden></div>
     <div class="nav-dock">
+      <div id="navDragLabel" class="nav-drag-label" hidden></div>
       <nav>
         <div class="nav-active-indicator" aria-hidden="true"></div>
         <button
@@ -2730,6 +3235,27 @@
         </button>
 
         <button
+          class="nav-btn"
+          data-tab="tab-tasks"
+          aria-label="Вазифаҳо"
+          title="Вазифаҳо"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4" y="4" width="16" height="16" rx="4" />
+            <path d="M8 10.2l2.2 2.2L16 7" />
+            <path d="M8 16h5" />
+          </svg>
+        </button>
+
+        <button
           class="nav-btn advanced-tab"
           data-tab="tab-notes"
           aria-label="Ёддоштҳо"
@@ -2753,6 +3279,26 @@
               d="M20.8293 10.7154L20.3116 12.6473C19.7074 14.9024 19.4052 16.0299 18.7203 16.7612C18.1795 17.3386 17.4796 17.7427 16.7092 17.9223C16.6129 17.9448 16.5152 17.9621 16.415 17.9744C15.4999 18.0873 14.3834 17.7881 12.3508 17.2435C10.0957 16.6392 8.96815 16.3371 8.23687 15.6522C7.65945 15.1114 7.25537 14.4115 7.07573 13.641C6.84821 12.6652 7.15033 11.5377 7.75458 9.28263L8.27222 7.35077C8.3591 7.02654 8.43979 6.7254 8.51621 6.44561C8.97128 4.77957 9.27709 3.86298 9.86351 3.23687C10.4043 2.65945 11.1042 2.25537 11.8747 2.07573C12.8504 1.84821 13.978 2.15033 16.2331 2.75458C18.4881 3.35883 19.6157 3.66095 20.347 4.34587C20.9244 4.88668 21.3285 5.58657 21.5081 6.35703C21.7356 7.3328 21.4335 8.46034 20.8293 10.7154ZM11.0524 9.80589C11.1596 9.40579 11.5709 9.16835 11.971 9.27556L16.8006 10.5697C17.2007 10.6769 17.4381 11.0881 17.3309 11.4882C17.2237 11.8883 16.8125 12.1257 16.4124 12.0185L11.5827 10.7244C11.1826 10.6172 10.9452 10.206 11.0524 9.80589ZM10.2756 12.7033C10.3828 12.3032 10.794 12.0658 11.1941 12.173L14.0919 12.9495C14.492 13.0567 14.7294 13.4679 14.6222 13.868C14.515 14.2681 14.1038 14.5056 13.7037 14.3984L10.8059 13.6219C10.4058 13.5147 10.1683 13.1034 10.2756 12.7033Z"
               fill="currentColor"
             ></path>
+          </svg>
+        </button>
+
+        <button
+          class="nav-btn"
+          data-tab="tab-notifications"
+          aria-label="Огоҳиномаҳо"
+          title="Огоҳиномаҳо"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
           </svg>
         </button>
 
@@ -2795,8 +3341,30 @@
       </nav>
 
       <button
+        class="tablet-notify-trigger"
+        data-tab="tab-notifications"
+        data-drag-label="Огоҳиномаҳо"
+        aria-label="Огоҳиномаҳо"
+        title="Огоҳиномаҳо"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </svg>
+      </button>
+
+      <button
         class="nav-btn mobile-more-trigger"
         data-tab="tab-more"
+        data-drag-label="Бештар"
         aria-label="Тақвим ва бештар"
         title="Тақвим ва бештар"
         aria-haspopup="true"
@@ -2852,6 +3420,26 @@
         aria-label="Бештар"
         hidden
       >
+        <button
+          type="button"
+          class="mobile-more-menu-option"
+          data-action="navigateMobileMore"
+          data-target-tab="tab-tasks"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="4" y="4" width="16" height="16" rx="4" />
+            <path d="m8.5 12.2 2.4 2.4 4.6-4.9" />
+          </svg>
+          <span>Вазифаҳо</span>
+        </button>
         <button
           type="button"
           class="mobile-more-menu-option"
@@ -2932,9 +3520,9 @@
       </div>
     </div>
 
-    <script type="module" src="assets/js/core/entry.js"></script>
-    <script type="module" src="assets/js/core/pwa.js"></script>
-    <script type="module" src="assets/js/core/app.js?v=4.5.5"></script>
+    <script type="module" src="assets/js/core/entry.js?v=4.6B"></script>
+    <script type="module" src="assets/js/core/pwa.js?v=4.6B"></script>
+    <script type="module" src="assets/js/core/app.js?v=4.6B"></script>
     <div
       id="developerPhotoLightbox"
       class="developer-photo-lightbox"

@@ -35,7 +35,7 @@ function buildModal() {
     button.className = "avatar-option";
     button.dataset.avatar = `assets/images/avatars/${String(index + 1).padStart(2, "0")}.jpeg`;
     button.setAttribute("aria-label", `Аватари системавӣ ${index + 1}`);
-    button.innerHTML = `<img src="${button.dataset.avatar}" alt="" />`;
+    button.innerHTML = `<img src="${button.dataset.avatar}" alt="" loading="lazy" decoding="async" />`;
     grid.append(button);
   }
   return modal;
@@ -63,28 +63,34 @@ export function bindAvatarPicker({ inputId, triggerSelector, onSelect }) {
   const trigger = document.querySelector(triggerSelector);
   if (!input || !trigger) return;
 
-  const modal = buildModal();
-  const close = () => modal.classList.remove("open");
+  let modal = null;
+  const close = () => modal?.classList.remove("open");
   const selectPreset = (value) => {
     onSelect(value);
     close();
   };
+  const ensureModal = () => {
+    if (modal) return modal;
+    modal = buildModal();
+    modal.querySelector(".avatar-picker-close")?.addEventListener("click", close);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) close();
+      if (event.target.closest(".avatar-gallery-btn")) {
+        close();
+        input.click();
+        return;
+      }
+      const option = event.target.closest(".avatar-option");
+      if (option) selectPreset(option.dataset.avatar);
+    });
+    return modal;
+  };
 
   trigger.addEventListener("click", (event) => {
     event.preventDefault();
-    shuffleAvatars(modal);
-    modal.classList.add("open");
-  });
-  modal.querySelector(".avatar-picker-close").addEventListener("click", close);
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) close();
-    if (event.target.closest(".avatar-gallery-btn")) {
-      close();
-      input.click();
-      return;
-    }
-    const option = event.target.closest(".avatar-option");
-    if (option) selectPreset(option.dataset.avatar);
+    const picker = ensureModal();
+    shuffleAvatars(picker);
+    picker.classList.add("open");
   });
 }
 // Created by Abdughafur - Believe GOD

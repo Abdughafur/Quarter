@@ -1,0 +1,70 @@
+/* Choryak Design System — Avatar sizes, shapes, colors and groups */
+
+.ch-avatar--xs {
+  font-size: 0.5625rem;
+}
+
+.ch-avatar--xs,
+.ch-avatar--sm {
+  --ch-avatar-size: 1.5rem;
+}
+
+.ch-avatar--sm {
+  font-size: var(--ch-text-2xs);
+}
+
+.ch-avatar--md {
+  --ch-avatar-size: 2.5rem;
+}
+
+.ch-avatar--lg {
+  --ch-avatar-size: 3.25rem;
+  font-size: var(--ch-text-md);
+}
+
+.ch-avatar--xl {
+  --ch-avatar-size: 4rem;
+  font-size: var(--ch-text-lg);
+}
+
+.ch-avatar--xs,
+.ch-avatar--sm,
+.ch-avatar--md,
+.ch-avatar--lg,
+.ch-avatar--xl {
+  width: var(--ch-avatar-size);
+  height: var(--ch-avatar-size);
+}
+
+.ch-avatar--rounded {
+  border-radius: var(--ch-radius-md);
+}
+
+.ch-avatar--neutral {
+  background: var(--ch-color-soft);
+  color: var(--ch-color-text-muted);
+}
+
+.ch-avatar--success {
+  background: linear-gradient(135deg, var(--ch-color-success), #34d399);
+  color: #ffffff;
+}
+
+.ch-avatar--warm {
+  background: linear-gradient(135deg, var(--ch-color-danger), #fb923c);
+  color: #ffffff;
+}
+
+.ch-avatar-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ch-avatar-group .ch-avatar {
+  border: 2px solid var(--ch-color-surface-elevated);
+  margin-left: -0.625rem;
+}
+
+.ch-avatar-group .ch-avatar:first-child {
+  margin-left: 0;
+}

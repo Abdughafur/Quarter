@@ -1,0 +1,45 @@
+/* Choryak Design System — typography utilities */
+
+.ch-text-2xs { font-size: var(--ch-text-2xs); }
+.ch-text-xs { font-size: var(--ch-text-xs); }
+.ch-text-sm { font-size: var(--ch-text-sm); }
+.ch-text-base { font-size: var(--ch-text-base); }
+.ch-text-md { font-size: var(--ch-text-md); }
+.ch-text-lg { font-size: var(--ch-text-lg); }
+.ch-text-xl { font-size: var(--ch-text-xl); }
+.ch-text-2xl { font-size: var(--ch-text-2xl); }
+.ch-text-3xl { font-size: var(--ch-text-3xl); }
+
+.ch-font-normal { font-weight: var(--ch-weight-regular); }
+.ch-font-medium { font-weight: var(--ch-weight-medium); }
+.ch-font-semibold { font-weight: var(--ch-weight-semibold); }
+.ch-font-bold { font-weight: var(--ch-weight-bold); }
+.ch-font-heavy { font-weight: var(--ch-weight-heavy); }
+.ch-font-black { font-weight: var(--ch-weight-black); }
+
+.ch-text-left { text-align: left; }
+.ch-text-center { text-align: center; }
+.ch-text-right { text-align: right; }
+
+.ch-uppercase {
+  letter-spacing: var(--ch-tracking-wide);
+  text-transform: uppercase;
+}
+
+.ch-tracking-tight { letter-spacing: var(--ch-tracking-tight); }
+.ch-tracking-wide { letter-spacing: var(--ch-tracking-wide); }
+.ch-leading-none { line-height: var(--ch-leading-none); }
+.ch-leading-tight { line-height: var(--ch-leading-tight); }
+.ch-leading-snug { line-height: var(--ch-leading-snug); }
+.ch-leading-normal { line-height: var(--ch-leading-normal); }
+.ch-leading-relaxed { line-height: var(--ch-leading-relaxed); }
+
+.ch-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ch-underline { text-decoration: underline; }
+.ch-no-underline { text-decoration: none; }
+.ch-italic { font-style: italic; }

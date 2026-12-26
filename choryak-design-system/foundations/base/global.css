@@ -1,0 +1,42 @@
+/* Choryak Design System — global base styles */
+
+body {
+  min-height: 100vh;
+  font-family: var(--ch-font-sans);
+  font-size: var(--ch-text-base);
+  font-weight: var(--ch-weight-regular);
+  line-height: var(--ch-leading-normal);
+  letter-spacing: var(--ch-tracking-snug);
+  color: var(--ch-color-text);
+  background: var(--ch-color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  color: var(--ch-color-text);
+  background: var(--ch-color-selection);
+}
+
+:where(a) {
+  color: var(--ch-color-primary);
+  text-underline-offset: 0.2em;
+}
+
+:where(a:hover) {
+  color: var(--ch-color-primary-strong);
+}
+
+:where(code, kbd, samp) {
+  font-family: var(--ch-font-mono);
+  font-size: 0.9em;
+}
+
+:where(hr) {
+  border: 0;
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--ch-color-focus-ring);
+  outline-offset: 2px;
+}

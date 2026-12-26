@@ -1,0 +1,50 @@
+/* Choryak Design System — Switch sizes and layouts */
+
+.ch-switch--sm {
+  gap: var(--ch-space-2);
+  min-height: 1.75rem;
+  font-size: var(--ch-text-sm);
+}
+
+.ch-switch--sm .ch-switch__track {
+  width: 2.875rem;
+  height: 1.75rem;
+}
+
+.ch-switch--sm .ch-switch__thumb {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.ch-switch--sm .ch-switch__input:checked + .ch-switch__track .ch-switch__thumb {
+  transform: translateX(1.125rem);
+}
+
+.ch-switch--lg {
+  gap: var(--ch-space-3);
+  min-height: 2.5rem;
+  font-size: var(--ch-text-md);
+}
+
+.ch-switch--lg .ch-switch__track {
+  width: 4.25rem;
+  height: 2.5rem;
+}
+
+.ch-switch--lg .ch-switch__thumb {
+  width: 2.125rem;
+  height: 2.125rem;
+}
+
+.ch-switch--lg .ch-switch__input:checked + .ch-switch__track .ch-switch__thumb {
+  transform: translateX(1.75rem);
+}
+
+.ch-switch--between {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.ch-switch--reverse {
+  flex-direction: row-reverse;
+}

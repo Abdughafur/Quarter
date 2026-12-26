@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-ch-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Choryak Design System — Accordion</title>
+    <link rel="stylesheet" href="../../dist/choryak.css" />
+  </head>
+  <body>
+    <main class="ch-container ch-container--narrow ch-py-8 ch-stack ch-stack--lg">
+      <p class="ch-text-sm"><a href="../../playground/index.html">← Playground</a></p>
+      <header class="ch-stack ch-stack--xs">
+        <h1 class="ch-text-2xl ch-font-black">Accordion</h1>
+        <p class="ch-text-muted">Expandable sections built on native `<details>` and `<summary>`, with a rotating chevron and optional exclusive behavior.</p>
+      </header>
+      <div class="ch-accordion-group">
+  <details class="ch-accordion" name="ch-accordion-demo" open>
+    <summary class="ch-accordion__trigger">
+      How is the quarter grade calculated?
+      <span class="ch-accordion__icon" aria-hidden="true"></span>
+    </summary>
+    <div class="ch-accordion__content">
+      <p>Regular and exam grades are averaged separately, then combined with the configured weights.</p>
+    </div>
+  </details>
+  <details class="ch-accordion" name="ch-accordion-demo">
+    <summary class="ch-accordion__trigger">
+      Can I use the app offline?
+      <span class="ch-accordion__icon" aria-hidden="true"></span>
+    </summary>
+    <div class="ch-accordion__content">
+      <p>Yes. The app stores data on your device and caches its files for offline use.</p>
+    </div>
+  </details>
+</div>
+    </main>
+    
+  </body>
+</html>

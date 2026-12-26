@@ -1,4 +1,9 @@
-/* keypad.css — consistent red destructive controls for both themes */
+/* Чоряк — components/keypad.css
+   Grade keypad keys.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ===== Components: keypad  ===== */
 .keypad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -84,4 +89,5 @@
   background: #b91c1c;
   border-color: #b91c1c;
 }
-/* Created by Abdughafur - Believe GOD */
+
+/* ===== Components: splash loader  ===== */

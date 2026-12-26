@@ -1,0 +1,47 @@
+/* Choryak Design System — Radio groups and sizes */
+
+.ch-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ch-space-3);
+}
+
+.ch-radio-group--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--ch-space-4);
+}
+
+.ch-radio--sm {
+  gap: var(--ch-space-2);
+  font-size: var(--ch-text-sm);
+}
+
+.ch-radio--sm .ch-radio__dot {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.ch-radio--lg {
+  gap: var(--ch-space-3);
+  font-size: var(--ch-text-md);
+}
+
+.ch-radio--lg .ch-radio__dot {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+.ch-radio--card {
+  align-items: center;
+  width: 100%;
+  padding: var(--ch-space-3) var(--ch-space-4);
+  border: 1px solid var(--ch-color-border);
+  border-radius: var(--ch-radius-control);
+  background: var(--ch-color-surface);
+}
+
+.ch-radio--card:has(.ch-radio__input:checked) {
+  border-color: var(--ch-color-primary-border);
+  background: var(--ch-color-primary-soft);
+}

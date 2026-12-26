@@ -1,0 +1,202 @@
+/* Чоряк — pages/percent-actions.css
+   Percent tab MinAI card with login-style actions.
+   Load order is defined in app.css. Do not reorder.
+*/
+
+/* ---------- Percent MinAI card (login-style actions) ---------- */
+#tab-prosent .percent-minai-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid rgba(2, 132, 199, 0.14);
+  border-radius: 26px;
+  background:
+    radial-gradient(90% 70% at 100% 0, rgba(6, 182, 212, 0.1), transparent 62%),
+    #ffffff;
+  box-shadow:
+    0 2px 4px rgba(2, 43, 77, 0.03),
+    0 24px 48px -28px rgba(2, 43, 77, 0.22);
+  text-align: left;
+}
+
+[data-theme="dark"] #tab-prosent .percent-minai-card {
+  border-color: rgba(148, 199, 233, 0.16);
+  background:
+    radial-gradient(90% 70% at 100% 0, rgba(6, 182, 212, 0.12), transparent 62%),
+    #0b2231;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.24),
+    0 26px 52px -30px rgba(0, 0, 0, 0.7);
+}
+
+#tab-prosent .percent-minai-card .minai-card-heading {
+  gap: 8px;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+#tab-prosent .percent-minai-card .minai-card-heading img {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  filter: drop-shadow(0 10px 14px rgba(2, 132, 199, 0.24));
+}
+
+#tab-prosent .percent-minai-card .minai-coming-soon-title {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  text-align: left;
+}
+
+#tab-prosent .percent-minai-card .minai-status-message {
+  margin: 0;
+  padding: 14px 15px;
+  border: 1px solid rgba(2, 132, 199, 0.1);
+  border-radius: 16px;
+  background: rgba(2, 132, 199, 0.045);
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.55;
+  text-align: left;
+}
+
+[data-theme="dark"] #tab-prosent .percent-minai-card .minai-status-message {
+  border-color: rgba(148, 199, 233, 0.14);
+  background: rgba(4, 18, 29, 0.5);
+  color: #9fb8cd;
+}
+
+#tab-prosent .percent-minai-card .percent-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: auto 0 0;
+  padding-top: 6px;
+}
+
+#tab-prosent .percent-minai-card .percent-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 18px;
+  font-size: clamp(0.84rem, 3.3vw, 0.94rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+}
+
+#tab-prosent .percent-minai-card .percent-export-btn {
+  background: linear-gradient(150deg, #0296dd, #0284c7 55%, #0369a1) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 16px 32px -16px rgba(2, 132, 199, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+#tab-prosent .percent-minai-card .clear-percent-btn {
+  background: linear-gradient(150deg, #f87171, #ef4444 55%, #dc2626) !important;
+  color: #ffffff !important;
+  box-shadow:
+    0 16px 32px -16px rgba(220, 38, 38, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #tab-prosent .percent-minai-card .percent-actions .btn:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+  }
+}
+
+#tab-prosent .percent-minai-card .percent-actions .btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+#tab-prosent .percent-minai-card .percent-export-btn:focus-visible {
+  outline: 3px solid rgba(2, 132, 199, 0.26);
+  outline-offset: 2px;
+}
+
+#tab-prosent .percent-minai-card .clear-percent-btn:focus-visible {
+  outline: 3px solid rgba(239, 68, 68, 0.28);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  #tab-prosent .percent-minai-card {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  #tab-prosent .percent-minai-card .percent-actions .btn {
+    min-height: 50px;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tab-prosent .percent-minai-card .percent-actions .btn {
+    transition: none;
+  }
+}
+
+
+/* Mobile More trigger matches the navigation capsule instead of brand blue. */
+@media (max-width: 760px) {
+  .nav-dock > .mobile-more-trigger,
+  .nav-dock > .mobile-more-trigger.active,
+  .nav-dock > .mobile-more-trigger[aria-expanded="true"],
+  body.mobile-more-menu-open .nav-dock > .mobile-more-trigger {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: var(--text) !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+      0 8px 32px rgba(0, 0, 0, 0.18) !important;
+  }
+
+  body[data-theme="light"] .nav-dock > .mobile-more-trigger,
+  body[data-theme="light"] .nav-dock > .mobile-more-trigger.active,
+  body[data-theme="light"] .nav-dock > .mobile-more-trigger[aria-expanded="true"],
+  body[data-theme="light"].mobile-more-menu-open .nav-dock > .mobile-more-trigger {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+    color: var(--text) !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+      0 10px 30px rgba(2, 6, 23, 0.04) !important;
+  }
+
+  body[data-theme="dark"] .nav-dock > .mobile-more-trigger,
+  body[data-theme="dark"] .nav-dock > .mobile-more-trigger.active,
+  body[data-theme="dark"] .nav-dock > .mobile-more-trigger[aria-expanded="true"],
+  body[data-theme="dark"].mobile-more-menu-open .nav-dock > .mobile-more-trigger {
+    background: rgba(6, 8, 10, 0.9) !important;
+    border-color: rgba(0, 0, 0, 0.6) !important;
+    color: var(--text) !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.6),
+      0 10px 30px rgba(0, 0, 0, 0.6) !important;
+  }
+}
+
+/* ===== Design layer: calculator tab  ===== */
