@@ -1,5 +1,5 @@
 /* sw.js */
-var APP_VERSION = "4.6.3";
+var APP_VERSION = "4.6.7";
 var CACHE_NAME =
   "choryak-cache-v" + APP_VERSION.toLowerCase().replace(/\./g, "-");
 

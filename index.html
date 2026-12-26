@@ -27,7 +27,7 @@
     <link rel="icon" href="assets/images/pics/logo.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/images/pics/logo.png" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="stylesheet" href="assets/css/app.css?v=4.6.3" />
+    <link rel="stylesheet" href="assets/css/app.css?v=4.6.7" />
   </head>
 
   <body data-theme="light">
@@ -2971,24 +2971,54 @@
       aria-modal="true"
       aria-labelledby="profileNameModalTitle"
     >
-      <div class="ios-modal">
-        <h3 id="profileNameModalTitle">Таҳрири профил</h3>
-        <p>Ном ва рақамҳои мактабҳои худро нав кунед.</p>
+      <div class="ios-modal profile-edit-modal">
+        <div class="profile-edit-head">
+          <div>
+            <h3 id="profileNameModalTitle">Таҳрири профил</h3>
+            <p>Ном, насаб ва рақамҳои мактабҳои худро нав кунед.</p>
+          </div>
+          <button
+            class="profile-edit-close"
+            type="button"
+            data-action="closeProfileNameModal"
+            aria-label="Пӯшидан"
+          >
+            ×
+          </button>
+        </div>
         <div class="profile-name-fields">
-          <input
-            id="profileEditNameInput"
-            class="input-field"
-            type="text"
-            autocomplete="given-name"
-            placeholder="Ном"
-          />
-          <input
-            id="profileEditSurnameInput"
-            class="input-field"
-            type="text"
-            autocomplete="family-name"
-            placeholder="Насаб"
-          />
+          <div class="profile-name-row">
+            <label class="profile-school-field" for="profileEditNameInput">
+              <span class="profile-school-label">
+                <strong>Ном</strong>
+                <span>Ҳатмӣ</span>
+              </span>
+              <input
+                id="profileEditNameInput"
+                class="input-field"
+                type="text"
+                autocomplete="given-name"
+                maxlength="32"
+                placeholder="Ном"
+                required
+              />
+            </label>
+            <label class="profile-school-field" for="profileEditSurnameInput">
+              <span class="profile-school-label">
+                <strong>Насаб</strong>
+                <span>Ҳатмӣ</span>
+              </span>
+              <input
+                id="profileEditSurnameInput"
+                class="input-field"
+                type="text"
+                autocomplete="family-name"
+                maxlength="32"
+                placeholder="Насаб"
+                required
+              />
+            </label>
+          </div>
           <div class="profile-school-fields">
             <label
               class="profile-school-field profile-school-field-primary"
@@ -3010,73 +3040,48 @@
                 required
               />
             </label>
-            <label class="profile-school-field" for="profileEditSchool2Input">
-              <span class="profile-school-label">
-                <strong>Мактаби иловагӣ</strong>
-                <span>Ихтиёрӣ</span>
-              </span>
-              <input
-                id="profileEditSchool2Input"
-                class="input-field"
-                type="text"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="4"
-                autocomplete="off"
-                placeholder="Рақами мактаби дуюм"
-              />
-            </label>
-            <label class="profile-school-field" for="profileEditSchool3Input">
-              <span class="profile-school-label">
-                <strong>Мактаби иловагӣ</strong>
-                <span>Ихтиёрӣ</span>
-              </span>
-              <input
-                id="profileEditSchool3Input"
-                class="input-field"
-                type="text"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="4"
-                autocomplete="off"
-                placeholder="Рақами мактаби сеюм"
-              />
-            </label>
-            <label class="profile-school-field" for="profileEditSchool4Input">
-              <span class="profile-school-label">
-                <strong>Мактаби иловагӣ</strong>
-                <span>Ихтиёрӣ</span>
-              </span>
-              <input
-                id="profileEditSchool4Input"
-                class="input-field"
-                type="text"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="4"
-                autocomplete="off"
-                placeholder="Рақами мактаби чорум"
-              />
-            </label>
-            <label class="profile-school-field" for="profileEditSchool5Input">
-              <span class="profile-school-label">
-                <strong>Мактаби иловагӣ</strong>
-                <span>Ихтиёрӣ</span>
-              </span>
-              <input
-                id="profileEditSchool5Input"
-                class="input-field"
-                type="text"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="4"
-                autocomplete="off"
-                placeholder="Рақами мактаби панҷум"
-              />
-            </label>
+
+            <div class="profile-extra-schools-section">
+              <div class="profile-extra-schools-head">
+                <span>Мактабҳои иловагӣ</span>
+                <span
+                  id="profileExtraSchoolsCount"
+                  class="profile-extra-schools-count"
+                  >0 / 4</span
+                >
+              </div>
+              <div
+                id="profileExtraSchoolsList"
+                class="profile-extra-schools-list"
+              ></div>
+              <button
+                id="addProfileSchoolButton"
+                class="profile-add-school-btn"
+                type="button"
+                data-action="addProfileSchoolRow"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                <span>Илова кардани мактаб</span>
+              </button>
+            </div>
           </div>
         </div>
-        <div class="modal-actions">
+        <p
+          id="profileEditError"
+          class="profile-edit-error"
+          role="alert"
+          hidden
+        ></p>
+        <div class="modal-actions profile-edit-actions">
           <button
             class="btn secondary"
             type="button"
@@ -3086,6 +3091,58 @@
           </button>
           <button class="btn" type="button" data-action="saveProfileName">
             Сабти профил
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="schoolDeleteConfirmModal"
+      class="modal-backdrop school-delete-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="schoolDeleteTitle"
+      aria-describedby="schoolDeleteMessage"
+    >
+      <div class="ios-modal school-delete-modal">
+        <div class="school-delete-head">
+          <span class="school-delete-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6h18" />
+              <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <path d="M10 11v6M14 11v6" />
+            </svg>
+          </span>
+          <div>
+            <h3 id="schoolDeleteTitle">Пок кардани мактаб</h3>
+            <p id="schoolDeleteMessage"></p>
+          </div>
+        </div>
+        <div id="schoolDeleteDataBox" class="school-delete-data-box"></div>
+        <div class="modal-actions school-delete-actions">
+          <button
+            id="schoolDeleteCancelButton"
+            class="btn secondary"
+            type="button"
+            data-action="cancelSchoolDelete"
+          >
+            Бекор кардан
+          </button>
+          <button
+            id="schoolDeleteConfirmButton"
+            class="btn school-delete-confirm-btn"
+            type="button"
+            data-action="confirmSchoolDelete"
+          >
+            Пок кардан
           </button>
         </div>
       </div>
@@ -3451,7 +3508,7 @@
 
     <script type="module" src="assets/js/core/entry.js"></script>
     <script type="module" src="assets/js/core/pwa.js?v=4.6.0"></script>
-    <script type="module" src="assets/js/core/app.js?v=4.6.3"></script>
+    <script type="module" src="assets/js/core/app.js?v=4.6.7"></script>
     <div
       id="developerPhotoLightbox"
       class="developer-photo-lightbox"
