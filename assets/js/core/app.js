@@ -1022,7 +1022,7 @@ export const app = {
   bindSwitches() {
     const switches = Array.from(
       document.querySelectorAll(
-        "#soundToggle, #vibrationToggle, #fsToggle, #diagramToggle, #minaiCalculatorToggle, #minaiPercentToggle",
+        "#soundToggle, #vibrationToggle, #fsToggle, #diagramToggle, #minaiCalculatorToggle, #minaiPercentToggle, #taskAutoDeleteToggle",
       ),
     );
 
@@ -1034,13 +1034,35 @@ export const app = {
       let moved = false;
       let ignoreChange = false;
       let suppressClick = false;
+      let suppressTimer = 0;
+      let maxTravel = 22;
+      let lastThumbX = 0;
 
       const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-      const updateThumb = (x) => {
-        input.style.setProperty("--switch-thumb-x", `${clamp(x, 0, 26)}px`);
+      const measureTravel = () => {
+        const computed = getComputedStyle(input);
+        const borderX =
+          (Number.parseFloat(computed.borderLeftWidth) || 0) +
+          (Number.parseFloat(computed.borderRightWidth) || 0);
+        const innerWidth = Math.max(
+          0,
+          input.getBoundingClientRect().width - borderX,
+        );
+        return Math.max(0, innerWidth - 24 - 4);
+      };
+      const setVisualState = (thumbX) => {
+        input.style.setProperty("--switch-thumb-x", `${thumbX}px`);
+        const isPreviewOn = thumbX >= maxTravel / 2;
+        input.classList.toggle("is-drag-on", isPreviewOn);
+        input.classList.toggle("is-drag-off", !isPreviewOn);
+      };
+      const resetDragState = () => {
+        input.classList.remove("is-dragging", "is-drag-on", "is-drag-off");
+        input.style.removeProperty("--switch-thumb-x");
       };
 
       const onPointerDown = (event) => {
+        if (input.disabled) return;
         if (event.pointerType === "mouse" && event.button !== 0) return;
         dragging = true;
         pointerId = event.pointerId;
@@ -1049,44 +1071,69 @@ export const app = {
         moved = false;
         suppressClick = false;
         ignoreChange = false;
-        input.setPointerCapture?.(pointerId);
+        maxTravel = measureTravel() || 22;
+        lastThumbX = startChecked ? maxTravel : 0;
+        try {
+          input.setPointerCapture?.(pointerId);
+        } catch {}
       };
-
-      let lastThumbX = 0;
 
       const onPointerMove = (event) => {
         if (!dragging || event.pointerId !== pointerId) return;
         const delta = event.clientX - startX;
-        if (Math.abs(delta) < 10) return;
-        moved = true;
-        suppressClick = true;
-        const base = startChecked ? 26 : 0;
-        lastThumbX = clamp(base + delta, 0, 26);
-        updateThumb(lastThumbX);
+        if (!moved && Math.abs(delta) < 4) return;
+        if (!moved) {
+          moved = true;
+          input.classList.add("is-dragging");
+        }
+        const base = startChecked ? maxTravel : 0;
+        lastThumbX = clamp(base + delta, 0, maxTravel);
+        setVisualState(lastThumbX);
       };
 
-      const onPointerUp = (event) => {
+      const finishDrag = (event, cancelled = false) => {
         if (!dragging || event.pointerId !== pointerId) return;
         dragging = false;
-        input.releasePointerCapture?.(pointerId);
-        input.style.removeProperty("--switch-thumb-x");
+        const activePointerId = pointerId;
+        pointerId = null;
+        try {
+          if (input.hasPointerCapture?.(activePointerId)) {
+            input.releasePointerCapture?.(activePointerId);
+          }
+        } catch {}
 
-        if (!moved) {
+        const wasMoved = moved;
+        moved = false;
+        resetDragState();
+
+        if (!wasMoved || cancelled) {
           suppressClick = false;
+          if (suppressTimer) {
+            window.clearTimeout(suppressTimer);
+            suppressTimer = 0;
+          }
           return;
         }
 
-        event.preventDefault();
-        moved = false;
+        if (event.cancelable) event.preventDefault();
+        suppressClick = true;
+        if (suppressTimer) window.clearTimeout(suppressTimer);
+        suppressTimer = window.setTimeout(() => {
+          suppressClick = false;
+          suppressTimer = 0;
+        }, 120);
 
-        const trackMidpoint = 13; // half of the thumb movement range (0..26)
-        const nextChecked = lastThumbX >= trackMidpoint;
-
+        const nextChecked = lastThumbX >= maxTravel / 2;
         if (nextChecked !== input.checked) {
-          ignoreChange = true;
           input.checked = nextChecked;
           const actionName = input.dataset.action;
-          if (actionName) this.action(actionName, nextChecked);
+          if (actionName) {
+            this.action(actionName, nextChecked);
+          } else {
+            ignoreChange = true;
+            input.dispatchEvent(new Event("change", { bubbles: true }));
+            ignoreChange = false;
+          }
         }
       };
 
@@ -1095,6 +1142,10 @@ export const app = {
           event.preventDefault();
           event.stopPropagation();
           suppressClick = false;
+          if (suppressTimer) {
+            window.clearTimeout(suppressTimer);
+            suppressTimer = 0;
+          }
         }
       });
 
@@ -1110,9 +1161,13 @@ export const app = {
 
       input.addEventListener("pointerdown", onPointerDown);
       input.addEventListener("pointermove", onPointerMove);
-      input.addEventListener("pointerup", onPointerUp);
-      input.addEventListener("pointercancel", onPointerUp);
-      input.addEventListener("lostpointercapture", onPointerUp);
+      input.addEventListener("pointerup", (event) => finishDrag(event, false));
+      input.addEventListener("pointercancel", (event) =>
+        finishDrag(event, true),
+      );
+      input.addEventListener("lostpointercapture", (event) =>
+        finishDrag(event, true),
+      );
     });
   },
 
