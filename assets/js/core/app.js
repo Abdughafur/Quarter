@@ -212,9 +212,83 @@ export const app = {
     this.bindCalendarSwipe();
     this.bindCalendarMenuHover();
 
+    this.bindCustomTooltips();
     // initialize nav highlight and draggable behavior
     this.setupNavDrag();
     initAnniversaryModal(splashDuration + 500);
+  },
+
+  bindCustomTooltips() {
+    if (this.customTooltipsBound) return;
+    this.customTooltipsBound = true;
+
+    const tooltip = document.createElement("div");
+    tooltip.className = "app-tooltip";
+    tooltip.hidden = true;
+    tooltip.setAttribute("aria-hidden", "true");
+    document.body.append(tooltip);
+
+    let activeItem = null;
+    let activeTitle = "";
+    const hideTooltip = () => {
+      if (!activeItem) return;
+      activeItem.setAttribute("title", activeTitle);
+      activeItem = null;
+      activeTitle = "";
+      tooltip.hidden = true;
+      tooltip.textContent = "";
+    };
+    const showTooltip = (item) => {
+      const title = item.getAttribute("title");
+      if (!title) return;
+      if (activeItem === item) return;
+      hideTooltip();
+
+      activeItem = item;
+      activeTitle = title;
+      item.removeAttribute("title");
+      tooltip.textContent = title;
+      tooltip.hidden = false;
+
+      const rect = item.getBoundingClientRect();
+      const tipRect = tooltip.getBoundingClientRect();
+      const left = Math.max(
+        8,
+        Math.min(
+          rect.left + rect.width / 2 - tipRect.width / 2,
+          window.innerWidth - tipRect.width - 8,
+        ),
+      );
+      const top =
+        rect.top - tipRect.height - 8 >= 8
+          ? rect.top - tipRect.height - 8
+          : rect.bottom + 8;
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    };
+    const itemFromTarget = (target) =>
+      target instanceof Element ? target.closest("[title]") : null;
+
+    document.addEventListener("pointerover", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const item = itemFromTarget(event.target);
+      if (
+        !item ||
+        (event.relatedTarget instanceof Node &&
+          item.contains(event.relatedTarget))
+      )
+        return;
+      showTooltip(item);
+    });
+    document.addEventListener("pointerout", (event) => {
+      if (event.pointerType !== "mouse" || !activeItem) return;
+      if (
+        event.relatedTarget instanceof Node &&
+        activeItem.contains(event.relatedTarget)
+      )
+        return;
+      hideTooltip();
+    });
   },
 
   setupNavDrag() {

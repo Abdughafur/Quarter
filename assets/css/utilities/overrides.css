@@ -443,6 +443,39 @@
   }
 }
 
+.app-tooltip {
+  position: fixed;
+  z-index: 2000;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 9px 18px;
+  border-radius: 8px;
+  background: var(--brand);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -12px rgba(2, 132, 199, 0.85);
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  animation: app-tooltip-in 140ms ease both;
+}
+
+.app-tooltip[hidden] {
+  display: none !important;
+}
+
+@keyframes app-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Logout: MinAI asks about a backup before leaving. */
 .logout-backup {
   display: grid;
