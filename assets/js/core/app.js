@@ -26,6 +26,11 @@ const positionNavDragLabel = (label, button) => {
   if (!dock) return;
   const buttonRect = button.getBoundingClientRect();
   const dockRect = dock.getBoundingClientRect();
+  if (window.matchMedia("(min-width: 1025px)").matches) {
+    const y = buttonRect.top - dockRect.top + buttonRect.height / 2;
+    label.style.setProperty("--nav-label-y", `${y}px`);
+    return;
+  }
   const half = label.offsetWidth / 2;
   const center = buttonRect.left - dockRect.left + buttonRect.width / 2;
   const min = half + 4;
@@ -229,6 +234,11 @@ export const app = {
           if (item && item.getClientRects().length) list.push(item);
         });
       }
+      if (this.isPanelLayout?.()) {
+        if (moreTrigger && moreTrigger.getClientRects().length) {
+          list.push(moreTrigger);
+        }
+      }
       return list;
     };
     if (!buttons.length) return;
@@ -311,6 +321,7 @@ export const app = {
     let dragging = false;
     let pendingFrame = false;
     let currentX = 0;
+    let currentY = 0;
     let startX = 0;
     let startY = 0;
     let navRect = null;
@@ -592,25 +603,46 @@ export const app = {
 
     const refreshButtonData = () => {
       navRect = nav.getBoundingClientRect();
+      const panel = this.isPanelLayout?.();
       buttonCenters = dockDragItems().map((button) => {
         const rect = button.getBoundingClientRect();
         return {
           btn: button,
-          center: rect.left - navRect.left + rect.width / 2,
+          center: panel
+            ? rect.top - navRect.top + rect.height / 2
+            : rect.left - navRect.left + rect.width / 2,
         };
       });
     };
-    const nearestButton = (clientX) => {
-      const x = clientX - navRect.left;
+    const nearestButton = (clientX, clientY) => {
+      const panel = this.isPanelLayout?.();
+      const point = panel ? clientY - navRect.top : clientX - navRect.left;
       return buttonCenters.reduce((nearest, item) =>
-        Math.abs(item.center - x) < Math.abs(nearest.center - x)
+        Math.abs(item.center - point) < Math.abs(nearest.center - point)
           ? item
           : nearest,
       );
     };
-    const moveIndicator = (clientX) => {
+    const moveIndicator = (clientX, clientY) => {
       if (!indicator || !navRect || !buttonCenters.length) return;
       const visible = visibleButtons();
+      if (this.isPanelLayout?.()) {
+        const firstButton = visible[0].getBoundingClientRect();
+        const lastButton = visible[visible.length - 1].getBoundingClientRect();
+        const navStyle = getComputedStyle(nav);
+        const paddingTop = Number.parseFloat(navStyle.paddingTop) || 0;
+        const originY = navRect.top + nav.clientTop + paddingTop;
+        const height = firstButton.height;
+        const minY = firstButton.top - originY;
+        const maxY = Math.max(minY, lastButton.bottom - originY - height);
+        const y = Math.max(
+          minY,
+          Math.min(maxY, clientY - originY - height / 2),
+        );
+        indicator.style.setProperty("--nav-indicator-y", `${y}px`);
+        indicator.style.setProperty("--nav-indicator-height", `${height}px`);
+        return;
+      }
       const firstButton = visible[0].getBoundingClientRect();
       const lastButton = visible[visible.length - 1].getBoundingClientRect();
       const navStyle = getComputedStyle(nav);
@@ -675,12 +707,11 @@ export const app = {
     const updateDrag = () => {
       pendingFrame = false;
       if (!dragging) return;
-      moveIndicator(currentX);
-      updateDragLabel(nearestButton(currentX)?.btn);
+      moveIndicator(currentX, currentY);
+      updateDragLabel(nearestButton(currentX, currentY)?.btn);
     };
     const onPointerDown = (event) => {
       if (!canDrag()) return;
-      if (this.isPanelLayout?.()) return;
       if (event.pointerType === "mouse" && event.button !== 0) return;
       const button = event.target.closest(".nav-btn, .tablet-notify-trigger");
       if (
@@ -690,7 +721,7 @@ export const app = {
         return;
       pointerId = event.pointerId;
       startX = currentX = event.clientX;
-      startY = event.clientY;
+      startY = currentY = event.clientY;
       dragging = false;
       refreshButtonData();
     };
@@ -706,10 +737,13 @@ export const app = {
         return;
       }
       currentX = event.clientX;
+      currentY = event.clientY;
       if (!dragging) {
         const deltaX = Math.abs(currentX - startX);
-        const deltaY = Math.abs(event.clientY - startY);
-        if (deltaX < 8 || deltaX <= deltaY) return;
+        const deltaY = Math.abs(currentY - startY);
+        const panel = this.isPanelLayout?.();
+        if (panel ? deltaY < 8 || deltaY <= deltaX : deltaX < 8 || deltaX <= deltaY)
+          return;
         startDragging(event);
       }
       if (!pendingFrame) {
@@ -744,7 +778,7 @@ export const app = {
       }
 
       refreshButtonData();
-      const nearest = nearestButton(event.clientX);
+      const nearest = nearestButton(event.clientX, event.clientY);
       suppressNextClick = true;
       setTimeout(() => {
         suppressNextClick = false;
@@ -769,6 +803,10 @@ export const app = {
     if (bellTrigger) {
       bellTrigger.addEventListener("pointerdown", onPointerDown);
       bellTrigger.addEventListener("click", blockClickAfterDrag, true);
+    }
+    if (moreTrigger) {
+      moreTrigger.addEventListener("pointerdown", onPointerDown);
+      moreTrigger.addEventListener("click", blockClickAfterDrag, true);
     }
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("pointerup", onPointerUp);
