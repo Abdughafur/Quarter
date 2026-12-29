@@ -391,11 +391,11 @@
     top: 50%;
     left: calc(100% + 16px);
     transform: translate3d(-6px, -50%, 0);
-    padding: 7px 12px;
-    border-radius: 12px;
+    padding: 9px 18px;
+    border-radius: 8px;
     background: var(--brand);
     color: #ffffff;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 650;
     line-height: 1.2;
     letter-spacing: 0;
@@ -437,7 +437,9 @@
     left: calc(100% + 16px);
     transform: translate3d(0, calc(var(--nav-label-y, 0px) - 50%), 0);
     transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
-    border-radius: 12px;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 0.82rem;
   }
 }
 

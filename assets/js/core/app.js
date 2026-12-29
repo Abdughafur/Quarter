@@ -210,6 +210,7 @@ export const app = {
     this.renderCalendar();
     this.renderNotifications();
     this.bindCalendarSwipe();
+    this.bindCalendarMenuHover();
 
     // initialize nav highlight and draggable behavior
     this.setupNavDrag();
@@ -918,6 +919,12 @@ export const app = {
       if (event.target.id === "gradeChartModal")
         this.closeGradeChartModal();
       if (event.target.id === "calendarPickerModal") this.closeCalendarPicker();
+      if (!event.target.closest(".calendar-period-controls")) {
+        this.closeCalendarMonthMenu();
+      }
+      if (!event.target.closest(".calendar-year-control")) {
+        this.closeCalendarYearMenu();
+      }
       if (event.target.id === "lessonsModal") this.closeLessonsEditor();
       if (event.target.id === "backupExportModal") {
         this.closeBackupExportModal();
@@ -963,6 +970,8 @@ export const app = {
         this.closeResultDetailsModal();
         this.closeGradeChartModal();
         this.closeCalendarPicker();
+        this.closeCalendarMonthMenu();
+        this.closeCalendarYearMenu();
         const lessonsModalOpen = qs("lessonsModal")?.classList.contains("open");
         if (
           lessonsModalOpen &&
@@ -1340,10 +1349,8 @@ export const app = {
         this.changeCalendarMonth(Number(payload.offset)),
       showCalendarToday: () => this.showCalendarToday(),
       selectCalendarDate: (payload) => this.selectCalendarDate(payload.date),
-      openCalendarMonthPicker: () =>
-        this.openCalendarPicker("months", "Интихоби моҳ"),
-      openCalendarYearPicker: () =>
-        this.openCalendarPicker("years", "Интихоби сол"),
+      openCalendarMonthPicker: () => this.toggleCalendarMonthMenu(),
+      openCalendarYearPicker: () => this.toggleCalendarYearMenu(),
       openCalendarDatePicker: () =>
         this.openCalendarPicker("date", "Гузариш ба сана"),
       closeCalendarPicker: () => this.closeCalendarPicker(),

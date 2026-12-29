@@ -967,15 +967,24 @@
                 aria-live="polite"
               ></p>
             </div>
-            <button
-              id="calendarYearLabel"
-              class="calendar-year-label"
-              type="button"
-              data-action="openCalendarYearPicker"
-              aria-controls="calendarPickerModal"
-              aria-haspopup="dialog"
-              aria-expanded="false"
-            ></button>
+            <div class="calendar-year-control">
+              <button
+                id="calendarYearLabel"
+                class="calendar-year-label"
+                type="button"
+                data-action="openCalendarYearPicker"
+                aria-controls="calendarYearMenu"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              ></button>
+              <div
+                id="calendarYearMenu"
+                class="calendar-year-menu"
+                role="listbox"
+                aria-label="Интихоби сол"
+                hidden
+              ></div>
+            </div>
           </div>
 
           <div class="calendar-toolbar">
@@ -1006,6 +1015,13 @@
                   <path d="m7 10 5 5 5-5" />
                 </svg>
               </button>
+              <div
+                id="calendarMonthMenu"
+                class="calendar-month-menu"
+                role="listbox"
+                aria-label="Интихоби моҳ"
+                hidden
+              ></div>
             </div>
             <button
               id="calendarNextMonth"
