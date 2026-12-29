@@ -473,7 +473,7 @@
           </div>
 
           <div class="calculator-insights-column">
-            <div class="hero">
+            <div class="hero is-empty-result">
               <div class="top"><span class="small">Натиҷаи чоряк</span></div>
 
               <div class="hero-inner">
@@ -2314,6 +2314,7 @@
       aria-labelledby="resultDetailsModalTitle"
     >
       <div class="ios-modal result-details-modal">
+        <div class="result-details-handle" aria-hidden="true"></div>
         <button
           class="result-details-modal-close"
           type="button"
@@ -2330,6 +2331,11 @@
             <p>Қадамҳои ҳисобкунии натиҷаи шумо</p>
           </div>
         </div>
+        <div
+          id="resultModalStats"
+          class="result-modal-stats"
+          aria-label="Натиҷаҳо"
+        ></div>
         <div
           id="resultCalculationDetails"
           class="result-calculation-details"
