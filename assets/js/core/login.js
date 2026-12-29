@@ -1,6 +1,7 @@
 /* login.js */
-/* Created by Abdughafur - ЧОРЯК v4.6C */
+/* Created by Abdughafur - ЧОРЯК v4.6D */
 import { clean, qs, setInputValue } from "../utils/helpers.js";
+import { routeReady } from "./entry.js?v=4.6D";
 import {
   saveState,
   loadState,
@@ -19,11 +20,6 @@ const SCHOOL_INPUT_IDS = [
   "profileSchool4Input",
   "profileSchool5Input",
 ];
-
-async function loadProfile() {
-  const state = await loadState();
-  return state.profile || DEFAULT_PROFILE;
-}
 
 async function saveProfile(profile) {
   const state = await loadState();
@@ -287,7 +283,7 @@ function createHeadingTypewriter() {
   return { play, cancel };
 }
 
-async function init() {
+async function init(initialState) {
   const headingTypewriter = createHeadingTypewriter();
   const initialRestore =
     new URLSearchParams(window.location.search).get("restore") === "1";
@@ -300,7 +296,7 @@ async function init() {
   }
 
   bindModalInteractionLock();
-  const profile = await loadProfile();
+  const profile = initialState.profile || DEFAULT_PROFILE;
   const loginDraft = readLoginDraft();
   setInputValue(
     "profileNameInput",
@@ -1046,13 +1042,15 @@ async function init() {
   });
 }
 
-void init().catch((error) => {
-  console.error("Could not initialize the profile form.", error);
-  new Toast().show(
-    "Маълумоти профилро кушода натавонистем. Маълумоти қаблӣ пок нашудааст; хотираи браузерро санҷед ва саҳифаро аз нав кушоед.",
-    9000,
-  );
-});
+void routeReady
+  .then(({ page, state }) => (page === "login" ? init(state) : undefined))
+  .catch((error) => {
+    console.error("Could not initialize the profile form.", error);
+    new Toast().show(
+      "Маълумоти профилро кушода натавонистем. Маълумоти қаблӣ пок нашудааст; хотираи браузерро санҷед ва саҳифаро аз нав кушоед.",
+      9000,
+    );
+  });
 
-/* Created by Abdughafur - ЧОРЯК v4.6C */
+/* Created by Abdughafur - ЧОРЯК v4.6D */
 // Created by Abdughafur - Believe GOD

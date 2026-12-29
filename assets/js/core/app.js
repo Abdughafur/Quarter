@@ -1,5 +1,6 @@
 /* app.js */
 import { loadState, saveState } from "./storage.js";
+import { routeReady } from "./entry.js?v=4.6D";
 import { Toast } from "../ui/toast.js";
 import {
   bindModalInteractionLock,
@@ -95,7 +96,7 @@ export const app = {
     avatar: "",
   },
 
-  async init() {
+  async init(initialState) {
     if (this.initialized) return;
     this.initialized = true;
     bindModalInteractionLock();
@@ -110,7 +111,7 @@ export const app = {
       );
     });
 
-    const state = await loadState();
+    const state = initialState || (await loadState());
     this.grades = state.grades;
     this.pct = state.pct;
     this.settings = state.settings;
@@ -1595,13 +1596,15 @@ export const app = {
 };
 
 whenReady(() => {
-  void app.init().catch((error) => {
-    console.error("Could not initialize the app.", error);
-    app.toast.show(
-      "Маълумоти барномаро кушода натавонистем. Маълумоти мавҷуда пок нашудааст; дастрасии хотираи браузерро санҷед ва саҳифаро аз нав кушоед.",
-      9000,
-    );
-  });
+  void routeReady
+    .then(({ page, state }) => (page === "app" ? app.init(state) : undefined))
+    .catch((error) => {
+      console.error("Could not initialize the app.", error);
+      app.toast.show(
+        "Маълумоти барномаро кушода натавонистем. Маълумоти мавҷуда пок нашудааст; дастрасии хотираи браузерро санҷед ва саҳифаро аз нав кушоед.",
+        9000,
+      );
+    });
 });
 
 /*

@@ -4,10 +4,10 @@
   <img src="assets/images/pics/logo.png" alt="Quarter logo" width="100" />
 </p>
 
-<p align="center"><strong>v4.6C</strong></p>
+<p align="center"><strong>v4.6D</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v4.6C-0284c7?style=flat-square" alt="Version v4.6C" />
+  <img src="https://img.shields.io/badge/version-v4.6D-0284c7?style=flat-square" alt="Version v4.6D" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" />
   <img src="https://img.shields.io/badge/Offline-PWA-10b981?style=flat-square" alt="Offline PWA" />
 </p>
@@ -42,61 +42,53 @@ quarter grade results. The interface is in Tajik.
 | `index.html` | Main application with the calculator, percentages, tasks, notes, notifications, calendar, lessons and settings. |
 | `login.html` | Onboarding: theme, optional backup restore, name, avatar and school numbers. |
 | `privacy.html` | Privacy and terms page. Self-contained styles, no scripts. |
-| `landing.html` | Public landing page. **Temporarily unavailable** (see below). |
 
-### Landing page status
+### Landing page
 
-The public landing page is **temporarily unavailable**. It is not part of the
-active user journey. `assets/js/core/entry.js` sends users directly to
-`login.html` when no valid profile exists, and directly to `index.html` when a
-valid profile exists. No route, link, manifest entry or precache entry points to
-`landing.html`.
-
-The files `landing.html`, `assets/css/landing.css`, `assets/js/landing.js` and
-`assets/images/landing/*` stay in the repository for future work. They are not
-precached, so they are not available offline and are not advertised anywhere in
-the app.
+The public landing page and its unused assets have been removed. On GitHub Pages,
+direct requests to the old `landing.html` URL receive the platform's normal 404;
+GitHub Pages does not support per-path rewrite rules for a custom redirect or
+410. The service worker also returns 404 for retired landing paths and removes
+old cached copies when its update installs. Offline clients cannot receive that
+worker until they reconnect and download the update.
 
 ## Routing
 
-Routing is handled by `assets/js/core/entry.js`, loaded by `index.html` and
-`login.html`:
+`assets/js/core/entry.js` makes the profile-based route decision before either
+page initializes its UI. It loads and normalizes saved state once, then passes
+that state to the selected page:
 
 - No valid profile (name, surname and school are all set): redirect to `login.html`.
 - Valid profile exists: redirect to `index.html`.
-- `landing.html` is never a redirect target, so no redirect loop can occur.
+- Both pages stay hidden until the route decision completes, so the wrong page
+  does not flash during a redirect.
+- If saved state cannot be read, the page displays an explicit storage warning;
+  it does not initialize with empty/default user data.
 - Login and onboarding keep the same flow: after the profile is saved, the app
   opens `index.html`.
 
 ## Architecture
 
 Quarter is a static PWA. It has no build step, no framework and no runtime
-dependencies. It uses plain HTML, one stylesheet per page and ES modules.
+dependencies. It uses plain HTML, modular CSS and ES modules.
 
 ### Stylesheets
 
 | File | Used by | Contents |
 |---|---|---|
-| `assets/css/app.css` | `index.html` | One consolidated stylesheet: design tokens, light and dark themes, base styles, layout, components, page styles, responsive rules and motion rules. |
+| `assets/css/app.css` | `index.html` | CSS entry point that imports foundations, layout, components, pages and utilities in cascade order. |
 | `assets/css/login.css` | `login.html` | Self-contained onboarding styles. |
-| `assets/css/landing.css` | `landing.html` | Self-contained landing styles. Temporarily inactive. |
 
-### CSS architecture status
-
-`assets/css/app.css` is very large: about 17,000 lines in one file. Most of the
-application styling is consolidated there. The CSS architecture is still large
-and needs future architectural improvement (splitting, clearer layering and dead
-rule removal). This release does not change it. Treat this as known technical
-debt of the main application stylesheet.
-
-This point is about `assets/css/app.css` only. It is not a statement about the
-Choryak Design System (see below).
+The import order is intentional and preserves the cascade. `app.css` is a small
+entry point; individual imported CSS modules contain the application rules. The
+Choryak Design System is a separate project (see below).
 
 ### JavaScript modules
 
 | Module | Role |
 |---|---|
-| `assets/js/core/entry.js` | Route guard (login or app) and storage warning banner. |
+| `assets/js/core/entry.js` | Single route decision, saved-state handoff and storage warning banner. |
+| `assets/js/core/route-policy.js` | Pure profile-to-page routing rule. |
 | `assets/js/core/app.js` | App shell: start-up, event delegation, action map, settings, theme, saving. |
 | `assets/js/core/storage.js` | IndexedDB storage with localStorage fallback, normalization, backup validation, restore, migration, logout clearing. |
 | `assets/js/core/backup.js` | Backup file download and file reading. |
@@ -121,6 +113,9 @@ above is the full runtime set.
 - A copy is also written to `localStorage` (`chorak_state`) as a fallback.
 - On load, the newer copy wins. Legacy keys (`chorak_v4.0` to `chorak_v4.2`) are read once and migrated.
 - Profile validity needs `name`, `surname` and at least one school number.
+- Logout writes a recovery marker before deleting either store. If cleanup is
+  interrupted, the next load completes it before reading fallback data, avoiding
+  accidental restoration of a logged-out profile.
 - No server calls, no accounts, no analytics.
 
 ## Backup and restore
@@ -155,27 +150,44 @@ Tasks:
 
 ## Service Worker caching
 
-`sw.js` uses `APP_VERSION = "4.6C"` and the cache name is built from it
-(`choryak-cache-v4-6c`). A new version gets a new cache.
+`sw.js` uses `APP_VERSION = "4.6D"` and the cache name is built from it
+(`choryak-cache-v4-6d`). A new version gets a new cache.
 
 Strategies:
 
 | Request | Strategy |
 |---|---|
-| Navigation (documents) | Network first, then the cached request, then `index.html`, then `./`. |
-| Asset with a single `?v=` query | Network first into the versioned key, with fallback to the unversioned cached file, then `Response.error()`. |
-| Other same-origin GET | Stale-while-revalidate. |
+| Navigation (documents) | Network first, then a cached document, then `index.html`, then `./`; query variants share one cache entry. |
+| CSS/JS with a single `?v=` query | Network first into the unversioned cache key, then the cached asset or `Response.error()`. |
+| Pre-cached app assets | Cache first; a new service-worker version refreshes them as one update. |
+| Other images and fonts | Stale-while-revalidate, up to 40 runtime entries, 2 MiB per response, and 30 days per cached entry. Responses without a known bounded size are not cached. |
+| Other same-origin requests | Network only; they are not added to the runtime cache. |
 
 Precache:
 
-- The list holds the active app only: `./`, `index.html`, `login.html`, `privacy.html`, `manifest.json`, the app and login stylesheets, all runtime modules, the app icons, the avatars, the MinAI images and the share QR image.
-- `landing.html`, `assets/css/landing.css`, `assets/js/landing.js` and `assets/images/landing/*` are not precached.
+- The list holds the active app only: `./`, `index.html`, `login.html`, `privacy.html`, `manifest.json`, the app and login stylesheets, runtime modules and app icons.
+- Avatars, MinAI illustrations and share images are loaded on demand and enter the bounded runtime cache when eligible.
+- Retired landing URLs return 404 from an updated worker. During installation, the worker purges only retired landing-page entries from prior Quarter caches; other old cache contents remain available until the user accepts the update.
 - No duplicate entries are in the list.
 - If any precache entry fails, the install step logs each failed path and rejects, so the browser does not activate a cache that is incomplete.
 - On activate, old `choryak-cache-*` caches are deleted except the current one. Since updates wait for approval, this happens only after the user accepts.
 
-When you change CSS or JS, change the `?v=` value in `index.html` and `login.html`
-and `APP_VERSION` in `sw.js` together.
+When changing app CSS or JS, update the `?v=` references, `APP_VERSION` in
+`sw.js`, and `package.json` together.
+
+## Checks
+
+Run the dependency-free Node test suite and source syntax checks with:
+
+```bash
+npm test
+npm run check
+```
+
+GitHub Actions runs both checks on Node 18, 20 and 22 for pushes and pull
+requests. The automated suite covers routing, grade/percentage calculations,
+storage migration and logout recovery, backup merge/replace, notification state,
+task lifecycle, PWA cache policies, manifest assets and local resource paths.
 
 ## Design System status
 
@@ -204,14 +216,13 @@ Quarter/
 ├── index.html            # main application
 ├── login.html            # onboarding
 ├── privacy.html          # privacy and terms
-├── landing.html          # landing page (temporarily unavailable)
 ├── manifest.json         # PWA manifest
 ├── sw.js                 # service worker
 ├── package.json          # name, version, start scripts
 ├── assets/
-│   ├── css/              # app.css, login.css, landing.css
+│   ├── css/              # app.css entry point, modular app styles, login.css
 │   ├── js/               # core, app features, ui, notifications, tasks, utils
-│   └── images/           # pics, avatars, minai, landing
+│   └── images/           # pics, avatars, minai
 ├── choryak-design-system/ # separate Design System (in development)
 ├── LICENSE.md            # MIT license
 └── README.md
@@ -222,7 +233,7 @@ Quarter/
 | Branch | Purpose |
 |---|---|
 | `main` | Stable release. |
-| `Quarter27` | Current development branch for v4.6C. |
+| `Quarter27` | Current development branch for v4.6D. |
 
 ## Author
 

@@ -1,7 +1,11 @@
 /* sw.js */
-var APP_VERSION = "4.6C";
+var APP_VERSION = "4.6D";
 var CACHE_NAME =
   "choryak-cache-v" + APP_VERSION.toLowerCase().replace(/\./g, "-");
+var CACHE_TIMESTAMP_HEADER = "x-quarter-cached-at";
+var MAX_RUNTIME_CACHE_ENTRIES = 40;
+var MAX_CACHE_ENTRY_BYTES = 2 * 1024 * 1024;
+var MAX_RUNTIME_CACHE_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 var PRECACHE = [
   "./",
@@ -60,26 +64,10 @@ var PRECACHE = [
   "./assets/css/login.css",
   "./assets/images/pics/logo.png",
   "./assets/images/pics/logo-192.png",
-  "./assets/images/pics/abdughafur.webp",
-  "./assets/images/pics/share-qr.svg",
-  "./assets/images/avatars/01.jpeg",
-  "./assets/images/avatars/02.jpeg",
-  "./assets/images/avatars/03.jpeg",
-  "./assets/images/avatars/04.jpeg",
-  "./assets/images/avatars/05.jpeg",
-  "./assets/images/avatars/06.jpeg",
-  "./assets/images/avatars/07.jpeg",
-  "./assets/images/avatars/08.jpeg",
-  "./assets/images/avatars/09.jpeg",
-  "./assets/images/avatars/10.jpeg",
-  "./assets/images/minai/ai.webp",
-  "./assets/images/minai/hello.webp",
-  "./assets/images/minai/search.webp",
-  "./assets/images/minai/write.webp",
-  "./assets/images/minai/smile.webp",
   "./assets/js/core/app.js",
   "./assets/js/core/backup.js",
   "./assets/js/core/entry.js",
+  "./assets/js/core/route-policy.js",
   "./assets/js/core/login.js",
   "./assets/js/core/pwa.js",
   "./assets/js/core/stats.js",
@@ -103,6 +91,26 @@ var PRECACHE = [
   "./assets/js/tasks/task-state.js",
   "./assets/js/utils/helpers.js"
 ];
+var PRECACHE_PATHS = PRECACHE.map(function(url) {
+  return new URL(url, self.location.href).pathname;
+});
+
+function requestPath(request) {
+  return new URL(request.url).pathname;
+}
+
+function isRetiredLandingRequest(request) {
+  var path = requestPath(request);
+  return (
+    /\/landing\.html$/.test(path) ||
+    /\/assets\/(?:css\/landing\.css|js\/landing\.js)$/.test(path) ||
+    /\/assets\/images\/landing\//.test(path)
+  );
+}
+
+function isPrecachedRequest(request) {
+  return PRECACHE_PATHS.indexOf(requestPath(request)) !== -1;
+}
 
 function isSameOrigin(request) {
   try {
@@ -117,7 +125,16 @@ function isNavigationRequest(request) {
 }
 
 function getCacheKey(request) {
-  return new URL(request.url).href;
+  var url = new URL(request.url);
+  if (
+    isNavigationRequest(request) ||
+    request.destination === "image" ||
+    request.destination === "font"
+  ) {
+    url.search = "";
+    url.hash = "";
+  }
+  return url.href;
 }
 
 function getUnversionedCacheKey(request) {
@@ -138,15 +155,73 @@ function isVersionedRequest(request) {
   var queryKeys = Array.from(url.searchParams.keys());
   return (
     !isNavigationRequest(request) &&
+    (request.destination === "script" || request.destination === "style") &&
     queryKeys.length === 1 &&
     queryKeys[0] === "v"
   );
 }
 
-function cacheResponse(cache, key, response) {
+function trimRuntimeCache(cache) {
+  return cache.keys().then(function(requests) {
+    var runtimeRequests = requests.filter(function(request) {
+      return !isPrecachedRequest(request);
+    });
+    if (runtimeRequests.length <= MAX_RUNTIME_CACHE_ENTRIES) {
+      return;
+    }
+
+    return Promise.all(
+      runtimeRequests.map(function(request) {
+        return cache.match(request).then(function(response) {
+          return {
+            request: request,
+            cachedAt: Number(response && response.headers.get(CACHE_TIMESTAMP_HEADER)) || 0
+          };
+        });
+      })
+    ).then(function(entries) {
+      entries.sort(function(left, right) {
+        return left.cachedAt - right.cachedAt;
+      });
+      return Promise.all(
+        entries
+          .slice(0, entries.length - MAX_RUNTIME_CACHE_ENTRIES)
+          .map(function(entry) {
+            return cache.delete(entry.request);
+          })
+      );
+    });
+  });
+}
+
+function stampResponse(response) {
+  var copy = response.clone();
+  var headers = new Headers(copy.headers);
+  headers.set(CACHE_TIMESTAMP_HEADER, String(Date.now()));
+  return new Response(copy.body, {
+    status: copy.status,
+    statusText: copy.statusText,
+    headers: headers
+  });
+}
+
+function cacheResponse(cache, key, response, request) {
   if (!response || !response.ok) return Promise.resolve(response);
+  if (!isPrecachedRequest(request)) {
+    var contentLength = Number(response.headers.get("content-length"));
+    if (
+      !Number.isFinite(contentLength) ||
+      contentLength <= 0 ||
+      contentLength > MAX_CACHE_ENTRY_BYTES
+    ) {
+      return Promise.resolve(response);
+    }
+  }
   return cache
-    .put(key, response.clone())
+    .put(key, stampResponse(response))
+    .then(function() {
+      return trimRuntimeCache(cache);
+    })
     .then(function() {
       return response;
     })
@@ -156,21 +231,37 @@ function cacheResponse(cache, key, response) {
     });
 }
 
+function getFreshCachedResponse(cache, key, request) {
+  return cache.match(key).then(function(cached) {
+    if (!cached || isPrecachedRequest(request)) return cached;
+    var cachedAt = Number(cached.headers.get(CACHE_TIMESTAMP_HEADER));
+    if (
+      !Number.isFinite(cachedAt) ||
+      cachedAt <= 0 ||
+      Date.now() - cachedAt > MAX_RUNTIME_CACHE_AGE_MS
+    ) {
+      return cache.delete(key).then(function() {
+        return null;
+      });
+    }
+    return cached;
+  });
+}
+
 function networkFirst(request) {
   return caches.open(CACHE_NAME).then(function(cache) {
     return fetch(request)
       .then(function(response) {
-        return cacheResponse(cache, getCacheKey(request), response);
+        return cacheResponse(cache, getCacheKey(request), response, request);
       })
       .catch(function() {
-        return cache
-          .match(getCacheKey(request))
+        return getFreshCachedResponse(cache, getCacheKey(request), request)
           .then(function(cached) {
             if (cached) return cached;
             var fallbackKey = getUnversionedCacheKey(request);
             return fallbackKey === getCacheKey(request)
               ? null
-              : cache.match(fallbackKey);
+              : getFreshCachedResponse(cache, fallbackKey, request);
           })
           .then(function(cached) {
             return cached || cache.match("./index.html");
@@ -186,29 +277,34 @@ function networkFirst(request) {
 }
 
 function cacheVersionedAsset(request) {
-  var cacheKey = getCacheKey(request);
   var fallbackKey = getUnversionedCacheKey(request);
 
   return caches.open(CACHE_NAME).then(function(cache) {
     return fetch(request)
       .then(function(response) {
         if (response && response.ok) {
-          return cacheResponse(cache, cacheKey, response);
+          return cacheResponse(cache, fallbackKey, response, request);
         }
 
-        return cache.match(cacheKey).then(function(cached) {
+        return getFreshCachedResponse(cache, fallbackKey, request).then(function(cached) {
           return cached || response;
         });
       })
       .catch(function(error) {
-        console.warn("Unable to fetch versioned asset:", cacheKey, error);
-        return cache.match(cacheKey).then(function(cached) {
-          if (cached) return cached;
-          return cache.match(fallbackKey).then(function(fallback) {
-            return fallback || Response.error();
-          });
+        console.warn("Unable to fetch versioned asset:", fallbackKey, error);
+        return getFreshCachedResponse(cache, fallbackKey, request).then(function(cached) {
+          return cached || Response.error();
         });
       });
+  });
+}
+
+function cachePrecachedAsset(request) {
+  var cacheKey = getCacheKey(request);
+  return caches.open(CACHE_NAME).then(function(cache) {
+    return cache.match(cacheKey).then(function(cached) {
+      return cached || fetch(request);
+    });
   });
 }
 
@@ -217,7 +313,18 @@ function staleWhileRevalidate(request, event) {
   var cachePromise = caches.open(CACHE_NAME);
   var updatePromise = cachePromise.then(function(cache) {
     return fetch(request).then(function(response) {
-      return cacheResponse(cache, cacheKey, response);
+      if (!response || !response.ok) return response;
+      var contentLength = Number(response.headers.get("content-length"));
+      if (
+        !["image", "font"].includes(request.destination) ||
+        isRetiredLandingRequest(request) ||
+        !Number.isFinite(contentLength) ||
+        contentLength <= 0 ||
+        contentLength > MAX_CACHE_ENTRY_BYTES
+      ) {
+        return response;
+      }
+      return cacheResponse(cache, cacheKey, response, request);
     });
   });
 
@@ -229,7 +336,7 @@ function staleWhileRevalidate(request, event) {
 
   return cachePromise
     .then(function(cache) {
-      return cache.match(cacheKey);
+      return getFreshCachedResponse(cache, cacheKey, request);
     })
     .then(function(cached) {
       return cached || updatePromise;
@@ -238,6 +345,30 @@ function staleWhileRevalidate(request, event) {
       console.warn("Unable to read cached response:", cacheKey, error);
       return Response.error();
     });
+}
+
+function purgeRetiredLandingEntries() {
+  return caches.keys().then(function(keys) {
+    return Promise.all(
+      keys
+        .filter(function(key) {
+          return key.indexOf("choryak-cache") === 0;
+        })
+        .map(function(key) {
+          return caches.open(key).then(function(cache) {
+            return cache.keys().then(function(requests) {
+              return Promise.all(
+                requests
+                  .filter(isRetiredLandingRequest)
+                  .map(function(request) {
+                    return cache.delete(request);
+                  })
+              );
+            });
+          });
+        })
+    );
+  });
 }
 
 self.addEventListener("install", function(event) {
@@ -269,6 +400,7 @@ self.addEventListener("install", function(event) {
               "Critical precache failed for: " + paths.join(", ")
             );
           }
+          return purgeRetiredLandingEntries();
         });
       })
   );
@@ -310,6 +442,11 @@ self.addEventListener("fetch", function(event) {
     return;
   }
 
+  if (isRetiredLandingRequest(event.request)) {
+    event.respondWith(new Response(null, { status: 404, statusText: "Not Found" }));
+    return;
+  }
+
   if (isNavigationRequest(event.request)) {
     event.respondWith(networkFirst(event.request));
     return;
@@ -320,6 +457,11 @@ self.addEventListener("fetch", function(event) {
     return;
   }
 
-  event.respondWith(staleWhileRevalidate(event.request, event));
+  if (["image", "font"].includes(event.request.destination)) {
+    event.respondWith(staleWhileRevalidate(event.request, event));
+    return;
+  }
+
+  event.respondWith(cachePrecachedAsset(event.request));
 });
 // Created by Abdughafur - Believe GOD
