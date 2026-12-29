@@ -27,6 +27,7 @@ const LOGOUT_SIGNAL_KEY = "choryak:logout-event";
 let lastSavedAt = 0;
 let saveQueue = Promise.resolve();
 let loggingOut = false;
+let logoutSignalWarningShown = false;
 const logoutChannel =
   typeof BroadcastChannel === "function"
     ? new BroadcastChannel(LOGOUT_CHANNEL_NAME)
@@ -1009,7 +1010,7 @@ export async function createBackupData() {
   const backup = {
     format: BACKUP_FORMAT,
     formatVersion: BACKUP_FORMAT_VERSION,
-    appVersion: "4.6B",
+    appVersion: "4.6D",
     exportedAt: new Date().toISOString(),
     data: await loadState(),
   };
@@ -1221,6 +1222,86 @@ function openDb() {
   });
 }
 
+function logoutIsPending() {
+  try {
+    const pending = localStorage
+      .getItem(LOGOUT_SIGNAL_KEY)
+      ?.startsWith("logout-start:") || false;
+    logoutSignalWarningShown = false;
+    return pending;
+  } catch (error) {
+    if (!logoutSignalWarningShown) {
+      logoutSignalWarningShown = true;
+      reportStorageWarning(
+        "The logout marker could not be checked. IndexedDB data remains available, but local-storage logout recovery may be delayed.",
+        error,
+      );
+    }
+    return false;
+  }
+}
+
+function clearApplicationStorage() {
+  const errors = [];
+  for (const storageName of ["localStorage", "sessionStorage"]) {
+    try {
+      const storage = window[storageName];
+      const keys = [];
+      for (let index = 0; index < storage.length; index += 1) {
+        const key = storage.key(index);
+        if (
+          key &&
+          (key === FALLBACK_STORAGE_KEY ||
+            LEGACY_PREFIXES.some((prefix) => key.startsWith(`${prefix}_`)) ||
+            /^chorak(?:[_-]|$)/i.test(key) ||
+            /^choryak(?:[_-]|$)/i.test(key))
+        ) {
+          keys.push(key);
+        }
+      }
+      for (const key of keys) {
+        try {
+          storage.removeItem(key);
+        } catch (error) {
+          errors.push(error);
+        }
+      }
+    } catch (error) {
+      errors.push(error);
+    }
+  }
+  if (errors.length) {
+    throw new Error(
+      "Logout could not verify that all saved application data was deleted. Close other app tabs and retry.",
+      { cause: errors[0] },
+    );
+  }
+}
+
+function notifyLogoutComplete() {
+  logoutChannel?.postMessage({ type: "logout-complete" });
+  try {
+    localStorage.setItem(
+      LOGOUT_SIGNAL_KEY,
+      `logout-complete:${Date.now()}:${Math.random()}`,
+    );
+    localStorage.removeItem(LOGOUT_SIGNAL_KEY);
+  } catch (error) {
+    reportStorageWarning(
+      "Data was deleted, but other open tabs could not be notified to reload.",
+      error,
+    );
+  }
+}
+
+async function finishPendingLogout() {
+  await clearIndexedDbState();
+  clearApplicationStorage();
+  localStorage.removeItem(LOGOUT_SIGNAL_KEY);
+  loggingOut = false;
+  notifyLogoutComplete();
+}
+
 async function loadFromIndexedDb() {
   const db = await openDb();
   return new Promise((resolve, reject) => {
@@ -1270,6 +1351,10 @@ async function saveToIndexedDb(payload) {
     };
 
     try {
+      if (logoutIsPending()) {
+        finish(new Error("Saving is disabled while user data is being cleared."));
+        return;
+      }
       const transaction = db.transaction(STORE_NAME, "readwrite");
       transaction.objectStore(STORE_NAME).put({ id: "state", ...payload });
       transaction.oncomplete = () => finish();
@@ -1348,6 +1433,11 @@ async function migrateStoredState(state) {
 }
 
 export async function loadState() {
+  if (logoutIsPending()) {
+    await finishPendingLogout();
+    return normalizeState({});
+  }
+
   const fallback = readFallbackState();
   let indexedState = null;
   let indexedDbError = null;
@@ -1422,6 +1512,14 @@ export function saveState(state) {
     return Promise.reject(new Error("Saving is disabled while user data is being cleared."));
   }
 
+  try {
+    if (logoutIsPending()) {
+      return Promise.reject(new Error("Saving is disabled while user data is being cleared."));
+    }
+  } catch (error) {
+    return Promise.reject(error);
+  }
+
   const payload = storedPayload(state);
   let localStorageError = null;
   try {
@@ -1430,9 +1528,12 @@ export function saveState(state) {
     localStorageError = error;
   }
 
-  const operation = saveQueue.then(() =>
-    persistState(payload, localStorageError),
-  );
+  const operation = saveQueue.then(() => {
+    if (logoutIsPending()) {
+      throw new Error("Saving is disabled while user data is being cleared.");
+    }
+    return persistState(payload, localStorageError);
+  });
   saveQueue = operation.catch(() => {});
   return operation;
 }
@@ -1465,99 +1566,35 @@ async function clearIndexedDbState() {
 
 export async function clearState() {
   loggingOut = true;
-  logoutChannel?.postMessage({ type: "logout-start" });
-  let logoutSignalError = null;
   try {
     localStorage.setItem(
       LOGOUT_SIGNAL_KEY,
       `logout-start:${Date.now()}:${Math.random()}`,
     );
   } catch (error) {
-    logoutSignalError = error;
-  }
-
-  await saveQueue;
-  const errors = [];
-  if (logoutSignalError && !logoutChannel) errors.push(logoutSignalError);
-  else if (logoutSignalError) {
-    reportStorageWarning("Could not send the cross-tab logout signal.", logoutSignalError);
-  }
-
-  try {
-    await clearIndexedDbState();
-  } catch (error) {
-    errors.push(error);
-  }
-
-  if (errors.length) {
     loggingOut = false;
     logoutChannel?.postMessage({ type: "logout-failed" });
-    try {
-      localStorage.setItem(
-        LOGOUT_SIGNAL_KEY,
-        `logout-failed:${Date.now()}:${Math.random()}`,
-      );
-      localStorage.removeItem(LOGOUT_SIGNAL_KEY);
-    } catch (error) {
-      reportStorageWarning("Could not notify other tabs that logout failed.", error);
-    }
-    const error = new Error(
-      "Logout could not verify that all saved application data was deleted. Close other app tabs and retry.",
-      { cause: errors[0] },
+    throw new Error(
+      "Logout could not be started safely because its recovery marker was not saved. Existing data was not changed.",
+      { cause: error },
     );
-    reportStorageWarning(error.message, error);
-    throw error;
   }
 
-  for (const storageName of ["localStorage", "sessionStorage"]) {
-    try {
-      const storage = window[storageName];
-      const keys = [];
-      for (let index = 0; index < storage.length; index += 1) {
-        const key = storage.key(index);
-        if (
-          key &&
-          (key === FALLBACK_STORAGE_KEY ||
-            LEGACY_PREFIXES.some((prefix) => key.startsWith(`${prefix}_`)) ||
-            /^chorak(?:[_-]|$)/i.test(key) ||
-            /^choryak(?:[_-]|$)/i.test(key))
-        ) {
-          keys.push(key);
-        }
-      }
-      for (const key of keys) {
-        try {
-          storage.removeItem(key);
-        } catch (error) {
-          errors.push(error);
-        }
-      }
-    } catch (error) {
-      errors.push(error);
-    }
-  }
-
-  if (errors.length) {
-    const error = new Error(
-      "Logout could not verify that all saved application data was deleted. Close other app tabs and retry.",
-      { cause: errors[0] },
-    );
-    reportStorageWarning(error.message, error);
-    throw error;
-  }
-
-  logoutChannel?.postMessage({ type: "logout-complete" });
+  logoutChannel?.postMessage({ type: "logout-start" });
+  await saveQueue;
   try {
-    localStorage.setItem(
-      LOGOUT_SIGNAL_KEY,
-      `logout-complete:${Date.now()}:${Math.random()}`,
-    );
+    await clearIndexedDbState();
+    clearApplicationStorage();
     localStorage.removeItem(LOGOUT_SIGNAL_KEY);
   } catch (error) {
     reportStorageWarning(
-      "Data was deleted, but other open tabs could not be notified to reload.",
+      "Logout cleanup did not finish. The recovery marker was kept so saved data cannot be restored accidentally.",
       error,
     );
+    throw error;
   }
+
+  loggingOut = false;
+  notifyLogoutComplete();
 }
 // Created by Abdughafur - Believe GOD

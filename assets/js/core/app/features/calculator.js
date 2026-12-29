@@ -21,9 +21,109 @@ export const calculatorFeature = {
       return;
     }
 
+    const statSource = document.querySelector("#resultStatCards");
+    const modalStats = document.querySelector("#resultModalStats");
+    if (statSource && modalStats) {
+      const rows = Array.from(statSource.querySelectorAll(".stat-row")).map(
+        (row) => {
+          const copy = row.cloneNode(true);
+          copy.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+          return copy;
+        },
+      );
+      modalStats.replaceChildren(...rows);
+    }
+
+    const sheet = modal.querySelector(".result-details-modal");
+    if (sheet) {
+      sheet.style.animation = "";
+      sheet.style.transition = "";
+      sheet.style.transform = "";
+      sheet.style.willChange = "";
+    }
+    this.bindResultDetailsDrag(modal);
+
     modal.classList.add("open");
     toggle.setAttribute("aria-expanded", "true");
     modal.querySelector(".result-details-modal-close")?.focus();
+  },
+
+  bindResultDetailsDrag(modal) {
+    const sheet = modal.querySelector(".result-details-modal");
+    const handle = modal.querySelector(".result-details-handle");
+    if (!sheet || !handle || handle.dataset.dragBound === "true") return;
+    handle.dataset.dragBound = "true";
+
+    let dragging = false;
+    let startY = 0;
+    let offset = 0;
+    let lastY = 0;
+    let lastTime = 0;
+    let velocity = 0;
+
+    handle.addEventListener("pointerdown", (event) => {
+      if (!window.matchMedia("(max-width: 760px)").matches) return;
+      dragging = true;
+      startY = event.clientY;
+      lastY = event.clientY;
+      offset = 0;
+      velocity = 0;
+      lastTime = performance.now();
+      try {
+        handle.setPointerCapture(event.pointerId);
+      } catch (_) {
+        // Ignore if pointer capture is not available.
+      }
+      sheet.style.animation = "none";
+      sheet.style.transition = "none";
+      sheet.style.willChange = "transform";
+      sheet.classList.add("is-dragging");
+    });
+
+    handle.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
+      offset = Math.max(0, event.clientY - startY);
+      const now = performance.now();
+      const elapsed = now - lastTime;
+      if (elapsed > 0) velocity = (event.clientY - lastY) / elapsed;
+      lastY = event.clientY;
+      lastTime = now;
+      sheet.style.transform = `translate3d(0, ${offset}px, 0)`;
+      const backdrop = modal;
+      if (backdrop) {
+        backdrop.style.opacity = String(Math.max(0.35, 1 - offset / 420));
+      }
+    });
+
+    const endDrag = (event) => {
+      if (!dragging) return;
+      dragging = false;
+      sheet.classList.remove("is-dragging");
+      try {
+        handle.releasePointerCapture(event.pointerId);
+      } catch (_) {
+        // Ignore if pointer capture is not available.
+      }
+      const shouldClose = offset > 110 || (velocity > 0.6 && offset > 30);
+      if (shouldClose) {
+        this.closeResultDetailsModal();
+      } else {
+        sheet.style.transform = "translate3d(0, 0, 0)";
+        modal.style.opacity = "";
+        window.setTimeout(() => {
+          if (!sheet.classList.contains("is-dragging")) {
+            sheet.style.animation = "";
+            sheet.style.transition = "";
+            sheet.style.transform = "";
+            sheet.style.willChange = "";
+            modal.style.transition = "";
+          }
+        }, 210);
+      }
+    };
+
+    handle.addEventListener("pointerup", endDrag);
+    handle.addEventListener("pointercancel", endDrag);
   },
 
   renderResultCalculation(stats) {
@@ -92,10 +192,42 @@ export const calculatorFeature = {
     const modal = document.querySelector("#resultDetailsModal");
     const toggle = document.querySelector(".result-details-toggle");
     if (!modal?.classList.contains("open")) return;
+    if (modal.dataset.closing === "true") return;
 
-    modal.classList.remove("open");
-    toggle?.setAttribute("aria-expanded", "false");
-    toggle?.focus();
+    const sheet = modal.querySelector(".result-details-modal");
+    const isMobile = window.matchMedia("(max-width: 760px)").matches;
+
+    const finish = () => {
+      modal.classList.remove("open");
+      delete modal.dataset.closing;
+      modal.style.transition = "";
+      modal.style.opacity = "";
+      if (sheet) {
+        sheet.classList.remove("is-dragging");
+        sheet.style.animation = "";
+        sheet.style.transition = "";
+        sheet.style.transform = "";
+        sheet.style.willChange = "";
+      }
+      toggle?.setAttribute("aria-expanded", "false");
+      toggle?.focus();
+    };
+
+    if (!isMobile || !sheet) {
+      finish();
+      return;
+    }
+
+    modal.dataset.closing = "true";
+    sheet.classList.remove("is-dragging");
+    sheet.style.animation = "none";
+    sheet.style.willChange = "transform";
+    modal.style.transition = "opacity 200ms ease";
+    sheet.style.transition = "transform 200ms ease";
+    void sheet.offsetHeight;
+    sheet.style.transform = "translate3d(0, 100%, 0)";
+    modal.style.opacity = "0";
+    window.setTimeout(finish, 190);
   },
 
   toggleGradeChartModal() {
@@ -488,6 +620,9 @@ export const calculatorFeature = {
       chartToggle.disabled = !hasGrades;
       chartToggle.setAttribute("aria-disabled", String(!hasGrades));
     }
+
+    const hero = document.querySelector("#tab-home .hero");
+    if (hero) hero.classList.toggle("is-empty-result", !hasGrades);
 
     const avgLarge = qs("avgLarge");
     if (avgLarge) avgLarge.hidden = !hasGrades;

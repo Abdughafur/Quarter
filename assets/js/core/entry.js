@@ -1,25 +1,18 @@
 import { loadState } from "./storage.js";
+import { getRouteForProfile } from "./route-policy.js";
 
 const currentPage = window.location.pathname.split("/").pop() || "index.html";
 
-function hasProfile(profile) {
-  return Boolean(profile?.name && profile?.surname && profile?.school);
-}
-
 async function route() {
   const state = await loadState();
-  const profileReady = hasProfile(state.profile);
-
-  if (!profileReady) {
-    if (currentPage !== "login.html") {
-      window.location.replace("login.html");
-    }
-    return;
+  const targetPage = getRouteForProfile(state.profile);
+  if (currentPage !== targetPage) {
+    window.location.replace(targetPage);
+    return { page: "redirecting", state };
   }
 
-  if (currentPage !== "index.html") {
-    window.location.replace("index.html");
-  }
+  document.documentElement.classList.remove("route-pending");
+  return { page: targetPage === "index.html" ? "app" : "login", state };
 }
 
 function showStorageNotice(message) {
@@ -38,10 +31,12 @@ window.addEventListener("choryak-storage-warning", (event) => {
   if (event.detail?.message) showStorageNotice(event.detail.message);
 });
 
-void route().catch((error) => {
+export const routeReady = route().catch((error) => {
   console.error("Could not check the saved profile.", error);
   showStorageNotice(
     "Маълумоти сабтшударо кушода натавонистем. Маълумот пок нашудааст; дастрасии хотираи браузерро санҷед ва саҳифаро аз нав кушоед.",
   );
+  document.documentElement.classList.remove("route-pending");
+  return { page: "error", state: null };
 });
 // Created by Abdughafur - Believe GOD

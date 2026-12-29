@@ -520,11 +520,11 @@ body.more-subview-open::after {
   bottom: calc(100% + 10px);
   transform: translateX(calc(var(--nav-label-x, 0px) - 50%));
   transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
-  padding: 7px 14px;
-  border-radius: 999px;
+  padding: 9px 18px;
+  border-radius: 8px;
   background: var(--brand);
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 650;
   line-height: 1.2;
   white-space: nowrap;

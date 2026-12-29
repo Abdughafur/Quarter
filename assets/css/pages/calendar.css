@@ -41,9 +41,171 @@
 }
 
 .calendar-period-controls {
+  position: relative;
   display: grid;
   justify-items: center;
   min-width: 0;
+}
+
+/* Month menu that opens under the month button. */
+.calendar-month-menu,
+.calendar-year-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: min(320px, calc(100vw - 36px));
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 22px 46px -20px rgba(2, 43, 77, 0.4);
+  transform: translateX(-50%);
+  animation: calendar-month-menu-in 160ms ease both;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: contain;
+}
+
+.calendar-month-menu[hidden],
+.calendar-year-menu[hidden] {
+  display: none;
+}
+
+[data-theme="dark"] .calendar-month-menu,
+[data-theme="dark"] .calendar-year-menu {
+  background: var(--surface);
+  box-shadow: 0 22px 46px -18px rgba(0, 0, 0, 0.65);
+}
+
+@keyframes calendar-month-menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+.calendar-year-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.calendar-year-menu {
+  left: auto;
+  right: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(300px, calc(100vw - 36px));
+  max-height: 264px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: none;
+}
+
+/* Mobile and tablet: month and year menus show one column and scroll. */
+@media (max-width: 1024px) {
+  .calendar-month-menu,
+  .calendar-year-menu {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    width: min(260px, calc(100vw - 36px));
+    max-height: min(44dvh, 280px);
+    overflow-y: auto;
+    padding: 8px;
+  }
+
+  .calendar-year-menu {
+    width: min(200px, calc(100vw - 36px));
+    max-height: min(36dvh, 230px);
+  }
+
+  .calendar-month-option {
+    min-height: 42px;
+  }
+}
+
+/* Option under the finger while long-press dragging. */
+.calendar-month-menu.is-dragging,
+.calendar-year-menu.is-dragging {
+  scroll-behavior: auto;
+}
+
+.calendar-month-option.is-drag-selected {
+  border-color: transparent;
+  background: var(--brand);
+  color: #ffffff;
+  transform: scale(0.97);
+}
+
+.calendar-month-menu.is-dragging .calendar-month-option,
+.calendar-year-menu.is-dragging .calendar-month-option {
+  transition:
+    transform 120ms ease,
+    background 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+  touch-action: none;
+}
+
+@keyframes calendar-year-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.calendar-year-menu {
+  animation: calendar-year-menu-in 160ms ease both;
+}
+
+.calendar-month-option {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 6px 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.calendar-month-option:hover {
+  background: var(--soft);
+}
+
+.calendar-month-option[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--brand);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .calendar-month-option {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .calendar-month-option[aria-pressed="true"] {
+  background: var(--brand);
+  color: #ffffff;
 }
 
 .calendar-month-label {

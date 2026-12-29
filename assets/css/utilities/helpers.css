@@ -166,7 +166,9 @@ nav {
     min-height: 53px !important;
   }
   body.more-subview-open .nav-dock {
-    transform: translateY(calc(100% + 24px)) !important;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none !important;
   }
 }
 @media (max-width: 520px) {

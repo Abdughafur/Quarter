@@ -731,7 +731,7 @@ export const profileFeature = {
     const { name, surname, school } = this.profile;
     if (!name || !surname || !school) {
       if (window.location.protocol !== "file:") {
-        window.location.assign("landing.html");
+        window.location.assign("login.html");
         return true;
       }
     }

@@ -1,13 +1,15 @@
 {
   "name": "choryak",
-  "version": "4.6.0-B",
+  "version": "4.6.0-D",
   "private": true,
   "description": "Quarter (Чоряк) — offline-first quarterly grade calculator for teachers",
   "homepage": "https://abdughafur.github.io/Quarter/",
   "scripts": {
     "start": "python3 -m http.server 4173",
     "serve": "python3 -m http.server 4173",
-    "dev": "python3 -m http.server 4173"
+    "dev": "python3 -m http.server 4173",
+    "test": "node --experimental-default-type=module --test tests/*.test.js",
+    "check": "find assets/js -type f -name '*.js' -print0 | xargs -0 -n1 node --experimental-default-type=module --check && node --check sw.js"
   },
   "engines": {
     "node": ">=18"

@@ -1,4 +1,9 @@
-import { promptInstallPwa } from "../../pwa.js";
+import {
+  applyAvailableAppUpdate,
+  checkForAppUpdate,
+  hasAvailableAppUpdate,
+  promptInstallPwa,
+} from "../../pwa.js";
 import { clean, escapeHtml, qs, setText } from "../../../utils/helpers.js";
 import { CALENDAR_MONTHS, CALENDAR_WEEKDAYS, CALENDAR_MIN_YEAR, CALENDAR_MAX_YEAR, SHARE_URL } from "../shared.js";
 
@@ -236,7 +241,275 @@ export const navigationFeature = {
     return includeYear ? `${dateText} ${date.getFullYear()}` : dateText;
   },
 
+  openCalendarMonthMenu() {
+    const menu = qs("calendarMonthMenu");
+    const button = qs("calendarMonthLabel")?.closest(".calendar-month-label");
+    if (!menu) return;
+    this.closeCalendarYearMenu?.();
+    this.calendarPickerYear = this.calendarMonth.getFullYear();
+    const currentMonth = this.calendarMonth.getMonth();
+    const options = CALENDAR_MONTHS.map((month, index) => {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "calendar-month-option";
+      option.textContent = `${month[0].toUpperCase()}${month.slice(1)}`;
+      option.dataset.action = "selectCalendarMonth";
+      option.dataset.month = String(index);
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-pressed", String(index === currentMonth));
+      option.setAttribute("aria-selected", String(index === currentMonth));
+      return option;
+    });
+    menu.replaceChildren(...options);
+    menu.hidden = false;
+    button?.setAttribute("aria-expanded", "true");
+    this.bindCalendarMenuDrag(menu);
+  },
+
+  bindCalendarMenuDrag(menu) {
+    if (!menu || menu.dataset.dragBound === "true") return;
+    menu.dataset.dragBound = "true";
+    const self = this;
+    let pointerId = null;
+    let pressTimer = null;
+    let active = false;
+    let startX = 0;
+    let startY = 0;
+    let hovered = null;
+
+    const options = () => Array.from(menu.querySelectorAll(".calendar-month-option"));
+    const nearestOption = (clientX, clientY) => {
+      let nearest = null;
+      let nearestDistance = Infinity;
+      options().forEach((option) => {
+        const rect = option.getBoundingClientRect();
+        const dx = clientX < rect.left ? rect.left - clientX : clientX > rect.right ? clientX - rect.right : 0;
+        const dy = clientY < rect.top ? rect.top - clientY : clientY > rect.bottom ? clientY - rect.bottom : 0;
+        const distance = dx + dy;
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearest = option;
+        }
+      });
+      return nearest;
+    };
+    const highlight = (option) => {
+      options().forEach((item) =>
+        item.classList.toggle("is-drag-selected", item === option),
+      );
+      if (option && option !== hovered) {
+        hovered = option;
+        navigator.vibrate?.(5);
+      }
+    };
+    const clearDrag = () => {
+      options().forEach((item) => item.classList.remove("is-drag-selected"));
+      menu.classList.remove("is-dragging");
+      hovered = null;
+    };
+    const finish = (event) => {
+      if (event.pointerId !== pointerId) return;
+      clearTimeout(pressTimer);
+      const wasActive = active;
+      const selected = wasActive ? hovered : null;
+      pointerId = null;
+      active = false;
+      clearDrag();
+      try {
+        if (menu.hasPointerCapture?.(event.pointerId)) {
+          menu.releasePointerCapture?.(event.pointerId);
+        }
+      } catch (_) {
+        // Ignore if pointer capture is not available.
+      }
+      if (!wasActive) return;
+      menu.dataset.suppressClick = "true";
+      setTimeout(() => {
+        delete menu.dataset.suppressClick;
+      }, 0);
+      if (!selected || event.type === "pointercancel") return;
+      const action = selected.dataset.action;
+      if (action === "selectCalendarMonth") {
+        self.selectCalendarMonth(selected.dataset.month);
+      } else if (action === "selectCalendarYear") {
+        self.selectCalendarYear(selected.dataset.year);
+      }
+    };
+
+    menu.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      const option = event.target.closest(".calendar-month-option");
+      if (!option || !menu.contains(option)) return;
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startY = event.clientY;
+      active = false;
+      hovered = null;
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(() => {
+        if (pointerId !== event.pointerId) return;
+        active = true;
+        menu.classList.add("is-dragging");
+        try {
+          menu.setPointerCapture(event.pointerId);
+        } catch (_) {
+          // Ignore if pointer capture is not available.
+        }
+        highlight(option);
+      }, 220);
+    });
+
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        if (event.pointerId !== pointerId) return;
+        const distance =
+          Math.abs(event.clientX - startX) + Math.abs(event.clientY - startY);
+        if (!active && event.pointerType === "touch") {
+          // Touch needs a hold first, so a quick swipe still scrolls the menu.
+          if (distance > 10) {
+            clearTimeout(pressTimer);
+            pointerId = null;
+          }
+          return;
+        }
+        if (!active && distance > 8) {
+          active = true;
+          clearTimeout(pressTimer);
+          menu.classList.add("is-dragging");
+          try {
+            menu.setPointerCapture(event.pointerId);
+          } catch (_) {
+            // Ignore if pointer capture is not available.
+          }
+          highlight(nearestOption(event.clientX, event.clientY));
+        }
+        if (!active) return;
+        event.preventDefault();
+        highlight(nearestOption(event.clientX, event.clientY));
+      },
+      { passive: false },
+    );
+
+    menu.addEventListener(
+      "touchmove",
+      (event) => {
+        if (active) event.preventDefault();
+      },
+      { passive: false },
+    );
+
+    window.addEventListener("pointerup", finish);
+    window.addEventListener("pointercancel", finish);
+    menu.addEventListener(
+      "click",
+      (event) => {
+        if (menu.dataset.suppressClick !== "true") return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      },
+      true,
+    );
+  },
+
+  closeCalendarMonthMenu() {
+    const menu = qs("calendarMonthMenu");
+    const button = qs("calendarMonthLabel")?.closest(".calendar-month-label");
+    if (!menu) return;
+    menu.hidden = true;
+    button?.setAttribute("aria-expanded", "false");
+  },
+
+  toggleCalendarMonthMenu() {
+    const menu = qs("calendarMonthMenu");
+    if (!menu) return;
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (menu.hidden) this.openCalendarMonthMenu();
+    else if (!canHover) this.closeCalendarMonthMenu();
+  },
+
+  bindCalendarMenuHover() {
+    if (this.calendarMenuHoverBound) return;
+    this.calendarMenuHoverBound = true;
+    const canHover = () =>
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const bind = (control, menuId, open, close) => {
+      if (!control) return;
+      let timer = null;
+      control.addEventListener("mouseenter", () => {
+        if (!canHover()) return;
+        clearTimeout(timer);
+        if (qs(menuId)?.hidden) open();
+      });
+      control.addEventListener("mouseleave", () => {
+        if (!canHover()) return;
+        clearTimeout(timer);
+        timer = setTimeout(close, 160);
+      });
+    };
+    bind(
+      document.querySelector(".calendar-period-controls"),
+      "calendarMonthMenu",
+      () => this.openCalendarMonthMenu(),
+      () => this.closeCalendarMonthMenu(),
+    );
+    bind(
+      document.querySelector(".calendar-year-control"),
+      "calendarYearMenu",
+      () => this.openCalendarYearMenu(),
+      () => this.closeCalendarYearMenu(),
+    );
+  },
+
+  openCalendarYearMenu() {
+    const menu = qs("calendarYearMenu");
+    const button = qs("calendarYearLabel");
+    if (!menu) return;
+    this.closeCalendarMonthMenu?.();
+    const currentYear = this.calendarMonth.getFullYear();
+    const options = [];
+    for (let year = CALENDAR_MIN_YEAR; year <= CALENDAR_MAX_YEAR; year += 1) {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.className = "calendar-month-option calendar-year-menu-option";
+      option.textContent = String(year);
+      option.dataset.action = "selectCalendarYear";
+      option.dataset.year = String(year);
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-pressed", String(year === currentYear));
+      option.setAttribute("aria-selected", String(year === currentYear));
+      options.push(option);
+    }
+    menu.replaceChildren(...options);
+    menu.hidden = false;
+    button?.setAttribute("aria-expanded", "true");
+    this.bindCalendarMenuDrag(menu);
+    requestAnimationFrame(() => {
+      menu
+        .querySelector('[aria-pressed="true"]')
+        ?.scrollIntoView({ block: "center" });
+    });
+  },
+
+  closeCalendarYearMenu() {
+    const menu = qs("calendarYearMenu");
+    const button = qs("calendarYearLabel");
+    if (!menu) return;
+    menu.hidden = true;
+    button?.setAttribute("aria-expanded", "false");
+  },
+
+  toggleCalendarYearMenu() {
+    const menu = qs("calendarYearMenu");
+    if (!menu) return;
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (menu.hidden) this.openCalendarYearMenu();
+    else if (!canHover) this.closeCalendarYearMenu();
+  },
+
   renderCalendar(direction = 0) {
+    this.closeCalendarMonthMenu?.();
+    this.closeCalendarYearMenu?.();
     const monthLabel = qs("calendarMonthLabel");
     const selectedDateLabel = qs("calendarSelectedDate");
     const grid = qs("calendarGrid");
@@ -673,6 +946,8 @@ export const navigationFeature = {
     );
     this.calendarMonth = new Date(year, month, 1);
     this.calendarSelectedDate = new Date(year, month, day);
+    this.closeCalendarMonthMenu?.();
+    this.closeCalendarYearMenu?.();
     this.closeCalendarPicker();
     this.renderCalendar();
   },
@@ -693,6 +968,7 @@ export const navigationFeature = {
     this.calendarMonth = new Date(year, month, 1);
     this.calendarSelectedDate = new Date(year, month, day);
     this.calendarPickerYear = year;
+    this.closeCalendarMonthMenu?.();
     this.closeCalendarPicker();
     this.renderCalendar();
   },
@@ -780,6 +1056,115 @@ export const navigationFeature = {
       viewId !== "more-home-view",
     );
     this.tone(550, "sine", 0.05);
+  },
+
+  bindAppUpdateNotifications() {
+    if (this.appUpdateNotificationsBound) return;
+    this.appUpdateNotificationsBound = true;
+    this.appUpdatePromptDismissed = false;
+
+    const showUpdatePrompt = () => {
+      this.setAppUpdateStatus(true);
+      if (!this.appUpdatePromptDismissed) {
+        qs("appUpdateModal")?.classList.add("open");
+      }
+    };
+    window.addEventListener("app:update-available", showUpdatePrompt);
+    hasAvailableAppUpdate()
+      .then((available) => {
+        if (available) showUpdatePrompt();
+      })
+      .catch((error) => {
+        console.warn("Could not check for a waiting app update.", error);
+      });
+  },
+
+  setAppUpdateStatus(available, message = "", checking = false) {
+    const title = qs("appUpdateScreenTitle");
+    const status = qs("appUpdateScreenMessage");
+    const action = qs("appUpdateScreenApply");
+    const cardStatus = qs("appUpdateCardStatus");
+    const moreButton = document.querySelector(".mobile-more-trigger");
+
+    if (title) {
+      title.textContent = available ? "Навсозии нав дастрас аст" : "Навсозӣ";
+    }
+    if (status) {
+      status.textContent =
+        message ||
+        (available
+          ? "Мехоҳед барномаро ҳоло навсозӣ кунед?"
+          : "Ҳоло ягон навсозӣ нест.");
+    }
+    if (action) action.hidden = !available;
+    if (cardStatus) {
+      cardStatus.textContent = available
+        ? "Навсозӣ дастрас аст"
+        : checking
+          ? "Санҷида мешавад..."
+          : message
+            ? "Санҷиш номуваффақ"
+            : "Ҳоло навсозӣ нест";
+    }
+    moreButton?.classList.toggle("has-app-update", available);
+    moreButton?.setAttribute(
+      "aria-label",
+      available ? "Навсозии нав дастрас аст, Бештар" : "Тақвим ва бештар",
+    );
+  },
+
+  async showAppUpdate() {
+    this.showSubView("more-update-view");
+    try {
+      this.setAppUpdateStatus(await hasAvailableAppUpdate());
+    } catch (error) {
+      console.warn("Could not read the app update status.", error);
+      this.setAppUpdateStatus(
+        false,
+        "Ҳолати навсозиро санҷида натавонистем.",
+      );
+    }
+  },
+
+  async checkAppUpdate() {
+    this.setAppUpdateStatus(false, "Навсозӣ санҷида мешавад...", true);
+    try {
+      const available = await checkForAppUpdate();
+      this.setAppUpdateStatus(available);
+    } catch (error) {
+      console.warn("Could not check for app updates.", error);
+      this.setAppUpdateStatus(
+        false,
+        "Санҷидани навсозӣ иҷро нашуд. Пайвастшавиро санҷед.",
+      );
+    }
+  },
+
+  async applyAppUpdate() {
+    try {
+      const applying = await applyAvailableAppUpdate();
+      if (!applying) {
+        this.setAppUpdateStatus(false);
+        qs("appUpdateModal")?.classList.remove("open");
+        this.toast.show("Ҳоло ягон навсозӣ нест.");
+        return;
+      }
+
+      qs("appUpdateModal")?.classList.remove("open");
+      this.setAppUpdateStatus(true, "Барнома навсозӣ мешавад...");
+    } catch (error) {
+      console.error("Could not apply the app update.", error);
+      this.setAppUpdateStatus(
+        true,
+        "Навсозӣ иҷро нашуд. Баъдтар боз кӯшиш кунед.",
+      );
+      this.toast.show("Навсозии барнома иҷро нашуд.");
+    }
+  },
+
+  deferAppUpdate() {
+    this.appUpdatePromptDismissed = true;
+    qs("appUpdateModal")?.classList.remove("open");
   },
 
   openMoreSettingsSection(sectionId) {

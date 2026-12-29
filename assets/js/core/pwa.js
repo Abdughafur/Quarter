@@ -1,6 +1,7 @@
 /* pwa.js */
 let deferredPrompt = null;
 let hasReloadedForUpdate = false;
+let waitingWorker = null;
 
 function isStandaloneMode() {
   if (typeof window.matchMedia !== "function") {
@@ -77,6 +78,49 @@ export async function promptInstallPwa() {
   return false;
 }
 
+function announceAvailableUpdate(worker) {
+  if (!worker || waitingWorker === worker) return;
+  waitingWorker = worker;
+  window.dispatchEvent(new CustomEvent("app:update-available"));
+}
+
+export async function hasAvailableAppUpdate() {
+  if (!canUseServiceWorker) return false;
+  const registration = await navigator.serviceWorker.getRegistration();
+  if (registration?.waiting && navigator.serviceWorker.controller) {
+    announceAvailableUpdate(registration.waiting);
+  }
+  return Boolean(
+    waitingWorker ||
+      (registration?.waiting && navigator.serviceWorker.controller),
+  );
+}
+
+export async function checkForAppUpdate() {
+  if (!canUseServiceWorker) return false;
+  const registration = await navigator.serviceWorker.getRegistration();
+  if (!registration) return false;
+
+  await registration.update();
+  if (registration.waiting && navigator.serviceWorker.controller) {
+    announceAvailableUpdate(registration.waiting);
+  }
+  return Boolean(
+    (registration.waiting && navigator.serviceWorker.controller) ||
+      waitingWorker,
+  );
+}
+
+export async function applyAvailableAppUpdate() {
+  if (!canUseServiceWorker) return false;
+  const registration = await navigator.serviceWorker.getRegistration();
+  const worker = waitingWorker || registration?.waiting;
+  if (!worker) return false;
+
+  worker.postMessage({ type: "APPLY_UPDATE" });
+  return true;
+}
+
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   deferredPrompt = event;
@@ -117,9 +161,20 @@ if (canUseServiceWorker) {
     navigator.serviceWorker
       .register(swUrl, { scope: swScope })
       .then((registration) => {
-        if (registration.waiting) {
-          registration.waiting.postMessage({ type: "SKIP_WAITING" });
+        if (registration.waiting && navigator.serviceWorker.controller) {
+          announceAvailableUpdate(registration.waiting);
         }
+        registration.addEventListener("updatefound", () => {
+          const installing = registration.installing;
+          installing?.addEventListener("statechange", () => {
+            if (
+              installing.state === "installed" &&
+              navigator.serviceWorker.controller
+            ) {
+              announceAvailableUpdate(registration.waiting || installing);
+            }
+          });
+        });
         return registration.update();
       })
       .catch((error) => {
