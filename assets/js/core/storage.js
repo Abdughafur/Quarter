@@ -1009,7 +1009,7 @@ export async function createBackupData() {
   const backup = {
     format: BACKUP_FORMAT,
     formatVersion: BACKUP_FORMAT_VERSION,
-    appVersion: "4.6B",
+    appVersion: "4.6C",
     exportedAt: new Date().toISOString(),
     data: await loadState(),
   };

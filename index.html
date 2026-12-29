@@ -27,7 +27,7 @@
     <link rel="icon" href="assets/images/pics/logo.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/images/pics/logo.png" />
     <link rel="manifest" href="manifest.json" />
-    <link rel="stylesheet" href="assets/css/app.css?v=4.6B" />
+    <link rel="stylesheet" href="assets/css/app.css?v=4.6C" />
   </head>
 
   <body data-theme="light">
@@ -2086,7 +2086,7 @@
               </div>
               <div class="about">
                 <p class="about-app-name"><strong>Чоряк</strong></p>
-                <p><strong>Нусха:</strong> v4.6B</p>
+                <p><strong>Нусха:</strong> v4.6C</p>
                 <p><strong>Таҳиягар:</strong> Abdughafur (Абдуғафур)</p>
               </div>
             </div>
@@ -2098,7 +2098,7 @@
                 барои ҳамаи омӯзгорон ройгон пешниҳод мегардад.
               </p>
               <p>
-                Айни замон барнома дар нусхаи v4.6B қарор дорад. Дар ин
+                Айни замон барнома дар нусхаи v4.6C қарор дорад. Дар ин
                 нусха ба устуворӣ, функсияҳои нав ва кори барнома диққати махсус
                 дода шудааст. Системаи барнома аз ҷониби мутахассисон ва
                 корбарон санҷида шудааст. Фунскияҳои асосии барнома дуруст кор
@@ -2116,51 +2116,134 @@
                 <i>"Абдуғафур Хуҷзода"</i>
               </p>
             </div>
-            <div class="about-actions" role="group" aria-label="Амали барнома">
-              <button
-                class="about-action"
-                type="button"
-                data-action="showDeveloper"
-              >
-                <span class="about-action-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M8 8 4 12l4 4m8-8 4 4-4 4m-3-10-2 12"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-                <span class="about-action-copy">
-                  <strong>Таҳиягар</strong>
-                  <span>Маълумот ва тамос</span>
-                </span>
-                <span class="about-action-arrow" aria-hidden="true">›</span>
+          </div>
+          <div class="about-actions" role="group" aria-label="Амали барнома">
+            <button
+              class="about-action"
+              type="button"
+              data-action="showDeveloper"
+            >
+              <span class="about-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M8 8 4 12l4 4m8-8 4 4-4 4m-3-10-2 12"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <span class="about-action-copy">
+                <strong>Таҳиягар</strong>
+                <span>Маълумот ва тамос</span>
+              </span>
+              <span class="about-action-arrow" aria-hidden="true">›</span>
+            </button>
+            <button
+              class="about-action"
+              type="button"
+              data-action="showInstallPwa"
+            >
+              <span class="about-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3h14v-3"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <span class="about-action-copy">
+                <strong>Насб кардан</strong>
+                <span>Илова ба экрани асосӣ</span>
+              </span>
+              <span class="about-action-arrow" aria-hidden="true">›</span>
+            </button>
+            <button
+              class="about-action"
+              type="button"
+              data-action="showAppUpdate"
+            >
+              <span class="about-action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M20 7v5h-5M4 17v-5h5m-4.1-3a8 8 0 0 1 13.2-2L20 12M4 12l1.9 5a8 8 0 0 0 13.2-2"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <span class="about-action-copy">
+                <strong>Навсозӣ</strong>
+                <span id="appUpdateCardStatus">Ҳоло навсозӣ нест</span>
+              </span>
+              <span class="about-action-arrow" aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="more-update-view" class="more-subview">
+          <div class="mobile-subview-header">
+            <button
+              class="btn-back"
+              data-action="showMoreAbout"
+              type="button"
+              aria-label="Бозгашт"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="card update-screen-card">
+            <div class="back-nav">
+              <button class="btn-back" data-action="showMoreAbout" type="button">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"
+                  />
+                </svg>
+                Бозгашт
               </button>
-              <button
-                class="about-action"
-                type="button"
-                data-action="showInstallPwa"
-              >
-                <span class="about-action-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v3h14v-3"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-                <span class="about-action-copy">
-                  <strong>Насб кардан</strong>
-                  <span>Илова ба экрани асосӣ</span>
-                </span>
-                <span class="about-action-arrow" aria-hidden="true">›</span>
-              </button>
+            </div>
+            <div class="update-screen-content">
+              <img
+                class="update-screen-image"
+                src="assets/images/minai/smile.webp"
+                alt="MinAI табассум мекунад"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="install-screen-kicker">Чоряк · Навсозӣ</span>
+              <h3 id="appUpdateScreenTitle" class="settings-title">Навсозии барнома</h3>
+              <p id="appUpdateScreenMessage" class="update-screen-message" aria-live="polite">
+                Ҳоло ягон навсозӣ нест.
+              </p>
+              <div class="update-screen-actions">
+                <button
+                  id="appUpdateScreenApply"
+                  class="btn install-screen-action"
+                  type="button"
+                  data-action="applyAppUpdate"
+                  hidden
+                >
+                  Бале, навсозӣ кун
+                </button>
+                <button
+                  class="btn secondary update-screen-check"
+                  type="button"
+                  data-action="checkAppUpdate"
+                >
+                  Санҷидани навсозӣ
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -2400,7 +2483,7 @@
         >
           &times;
         </button>
-        <span class="share-modal-kicker">Чоряк · v4.6B</span>
+        <span class="share-modal-kicker">Чоряк · v4.6C</span>
         <h3 id="shareModalTitle">Мубодилаи барнома</h3>
         <p>Рамзи QR-ро скан кунед ё пайвандро фиристед.</p>
         <div class="share-qr-frame">
@@ -3209,6 +3292,40 @@
 
     <div id="toast"></div>
 
+    <div
+      id="appUpdateModal"
+      class="modal-backdrop app-update-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="appUpdateModalTitle"
+      aria-describedby="appUpdateModalMessage"
+    >
+      <div class="ios-modal app-update-prompt">
+        <img
+          src="assets/images/minai/smile.webp"
+          alt=""
+          class="app-update-prompt-image"
+          width="112"
+          height="112"
+        />
+        <h2 id="appUpdateModalTitle">Навсозии нав дастрас аст</h2>
+        <p id="appUpdateModalMessage">
+          Мехоҳед барномаро ҳоло навсозӣ кунед?
+        </p>
+        <div class="app-update-prompt-actions">
+          <button class="btn" type="button" data-action="applyAppUpdate">
+            Бале
+          </button>
+          <button
+            class="btn secondary"
+            type="button"
+            data-action="deferAppUpdate"
+          >
+            Баъдтар
+          </button>
+        </div>
+      </div>
+    </div>
     <div id="mobileMoreBackdrop" class="mobile-more-backdrop" hidden></div>
     <div class="nav-dock">
       <div id="navDragLabel" class="nav-drag-label" hidden></div>
@@ -3534,9 +3651,8 @@
       </div>
     </div>
 
-    <script type="module" src="assets/js/core/entry.js?v=4.6B"></script>
-    <script type="module" src="assets/js/core/pwa.js?v=4.6B"></script>
-    <script type="module" src="assets/js/core/app.js?v=4.6B"></script>
+    <script type="module" src="assets/js/core/entry.js?v=4.6C"></script>
+    <script type="module" src="assets/js/core/app.js?v=4.6C"></script>
     <div
       id="developerPhotoLightbox"
       class="developer-photo-lightbox"

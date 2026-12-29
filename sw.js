@@ -1,5 +1,5 @@
 /* sw.js */
-var APP_VERSION = "4.6B";
+var APP_VERSION = "4.6C";
 var CACHE_NAME =
   "choryak-cache-v" + APP_VERSION.toLowerCase().replace(/\./g, "-");
 
@@ -247,7 +247,7 @@ self.addEventListener("install", function(event) {
       .then(function(cache) {
         return Promise.all(
           PRECACHE.map(function(url) {
-            return cache.add(url).then(
+            return cache.add(new Request(url, { cache: "reload" })).then(
               function() {
                 return null;
               },
@@ -271,15 +271,12 @@ self.addEventListener("install", function(event) {
           }
         });
       })
-      .then(function() {
-        return self.skipWaiting();
-      })
   );
 });
 
 self.addEventListener("message", function(event) {
-  if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
+  if (event.data && event.data.type === "APPLY_UPDATE") {
+    event.waitUntil(self.skipWaiting());
   }
 });
 

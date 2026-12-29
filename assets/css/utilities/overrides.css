@@ -465,6 +465,23 @@
   display: none !important;
 }
 
+.mobile-more-trigger.has-app-update::before {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: #ef4444;
+  content: "";
+  pointer-events: none;
+}
+
+#appUpdateScreenApply[hidden] {
+  display: none !important;
+}
+
 @keyframes app-tooltip-in {
   from {
     opacity: 0;

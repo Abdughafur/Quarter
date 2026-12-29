@@ -1,4 +1,9 @@
-import { promptInstallPwa } from "../../pwa.js";
+import {
+  applyAvailableAppUpdate,
+  checkForAppUpdate,
+  hasAvailableAppUpdate,
+  promptInstallPwa,
+} from "../../pwa.js";
 import { clean, escapeHtml, qs, setText } from "../../../utils/helpers.js";
 import { CALENDAR_MONTHS, CALENDAR_WEEKDAYS, CALENDAR_MIN_YEAR, CALENDAR_MAX_YEAR, SHARE_URL } from "../shared.js";
 
@@ -1051,6 +1056,115 @@ export const navigationFeature = {
       viewId !== "more-home-view",
     );
     this.tone(550, "sine", 0.05);
+  },
+
+  bindAppUpdateNotifications() {
+    if (this.appUpdateNotificationsBound) return;
+    this.appUpdateNotificationsBound = true;
+    this.appUpdatePromptDismissed = false;
+
+    const showUpdatePrompt = () => {
+      this.setAppUpdateStatus(true);
+      if (!this.appUpdatePromptDismissed) {
+        qs("appUpdateModal")?.classList.add("open");
+      }
+    };
+    window.addEventListener("app:update-available", showUpdatePrompt);
+    hasAvailableAppUpdate()
+      .then((available) => {
+        if (available) showUpdatePrompt();
+      })
+      .catch((error) => {
+        console.warn("Could not check for a waiting app update.", error);
+      });
+  },
+
+  setAppUpdateStatus(available, message = "", checking = false) {
+    const title = qs("appUpdateScreenTitle");
+    const status = qs("appUpdateScreenMessage");
+    const action = qs("appUpdateScreenApply");
+    const cardStatus = qs("appUpdateCardStatus");
+    const moreButton = document.querySelector(".mobile-more-trigger");
+
+    if (title) {
+      title.textContent = available ? "Навсозии нав дастрас аст" : "Навсозӣ";
+    }
+    if (status) {
+      status.textContent =
+        message ||
+        (available
+          ? "Мехоҳед барномаро ҳоло навсозӣ кунед?"
+          : "Ҳоло ягон навсозӣ нест.");
+    }
+    if (action) action.hidden = !available;
+    if (cardStatus) {
+      cardStatus.textContent = available
+        ? "Навсозӣ дастрас аст"
+        : checking
+          ? "Санҷида мешавад..."
+          : message
+            ? "Санҷиш номуваффақ"
+            : "Ҳоло навсозӣ нест";
+    }
+    moreButton?.classList.toggle("has-app-update", available);
+    moreButton?.setAttribute(
+      "aria-label",
+      available ? "Навсозии нав дастрас аст, Бештар" : "Тақвим ва бештар",
+    );
+  },
+
+  async showAppUpdate() {
+    this.showSubView("more-update-view");
+    try {
+      this.setAppUpdateStatus(await hasAvailableAppUpdate());
+    } catch (error) {
+      console.warn("Could not read the app update status.", error);
+      this.setAppUpdateStatus(
+        false,
+        "Ҳолати навсозиро санҷида натавонистем.",
+      );
+    }
+  },
+
+  async checkAppUpdate() {
+    this.setAppUpdateStatus(false, "Навсозӣ санҷида мешавад...", true);
+    try {
+      const available = await checkForAppUpdate();
+      this.setAppUpdateStatus(available);
+    } catch (error) {
+      console.warn("Could not check for app updates.", error);
+      this.setAppUpdateStatus(
+        false,
+        "Санҷидани навсозӣ иҷро нашуд. Пайвастшавиро санҷед.",
+      );
+    }
+  },
+
+  async applyAppUpdate() {
+    try {
+      const applying = await applyAvailableAppUpdate();
+      if (!applying) {
+        this.setAppUpdateStatus(false);
+        qs("appUpdateModal")?.classList.remove("open");
+        this.toast.show("Ҳоло ягон навсозӣ нест.");
+        return;
+      }
+
+      qs("appUpdateModal")?.classList.remove("open");
+      this.setAppUpdateStatus(true, "Барнома навсозӣ мешавад...");
+    } catch (error) {
+      console.error("Could not apply the app update.", error);
+      this.setAppUpdateStatus(
+        true,
+        "Навсозӣ иҷро нашуд. Баъдтар боз кӯшиш кунед.",
+      );
+      this.toast.show("Навсозии барнома иҷро нашуд.");
+    }
+  },
+
+  deferAppUpdate() {
+    this.appUpdatePromptDismissed = true;
+    qs("appUpdateModal")?.classList.remove("open");
   },
 
   openMoreSettingsSection(sectionId) {

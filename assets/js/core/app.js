@@ -213,6 +213,7 @@ export const app = {
     this.bindCalendarMenuHover();
 
     this.bindCustomTooltips();
+    this.bindAppUpdateNotifications();
     // initialize nav highlight and draggable behavior
     this.setupNavDrag();
     initAnniversaryModal(splashDuration + 500);
@@ -1035,6 +1036,9 @@ export const app = {
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         document.getElementById("developerPhotoLightbox")?.classList.remove("open");
+        if (qs("appUpdateModal")?.classList.contains("open")) {
+          this.deferAppUpdate();
+        }
         if (qs("taskDeleteModal")?.classList.contains("open")) {
           this.closeTaskDeleteModal();
         }
@@ -1444,7 +1448,11 @@ export const app = {
       showMoreProfile: () => this.showSubView("more-profile-view"),
       showMoreShortcuts: () => this.showSubView("more-shortcuts-view"),
       showMoreAbout: () => this.showSubView("more-about-view"),
+      showAppUpdate: () => this.showAppUpdate(),
       showInstallPwa: () => this.showSubView("more-install-view"),
+      checkAppUpdate: () => this.checkAppUpdate(),
+      applyAppUpdate: () => this.applyAppUpdate(),
+      deferAppUpdate: () => this.deferAppUpdate(),
       hideSubviews: () => this.showSubView("more-home-view"),
       showLogoutConfirm: () => this.showLogoutConfirm(),
       showBackupModal: () => this.showBackupModal(),

@@ -4,10 +4,10 @@
   <img src="assets/images/pics/logo.png" alt="Quarter logo" width="100" />
 </p>
 
-<p align="center"><strong>v4.6B</strong></p>
+<p align="center"><strong>v4.6C</strong></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v4.6B-0284c7?style=flat-square" alt="Version v4.6B" />
+  <img src="https://img.shields.io/badge/version-v4.6C-0284c7?style=flat-square" alt="Version v4.6C" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" />
   <img src="https://img.shields.io/badge/Offline-PWA-10b981?style=flat-square" alt="Offline PWA" />
 </p>
@@ -149,14 +149,14 @@ Tasks:
 ## PWA and offline behaviour
 
 - `manifest.json` defines the installable app: name, icons, colors, `start_url: "./"`, standalone display.
-- The app registers `sw.js` on load and calls `registration.update()`.
-- `skipWaiting()` and `clients.claim()` are used. A `controllerchange` event reloads the page once.
+- The app checks `sw.js` on load and announces a waiting update before applying it.
+- The new worker waits for the user's choice. Choosing “later” keeps the active worker and cache; accepting activates the new worker, removes older caches and reloads the page.
 - An install prompt button is shown when the browser allows it. iOS Safari shows a short guide link instead.
 
 ## Service Worker caching
 
-`sw.js` uses `APP_VERSION = "4.6B"` and the cache name is built from it
-(`choryak-cache-v4-6b`). A new version gets a new cache.
+`sw.js` uses `APP_VERSION = "4.6C"` and the cache name is built from it
+(`choryak-cache-v4-6c`). A new version gets a new cache.
 
 Strategies:
 
@@ -172,7 +172,7 @@ Precache:
 - `landing.html`, `assets/css/landing.css`, `assets/js/landing.js` and `assets/images/landing/*` are not precached.
 - No duplicate entries are in the list.
 - If any precache entry fails, the install step logs each failed path and rejects, so the browser does not activate a cache that is incomplete.
-- On activate, old `choryak-cache-*` caches are deleted except the current one.
+- On activate, old `choryak-cache-*` caches are deleted except the current one. Since updates wait for approval, this happens only after the user accepts.
 
 When you change CSS or JS, change the `?v=` value in `index.html` and `login.html`
 and `APP_VERSION` in `sw.js` together.
@@ -222,7 +222,7 @@ Quarter/
 | Branch | Purpose |
 |---|---|
 | `main` | Stable release. |
-| `Quarter27` | Current development branch for v4.6B. |
+| `Quarter27` | Current development branch for v4.6C. |
 
 ## Author
 

@@ -790,9 +790,9 @@
 
 #tab-more #more-about-view .about-actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 16px;
+  margin: 16px 0 0;
 }
 
 #tab-more #more-about-view .about-action {
@@ -806,7 +806,7 @@
   border: 1px solid var(--m-line);
   border-radius: 18px;
   background: var(--m-panel);
-  box-shadow: none;
+  box-shadow: var(--m-shadow);
   color: var(--m-ink);
   text-align: left;
   cursor: pointer;
@@ -820,7 +820,7 @@
   transform: translateY(-1px);
   background: var(--m-panel);
   border-color: rgba(2, 132, 199, 0.26);
-  box-shadow: none;
+  box-shadow: var(--m-shadow);
 }
 
 #tab-more #more-about-view .about-action-icon {
@@ -951,6 +951,97 @@
   box-shadow:
     0 14px 26px -16px rgba(2, 132, 199, 0.85),
     inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+#tab-more .update-screen-card {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+#tab-more .update-screen-content {
+  display: grid;
+  justify-items: center;
+  padding: 8px 0 4px;
+  text-align: center;
+}
+
+#tab-more .update-screen-image {
+  width: 112px;
+  height: 112px;
+  margin: 0 0 12px;
+  object-fit: contain;
+}
+
+#tab-more .update-screen-content .settings-title {
+  margin: 2px 0 8px;
+  font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+}
+
+#tab-more .update-screen-message {
+  margin: 0;
+  color: var(--m-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+#tab-more .update-screen-actions {
+  display: grid;
+  width: min(100%, 360px);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+#tab-more .update-screen-check {
+  min-height: 48px;
+  border-radius: 15px;
+}
+
+.app-update-modal-backdrop {
+  z-index: 2300;
+  align-items: center;
+}
+
+.app-update-prompt {
+  display: grid;
+  justify-items: center;
+  width: min(420px, 100%);
+  padding: 28px;
+  text-align: center;
+}
+
+.app-update-prompt-image {
+  width: 112px;
+  height: 112px;
+  margin-bottom: 12px;
+  object-fit: contain;
+}
+
+.app-update-prompt h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.25rem, 4vw, 1.6rem);
+  font-weight: 850;
+  line-height: 1.25;
+}
+
+.app-update-prompt p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.app-update-prompt-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.app-update-prompt-actions .btn {
+  min-height: 48px;
+  border-radius: 14px;
 }
 
 /* ---------- Developer subview ---------- */
